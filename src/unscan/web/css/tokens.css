@@ -1,0 +1,36 @@
+/* IBM Carbon colour tokens: Gray 10 (light) and Gray 100 (dark). */
+:root {
+  color-scheme: light;
+  --bg: #f4f4f4; --layer: #fff; --field: #f4f4f4; --hover: #e8e8e8; --menu: #fff;
+  --bs: #e0e0e0; --bstrong: #8d8d8d;
+  --text: #161616; --text2: #525252; --link: #0f62fe; --ia: #0f62fe; --focus: #0f62fe;
+  --btn: #0f62fe; --btnh: #0050e6; --btna: #002d9c;
+  --btn2: #393939; --btn2h: #4c4c4c; --btn2a: #6f6f6f;
+  --danger: #da1e28; --dangerh: #b81921;
+  --tert: #0f62fe; --tertbg: #0f62fe; --tertc: #fff;
+  --err: #da1e28; --ok: #198038; --warn: #f1c21b; --inf: #0043ce;
+  --nok: #defbe6; --nerr: #fff1f1; --nwarn: #fcf4d6; --ninf: #edf5ff;
+  --scrim: rgba(22, 22, 22, .5); --veil: rgba(237, 245, 255, .94);
+  --hdr: #161616; --hdrh: #2c2c2c; --hdrline: #161616;
+  --inv: #161616; --oninv: #fff;
+  --tagokbg: #a7f0ba; --tagok: #0e6027; --taggbg: #e0e0e0; --tagg: #161616;
+  --tagwbg: #fcf4d6; --tagw: #5e4b00; --tagebg: #ffd7d9; --tage: #a2191f;
+  --dis: #c6c6c6; --distext: #8d8d8d; --drop: #edf5ff; --tgoff: #8d8d8d; --tgon: #24a148;
+  --shadow: 0 2px 6px rgba(0, 0, 0, .3);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161616; --layer: #262626; --field: #393939; --hover: #353535; --menu: #393939;
+  --bs: #393939; --bstrong: #6f6f6f;
+  --text: #f4f4f4; --text2: #c6c6c6; --link: #78a9ff; --ia: #4589ff; --focus: #fff;
+  --btnh: #0353e9; --btn2: #6f6f6f; --btn2h: #606060; --btn2a: #393939;
+  --danger: #da1e28; --dangerh: #ba1b23;
+  --tert: #fff; --tertbg: #f4f4f4; --tertc: #161616;
+  --err: #fa4d56; --ok: #42be65; --inf: #78a9ff;
+  --nok: #262626; --nerr: #262626; --nwarn: #262626; --ninf: #262626;
+  --scrim: rgba(22, 22, 22, .7); --veil: rgba(27, 42, 69, .94);
+  --hdrline: #393939; --inv: #f4f4f4; --oninv: #161616;
+  --tagokbg: #0e6027; --tagok: #a7f0ba; --taggbg: #4c4c4c; --tagg: #f4f4f4;
+  --tagwbg: #5e4b00; --tagw: #fcf4d6; --tagebg: #750e13; --tage: #ffd7d9;
+  --dis: #525252; --distext: #8d8d8d; --drop: #1b2a45; --tgoff: #6f6f6f;
+}

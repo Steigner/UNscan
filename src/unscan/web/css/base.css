@@ -1,0 +1,51 @@
+/* Reset, root scale and typography.
+ *
+ * Everything is sized in rem. The root font size grows with the window so the same layout
+ * reads well on a 13" laptop, a Full HD monitor and a 4K display: it stays at 16 px up to
+ * about 1750 px of width, is about 17 px at 1920, 20 px at 2560 and 28 px at 3840. Height
+ * limits it too, so a wide but short window does not blow the controls up. */
+html {
+  font-size: clamp(16px, min(6px + 0.57vw, 7px + 1vh), 32px);
+  -webkit-text-size-adjust: 100%;
+}
+html, body { height: 100%; margin: 0; }
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 0.875rem/1.25rem 'IBM Plex Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.01rem;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+:where(button) { font: inherit; color: inherit; letter-spacing: inherit; }
+:where(h1, h2, h3, p) { margin: 0; }
+button { border-radius: 0; }
+b { font-weight: 600; }
+[hidden] { display: none !important; }
+
+.i { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+.i20 { width: 1.25rem; height: 1.25rem; }
+.i32 { width: 2rem; height: 2rem; }
+.mut { color: var(--text2); }
+.grow { flex: 1; min-width: 0; }
+.rel { position: relative; }
+.sprite { position: absolute; }
+.offscreen { position: fixed; left: -9999px; top: 0; opacity: 0; }
+.nowrap {
+  display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; vertical-align: bottom;
+}
+.meta, .help, .lbl, .mlbl {
+  font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.02rem; color: var(--text2);
+}
+.lbl { display: block; margin-bottom: 0.5rem; }
+.help { margin-top: 0.5rem; }
+.help.flat { margin-top: 0; }
+.help.split { display: flex; justify-content: space-between; gap: 1rem; }
+.help .err { color: var(--err); }
+.mlbl { margin-bottom: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

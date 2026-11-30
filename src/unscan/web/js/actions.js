@@ -1,0 +1,417 @@
+/* What happens when the user does something. Talks to Python through pywebview.api. */
+(function () {
+  'use strict';
+
+  const { h, state: S, set } = window.OTG;
+  const t = (key, values) => OTG.i18n.t(key, values);
+  const api = () => window.pywebview.api;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const THEMES = ['system', 'light', 'dark'];
+  let toastTimer = null;
+  let convertToken = 0;
+  let downloadToken = 0;
+  let returnFocus = null;
+
+  // ----- small helpers -------------------------------------------------------------------------
+
+  function toast(kind, text, action) {
+    clearTimeout(toastTimer);
+    set({ toast: { kind, text, action } });
+    const ms = action ? 12000 : kind === 'error' || kind === 'warn' ? 8000 : 4000;
+    toastTimer = setTimeout(dismissToast, ms);
+  }
+
+  function dismissToast() {
+    clearTimeout(toastTimer);
+    set({ toast: null });
+  }
+
+  function problem(result) {
+    toast('error', t(result.error));
+  }
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (ignored) {
+      const box = h('textarea', { class: 'offscreen', 'aria-hidden': 'true' });
+      box.value = text;
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand('copy');
+      box.remove();
+      return ok;
+    }
+  }
+
+  function rememberFocus() {
+    const active = document.activeElement;
+    returnFocus = active && active.dataset ? active.dataset.f || null : null;
+  }
+
+  // ----- menus, panels and dialogs -------------------------------------------------------------
+
+  function toggleMenu(name) {
+    set({ menu: S.menu === name ? null : name });
+  }
+
+  function closeOverlay() {
+    if (S.modal && S.modal.type === 'downloading') return;
+    if (S.modal && S.modal.type === 'edit') {
+      // The name dialog opens above the settings panel and returns to it.
+      const id = S.modal.model;
+      set({ modal: null });
+      return OTG.restoreFocus('edit-' + id);
+    }
+    set({ menu: null, panel: null, modal: null });
+    OTG.restoreFocus(returnFocus);
+  }
+
+  function openSettings() {
+    rememberFocus();
+    set({ panel: 'settings', menu: null });
+  }
+
+  function openSupport() {
+    // From the settings panel the focus returns to the Settings button, as for the licences.
+    if (!S.panel) rememberFocus();
+    set({ menu: null, panel: null, modal: { type: 'support' } });
+  }
+
+  async function showLicenses() {
+    const text = await api().notice();
+    set({ panel: null, modal: { type: 'licenses', text } });
+  }
+
+  async function setLanguage(code) {
+    const result = await api().set_language(code);
+    if (result.error) return problem(result);
+    OTG.i18n.setLanguage(code, result.texts);
+    set({ lang: code, menu: null });
+    OTG.restoreFocus('lang');
+  }
+
+  function setModel(id) {
+    set({ model: id, menu: null });
+    api().set_option('model', id);
+    OTG.restoreFocus('model');
+  }
+
+  async function setFormat(id) {
+    set({ format: id });
+    api().set_option('output_format', id);
+    const plan = await api().plan(id);
+    if (!plan.error) set({ folder: plan.folder, outName: plan.name });
+  }
+
+  function cycle(event, ids, current, choose, prefix) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = ids[(ids.indexOf(current) + step + ids.length) % ids.length];
+    choose(next);
+    OTG.restoreFocus(prefix + next);
+  }
+
+  const formatKeys = (event) => cycle(event, OTG.formats, S.format, setFormat, 'fmt-');
+  const tabKeys = (event) => cycle(event, ['doc', 'md'], S.tab, setTab, 'tab-');
+  const themeKeys = (event) => cycle(event, THEMES, S.theme, setTheme, 'theme-');
+
+  function setTheme(id) {
+    set({ theme: id });
+    api().set_option('theme', id);
+  }
+
+  function setTab(id) {
+    set({ tab: id });
+  }
+
+  async function toggleAutoUpdate() {
+    const value = !S.autoUpdate;
+    set({ autoUpdate: value });
+    await api().set_option('auto_update', value);
+    if (value) checkUpdate(true);
+  }
+
+  async function checkUpdate(announceLatest) {
+    const result = await api().check_update();
+    if (result.state === 'available') {
+      toast('info', t('update.available', { version: result.version }), {
+        label: t('update.open'), run: () => api().open_link('release'),
+      });
+    } else if (result.state === 'latest' && announceLatest) toast('ok', t('update.latest'));
+    else if (result.state === 'failed' && announceLatest) toast('error', t('update.failed'));
+  }
+
+  const openLink = (name) => api().open_link(name);
+
+  // ----- choosing the input --------------------------------------------------------------------
+
+  function onFileChosen(result) {
+    if (!result || result.cancelled) return;
+    if (result.error) return problem(result);
+    const file = result.file;
+    const thumb = file.thumbnail ? h('img', { src: file.thumbnail, alt: t('file.preview_alt') }) : null;
+    convertToken++;
+    set({
+      file, thumb, folder: result.folder, outName: result.name, step: 'ready',
+      result: null, paper: null, error: null, menu: null,
+    });
+  }
+
+  async function chooseFile() {
+    if (S.step === 'converting') return toast('warn', t('busy.refused'));
+    onFileChosen(await api().choose_file());
+  }
+
+  async function pasteImage() {
+    if (S.step === 'converting') return toast('warn', t('busy.refused'));
+    onFileChosen(await api().paste_image());
+  }
+
+  async function removeFile() {
+    await api().clear();
+    convertToken++;
+    set({
+      file: null, thumb: null, step: 'empty', result: null, paper: null, error: null, menu: null,
+      folder: S.defaultFolder, outName: '',
+    });
+    OTG.restoreFocus('drop');
+  }
+
+  async function chooseFolder() {
+    const result = await api().choose_folder();
+    if (result.cancelled) return;
+    if (result.error) return problem(result);
+    set({ folder: result.folder, outName: result.name });
+  }
+
+  // ----- converting ----------------------------------------------------------------------------
+
+  async function convert() {
+    if (S.step === 'empty' || S.step === 'converting') return;
+    if (!S.models[S.model].installed) return askDownload(S.model, true);
+    const result = await api().start_convert(S.model, S.format);
+    if (result.error) return problem(result);
+    set({
+      step: 'converting', error: null, menu: null,
+      busy: { elapsed: 0, stage: 'loading_models', page: null, total: null },
+    });
+    OTG.restoreFocus('cancel');
+    pollConvert(++convertToken);
+  }
+
+  async function pollConvert(token) {
+    while (token === convertToken && S.step === 'converting') {
+      let status;
+      try {
+        status = await api().poll();
+      } catch (ignored) {
+        await sleep(500);
+        continue;
+      }
+      if (token !== convertToken) return;
+      if (status.phase === 'converting') updateBusy(status);
+      else if (status.phase === 'done') return finish(status);
+      else if (status.phase === 'error') return set({ step: 'error', error: status.error });
+      else return;
+      await sleep(250);
+    }
+  }
+
+  function updateBusy(status) {
+    const old = S.busy;
+    const busy = { elapsed: status.elapsed, stage: status.stage, page: status.page, total: status.total_pages };
+    const structural = busy.stage !== old.stage || busy.page !== old.page || busy.total !== old.total;
+    S.busy = busy;
+    if (structural) set({ busy });
+    else OTG.views.tickBusy();
+  }
+
+  function finish(status) {
+    const paper = h('div', { class: 'paper' });
+    paper.append(...OTG.sanitize(status.html).childNodes);
+    // Right-align numbers so columns of figures line up.
+    for (const cell of paper.querySelectorAll('td, th')) {
+      const text = cell.textContent.trim();
+      if (text && /^[-−+]?[\d\s .,]+%?$/.test(text)) cell.classList.add('n');
+    }
+    set({ result: { ...status, format: S.format }, paper, tab: 'doc', step: 'done', menu: null });
+    OTG.restoreFocus('primary');
+  }
+
+  async function cancelConvert() {
+    convertToken++;
+    await api().cancel();
+    set({ step: 'ready' });
+    OTG.restoreFocus('convert');
+  }
+
+  function newDocument() {
+    return removeFile();
+  }
+
+  // ----- the result ----------------------------------------------------------------------------
+
+  async function openFile() {
+    const result = await api().open_saved();
+    if (result.error) problem(result);
+  }
+
+  async function showInFolder() {
+    const result = await api().show_saved();
+    if (result.error) problem(result);
+  }
+
+  async function saveAs(id) {
+    set({ menu: null });
+    const result = await api().save_as(id);
+    if (result.error) return problem(result);
+    set({ result: { ...S.result, saved: { name: result.name, folder: result.folder }, save_error: null } });
+    toast('ok', t('done.saved_as', { name: result.name }));
+  }
+
+  async function copyText() {
+    if (await copy(S.result.text || S.result.markdown)) toast('ok', t('done.copied'));
+  }
+
+  async function copyDetails() {
+    if (S.error && (await copy(S.error.details))) toast('ok', t('error.copied'));
+  }
+
+  // ----- models --------------------------------------------------------------------------------
+
+  function askDownload(model, thenConvert, from) {
+    if (!S.modal) rememberFocus();
+    set({ panel: null, menu: null, modal: { type: 'confirm', model, thenConvert, from } });
+  }
+
+  function askDelete(model) {
+    set({ panel: null, modal: { type: 'delete', model } });
+  }
+
+  async function startDownload(model, thenConvert) {
+    const result = await api().download_model(model);
+    if (result.error) {
+      set({ modal: null });
+      return problem(result);
+    }
+    set({ modal: { type: 'downloading', model, thenConvert, progress: null, failed: false } });
+    pollDownload(++downloadToken);
+  }
+
+  async function pollDownload(token) {
+    while (token === downloadToken && S.modal && S.modal.type === 'downloading') {
+      const status = await api().download_status();
+      if (token !== downloadToken) return;
+      // A model that is still downloading is not in the list yet: keep what the dialogs show.
+      const waiting = S.modal && S.models[S.modal.model];
+      S.models = status.models;
+      if (waiting && !S.models[S.modal.model]) S.models[S.modal.model] = waiting;
+      if (status.state === 'done') return downloaded();
+      if (status.state === 'error') return set({ modal: { ...S.modal, failed: true } });
+      if (status.state === 'idle') return;
+      updateDownload(status.progress);
+      await sleep(400);
+    }
+  }
+
+  function updateDownload(progress) {
+    const modal = S.modal;
+    if ((modal.progress === null) !== (progress === null)) return set({ modal: { ...modal, progress } });
+    modal.progress = progress;
+    const bar = document.getElementById('dl-bar');
+    const caption = document.getElementById('dl-caption');
+    if (!bar || progress === null) return;
+    const percent = Math.round(progress * 100);
+    bar.style.width = percent + '%';
+    caption.textContent = t('models.progress', { percent });
+  }
+
+  function downloaded() {
+    const { model, thenConvert: again } = S.modal;
+    set({ modal: null, models: S.models });
+    toast('ok', t('models.done'));
+    // A model added from the catalogue is what the user wants to use next.
+    if (!OTG.modelInfo.isBuiltin(model) && S.models[model]) setModel(model);
+    if (again) convert();
+    else OTG.restoreFocus(returnFocus);
+  }
+
+  async function cancelDownload() {
+    downloadToken++;
+    const result = await api().cancel_download();
+    set({ modal: null, models: result.models });
+    OTG.restoreFocus(returnFocus);
+  }
+
+  async function deleteModel(model) {
+    set({ modal: null });
+    const result = await api().delete_model(model);
+    if (result.error) return problem(result);
+    set({ models: result.models, labels: result.labels });
+    if (S.model === model || !S.models[S.model]) setModel('hare');
+    toast('ok', t('models.deleted'));
+  }
+
+  // ----- adding a model from the catalogue and naming models ----------------------------------
+
+  async function loadCatalog() {
+    set({ catalog: { state: 'loading', source: '', models: [] } });
+    const result = await api().catalog();
+    if (result.error) return set({ catalog: { state: 'error', source: '', models: [] } });
+    set({ catalog: { state: 'ready', source: result.source, models: result.models } });
+  }
+
+  function openCatalog() {
+    if (!S.modal && !S.panel) rememberFocus();
+    set({ panel: null, menu: null, modal: { type: 'catalog' } });
+    if (S.catalog.state !== 'ready') loadCatalog();
+  }
+
+  function addCatalogModel(entry) {
+    // The download dialogs read the name and size from S.models until the model is installed.
+    const known = {
+      installed: false, builtin: false, size_mb: entry.size_mb, name: entry.name, params: entry.params,
+      note: entry.note,
+    };
+    set({ models: { ...S.models, [entry.id]: known } });
+    askDownload(entry.id, false, 'catalog');
+  }
+
+  function openEdit(model) {
+    const label = S.labels[model] || {};
+    set({ modal: { type: 'edit', model, name: label.name || '', icon: label.icon || '' } });
+  }
+
+  /** Typing must not redraw the page, or the field would lose the focus. */
+  function editName(value) {
+    S.modal.name = value;
+  }
+
+  function pickIcon(picture) {
+    set({ modal: { ...S.modal, icon: S.modal.icon === picture ? '' : picture } });
+  }
+
+  function resetLabel() {
+    set({ modal: { ...S.modal, name: '', icon: '' } });
+  }
+
+  async function saveLabel() {
+    const { model, name, icon } = S.modal;
+    const result = await api().set_model_label(model, name, icon);
+    if (result.error) return problem(result);
+    set({ labels: result.labels, modal: null });
+    OTG.restoreFocus('edit-' + model);
+  }
+
+  window.OTG.act = {
+    toggleMenu, closeOverlay, openSettings, openSupport, showLicenses, setLanguage, setModel, setFormat,
+    formatKeys, tabKeys, themeKeys, setTheme, setTab, toggleAutoUpdate, checkUpdate, openLink, onFileChosen, chooseFile,
+    pasteImage, removeFile, chooseFolder, convert, cancelConvert, newDocument, openFile,
+    showInFolder, saveAs, copyText, copyDetails, askDownload, askDelete, startDownload,
+    cancelDownload, deleteModel, dismissToast, toast, loadCatalog, openCatalog, addCatalogModel, openEdit,
+    editName, pickIcon, resetLabel, saveLabel,
+  };
+})();
