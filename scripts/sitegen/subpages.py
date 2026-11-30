@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 
-from unscan.catalog import CatalogModel, parse_catalog
+from unscan.catalog import CatalogModel, note_for, parse_catalog
 
 from . import seo
 from .config import APP_NAME, SITE_DIR, Page, base_path
@@ -84,7 +84,9 @@ def licences(page: Page, texts: Texts) -> str:
 
 def runs_in_app(model: CatalogModel) -> str:
     """Say whether the app can run a model, in a way that does not depend on the computer."""
-    if not model.in_docling or model.api_only or not model.repos:
+    if not model.in_docling:
+        return "newer"
+    if model.api_only or not model.repos:
         return "api"
     if "transformers" in model.repos and not model.remote_code.get("transformers", False):
         return "yes"
@@ -107,12 +109,14 @@ def _model_row(model: CatalogModel, texts: Texts) -> str:
     if model.model_card:
         name = f'<a href="{html.escape(model.model_card)}" rel="noopener">{name}</a>'
     params = f'<span class="small">{html.escape(model.params)}</span>' if model.params else ""
+    note, note_language = note_for(model, texts.language)
+    note_lang_attr = ' lang="en"' if note_language != texts.language else ""
     return (
         f'<tr><th scope="row">{name}<br>{params}</th>'
         f'<td class="nowrap">{_size(model)}</td><td>{html.escape(model.license)}</td>'
         f"<td>{texts(f'catalog.fit.{model.fit}')}</td>"
         f"<td>{texts(f'catalog.runs.{runs_in_app(model)}')}</td>"
-        f"<td>{html.escape(model.note)}</td></tr>"
+        f"<td{note_lang_attr}>{html.escape(note)}</td></tr>"
     )
 
 

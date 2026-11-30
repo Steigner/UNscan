@@ -113,7 +113,7 @@
       {
         "icon": "chip",
         "title": "选择识别模型",
-        "text": "建议先用快速模型。较难识别的扫描件可尝试精细模型，也可在[英文模型目录](@models)里了解其他模型。"
+        "text": "建议先用快速模型。较难识别的扫描件可尝试精细模型，也可在[模型目录](@models)里了解其他模型。"
       }
     ]
   },
@@ -194,14 +194,14 @@
       ]
     ],
     "note": "测试使用搭载 Ryzen 7 4800H、无独立显卡的笔记本电脑。在所测页面上，快速模型与精细模型的准确率相当，速度快 25–40 倍。",
-    "more": "可在[英文模型目录](@models)中查看其他模型。"
+    "more": "可在[模型目录](@models)中查看其他模型。"
   },
   "privacy": {
     "title": "隐私与联网",
     "intro": "Unscan 在你的电脑上处理文档。应用在以下四种情况下会联网。",
     "items": [
       "在你同意下载识别模型时。",
-      "打开“添加模型”以加载模型列表时。离线时会使用内置列表。",
+      "只有在设置中启用此选项后，应用才会在打开“添加模型”时从本网站加载最新的模型列表。否则，应用会显示自带的列表。",
       "在设置中启用自动检查新版本时，应用会查询 GitHub。这个选项默认关闭。",
       "打开项目支持窗口时，用于显示 Ko-fi 的捐助表单。"
     ],
@@ -231,8 +231,7 @@
     "models": "模型目录",
     "home": "首页",
     "no_tracking": "本网站不使用 Cookie 或访问统计工具。",
-    "disclaimer": "Unscan 是独立开源项目，与 IBM、Docling、Microsoft、Google、The Document Foundation 或 Apple 无隶属关系。Word 和 Excel 是 Microsoft 的商标。Google 文档和 Google 表格是 Google LLC 的商标。LibreOffice 是 The Document Foundation 的商标。网站采用 IBM Carbon 设计规范。",
-    "english_only": "英文"
+    "disclaimer": "Unscan 是独立开源项目，与 IBM、Docling、Microsoft、Google、The Document Foundation 或 Apple 无隶属关系。Word 和 Excel 是 Microsoft 的商标。Google 文档和 Google 表格是 Google LLC 的商标。LibreOffice 是 The Document Foundation 的商标。网站采用 IBM Carbon 设计规范。"
   },
   "faq": {
     "title": "常见问题",
@@ -315,7 +314,7 @@
       "模型",
       "设计与插图"
     ],
-    "full": "完整许可文本见 [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md)。可选模型的许可证见[英文模型目录](@models)。",
+    "full": "完整许可文本见 [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md)。可选模型的许可证见[模型目录](@models)。",
     "purposes": {
       "unscan": "桌面应用",
       "docling": "读取文档并重建结构",
@@ -337,5 +336,35 @@
       "pytorch": "BSD-3-Clause 等",
       "pyinstaller": "GPL-2.0，含引导程序例外条款"
     }
+  },
+  "catalog": {
+    "title": "模型目录",
+    "meta_title": "文档 OCR 的 AI 模型：大小和许可证 | Unscan",
+    "meta_description": "这里汇集了 Docling 目录中所有能识别整页文档的模型。你可以查看每个模型的大小、许可证和在笔记本电脑上的处理速度，以及 Unscan 能否运行该模型。",
+    "breadcrumb": "模型目录",
+    "intro": "Unscan 自带两个模型，第一个模型就能满足日常使用。想试试其他模型的话，这里列出了 [Docling 官方模型目录]({catalog})中所有能识别整页文档的模型。在应用的设置中打开“添加模型”，也可以看到这份列表。应用默认显示自带的列表。在设置中启用相应选项后，应用会从本网站加载最新的列表。",
+    "warning_title": "请注意：",
+    "warning": "即使是最小的模型，用笔记本电脑的处理器识别一页也需要几分钟。在我们的测试中，有一个模型在处理含有密集表格的页面时卡住了。日常文档更适合用内置的快速模型。",
+    "head": [
+      "模型",
+      "大小",
+      "许可证",
+      "笔记本电脑上的表现",
+      "在应用中运行",
+      "简介"
+    ],
+    "fit": {
+      "light": "每页几分钟",
+      "slow": "很慢",
+      "heavy": "需要高性能电脑"
+    },
+    "runs": {
+      "yes": "可以",
+      "mac": "仅适用于搭载 Apple 芯片的 Mac",
+      "api": "需要独立的服务器",
+      "code": "会运行自身代码",
+      "newer": "需要更新版本的应用"
+    },
+    "generated": "本目录于 {date} 根据 Docling {version} 生成。"
   }
 }

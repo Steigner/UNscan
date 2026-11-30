@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -11,10 +12,12 @@ from xml.etree import ElementTree
 import pytest
 
 from scripts.sitegen import config
-from scripts.sitegen.build import render_all, stale_files
+from scripts.sitegen.build import render_all, render_page, stale_files
 from scripts.sitegen.config import PAGES, SITE_DIR, Page, relative_url
-from scripts.sitegen.texts import ENGLISH_ONLY, TRANSLATIONS, key_paths
+from scripts.sitegen.subpages import _model_row, runs_in_app
+from scripts.sitegen.texts import ENGLISH_ONLY, TRANSLATIONS, Texts, key_paths
 from unscan import APP_NAME
+from unscan.catalog import parse_catalog
 from unscan.settings import LANGUAGES
 
 
@@ -132,6 +135,51 @@ def test_all_languages_have_the_same_texts() -> None:
 def test_the_app_name_matches_the_app() -> None:
     """The site names the app exactly as the app does."""
     assert config.APP_NAME == APP_NAME
+
+
+def test_every_language_has_one_model_catalogue_page() -> None:
+    """Every language has a catalogue, with a localized address in Czech."""
+    assert sorted(page.lang for page in PAGES if page.key == "models") == sorted(LANGUAGES)
+    assert config.find_page("models", "cs") == Page("models", "cs", "cs/modely")
+
+
+def test_czech_catalogue_shows_the_translated_model_note() -> None:
+    """The Czech Granite-Docling row uses the note from the catalogue data."""
+    data = json.loads((SITE_DIR / "models.json").read_text(encoding="utf-8"))
+    model = next(item for item in data["models"] if item["id"] == "granite_docling")
+    rendered = render_page(Page("models", "cs", "cs/modely"))
+    row = next(row for row in rendered.split("</tr>") if escape(model["name"]) in row)
+    assert f"<td>{escape(model['notes']['cs'])}</td>" in row
+
+
+def test_model_row_marks_an_english_fallback_note() -> None:
+    """A note without a Czech translation is escaped and marked as English."""
+    entry = {"kind": "vlm_page", "id": "test_model", "name": "Test", "note": "A <small> reader."}
+    (model,) = parse_catalog({"schema": 1, "models": [entry]})
+    assert '<td lang="en">A &lt;small&gt; reader.</td>' in _model_row(model, Texts("cs"))
+
+
+@pytest.mark.parametrize(
+    ("in_docling", "api_only", "has_repo", "expected"),
+    [
+        (False, True, False, "newer"),
+        (True, True, True, "api"),
+        (True, False, False, "api"),
+        (True, False, True, "yes"),
+    ],
+)
+def test_runs_in_app(in_docling: bool, api_only: bool, has_repo: bool, expected: str) -> None:
+    """A newer app is required before checking whether a model needs a server."""
+    entry = {
+        "kind": "vlm_page",
+        "id": "test_model",
+        "name": "Test",
+        "in_docling": in_docling,
+        "engines": {"transformers": not api_only},
+        "repos": {"transformers": "owner/test"} if has_repo else {},
+    }
+    (model,) = parse_catalog({"schema": 1, "models": [entry]})
+    assert runs_in_app(model) == expected
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda page: f"{page.key}-{page.lang}")

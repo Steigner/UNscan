@@ -113,7 +113,7 @@
       {
         "icon": "chip",
         "title": "Další modely, když chcete",
-        "text": "Začněte s Rychlým modelem. Na obtížné skeny zkuste Důkladný nebo vyberte další model z [katalogu v angličtině](@models)."
+        "text": "Začněte s Rychlým modelem. Na obtížné skeny zkuste Důkladný nebo vyberte další model z [katalogu modelů](@models)."
       }
     ]
   },
@@ -194,14 +194,14 @@
       ]
     ],
     "note": "Měřeno na notebooku s procesorem Ryzen 7 4800H bez samostatné grafické karty. Na našich testovacích stránkách byl Rychlý stejně přesný jako Důkladný a 25–40krát rychlejší.",
-    "more": "Chcete vyzkoušet další modely? [Prohlédněte si katalog v angličtině](@models)."
+    "more": "Chcete vyzkoušet další modely? [Prohlédněte si katalog modelů](@models)."
   },
   "privacy": {
     "title": "Soukromí a přístup k internetu",
     "intro": "Unscan zpracovává dokumenty ve vašem počítači. Internet používá ve čtyřech situacích.",
     "items": [
       "Když kliknete na Stáhnout, aby si vzal rozpoznávací model.",
-      "Když otevřete Přidat model, aby načetl seznam modelů z tohoto webu. Bez připojení použije kopii zabudovanou v aplikaci.",
+      "Jen když to zapnete v Nastavení: při otevření Přidat model načte aktuální seznam modelů z tohoto webu. Jinak ukáže seznam, který přišel s aplikací.",
       "Jen když to zapnete v Nastavení: kontrola nové verze na GitHubu. Ve výchozím stavu je vypnutá.",
       "Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi."
     ],
@@ -231,8 +231,7 @@
     "models": "Katalog modelů",
     "home": "Úvod",
     "no_tracking": "Tento web nenastavuje cookies a nemá žádnou analytiku.",
-    "disclaimer": "Unscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon.",
-    "english_only": "anglicky"
+    "disclaimer": "Unscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon."
   },
   "faq": {
     "title": "Na co se lidé ptají",
@@ -315,7 +314,7 @@
       "Modely",
       "Vzhled a obrázky"
     ],
-    "full": "Úplná znění licencí najdete v souboru [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Licence volitelných modelů uvádí [katalog v angličtině](@models).",
+    "full": "Úplná znění licencí najdete v souboru [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Licence volitelných modelů uvádí [katalog modelů](@models).",
     "purposes": {
       "unscan": "Samotná aplikace",
       "docling": "Čte dokumenty a skládá jejich strukturu",
@@ -337,5 +336,35 @@
       "pytorch": "BSD-3-Clause a další",
       "pyinstaller": "GPL-2.0 s výjimkou pro bootloader"
     }
+  },
+  "catalog": {
+    "title": "Katalog modelů",
+    "meta_title": "AI modely pro OCR dokumentů: velikosti a licence | Unscan",
+    "meta_description": "Všechny celostránkové modely z katalogu Doclingu s velikostí, licencí, rychlostí na notebooku a informací, zda je Unscan umí spustit.",
+    "breadcrumb": "Katalog modelů",
+    "intro": "Unscan obsahuje dva modely a s prvním z nich funguje dobře. Tento katalog uvádí všechny celostránkové modely z oficiálního [katalogu modelů Doclingu]({catalog}) pro nadšence, kteří chtějí experimentovat. Aplikace ukazuje stejný seznam v Nastavení, Přidat model: kopii, která s ní přišla, nebo aktuální seznam z tohoto webu, pokud to v Nastavení zapnete.",
+    "warning_title": "Upozornění:",
+    "warning": "I ty nejmenší modely potřebují na procesoru notebooku minuty na stránku a v našem testu se jeden z nich zastavil na hustě zaplněné stránce s tabulkou. Pro běžné dokumenty je lepší volbou vestavěný Rychlý model.",
+    "head": [
+      "Model",
+      "Velikost",
+      "Licence",
+      "Na notebooku",
+      "V aplikaci",
+      "Co to je"
+    ],
+    "fit": {
+      "light": "Minuty na stránku",
+      "slow": "Velmi pomalý",
+      "heavy": "Vyžaduje výkonný počítač"
+    },
+    "runs": {
+      "yes": "Ano",
+      "mac": "Jen Mac s čipem Apple",
+      "api": "Vyžaduje vlastní server",
+      "code": "Spouští vlastní kód",
+      "newer": "Vyžaduje novější verzi aplikace"
+    },
+    "generated": "Katalog sestaven {date} z Doclingu {version}."
   }
 }

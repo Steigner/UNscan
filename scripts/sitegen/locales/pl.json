@@ -113,7 +113,7 @@
       {
         "icon": "chip",
         "title": "Wybór modelu",
-        "text": "Zacznij od modelu Szybki. W przypadku trudnego skanu wypróbuj Dokładny lub wybierz inny model z [katalogu w języku angielskim](@models)."
+        "text": "Zacznij od modelu Szybki. W przypadku trudnego skanu wypróbuj Dokładny lub wybierz inny model z [katalogu modeli](@models)."
       }
     ]
   },
@@ -194,14 +194,14 @@
       ]
     ],
     "note": "Pomiary na laptopie z Ryzen 7 4800H bez osobnej karty graficznej. Na stronach testowych Szybki był równie dokładny jak Dokładny i od 25 do 40 razy szybszy.",
-    "more": "Inne modele znajdziesz w [katalogu w języku angielskim](@models)."
+    "more": "Inne modele znajdziesz w [katalogu modeli](@models)."
   },
   "privacy": {
     "title": "Prywatność i dostęp do internetu",
     "intro": "Unscan przetwarza dokumenty na Twoim komputerze. Łączy się z internetem w czterech sytuacjach.",
     "items": [
       "Gdy zezwolisz na pobranie modelu rozpoznawania.",
-      "Gdy otworzysz „Dodaj model”, aby pobrać listę. Bez połączenia Unscan używa lokalnej kopii.",
+      "Tylko jeśli włączysz tę opcję w Ustawieniach: po otwarciu „Dodaj model” aplikacja wczyta najnowszą listę modeli z tej witryny. W przeciwnym razie wyświetli listę dołączoną do aplikacji.",
       "Gdy w ustawieniach włączysz sprawdzanie nowych wersji na GitHubie. Opcja jest domyślnie wyłączona.",
       "Gdy otwarte jest okno wsparcia projektu, aby pokazać formularz Ko-fi."
     ],
@@ -231,8 +231,7 @@
     "models": "Katalog modeli",
     "home": "Strona główna",
     "no_tracking": "Ta witryna działa bez plików cookie i analityki.",
-    "disclaimer": "Unscan to niezależny projekt open source, bez powiązań z IBM, Docling, Microsoft, Google, The Document Foundation ani Apple. Word i Excel są znakami towarowymi Microsoft. Dokumenty i Arkusze Google są znakami Google LLC. LibreOffice to znak The Document Foundation. Witryna korzysta z reguł projektowych IBM Carbon.",
-    "english_only": "po angielsku"
+    "disclaimer": "Unscan to niezależny projekt open source, bez powiązań z IBM, Docling, Microsoft, Google, The Document Foundation ani Apple. Word i Excel są znakami towarowymi Microsoft. Dokumenty i Arkusze Google są znakami Google LLC. LibreOffice to znak The Document Foundation. Witryna korzysta z reguł projektowych IBM Carbon."
   },
   "faq": {
     "title": "Najczęstsze pytania",
@@ -315,7 +314,7 @@
       "Modele",
       "Projekt i ilustracje"
     ],
-    "full": "Pełne teksty licencji znajdziesz w [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Licencje opcjonalnych modeli są w [katalogu po angielsku](@models).",
+    "full": "Pełne teksty licencji znajdziesz w [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Licencje opcjonalnych modeli są w [katalogu modeli](@models).",
     "purposes": {
       "unscan": "Aplikacja komputerowa",
       "docling": "Czyta dokumenty i odtwarza ich strukturę",
@@ -337,5 +336,35 @@
       "pytorch": "BSD-3-Clause i inne",
       "pyinstaller": "GPL-2.0 z wyjątkiem dla programu rozruchowego"
     }
+  },
+  "catalog": {
+    "title": "Katalog modeli",
+    "meta_title": "Modele AI do OCR dokumentów: rozmiary i licencje | Unscan",
+    "meta_description": "Wszystkie modele całostronicowe z katalogu Docling: rozmiar, licencja, szybkość na laptopie i informacja, czy działają w Unscan.",
+    "breadcrumb": "Katalog modeli",
+    "intro": "Unscan zawiera dwa modele i dobrze działa z pierwszym z nich. Jeśli chcesz poeksperymentować, tutaj znajdziesz wszystkie modele całostronicowe z oficjalnego [katalogu modeli Docling]({catalog}). Tę samą listę zobaczysz w Ustawieniach po wybraniu „Dodaj model”. Aplikacja wyświetli dołączoną kopię lub najnowszą listę z tej witryny, jeśli włączysz tę opcję w Ustawieniach.",
+    "warning_title": "Uwaga:",
+    "warning": "Nawet najmniejsze modele potrzebują kilku minut na stronę na procesorze laptopa. W naszym teście jeden z nich zatrzymał się na stronie z gęsto wypełnioną tabelą. Do zwykłych dokumentów lepszym wyborem jest wbudowany model Szybki.",
+    "head": [
+      "Model",
+      "Rozmiar",
+      "Licencja",
+      "Na laptopie",
+      "W aplikacji",
+      "Opis"
+    ],
+    "fit": {
+      "light": "Kilka minut na stronę",
+      "slow": "Bardzo wolny",
+      "heavy": "Wymaga wydajnego komputera"
+    },
+    "runs": {
+      "yes": "Tak",
+      "mac": "Tylko na Maki z układem Apple",
+      "api": "Wymaga osobnego serwera",
+      "code": "Uruchamia własny kod",
+      "newer": "Wymaga nowszej wersji aplikacji"
+    },
+    "generated": "Katalog utworzono {date} na podstawie Docling {version}."
   }
 }

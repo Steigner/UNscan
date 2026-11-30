@@ -113,7 +113,7 @@
       {
         "icon": "chip",
         "title": "Elegir un modelo de reconocimiento",
-        "text": "Empieza con Rápido. Prueba Minucioso con escaneos difíciles o elige otro modelo del [catálogo en inglés](@models)."
+        "text": "Empieza con Rápido. Prueba Minucioso con escaneos difíciles o elige otro modelo del [catálogo de modelos](@models)."
       }
     ]
   },
@@ -194,14 +194,14 @@
       ]
     ],
     "note": "Mediciones en un portátil con Ryzen 7 4800H y sin tarjeta gráfica dedicada. En nuestras páginas de prueba, Rápido fue igual de preciso que Minucioso y entre 25 y 40 veces más rápido.",
-    "more": "¿Quieres probar otros modelos? [Consulta el catálogo en inglés](@models)."
+    "more": "¿Quieres probar otros modelos? [Consulta el catálogo de modelos](@models)."
   },
   "privacy": {
     "title": "Privacidad y acceso a Internet",
     "intro": "Unscan procesa los documentos en tu equipo. Utiliza Internet en cuatro situaciones.",
     "items": [
       "Cuando autorizas la descarga de un modelo de reconocimiento.",
-      "Cuando abres «Añadir un modelo» para consultar la lista. Sin conexión se usa una copia local.",
+      "Solo si activas la opción en Configuración: al abrir «Añadir un modelo», la aplicación carga la lista de modelos más reciente desde este sitio web. Si la opción está desactivada, muestra la lista que incluye la aplicación.",
       "Cuando activas en Configuración la comprobación de versiones en GitHub. Está desactivada de forma predeterminada.",
       "Mientras está abierta la ventana de apoyo al proyecto, para mostrar el formulario de Ko-fi."
     ],
@@ -231,8 +231,7 @@
     "models": "Catálogo de modelos",
     "home": "Inicio",
     "no_tracking": "Este sitio funciona sin cookies ni herramientas de análisis.",
-    "disclaimer": "Unscan es un proyecto independiente de código abierto, sin afiliación con IBM, Docling, Microsoft, Google, The Document Foundation ni Apple. Word y Excel son marcas de Microsoft. Documentos y Hojas de cálculo de Google son marcas de Google LLC. LibreOffice es una marca de The Document Foundation. El sitio sigue el sistema de diseño IBM Carbon.",
-    "english_only": "en inglés"
+    "disclaimer": "Unscan es un proyecto independiente de código abierto, sin afiliación con IBM, Docling, Microsoft, Google, The Document Foundation ni Apple. Word y Excel son marcas de Microsoft. Documentos y Hojas de cálculo de Google son marcas de Google LLC. LibreOffice es una marca de The Document Foundation. El sitio sigue el sistema de diseño IBM Carbon."
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -315,7 +314,7 @@
       "Modelos",
       "Diseño e ilustraciones"
     ],
-    "full": "Los textos completos están en [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Para los modelos opcionales, consulta [el catálogo en inglés](@models).",
+    "full": "Los textos completos están en [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Para los modelos opcionales, consulta [el catálogo de modelos](@models).",
     "purposes": {
       "unscan": "La aplicación de escritorio",
       "docling": "Lee documentos y reconstruye su estructura",
@@ -337,5 +336,35 @@
       "pytorch": "BSD-3-Clause y otras",
       "pyinstaller": "GPL-2.0 con excepción para el cargador de arranque"
     }
+  },
+  "catalog": {
+    "title": "Catálogo de modelos",
+    "meta_title": "Modelos de IA para OCR: tamaños y licencias | Unscan",
+    "meta_description": "Todos los modelos de página completa del catálogo de Docling, con su tamaño, licencia, velocidad en un portátil y compatibilidad con Unscan.",
+    "breadcrumb": "Catálogo de modelos",
+    "intro": "Unscan incluye dos modelos y funciona bien con el primero. Este catálogo reúne todos los modelos de página completa del [catálogo oficial de modelos de Docling]({catalog}) para quienes quieran experimentar. En Configuración, abre «Añadir un modelo» para ver la misma lista. La aplicación muestra la copia incluida o, si activas la opción en Configuración, la lista más reciente de este sitio web.",
+    "warning_title": "Aviso:",
+    "warning": "Incluso los modelos más pequeños tardan varios minutos por página con el procesador de un portátil. En nuestra prueba, uno se quedó atascado en una página con una tabla muy densa. Para documentos de uso diario, el modelo Rápido integrado es la mejor opción.",
+    "head": [
+      "Modelo",
+      "Tamaño",
+      "Licencia",
+      "En un portátil",
+      "En la aplicación",
+      "Descripción"
+    ],
+    "fit": {
+      "light": "Minutos por página",
+      "slow": "Muy lento",
+      "heavy": "Requiere un ordenador potente"
+    },
+    "runs": {
+      "yes": "Sí",
+      "mac": "Solo para Mac con chip de Apple",
+      "api": "Requiere un servidor propio",
+      "code": "Ejecuta código propio",
+      "newer": "Requiere una versión más reciente de la aplicación"
+    },
+    "generated": "Catálogo generado el {date} a partir de Docling {version}."
   }
 }

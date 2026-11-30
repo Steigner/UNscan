@@ -113,7 +113,7 @@
       {
         "icon": "chip",
         "title": "More models if you want them",
-        "text": "Start with Fast. Try Thorough on difficult scans or choose another model from [the catalogue (in English)](@models)."
+        "text": "Start with Fast. Try Thorough on difficult scans or choose another model from [the model catalogue](@models)."
       }
     ]
   },
@@ -194,14 +194,14 @@
       ]
     ],
     "note": "Measured on a laptop with a Ryzen 7 4800H processor and no graphics card. On our test pages Fast was as accurate as Thorough and 25 to 40 times faster, so start with Fast.",
-    "more": "Want to try other models? [Browse the model catalogue (in English)](@models)."
+    "more": "Want to try other models? [Browse the model catalogue](@models)."
   },
   "privacy": {
     "title": "Privacy and internet access",
     "intro": "Unscan processes your documents on your computer. It uses the internet in four situations.",
     "items": [
       "When you click Download, to fetch a recognition model.",
-      "When you open Add a model, to load the model list from this website. Without a connection it uses a copy built into the app.",
+      "Only if you switch it on in Settings: when you open Add a model, to load the latest model list from this website. Otherwise the app shows the list that came with it.",
       "Only if you switch it on in Settings: a check for a newer version on GitHub. It is off by default.",
       "Only while the Support pop-up is open: the Ko-fi donation form."
     ],
@@ -231,8 +231,7 @@
     "models": "Model catalogue",
     "home": "Home",
     "no_tracking": "This website sets no cookies and has no analytics.",
-    "disclaimer": "Unscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system.",
-    "english_only": "English"
+    "disclaimer": "Unscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system."
   },
   "faq": {
     "title": "Questions people ask",
@@ -315,7 +314,7 @@
       "Models",
       "Design and artwork"
     ],
-    "full": "For full licence texts, see [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). For optional models, see [the catalogue (in English)](@models).",
+    "full": "For full licence texts, see [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). For optional models, see [the model catalogue](@models).",
     "purposes": {
       "unscan": "The app itself",
       "docling": "Reads documents and builds their structure",
@@ -343,7 +342,7 @@
     "meta_title": "AI Models for Document OCR: Sizes and Licences | Unscan",
     "meta_description": "Every full-page document model of the Docling catalogue with size, licence, speed on a laptop and whether Unscan can run it.",
     "breadcrumb": "Model catalogue",
-    "intro": "Unscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model.",
+    "intro": "Unscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model: the copy that came with it, or the latest one from this website if you switch that on in Settings.",
     "warning_title": "A word of caution:",
     "warning": "Even the smallest models need minutes per page on a laptop processor, and in our test one of them stopped on a dense table page. For everyday documents the built-in Fast model is the better choice.",
     "head": [
@@ -363,7 +362,8 @@
       "yes": "Yes",
       "mac": "Apple silicon only",
       "api": "Needs its own server",
-      "code": "Runs its own code"
+      "code": "Runs its own code",
+      "newer": "Needs a newer app version"
     },
     "generated": "Catalogue built on {date} from Docling {version}."
   },

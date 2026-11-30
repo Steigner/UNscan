@@ -113,7 +113,7 @@
       {
         "icon": "chip",
         "title": "Wählbare Modelle",
-        "text": "Beginnen Sie mit Schnell. Probieren Sie Gründlich bei schwierigen Scans oder wählen Sie ein weiteres Modell aus dem [englischen Modellkatalog](@models)."
+        "text": "Beginnen Sie mit Schnell. Probieren Sie Gründlich bei schwierigen Scans oder wählen Sie ein weiteres Modell aus dem [Modellkatalog](@models)."
       }
     ]
   },
@@ -194,14 +194,14 @@
       ]
     ],
     "note": "Gemessen auf einem Laptop mit Ryzen 7 4800H ohne separate Grafikkarte. Auf unseren Testseiten war Schnell genauso genau wie Gründlich und 25- bis 40-mal schneller.",
-    "more": "Weitere Modelle finden Sie im [Modellkatalog auf Englisch](@models)."
+    "more": "Weitere Modelle finden Sie im [Modellkatalog](@models)."
   },
   "privacy": {
     "title": "Datenschutz und Internetzugriff",
     "intro": "Unscan verarbeitet Dokumente auf Ihrem Computer. Die App greift in vier Fällen auf das Internet zu.",
     "items": [
       "Wenn Sie einem Download des Erkennungsmodells zustimmen.",
-      "Wenn Sie „Modell hinzufügen“ öffnen, um die Modellliste zu laden. Offline verwendet Unscan eine integrierte Kopie.",
+      "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt Unscan die aktuelle Modellliste von dieser Website. Sonst zeigt die App die mitgelieferte Liste an.",
       "Wenn Sie in den Einstellungen die automatische Versionsprüfung auf GitHub aktivieren. Sie ist standardmäßig aus.",
       "Solange das Fenster zur Unterstützung des Projekts geöffnet ist, um das Ko-fi-Formular anzuzeigen."
     ],
@@ -231,8 +231,7 @@
     "models": "Modellkatalog",
     "home": "Startseite",
     "no_tracking": "Diese Website verwendet keine Cookies und keine Webanalyse.",
-    "disclaimer": "Unscan ist ein unabhängiges Open-Source-Projekt. Es besteht keine Verbindung zu IBM, Docling, Microsoft, Google, The Document Foundation oder Apple. Word und Excel sind Marken von Microsoft. Google Docs und Google Tabellen sind Marken von Google LLC. LibreOffice ist eine Marke von The Document Foundation. Das Design folgt IBM Carbon.",
-    "english_only": "auf Englisch"
+    "disclaimer": "Unscan ist ein unabhängiges Open-Source-Projekt. Es besteht keine Verbindung zu IBM, Docling, Microsoft, Google, The Document Foundation oder Apple. Word und Excel sind Marken von Microsoft. Google Docs und Google Tabellen sind Marken von Google LLC. LibreOffice ist eine Marke von The Document Foundation. Das Design folgt IBM Carbon."
   },
   "faq": {
     "title": "Häufige Fragen",
@@ -315,7 +314,7 @@
       "Modelle",
       "Design und Bilder"
     ],
-    "full": "Die vollständigen Lizenztexte stehen in [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Lizenzen optionaler Modelle finden Sie im [englischen Modellkatalog](@models).",
+    "full": "Die vollständigen Lizenztexte stehen in [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Lizenzen optionaler Modelle finden Sie im [Modellkatalog](@models).",
     "purposes": {
       "unscan": "Die Desktop-App",
       "docling": "Liest Dokumente und baut ihre Struktur auf",
@@ -337,5 +336,35 @@
       "pytorch": "BSD-3-Clause und weitere",
       "pyinstaller": "GPL-2.0 mit Ausnahme für den Bootloader"
     }
+  },
+  "catalog": {
+    "title": "Modellkatalog",
+    "meta_title": "KI-Modelle für Dokument-OCR: Größen und Lizenzen | Unscan",
+    "meta_description": "Alle Modelle für ganze Seiten aus dem Docling-Katalog mit Größe, Lizenz, Tempo auf einem Laptop und Angaben dazu, ob sie in Unscan laufen.",
+    "breadcrumb": "Modellkatalog",
+    "intro": "Unscan bringt zwei Modelle mit und funktioniert gut mit dem ersten. Hier finden Sie alle Modelle für ganze Seiten aus dem offiziellen [Docling-Modellkatalog]({catalog}), wenn Sie weitere Modelle ausprobieren möchten. Dieselbe Liste finden Sie in den Einstellungen unter „Modell hinzufügen“. Die App zeigt dort die mitgelieferte Liste an oder, wenn Sie die Option in den Einstellungen aktivieren, die aktuelle Liste von dieser Website.",
+    "warning_title": "Hinweis:",
+    "warning": "Selbst die kleinsten Modelle brauchen auf einem Laptop-Prozessor mehrere Minuten pro Seite. In unserem Test blieb eines davon bei einer Seite mit einer dicht gefüllten Tabelle hängen. Für alltägliche Dokumente ist das integrierte Modell Schnell die bessere Wahl.",
+    "head": [
+      "Modell",
+      "Größe",
+      "Lizenz",
+      "Auf einem Laptop",
+      "In der App",
+      "Beschreibung"
+    ],
+    "fit": {
+      "light": "Minuten pro Seite",
+      "slow": "Sehr langsam",
+      "heavy": "Braucht einen leistungsstarken Computer"
+    },
+    "runs": {
+      "yes": "Ja",
+      "mac": "Nur für Macs mit Apple-Chip",
+      "api": "Braucht einen eigenen Server",
+      "code": "Führt eigenen Code aus",
+      "newer": "Braucht eine neuere App-Version"
+    },
+    "generated": "Katalog erstellt am {date} aus Docling {version}."
   }
 }

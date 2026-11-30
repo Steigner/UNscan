@@ -66,6 +66,12 @@ PAGES = (
         if lang not in {"en", "cs"}
     ),
     Page("models", "en", "models"),
+    Page("models", "cs", "cs/modely"),
+    *(
+        Page("models", lang, f"{directory}/models")
+        for lang, directory in _HOME_DIRS.items()
+        if lang not in {"en", "cs"}
+    ),
 )
 
 

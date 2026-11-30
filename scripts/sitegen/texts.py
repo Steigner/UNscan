@@ -13,7 +13,7 @@ TRANSLATIONS = {
     language: json.loads((LOCALES_DIR / f"{language}.json").read_text(encoding="utf-8"))
     for language in LANGUAGES
 }
-ENGLISH_ONLY = {"catalog", "notfound"}
+ENGLISH_ONLY = {"notfound"}
 
 
 def _fill(value: Any) -> Any:

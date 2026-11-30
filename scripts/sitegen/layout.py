@@ -125,13 +125,10 @@ def header(page: Page, texts: Texts) -> str:
     """Return the top bar (a Carbon UI shell header)."""
     home = find_page("home", page.lang)
     assert home is not None
-    models = texts("nav.models")
-    if page.lang != "en":
-        models += f" ({texts('footer.english_only')})"
     nav = [
         (texts("nav.features"), page_link(page, "home", "#features")),
         (texts("nav.how"), page_link(page, "home", "#how-it-works")),
-        (models, page_link(page, "models")),
+        (texts("nav.models"), page_link(page, "models")),
         (texts("nav.faq"), page_link(page, "home", "#faq")),
     ]
     links = "".join(f'<a href="{href}">{label}</a>' for label, href in nav)
@@ -153,15 +150,12 @@ def header(page: Page, texts: Texts) -> str:
 
 def footer(page: Page, texts: Texts) -> str:
     """Return the page footer."""
-    models_label = texts("footer.models")
-    if page.lang != "en":
-        models_label += f" ({texts('footer.english_only')})"
     product = [
         (texts("footer.home"), page_link(page, "home")),
         (texts("nav.features"), page_link(page, "home", "#features")),
         (texts("nav.how"), page_link(page, "home", "#how-it-works")),
         (texts("nav.faq"), page_link(page, "home", "#faq")),
-        (models_label, page_link(page, "models")),
+        (texts("footer.models"), page_link(page, "models")),
     ]
     project = [
         ("GitHub", REPO_URL),
