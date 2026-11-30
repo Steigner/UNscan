@@ -7,6 +7,7 @@ from typing import Any
 
 from .config import (
     APP_NAME,
+    LANGUAGES,
     LATEST_URL,
     LINK_MIT,
     SITE_URL,
@@ -46,7 +47,7 @@ def software(page: Page, texts: Texts, image: str) -> dict[str, Any]:
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Windows 10, Windows 11, macOS",
         "softwareVersion": app_version(),
-        "inLanguage": ["en", "cs", "de", "fr", "it"],
+        "inLanguage": list(LANGUAGES),
         "isAccessibleForFree": True,
         "license": LINK_MIT,
         "downloadUrl": LATEST_URL,

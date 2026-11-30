@@ -1,0 +1,375 @@
+{
+  "locale": "en_US",
+  "skip": "Skip to content",
+  "meta": {
+    "title": "Free Scan to Word and Excel Converter | Unscan",
+    "description": "Convert scans, screenshots and PDFs to editable Word and Excel files. Free, open-source OCR for Windows and macOS. Convert offline after setup.",
+    "image_alt": "Unscan turns a scanned page into an editable Word document or Excel sheet.",
+    "tagline": "Free, offline scan to Word and Excel converter for Windows and macOS",
+    "card_title": "Scan to Word and Excel",
+    "card_tag": "Free and offline · Windows and macOS"
+  },
+  "nav": {
+    "label": "Main",
+    "features": "Features",
+    "how": "How it works",
+    "models": "Models",
+    "faq": "FAQ",
+    "download": "Download",
+    "language": "Website language",
+    "breadcrumb": "Breadcrumb"
+  },
+  "hero": {
+    "title": "Turn scans, screenshots and PDFs into editable Word and Excel files",
+    "lead": "Keep headings, lists and tables editable in Word. Save tables as spreadsheets for Excel or Google Sheets. Conversion runs on your computer.",
+    "download_windows": "Download for Windows",
+    "download_macos": "Download for macOS",
+    "also_windows": "Also for Windows",
+    "also_macos": "Also for macOS",
+    "source": "View the source on GitHub",
+    "facts": [
+      "Free and open source (MIT licence)",
+      "Works offline. Nothing is uploaded.",
+      "No account, no watermark, no page limit"
+    ],
+    "version": "Version {v}",
+    "downloads": "Downloaded {n} times",
+    "mobile": "Download Unscan on your Windows computer or Mac with Apple silicon.",
+    "mobile_link": "Email yourself the link",
+    "mobile_subject": "Unscan: free scan to Word and Excel converter"
+  },
+  "demo": {
+    "label": "Example: a scanned page and the Word document made from it",
+    "scan": "Scanned page",
+    "word": "Word document",
+    "scan_alt": "A scanned page with the title Spring workshop: plan and budget, a short paragraph, a list of three points and a table of three priced items.",
+    "replay": "Replay",
+    "caption": "The blue labels show what Word sees: a real heading, paragraph, list and table. You edit it like a document you typed yourself, and the text reflows. The table can go to Excel as a real spreadsheet.",
+    "tag_heading": "Heading 1",
+    "tag_text": "Paragraph",
+    "tag_list": "List",
+    "tag_table": "Table"
+  },
+  "why": {
+    "title": "A converted file only helps if you can edit it",
+    "intro": "Plenty of free converters give you a file that looks right and fights back the moment you change a word. Unscan is built around the part that comes after the conversion: working with the result.",
+    "items": [
+      {
+        "title": "Text boxes break editing",
+        "text": "Paragraphs are ordinary paragraphs that reflow when you type. Headings are real Word headings, so the navigation pane and the table of contents work."
+      },
+      {
+        "title": "Tables fall apart",
+        "text": "Rows, columns and merged cells are rebuilt as a real Word table. Send the table to Excel instead and numbers and dates arrive as numbers and dates."
+      },
+      {
+        "title": "Your files go to someone else's server",
+        "text": "Online converters need your document uploaded. Unscan never does that. After a one-time download of its models it works without internet."
+      },
+      {
+        "title": "Accents and characters get lost",
+        "text": "Fast uses multilingual OCR to read accents and different writing systems. Review the result before sharing it."
+      }
+    ]
+  },
+  "features": {
+    "title": "What you get",
+    "items": [
+      {
+        "icon": "document",
+        "title": "Real Word structure",
+        "text": "Headings, lists and tables are real Word elements. Pictures stay pictures. No text boxes, no absolute positioning."
+      },
+      {
+        "icon": "locked",
+        "title": "Private by design",
+        "text": "Your documents never leave your computer. No account, no telemetry, no ads."
+      },
+      {
+        "icon": "paste",
+        "title": "Paste a screenshot",
+        "text": "Copy a screenshot, press `Ctrl+V` in the window and convert. Files can be dropped on the window too."
+      },
+      {
+        "icon": "table",
+        "title": "Word, Excel, LibreOffice",
+        "text": "Save a document as Word or OpenDocument text, tables as Excel or OpenDocument spreadsheet, or plain text and Markdown for notes. Google Docs and Google Sheets open the files too."
+      },
+      {
+        "icon": "translate",
+        "title": "Interface in 10 languages",
+        "text": "Use Unscan in English, Czech, French, German, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Italian or Polish."
+      },
+      {
+        "icon": "flash",
+        "title": "Fast on a normal laptop",
+        "text": "The default model reads a page in about 3 to 15 seconds on a laptop processor. No graphics card needed."
+      },
+      {
+        "icon": "code",
+        "title": "Open source",
+        "text": "MIT licence. Read the code, build it yourself, fix it or fork it. It is built on [Docling](https://github.com/docling-project/docling)."
+      },
+      {
+        "icon": "chip",
+        "title": "More models if you want them",
+        "text": "Start with Fast. Try Thorough on difficult scans or choose another model from [the catalogue (in English)](@models)."
+      }
+    ]
+  },
+  "how": {
+    "title": "From screenshot to Word or Excel in three steps",
+    "steps": [
+      {
+        "title": "Add your file",
+        "text": "Drop it on the window, click Choose file, or paste a screenshot with `Ctrl+V` (`Cmd+V` on macOS). PNG, JPG, GIF, WEBP and PDF work, digital or scanned."
+      },
+      {
+        "title": "Choose the output",
+        "text": "Pick Word, Excel, ODT, ODS, Text or Markdown, then press Convert."
+      },
+      {
+        "title": "Open the result",
+        "text": "It is saved next to your file and shown in a preview. Open it in Word, Excel or LibreOffice, upload it to Google Drive for Google Docs or Sheets, or use Also save as for another format."
+      }
+    ],
+    "note_title": "First start:",
+    "note": "The app asks before it downloads the Fast model (562 MB). After that it works offline.",
+    "shots": "The app window",
+    "shot_ready": "File chosen",
+    "shot_done": "Result",
+    "alt_ready": "Unscan with a scanned page chosen and the Word output selected.",
+    "alt_done": "Unscan showing the converted page: heading, text, list and table."
+  },
+  "use": {
+    "title": "What people use it for",
+    "items": [
+      {
+        "title": "Screenshot to Word",
+        "text": "Clip an article, a slide or a table from the web and get text you can quote, edit and reuse."
+      },
+      {
+        "title": "Scanned PDF to Word",
+        "text": "Turn a scanned letter, contract or handout into a document you can edit. Digital PDFs keep their exact text."
+      },
+      {
+        "title": "Table image to Excel",
+        "text": "Convert a screenshot or scan of a table into a spreadsheet, with numbers as numbers."
+      },
+      {
+        "title": "Image to text or Markdown",
+        "text": "Copy the text out of a picture, or save it as Markdown for your notes."
+      }
+    ]
+  },
+  "models": {
+    "title": "Fast by default, thorough when you need it",
+    "intro": "Most pages need nothing but the default. The second model is there for the rare page where it might help.",
+    "caption": "The two built-in models",
+    "head": [
+      "Criterion",
+      "Fast (default)",
+      "Thorough (experimental)"
+    ],
+    "rows": [
+      [
+        "Good for",
+        "Screenshots, clippings, digital and clean scanned PDFs",
+        "Difficult pages, if Fast struggles"
+      ],
+      [
+        "Download",
+        "562 MB",
+        "about 2.7 GB"
+      ],
+      [
+        "Time per page",
+        "about 3 to 15 seconds",
+        "minutes"
+      ],
+      [
+        "Memory while converting",
+        "about 1.4 GB",
+        "about 5 to 6 GB"
+      ]
+    ],
+    "note": "Measured on a laptop with a Ryzen 7 4800H processor and no graphics card. On our test pages Fast was as accurate as Thorough and 25 to 40 times faster, so start with Fast.",
+    "more": "Want to try other models? [Browse the model catalogue (in English)](@models)."
+  },
+  "privacy": {
+    "title": "Privacy and internet access",
+    "intro": "Unscan processes your documents on your computer. It uses the internet in four situations.",
+    "items": [
+      "When you click Download, to fetch a recognition model.",
+      "When you open Add a model, to load the model list from this website. Without a connection it uses a copy built into the app.",
+      "Only if you switch it on in Settings: a check for a newer version on GitHub. It is off by default.",
+      "Only while the Support pop-up is open: the Ko-fi donation form."
+    ],
+    "outro": "Your documents never leave your computer, temporary files are deleted after each conversion and there is no telemetry or crash reporting. See [licences and credits](@licences) or read the [source code]({repo})."
+  },
+  "cta": {
+    "title": "Make your next scan editable",
+    "text": "Free and open source for Windows and Macs with Apple silicon.",
+    "requirements_title": "What you need",
+    "requirements": [
+      "Windows 10 or 11 (64-bit), or a Mac with Apple silicon (M1 or newer)",
+      "About 2 GB of free disk space. The Fast model needs about 1.4 GB of memory",
+      "Internet once, to download the recognition model"
+    ],
+    "warning": "Early builds are not code-signed, so Windows SmartScreen or macOS may ask you to confirm the installation. [Why?](#faq)",
+    "support": "Like it? You can buy the author a coffee. It is entirely optional.",
+    "support_button": "Buy me a coffee",
+    "all_downloads": "All versions on GitHub"
+  },
+  "footer": {
+    "product": "Product",
+    "project": "Project",
+    "releases": "Releases",
+    "issues": "Report an issue",
+    "licence": "MIT licence",
+    "licences": "Licences and credits",
+    "models": "Model catalogue",
+    "home": "Home",
+    "no_tracking": "This website sets no cookies and has no analytics.",
+    "disclaimer": "Unscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system.",
+    "english_only": "English"
+  },
+  "faq": {
+    "title": "Questions people ask",
+    "items": [
+      {
+        "q": "Is Unscan really free?",
+        "a": "Yes. It is open source under the MIT licence, with no ads, no watermark, no sign-up and no page limit. If it saves you time you can buy the author a coffee on Ko-fi, but nothing in the app depends on it."
+      },
+      {
+        "q": "Are my documents uploaded anywhere?",
+        "a": "No. Recognition runs on your computer, and after you have downloaded the models the app works offline. See [the full list](#privacy) of the few times it uses the internet."
+      },
+      {
+        "q": "Which computers does it run on?",
+        "a": "Windows 10 and 11 (64-bit) and Macs with Apple silicon (M1 or newer). Intel Macs, Linux and phones are not supported at the moment."
+      },
+      {
+        "q": "Can it turn a scanned PDF into an editable Word file?",
+        "a": "Yes. It reads digital and scanned PDFs. Scanned pages always go through text recognition, and digital PDFs keep their exact text."
+      },
+      {
+        "q": "Can it turn a picture of a table into an Excel file?",
+        "a": "Yes. Choose Excel and every table in the picture or PDF becomes its own sheet. Numbers and dates are written as numbers and dates, merged cells stay merged and codes with leading zeros stay text. A page without tables has nothing to put in a spreadsheet, and the app tells you so."
+      },
+      {
+        "q": "Does it work with Google Docs and Google Sheets?",
+        "a": "Through the files, yes. Unscan saves standard Word (.docx), Excel (.xlsx) and OpenDocument (.odt, .ods) files, and Google Docs and Google Sheets open them: upload the file to Google Drive and open it there. The app has no direct export to Google's own formats, because that would need a Google account and an upload from the app, and your documents stay on your computer."
+      },
+      {
+        "q": "Can I use it with LibreOffice?",
+        "a": "Yes. Choose ODT for a text document or ODS for tables, the native formats of LibreOffice Writer and Calc. The result has the same real headings, lists and tables as the Word file. LibreOffice also opens the Word and Excel files."
+      },
+      {
+        "q": "How is it different from the OCR built into Windows, macOS or Office?",
+        "a": "Built-in tools are handy for copying a few lines of text. Unscan keeps the structure, so headings, lists and tables arrive in Word as real headings, lists and tables."
+      },
+      {
+        "q": "Which languages can Unscan recognise?",
+        "a": "The built-in Fast model reads Czech, English, French, German, Italian, Polish, Portuguese, Spanish, Japanese and Simplified Chinese."
+      },
+      {
+        "q": "How accurate is it?",
+        "a": "On clean screenshots and scans it reads text and tables reliably. Blurry phone photos, stamps and handwriting are harder, and no OCR is perfect, so proofread important documents. You can try the Thorough model on a difficult page, but it is experimental and slow."
+      },
+      {
+        "q": "Why does Windows or macOS warn me when I install it?",
+        "a": "Early versions are not code-signed yet. Windows SmartScreen may show a warning (choose More info, then Run anyway) and macOS may ask you to allow the app in System Settings, Privacy & Security. The installers are built from the public source code by GitHub Actions, and code signing is planned."
+      },
+      {
+        "q": "Why is the app so big?",
+        "a": "It carries its own text recognition engine, so the installed app takes about 1.1 GB. The recognition model (562 MB) is a separate download that you approve on first start."
+      },
+      {
+        "q": "Does it update itself?",
+        "a": "It never installs anything on its own. An optional setting, off by default, checks GitHub for a newer version and shows you a link."
+      },
+      {
+        "q": "Is it affiliated with Docling or IBM?",
+        "a": "No. It is an independent project built on the open-source Docling library, and its look follows the IBM Carbon design system."
+      },
+      {
+        "q": "Where do I report a bug or ask for a feature?",
+        "a": "Open an issue on [GitHub]({repo}/issues). Pull requests are welcome too."
+      }
+    ]
+  },
+  "licences": {
+    "title": "Licences and credits",
+    "meta_title": "Licences and credits | Unscan",
+    "meta_description": "Unscan is MIT-licensed and built on open-source libraries and models. See every component, what it does and which licence it uses.",
+    "breadcrumb": "Licences and credits",
+    "intro": "Unscan is released under the [MIT licence]({repo}/blob/main/LICENSE). It stands on the work of others. This page lists the main parts, what each does here and the licence it is published under. Read each project's own page for the exact terms of the version we use.",
+    "head": [
+      "Component",
+      "What it does here",
+      "Licence"
+    ],
+    "groups": [
+      "Software",
+      "Models",
+      "Design and artwork"
+    ],
+    "full": "For full licence texts, see [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). For optional models, see [the catalogue (in English)](@models).",
+    "purposes": {
+      "unscan": "The app itself",
+      "docling": "Reads documents and builds their structure",
+      "rapidocr": "Text recognition of the Fast model (PaddleOCR models)",
+      "pytorch": "Runs the layout and table models",
+      "pywebview": "Shows the app window",
+      "python_docx": "Writes Word files",
+      "openpyxl": "Writes Excel files",
+      "pillow": "Reads and writes images",
+      "pyinstaller": "Packages the desktop app",
+      "heron": "Finds headings, paragraphs, lists, tables and pictures",
+      "tableformer": "Rebuilds rows, columns and merged cells of tables",
+      "glm_ocr": "The Thorough model (optional download)",
+      "plex": "The typeface of the app and this site",
+      "carbon": "Design system and icons",
+      "noto": "The hare, turtle and coffee pictures"
+    },
+    "terms": {
+      "pytorch": "BSD-3-Clause and others",
+      "pyinstaller": "GPL-2.0 with the bootloader exception"
+    }
+  },
+  "catalog": {
+    "title": "Model catalogue",
+    "meta_title": "AI Models for Document OCR: Sizes and Licences | Unscan",
+    "meta_description": "Every full-page document model of the Docling catalogue with size, licence, speed on a laptop and whether Unscan can run it.",
+    "breadcrumb": "Model catalogue",
+    "intro": "Unscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model.",
+    "warning_title": "A word of caution:",
+    "warning": "Even the smallest models need minutes per page on a laptop processor, and in our test one of them stopped on a dense table page. For everyday documents the built-in Fast model is the better choice.",
+    "head": [
+      "Model",
+      "Size",
+      "Licence",
+      "On a laptop",
+      "In the app",
+      "What it is"
+    ],
+    "fit": {
+      "light": "Minutes per page",
+      "slow": "Very slow",
+      "heavy": "Needs a powerful computer"
+    },
+    "runs": {
+      "yes": "Yes",
+      "mac": "Apple silicon only",
+      "api": "Needs its own server",
+      "code": "Runs its own code"
+    },
+    "generated": "Catalogue built on {date} from Docling {version}."
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go to the home page to download Unscan.",
+    "home": "Go to the home page"
+  }
+}

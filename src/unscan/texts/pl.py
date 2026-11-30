@@ -1,0 +1,200 @@
+"""Polish interface texts."""
+
+TEXTS: dict[str, str] = {
+    "header.language": "Język aplikacji",
+    "header.settings": "Ustawienia",
+    "main.title": "Konwertuj dokument",
+    "main.subtitle": (
+        "Zamień obraz lub PDF na plik, który możesz edytować. Konwersja odbywa się na Twoim "
+        "komputerze."
+    ),
+    "step.file": "Plik",
+    "step.output": "Wynik",
+    "drop.title": "Przeciągnij tutaj obraz lub PDF",
+    "drop.subtitle": "lub wklej zrzut ekranu za pomocą {paste}",
+    "drop.choose": "Wybierz plik",
+    "drop.formats": "PNG, JPG, GIF, WEBP lub PDF",
+    "drop.release": "Upuść plik w dowolnym miejscu okna",
+    "file.remove": "Usuń plik",
+    "file.hint": "Przeciągnij inny plik lub kliknij ×, by usunąć bieżący.",
+    "file.preview_alt": "Podgląd wybranego pliku",
+    "file.pasted_name": "Wklejony zrzut ekranu",
+    "model.label": "Model rozpoznawania",
+    "model.hare.name": "Szybki",
+    "model.hare.desc": (
+        "Do zrzutów ekranu, wycinków stron i cyfrowych PDF-ów. Zwykle 3–15 s na stronę."
+    ),
+    "model.turtle.name": "Dokładny (eksperymentalny)",
+    "model.turtle.desc": "Do trudnych skanów. Działa wolniej i wymaga pobrania {size}.",
+    "model.tag_installed": "Zainstalowany",
+    "model.tag_download": "Do pobrania",
+    "model.help_installed": "Zainstalowany · {size} · działa offline",
+    "model.help_missing": "Wymaga jednorazowego pobrania {size}.",
+    "format.label": "Format wyjściowy",
+    "format.docx": "Word",
+    "format.xlsx": "Excel",
+    "format.odt": "ODT",
+    "format.ods": "ODS",
+    "format.txt": "Tekst",
+    "format.md": "Markdown",
+    "format.help.docx": (
+        "Nagłówki, akapity, listy i tabele są zapisywane jako edytowalne elementy Worda."
+    ),
+    "format.help.xlsx": "Każda wykryta tabela trafia do osobnego arkusza.",
+    "format.help.odt": (
+        "Edytowalny dokument OpenDocument z nagłówkami, listami i tabelami. Otworzysz go w "
+        "LibreOffice, Dokumentach Google i Wordzie."
+    ),
+    "format.help.ods": (
+        "Arkusz OpenDocument dla LibreOffice, Arkuszy Google i Excela. Każda tabela trafia "
+        "do osobnego arkusza."
+    ),
+    "format.help.txt": "Zwykły tekst bez formatowania.",
+    "format.help.md": "Tekst z zachowaną strukturą nagłówków, list i tabel.",
+    "format.convert.docx": "Konwertuj do Worda",
+    "format.convert.xlsx": "Konwertuj do Excela",
+    "format.convert.odt": "Konwertuj do ODT",
+    "format.convert.ods": "Konwertuj do ODS",
+    "format.convert.txt": "Konwertuj na tekst",
+    "format.convert.md": "Konwertuj do Markdown",
+    "out.label": "Zapisz w",
+    "out.change": "Zmień…",
+    "out.file": "Plik: {name}",
+    "footer.need_file": "Wybierz plik, aby zacząć.",
+    "footer.local": "Konwersja odbywa się na tym komputerze.",
+    "convert.retry": "Spróbuj ponownie",
+    "busy.label": "Konwertowanie",
+    "busy.title": "Odczytywanie dokumentu…",
+    "busy.loading_models": "Ładowanie modeli przy pierwszym użyciu…",
+    "busy.stage": "Rozpoznawanie tekstu i tabel…",
+    "busy.page": "Strona {current} z {total}",
+    "busy.cancel": "Anuluj",
+    "busy.aria": "Konwersja dokumentu",
+    "busy.refused": "Poczekaj na zakończenie bieżącej konwersji.",
+    "done.title": "Gotowe w {seconds} s",
+    "done.saved": "Zapisano {name} w folderze {folder}",
+    "done.not_saved": "Dokument został odczytany i czeka na zapisanie.",
+    "done.show_in_folder": "Pokaż w folderze",
+    "done.tabs": "Podgląd wyniku",
+    "done.tab_doc": "Dokument",
+    "done.tab_md": "Markdown",
+    "done.copy": "Kopiuj tekst",
+    "done.copied": "Skopiowano tekst do schowka.",
+    "done.new": "Nowy dokument",
+    "done.save_more": "Zapisz też jako…",
+    "done.more_formats": "Więcej formatów",
+    "done.open": "Otwórz plik",
+    "done.save_word": "Zapisz jako Word",
+    "done.saved_as": "Zapisano jako {name}",
+    "done.empty": "W dokumencie nie znaleziono tekstu.",
+    "result.no_tables": "Nie znaleziono tabel. Wybierz format Word, aby zapisać dokument.",
+    "error.convert_title": "Nie udało się przekonwertować pliku",
+    "error.unsupported": "Nieobsługiwany format pliku. Użyj PNG, JPG, GIF, WEBP lub PDF.",
+    "error.unreadable": (
+        "Nie udało się odczytać pliku. Spróbuj go otworzyć lub wybierz inny obraz albo PDF."
+    ),
+    "error.clipboard_empty": "W schowku nie ma obrazu. Najpierw skopiuj zrzut ekranu.",
+    "error.models_missing": "Przed konwersją pobierz potrzebne modele.",
+    "error.generic": (
+        "Nie udało się ukończyć konwersji. Możesz skopiować szczegóły i zgłosić problem."
+    ),
+    "error.save_failed": (
+        "Nie udało się zapisać pliku. Jeśli jest otwarty w innym programie, zamknij go i "
+        "spróbuj ponownie."
+    ),
+    "error.cell_too_long": (
+        "Komórka przekracza limit 32 767 znaków w Excelu. Zapisz dokument w formacie Word."
+    ),
+    "error.open_failed": (
+        "Nie udało się otworzyć pliku. Spróbuj otworzyć go z folderu, w którym został zapisany."
+    ),
+    "error.copy_details": "Kopiuj szczegóły",
+    "error.copied": "Skopiowano szczegóły do schowka.",
+    "settings.title": "Ustawienia",
+    "settings.save_failed": "Nie udało się zapisać języka aplikacji. Spróbuj ponownie.",
+    "settings.close": "Zamknij ustawienia",
+    "settings.models": "Modele",
+    "settings.installed": "Zainstalowany · {size}",
+    "settings.missing": "Do pobrania · {size}",
+    "settings.delete": "Usuń",
+    "settings.download": "Pobierz",
+    "settings.path": "Modele są przechowywane w {path}",
+    "settings.appearance": "Wygląd",
+    "settings.theme_system": "Zgodny z systemem",
+    "settings.theme_light": "Jasny",
+    "settings.theme_dark": "Ciemny",
+    "settings.updates": "Aktualizacje",
+    "settings.auto_update": "Automatycznie sprawdzaj dostępność nowych wersji",
+    "settings.auto_update_note": (
+        "Aplikacja sprawdza GitHub Releases. Dokumenty pozostają na komputerze."
+    ),
+    "settings.add_model": "Dodaj model…",
+    "settings.edit_model": "Edytuj",
+    "settings.support": "Wesprzyj projekt",
+    "settings.support_note": "Możesz wesprzeć rozwój Unscan, stawiając autorowi kawę.",
+    "settings.support_button": "Wesprzyj projekt",
+    "settings.version": "Wersja {version} · Licencja MIT",
+    "settings.licenses": "Licencje modeli i bibliotek",
+    "catalog.title": "Dodaj model",
+    "catalog.intro": (
+        "Opcjonalne modele Docling. Na laptopie odczyt strony może zająć kilka minut. Opisy "
+        "modeli są po angielsku."
+    ),
+    "catalog.loading": "Wczytywanie listy…",
+    "catalog.failed": "Nie udało się wczytać listy modeli.",
+    "catalog.source_site": "Lista z witryny projektu",
+    "catalog.source_bundled": "Witryna projektu jest niedostępna. Wyświetlana jest kopia lokalna.",
+    "catalog.fit_light": "Kilka minut na stronę na laptopie",
+    "catalog.fit_slow": "Bardzo wolny bez karty graficznej",
+    "catalog.fit_heavy": "Wymaga wydajnej karty graficznej",
+    "catalog.reason_newer_app": "Wymaga nowszej wersji aplikacji",
+    "catalog.reason_server": "Wymaga osobnego serwera",
+    "catalog.reason_own_code": "Uruchamia własny kod i jest zablokowany",
+    "catalog.reason_apple_only": "Tylko na Maki z układem Apple",
+    "catalog.installed": "Zainstalowany",
+    "catalog.license": "Licencja: {license}",
+    "edit.title": "Nazwa i obrazek",
+    "edit.name": "Nazwa",
+    "edit.icon": "Obrazek",
+    "edit.save": "Zapisz",
+    "edit.reset": "Przywróć domyślne",
+    "support.title": "Wesprzyj projekt na Ko-fi",
+    "support.frame": "Strona wsparcia na Ko-fi",
+    "support.privacy": (
+        "Połączenie z Ko-fi jest aktywne tylko wtedy, gdy to okno jest otwarte. Dokumenty "
+        "pozostają na komputerze."
+    ),
+    "support.browser": "Otwórz w przeglądarce",
+    "models.label": "Model „{name}”",
+    "models.confirm_title": "Pobierz model rozpoznawania",
+    "models.body": (
+        "Unscan wymaga jednorazowego pobrania około {size}. Model zostanie zapisany w "
+        "{path}. Potem możesz konwertować pliki offline na tym komputerze."
+    ),
+    "models.download": "Pobierz",
+    "models.not_now": "Nie teraz",
+    "models.downloading": "Pobieranie modelu…",
+    "models.progress": "Pobieranie… {percent}%",
+    "models.progress_unknown": "Pobieranie…",
+    "models.of_size": "z {size}",
+    "models.cancel": "Anuluj",
+    "models.retry": "Spróbuj ponownie",
+    "models.failed": (
+        "Pobieranie się nie powiodło. Sprawdź połączenie z internetem i spróbuj ponownie."
+    ),
+    "models.done": "Model jest gotowy.",
+    "models.delete_title": "Usunąć model „{name}”?",
+    "models.delete_body": (
+        "Model zostanie usunięty z komputera. Możesz pobrać go ponownie w dowolnym momencie."
+    ),
+    "models.deleted": "Model został usunięty.",
+    "models.busy": "Poczekaj na zakończenie konwersji lub pobierania, aby zmienić model.",
+    "update.available": "Dostępna jest wersja {version}.",
+    "update.open": "Otwórz stronę pobierania",
+    "update.latest": "Używasz najnowszej wersji.",
+    "update.failed": (
+        "Nie udało się sprawdzić dostępności aktualizacji. Sprawdź połączenie z internetem."
+    ),
+    "licenses.title": "Licencje modeli i bibliotek",
+    "dialog.close": "Zamknij",
+}

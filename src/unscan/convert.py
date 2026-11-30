@@ -192,7 +192,7 @@ def convert(
     Args:
         source: Path to a supported file or a clipboard image.
         model: ``hare``, ``turtle`` or the id of an extra model.
-        language: Preferred recognition language.
+        language: Preferred language within the installed Fast OCR model.
         on_progress: Optional callback for stage and page updates. Docling logs and
             swallows exceptions raised in it, so it cannot cancel; use ``cancel``.
         cancel: Optional event. Once set, the conversion stops at the next page (hare) or

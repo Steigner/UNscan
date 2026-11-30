@@ -13,7 +13,7 @@ from docling.datamodel.base_models import Cluster, VlmStopReason
 from docling_core.types.doc import BoundingBox, DocItemLabel, Size
 from PIL import Image
 
-from unscan import pipelines
+from unscan import pipeline_stages, pipelines
 from unscan.pipelines import (
     hare_converter,
     turtle_converter,
@@ -200,7 +200,7 @@ def test_turtle_stops_between_regions_once_cancelled() -> None:
     stage = _stage(VlmStopReason.END_OF_SEQUENCE)
     stage.process_images = process_images
 
-    with pipelines.cancel_scope(cancel), pytest.raises(pipelines._Cancelled):
+    with pipelines.cancel_scope(cancel), pytest.raises(pipeline_stages._Cancelled):
         pipelines._recognize_turtle_page(_page(_regions(4)), stage)
 
     assert len(read) == 1
@@ -233,13 +233,13 @@ def test_guarded_stage_stops_the_remaining_pages_once_cancelled() -> None:
         return pages
 
     pipeline = _stage_models(layout=layout)
-    pipelines._guard_stages(pipeline)
+    pipeline_stages.guard_stages(pipeline)
     failures = 0
     with pipelines.cancel_scope(cancel):
         for page in range(1, 6):
             try:
                 pipeline.layout_model(None, [page])
-            except pipelines._Cancelled:
+            except pipeline_stages._Cancelled:
                 failures += 1
 
     assert processed == [1, 2]
@@ -252,12 +252,12 @@ def test_every_stage_model_is_guarded() -> None:
     cancel = threading.Event()
     cancel.set()
 
-    pipelines._guard_stages(pipeline)
+    pipeline_stages.guard_stages(pipeline)
 
     with pipelines.cancel_scope(cancel):
         for name, original in originals.items():
             assert getattr(pipeline, name) is not original
-            with pytest.raises(pipelines._Cancelled):
+            with pytest.raises(pipeline_stages._Cancelled):
                 getattr(pipeline, name)(None, [])
 
 

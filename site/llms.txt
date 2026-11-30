@@ -1,6 +1,6 @@
 # Unscan
 
-> Turn screenshots, scans and PDFs into editable Word and Excel files with real headings and tables. Free, open-source OCR for Windows and macOS. Works offline.
+> Convert scans, screenshots and PDFs to editable Word and Excel files. Free, open-source OCR for Windows and macOS. Convert offline after setup.
 
 ## Key facts
 
@@ -10,7 +10,7 @@
 - LibreOffice reads the OpenDocument files; Google Docs and Google Sheets open all
   of them (no direct Google export)
 - Systems: Windows 10 and 11 (64-bit), macOS on Apple silicon
-- Languages: English, Czech, German, French, Italian
+- Interface languages: English, Čeština, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), 简体中文, 日本語
 - Free and open source (MIT licence)
 - Works offline. Nothing is uploaded.
 - No account, no watermark, no page limit

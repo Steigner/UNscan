@@ -6,14 +6,16 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+from xml.etree import ElementTree
 
 import pytest
 
-from unscan import APP_NAME
 from scripts.sitegen import config
 from scripts.sitegen.build import render_all, stale_files
-from scripts.sitegen.config import PAGES, SITE_DIR, Page
-from scripts.sitegen.texts import CS, EN, ENGLISH_ONLY, key_paths
+from scripts.sitegen.config import PAGES, SITE_DIR, Page, relative_url
+from scripts.sitegen.texts import ENGLISH_ONLY, TRANSLATIONS, key_paths
+from unscan import APP_NAME
+from unscan.settings import LANGUAGES
 
 
 class PageFacts(HTMLParser):
@@ -29,6 +31,8 @@ class PageFacts(HTMLParser):
         self.meta: dict[str, str] = {}
         self.canonical = ""
         self.alternates: dict[str, str] = {}
+        self.language_links: dict[str, dict[str, str]] = {}
+        self.language = ""
         self.images: list[dict[str, str | None]] = []
         self.json_ld: list[str] = []
         self.inline_styles = 0
@@ -51,7 +55,7 @@ class PageFacts(HTMLParser):
         elif tag == "link":
             self._record_link(attr)
         elif tag == "a" and "href" in attr:
-            self.links.append(attr["href"])
+            self._record_anchor(attr)
         elif tag == "img":
             self.images.append(attr)
             self.assets.append(attr.get("src", ""))
@@ -61,10 +65,17 @@ class PageFacts(HTMLParser):
             self.assets.append(attr.get("srcset", ""))
 
     def _record_ids(self, tag: str, attr: dict[str, str]) -> None:
+        if tag == "html":
+            self.language = attr.get("lang", "")
         if "id" in attr:
             self.ids.add(attr["id"])
         if "style" in attr:
             self.inline_styles += 1
+
+    def _record_anchor(self, attr: dict[str, str]) -> None:
+        self.links.append(attr["href"])
+        if "hreflang" in attr:
+            self.language_links[attr["hreflang"]] = attr
 
     def _record_link(self, attr: dict[str, str]) -> None:
         relation = attr.get("rel", "")
@@ -110,10 +121,12 @@ def test_generated_files_are_up_to_date() -> None:
     assert stale_files() == [], "run: uv run python scripts/build_site.py"
 
 
-def test_both_languages_have_the_same_texts() -> None:
-    """Every text exists in English and Czech, except pages that exist in English only."""
-    english = {path for path in key_paths(EN) if path.split(".")[0] not in ENGLISH_ONLY}
-    assert english == key_paths(CS)
+def test_all_languages_have_the_same_texts() -> None:
+    """Every translated page has the same keys across all locales."""
+    english = key_paths(TRANSLATIONS["en"])
+    shared = {path for path in english if path.split(".")[0] not in ENGLISH_ONLY}
+    for lang, data in TRANSLATIONS.items():
+        assert key_paths(data) == (english if lang == "en" else shared), lang
 
 
 def test_the_app_name_matches_the_app() -> None:
@@ -126,10 +139,13 @@ def test_a_page_has_the_basics_search_engines_need(page: Page) -> None:
     """One h1, a title and description of sensible length, a canonical address and a picture."""
     found = facts(page.file)
     assert found.h1 == 1
+    assert found.language == page.lang
     assert 20 <= len(found.title) <= 65, found.title
     assert 70 <= len(found.meta["description"]) <= 160
     assert found.canonical == page.url
-    assert found.meta["og:image"].startswith(config.SITE_URL)
+    social_image = found.meta["og:image"]
+    assert social_image.startswith(config.SITE_URL)
+    assert (SITE_DIR / social_image.removeprefix(config.SITE_URL)).is_file()
     assert found.meta["twitter:card"] == "summary_large_image"
     assert 0 < len(found.json_ld)
 
@@ -165,15 +181,28 @@ def test_a_page_follows_the_content_security_policy(page: Page) -> None:
 
 
 def test_language_versions_point_to_each_other() -> None:
-    """Pages that exist in two languages list both, and each lists itself."""
+    """Pages with translations list all of them, including themselves and x-default."""
     for page in PAGES:
         versions = [p for p in PAGES if p.key == page.key]
         alternates = facts(page.file).alternates
         if len(versions) == 1:
             assert alternates == {}
             continue
-        assert {v.lang: v.url for v in versions}.items() <= alternates.items()
-        assert alternates["x-default"] == config.find_page(page.key, "en").url
+        assert alternates == {
+            **{version.lang: version.url for version in versions},
+            "x-default": config.find_page(page.key, "en").url,
+        }
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda page: f"{page.key}-{page.lang}")
+def test_language_picker_matches_the_app(page: Page) -> None:
+    """Every language is reachable from the same page, or from its localized home."""
+    links = facts(page.file).language_links
+    assert list(links) == list(LANGUAGES)
+    for lang, link in links.items():
+        target = config.find_page(page.key, lang) or config.find_page("home", lang)
+        assert link["lang"] == lang and link["href"] == relative_url(page, target)
+        assert ("aria-current" in link) == (lang == page.lang)
 
 
 def test_home_structured_data_is_valid_json_with_the_questions() -> None:
@@ -184,9 +213,10 @@ def test_home_structured_data_is_valid_json_with_the_questions() -> None:
         kinds = {item["@type"] for item in data["@graph"]}
         assert {"WebSite", "SoftwareApplication", "FAQPage"} <= kinds
         faq = next(item for item in data["@graph"] if item["@type"] == "FAQPage")
-        assert len(faq["mainEntity"]) == len(EN["faq"]["items"])  # type: ignore[index]
+        assert len(faq["mainEntity"]) == len(TRANSLATIONS[lang]["faq"]["items"])
         software = next(i for i in data["@graph"] if i["@type"] == "SoftwareApplication")
         assert software["softwareVersion"] == config.app_version()
+        assert software["inLanguage"] == list(LANGUAGES)
         assert software["offers"]["price"] == "0"
 
 
@@ -194,9 +224,16 @@ def test_the_not_found_page_is_not_indexed_and_the_sitemap_lists_every_page() ->
     """404.html asks not to be indexed. sitemap.xml has the address of every page."""
     rendered = render_all()
     assert "noindex" in rendered[SITE_DIR / "404.html"]
-    sitemap = rendered[SITE_DIR / "sitemap.xml"]
+    sitemap = ElementTree.fromstring(rendered[SITE_DIR / "sitemap.xml"])
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+    entries = {entry.findtext("s:loc", namespaces=ns): entry for entry in sitemap}
+    assert set(entries) == {page.url for page in PAGES}
     for page in PAGES:
-        assert f"<loc>{page.url}</loc>" in sitemap
+        alternates = {
+            link.get("hreflang"): link.get("href")
+            for link in entries[page.url].findall("x:link", ns)
+        }
+        assert alternates == facts(page.file).alternates
 
 
 def test_the_site_makes_no_claims_we_cannot_back() -> None:

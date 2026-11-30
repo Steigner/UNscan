@@ -5,8 +5,8 @@ TEXTS: dict[str, str] = {
     "header.settings": "Einstellungen",
     "main.title": "Dokument umwandeln",
     "main.subtitle": (
-        "Wir machen aus einem Bild oder einer PDF-Datei ein bearbeitbares Dokument. "
-        "Alles wird offline auf Ihrem Computer verarbeitet."
+        "Wandeln Sie ein Bild oder eine PDF-Datei in eine bearbeitbare Datei um. Die Umwandlung "
+        "läuft auf Ihrem Computer."
     ),
     "step.file": "Datei",
     "step.output": "Ausgabe",
@@ -95,7 +95,8 @@ TEXTS: dict[str, str] = {
         "Dieser Dateityp wird nicht unterstützt. Nutzen Sie PNG, JPG, GIF, WEBP oder PDF."
     ),
     "error.unreadable": (
-        "Die Datei konnte nicht gelesen werden. Ist es wirklich ein Bild oder eine PDF?"
+        "Die Datei konnte nicht gelesen werden. Öffnen Sie sie oder wählen Sie ein anderes Bild "
+        "oder eine andere PDF-Datei."
     ),
     "error.clipboard_empty": (
         "In der Zwischenablage ist kein Bild. Kopieren Sie zuerst einen Screenshot."
@@ -118,6 +119,9 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Details kopieren",
     "error.copied": "Die Details wurden in die Zwischenablage kopiert.",
     "settings.title": "Einstellungen",
+    "settings.save_failed": (
+        "Die App-Sprache konnte nicht gespeichert werden. Versuchen Sie es erneut."
+    ),
     "settings.close": "Einstellungen schließen",
     "settings.models": "Modelle",
     "settings.installed": "Installiert · {size}",
@@ -138,11 +142,8 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Bearbeiten",
     "catalog.title": "Modell hinzufügen",
     "catalog.intro": (
-        "Optionale Modelle aus dem offiziellen Docling-Katalog, für "
-        "Technikbegeisterte. Auf einem Laptop sind sie viel langsamer als das "
-        "eingebaute Modell Schnell, und wir haben sie nicht in allen Sprachen "
-        "getestet. Für die meisten Dokumente sind die eingebauten Modelle die bessere"
-        " Wahl."
+        "Optionale Modelle von Docling. Auf einem Laptop kann eine Seite mehrere Minuten "
+        "dauern. Die Modellbeschreibungen sind auf Englisch."
     ),
     "catalog.loading": "Liste wird geladen…",
     "catalog.failed": "Die Modellliste konnte nicht geladen werden.",
@@ -179,9 +180,8 @@ TEXTS: dict[str, str] = {
     "models.label": "Modell „{name}“",
     "models.confirm_title": "Erkennungsmodell herunterladen",
     "models.body": (
-        "Die App muss einmalig etwa {size} herunterladen. Das Modell wird auf diesem Computer "
-        "in {path} gespeichert. Danach arbeitet die App vollständig offline und Ihre Dokumente "
-        "verlassen nie Ihren Computer."
+        "Unscan muss einmalig etwa {size} herunterladen. Das Modell wird in {path} gespeichert. "
+        "Danach können Sie Dateien offline auf diesem Computer umwandeln."
     ),
     "models.download": "Herunterladen",
     "models.not_now": "Nicht jetzt",

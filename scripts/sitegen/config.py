@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlparse
 
+from unscan.settings import LANGUAGE_CODES as LANGUAGES
+
 ROOT = Path(__file__).resolve().parents[2]
 SITE_DIR = ROOT / "site"
 
@@ -30,7 +32,6 @@ LINK_MIT = f"{REPO_URL}/blob/main/LICENSE"
 # Paste the content of the "google-site-verification" meta tag here to prove ownership.
 SEARCH_CONSOLE_TOKEN = ""
 BING_TOKEN = ""
-LANGUAGES = ("en", "cs")
 # Downloads are shown on the page only above this number, so a low count does not put people off.
 MIN_DOWNLOADS_SHOWN = 100
 
@@ -54,11 +55,16 @@ class Page:
         return SITE_URL + (self.directory + "/" if self.directory else "")
 
 
-PAGES: tuple[Page, ...] = (
-    Page("home", "en", ""),
-    Page("home", "cs", "cs"),
+_HOME_DIRS = {lang: "" if lang == "en" else lang.lower() for lang in LANGUAGES}
+PAGES = (
+    *(Page("home", lang, directory) for lang, directory in _HOME_DIRS.items()),
     Page("licences", "en", "licences"),
     Page("licences", "cs", "cs/licence"),
+    *(
+        Page("licences", lang, f"{directory}/licences")
+        for lang, directory in _HOME_DIRS.items()
+        if lang not in {"en", "cs"}
+    ),
     Page("models", "en", "models"),
 )
 
@@ -66,6 +72,11 @@ PAGES: tuple[Page, ...] = (
 def find_page(key: str, lang: str) -> Page | None:
     """Return the page with this key in this language, or None if there is no such page."""
     return next((p for p in PAGES if p.key == key and p.lang == lang), None)
+
+
+def alternates(page: Page) -> list[Page]:
+    """Return the same page in every language it exists in, including itself."""
+    return [candidate for candidate in PAGES if candidate.key == page.key]
 
 
 def relative_url(source: Page | str, target: Page | str) -> str:

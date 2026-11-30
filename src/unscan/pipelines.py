@@ -9,9 +9,7 @@ import gc
 import logging
 import os
 import re
-import threading
-from collections.abc import Callable, Iterable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable, Iterable
 from copy import copy
 from functools import lru_cache
 from io import BytesIO
@@ -21,11 +19,12 @@ from typing import TYPE_CHECKING
 from PIL import Image
 
 from .models import _GLM_MLX_REPO, _turtle_repo
+from .pipeline_stages import cancel_scope as cancel_scope
+from .pipeline_stages import guard_stages, guarded, is_scanned_page, stop_if_cancelled
 from .settings import Language
 
 _log = logging.getLogger(__name__)
 _TRUNCATION_MARKER = " […]"
-_cancel: threading.Event | None = None
 
 if TYPE_CHECKING:
     from docling.datamodel.accelerator_options import AcceleratorOptions
@@ -40,74 +39,6 @@ if TYPE_CHECKING:
     from docling.models.base_ocr_model import BaseOcrModel
     from docling.models.stages.vlm_convert.vlm_convert_model import VlmConvertModel
     from docling.pipeline.standard_pdf_pipeline import StandardPdfPipeline
-
-
-class _Cancelled(Exception):
-    """Raised inside a pipeline stage once a cancel request is seen."""
-
-
-@contextmanager
-def cancel_scope(event: threading.Event | None) -> Iterator[None]:
-    """Make the pipelines stop at their next safe point once the event is set.
-
-    Docling swallows exceptions raised in its progress callback, so the stages check the
-    request themselves: a stopped stage fails its page without work. One conversion runs
-    at a time, so a module variable serves Docling's worker threads.
-
-    Args:
-        event: The cancel request; None disables stopping.
-
-    Yields:
-        Nothing.
-    """
-    global _cancel
-    _cancel = event
-    try:
-        yield
-    finally:
-        _cancel = None
-
-
-def _stop_if_cancelled() -> None:
-    if _cancel is not None and _cancel.is_set():
-        raise _Cancelled
-
-
-def _guarded(model: Callable[..., Iterable[Page]]) -> Callable[..., Iterable[Page]]:
-    """Wrap a stage model so that it refuses its next batch once a cancel was requested."""
-
-    def run(result: ConversionResult, pages: Iterable[Page]) -> Iterable[Page]:
-        _stop_if_cancelled()
-        return model(result, pages)
-
-    return run
-
-
-def _guard_stages(pipeline: StandardPdfPipeline) -> None:
-    """Make every stage model of a built pipeline refuse its next batch after a cancel."""
-    for stage in "preprocessing layout ocr table assemble".split():
-        setattr(pipeline, f"{stage}_model", _guarded(getattr(pipeline, f"{stage}_model")))
-
-
-def is_scanned_page(page: Page) -> bool:
-    """Tell whether one bitmap covers at least 90% of the page, as in a scan.
-
-    Args:
-        page: A Docling page with an initialized backend.
-
-    Returns:
-        True for a scanned page; False when the page has no valid backend or size.
-    """
-    from docling_core.types.doc import BoundingBox
-
-    backend, size = page._backend, page.size
-    if backend is None or size is None or not backend.is_valid():
-        return False
-    bounds = BoundingBox(l=0, t=0, r=size.width, b=size.height)
-    return any(
-        bounds.intersection_area_with(bitmap) >= 0.9 * bounds.area()
-        for bitmap in backend.get_bitmap_rects()
-    )
 
 
 def _release(cache: Callable[..., object]) -> None:
@@ -125,7 +56,7 @@ def hare_converter(root: Path, language: Language) -> DocumentConverter:
 
     Args:
         root: Model directory used as Docling's ``artifacts_path``.
-        language: App language that selects the RapidOCR recognizer.
+        language: Preferred language for the bundled RapidOCR recognizer.
 
     Returns:
         A converter for images and PDFs; the last combination is reused.
@@ -180,7 +111,7 @@ def _cached_hare(root: Path, language: Language) -> DocumentConverter:
 
         def _init_models(self) -> None:
             super()._init_models()
-            _guard_stages(self)
+            guard_stages(self)
 
         def _make_ocr_model(
             self, art_path: Path | None
@@ -416,7 +347,7 @@ def _recognize_turtle_page(page: Page, stage: VlmConvertModel) -> dict[int, str]
     texts: dict[int, str] = {}
     tables = TableStructurePrediction()
     for cluster in layout.clusters:
-        _stop_if_cancelled()
+        stop_if_cancelled()
         prompt = _region_prompt(cluster, scan, text_prompt)
         if prompt is None:
             continue
@@ -510,7 +441,7 @@ def _cached_turtle(root: Path) -> DocumentConverter:
                 accelerator_options=self.pipeline_options.accelerator_options,
             )
             self.assemble_model = _turtle_assembly(self.assemble_model, stage)
-            _guard_stages(self)
+            guard_stages(self)
 
     disable_progress_bar()
     threads = turtle_thread_count(os.cpu_count())
@@ -538,7 +469,7 @@ def _cached_page_vlm(root: Path, preset: str, engine: str) -> DocumentConverter:
 
         def __init__(self, pipeline_options: VlmPipelineOptions) -> None:
             super().__init__(pipeline_options)
-            self.build_pipe = [_guarded(model) for model in self.build_pipe]
+            self.build_pipe = [guarded(model) for model in self.build_pipe]
 
     disable_progress_bar()
     accelerator = AcceleratorOptions(num_threads=turtle_thread_count(os.cpu_count()))

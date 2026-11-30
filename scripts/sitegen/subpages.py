@@ -9,15 +9,16 @@ from unscan.catalog import CatalogModel, parse_catalog
 
 from . import seo
 from .config import APP_NAME, SITE_DIR, Page, base_path
-from .layout import CSP, shell
-from .markup import inline, page_link
+from .layout import CSP, language_picker, shell
+from .licences import COMPONENTS
+from .markup import inline, page_link, plain, sprite
 from .texts import Texts
 
 
-def _crumbs(page: Page, label: str) -> str:
+def _crumbs(page: Page, texts: Texts, label: str) -> str:
     """Return the breadcrumb trail of a sub page."""
     return (
-        '<nav class="crumbs" aria-label="Breadcrumb"><ol>'
+        f'<nav class="crumbs" aria-label="{plain(texts("nav.breadcrumb"))}"><ol>'
         f'<li><a href="{page_link(page, "home")}">Unscan</a></li>'
         f'<li aria-current="page">{html.escape(label)}</li></ol></nav>'
     )
@@ -27,7 +28,7 @@ def _page_head(page: Page, texts: Texts, label: str, title: str, intro: str) -> 
     """Return the top of a sub page: breadcrumbs, the one h1 and an intro."""
     return (
         '<section class="band band-white page-head"><div class="wrap">'
-        f"{_crumbs(page, label)}<h1>{html.escape(title)}</h1>"
+        f"{_crumbs(page, texts, label)}<h1>{html.escape(title)}</h1>"
         f'<p class="intro">{inline(intro, page)}</p></div></section>'
     )
 
@@ -45,15 +46,17 @@ def licences(page: Page, texts: Texts) -> str:
     """Build the licences and credits page."""
     head = "".join(f'<th scope="col">{cell}</th>' for cell in texts.raw("licences.head"))
     groups = []
-    for name, rows in zip(texts.raw("licences.groups"), texts.raw("licences.rows"), strict=True):
+    for name, rows in zip(texts.raw("licences.groups"), COMPONENTS, strict=True):
         body = "".join(
             f'<tr><th scope="row"><a href="{url}" rel="noopener">{html.escape(label)}</a></th>'
-            f"<td>{html.escape(purpose)}</td><td>{html.escape(licence)}</td></tr>"
-            for label, url, purpose, licence in rows
+            f"<td>{plain(texts(f'licences.purposes.{key}'))}</td>"
+            f"<td>{plain(licence or texts(f'licences.terms.{key}'))}</td></tr>"
+            for key, label, url, licence in rows
         )
         groups.append(
             f"<h2>{html.escape(name)}</h2>"
-            f'<table class="dt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+            f'<div class="table-scroll"><table class="dt"><thead><tr>{head}</tr></thead>'
+            f"<tbody>{body}</tbody></table></div>"
         )
     full = f'<p class="intro">{inline(texts("licences.full"), page)}</p>'
     content = (
@@ -146,10 +149,11 @@ def catalog(page: Page, texts: Texts) -> str:
     )
 
 
-def not_found(texts_en: Texts, texts_cs: Texts) -> str:
+def not_found(texts: Texts) -> str:
     """Build 404.html. It is served at any address, so it is small and its links are absolute."""
     root = base_path()
-    title = f"{texts_en('notfound.title')} | {APP_NAME}"
+    title = f"{texts('notfound.title')} | {APP_NAME}"
+    picker = language_picker(Page("notfound", "en", ""), texts, root=root)
     return (
         '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -159,15 +163,13 @@ def not_found(texts_en: Texts, texts_cs: Texts) -> str:
         f'<link rel="stylesheet" href="{root}css/base.css">\n'
         f'<link rel="stylesheet" href="{root}css/sections.css">\n'
         f'<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">\n</head>\n<body>\n'
-        '<header class="shell"><div class="shell-in">'
+        f'{sprite(picker)}<header class="shell"><div class="shell-in">'
         f'<a class="brand" href="{root}"><img src="{root}favicon.svg" width="24" height="24" '
-        f'alt=""><span>{APP_NAME}</span></a></div></header>\n'
+        f'alt=""><span>{APP_NAME}</span></a><div class="shell-end">{picker}</div></div></header>\n'
         '<main id="main"><section class="band band-white page-head"><div class="wrap">'
-        f"<h1>{texts_en('notfound.title')}</h1>"
-        f'<p class="intro">{texts_en("notfound.text")}</p>'
+        f"<h1>{texts('notfound.title')}</h1>"
+        f'<p class="intro">{texts("notfound.text")}</p>'
         f'<p class="actions"><a class="btn btn-primary" href="{root}">'
-        f"{texts_en('notfound.home')}</a> "
-        f'<a class="btn btn-tertiary" href="{root}cs/" hreflang="cs" lang="cs">'
-        f"{texts_cs('notfound.home')}</a></p>"
-        "</div></section></main>\n</body>\n</html>\n"
+        f"{texts('notfound.home')}</a></p></div></section></main>\n"
+        f'<script src="{root}js/site.js" defer></script>\n</body>\n</html>\n'
     )

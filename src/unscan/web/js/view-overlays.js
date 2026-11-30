@@ -20,6 +20,7 @@
     return h('div', { class: 'hmenu', role: 'menu', 'aria-label': t('header.language') },
       Object.entries(S.languages).map(([code, name]) => h('button', {
         type: 'button', role: 'menuitemradio', 'aria-checked': String(code === S.lang),
+        lang: code, 'data-f': 'lang-' + code,
         class: 'mi' + (code === S.lang ? ' sel' : ''), onclick: () => OTG.act.setLanguage(code),
       }, h('span', { class: 'grow' }, name), code === S.lang && icon('check'))));
   }
@@ -189,7 +190,7 @@
     return h('div', { class: 'cat-row' + (entry.available ? '' : ' off') },
       h('div', { class: 'grow' },
         h('div', { class: 'cat-top' }, h('span', { class: 'rt' }, entry.name), tag),
-        h('div', { class: 'cat-note' }, entry.note),
+        h('div', { class: 'cat-note', lang: 'en' }, entry.note),
         h('div', { class: 'meta' }, meta)),
       action);
   }

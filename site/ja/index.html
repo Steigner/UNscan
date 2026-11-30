@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スキャンを Word・Excel に変換する無料 OCR | Unscan</title>
+<meta name="description" content="スキャン、スクリーンショット、PDF を編集できる Word・Excel ファイルに変換。Windows と Mac 向けの無料オープンソース OCR。モデルの取得後はオフラインで使えます。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://steigner.github.io/OCR-TextGrab/ja/">
+<link rel="alternate" hreflang="en" href="https://steigner.github.io/OCR-TextGrab/">
+<link rel="alternate" hreflang="cs" href="https://steigner.github.io/OCR-TextGrab/cs/">
+<link rel="alternate" hreflang="de" href="https://steigner.github.io/OCR-TextGrab/de/">
+<link rel="alternate" hreflang="es" href="https://steigner.github.io/OCR-TextGrab/es/">
+<link rel="alternate" hreflang="fr" href="https://steigner.github.io/OCR-TextGrab/fr/">
+<link rel="alternate" hreflang="it" href="https://steigner.github.io/OCR-TextGrab/it/">
+<link rel="alternate" hreflang="pl" href="https://steigner.github.io/OCR-TextGrab/pl/">
+<link rel="alternate" hreflang="pt-BR" href="https://steigner.github.io/OCR-TextGrab/pt-br/">
+<link rel="alternate" hreflang="zh-CN" href="https://steigner.github.io/OCR-TextGrab/zh-cn/">
+<link rel="alternate" hreflang="ja" href="https://steigner.github.io/OCR-TextGrab/ja/">
+<link rel="alternate" hreflang="x-default" href="https://steigner.github.io/OCR-TextGrab/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#161616">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'self'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unscan">
+<meta property="og:title" content="スキャンを Word・Excel に変換する無料 OCR | Unscan">
+<meta property="og:description" content="スキャン、スクリーンショット、PDF を編集できる Word・Excel ファイルに変換。Windows と Mac 向けの無料オープンソース OCR。モデルの取得後はオフラインで使えます。">
+<meta property="og:url" content="https://steigner.github.io/OCR-TextGrab/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://steigner.github.io/OCR-TextGrab/img/social-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unscan でスキャンしたページを編集可能な Word 文書や Excel シートに変換できます。">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/sections.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://steigner.github.io/OCR-TextGrab/#website",
+   "url": "https://steigner.github.io/OCR-TextGrab/",
+   "name": "Unscan",
+   "description": "Windows と macOS で使える、無料のオフライン Word・Excel 変換ツール",
+   "inLanguage": "ja"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://steigner.github.io/OCR-TextGrab/#app",
+   "name": "Unscan",
+   "description": "スキャン、スクリーンショット、PDF を編集できる Word・Excel ファイルに変換。Windows と Mac 向けの無料オープンソース OCR。モデルの取得後はオフラインで使えます。",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows 10, Windows 11, macOS",
+   "softwareVersion": "0.1.0",
+   "inLanguage": [
+    "en",
+    "cs",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "pt-BR",
+    "zh-CN",
+    "ja"
+   ],
+   "isAccessibleForFree": true,
+   "license": "https://github.com/Steigner/OCR-TextGrab/blob/main/LICENSE",
+   "downloadUrl": "https://github.com/Steigner/OCR-TextGrab/releases/latest",
+   "screenshot": "https://steigner.github.io/OCR-TextGrab/img/app-done-light-ja.webp",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Word で構造ごと編集",
+    "手元のコンピューターで変換",
+    "スクリーンショットを貼り付け",
+    "Word、Excel、LibreOffice に対応",
+    "10 言語のインターフェース",
+    "ノートパソコンで動作",
+    "オープンソース",
+    "認識モデルを選べる"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Unscan は無料ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。MIT ライセンスのオープンソースです。アカウント登録は不要で、広告、透かし、ページ数の制限はありません。Ko-fi での支援は任意です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "文書はインターネットに送信されますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "認識処理はお使いのコンピューターで行われます。モデルのダウンロード後はオフラインで変換できます。接続を使う場面をご覧ください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どのコンピューターで使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Windows 10 と 11（64 ビット）、および Apple シリコン（M1 以降）搭載の Mac に対応しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "スキャン PDF を編集できる Word 文書にできますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。スキャンしたページには文字認識を行います。デジタル PDF に含まれる既存のテキストは保持されます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "画像に写った表を Excel に保存できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。Excel を選ぶと、検出した表が別々のシートに保存されます。数値、日付、結合セルは保持され、先頭がゼロのコードはテキストになります。表がない場合はアプリがお知らせします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Google ドキュメントやスプレッドシートで使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。出力した DOCX、XLSX、ODT、ODS を Google ドライブにアップロードして開いてください。Unscan はまずファイルをお使いのコンピューターに保存します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "LibreOffice で使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。Writer で使う文書は ODT、Calc で使う表は ODS を選んでください。LibreOffice では Word と Excel のファイルも開けます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows、macOS、Office に付属する OCR とどう違いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Unscan は文字を抽出するとともに文書構造を再現します。見出し、リスト、表は Word で編集できます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どの言語の文字を認識できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "内蔵の高速モデルは日本語、チェコ語、英語、フランス語、ドイツ語、イタリア語、ポーランド語、ポルトガル語、スペイン語、簡体字中国語を認識します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "認識の精度はどのくらいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "鮮明なスクリーンショットやスキャンに適しています。ぼやけた写真や印影、手書き文字などを含む重要な文書は結果を確認してください。詳細モデルは試験版で、処理に時間がかかります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "インストール時に警告が表示されるのはなぜですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "初期バージョンにはコード署名がありません。Windows SmartScreen では詳細情報を開いて実行を確認できます。macOS ではシステム設定の「プライバシーとセキュリティ」を確認してください。インストーラーは公開ソースコードから GitHub Actions で作成されています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "アプリの容量が大きいのはなぜですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ローカルで動く文字認識エンジンを含むため、インストール後に約 1.1 GB を使用します。562 MB のモデルは確認後に別途ダウンロードされます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "自動で更新されますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "設定で GitHub の新しいバージョンを確認する機能をオンにできます。更新が見つかると、手動でインストールするためのリンクが表示されます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Unscan は Docling や IBM の製品ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Unscan は独立したプロジェクトです。Docling ライブラリを使用し、画面は IBM Carbon のデザインシステムを参考にしています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "不具合や機能の要望はどこで伝えられますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GitHub に Issue を作成してください。プルリクエストも歓迎します。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-repo="Steigner/OCR-TextGrab" data-windows="Unscan-Setup.exe" data-macos="Unscan.dmg" data-min="100">
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-arrow--right" viewBox="0 0 32 32"><path d="M18 6 16.57 7.393 24.15 15 4 15 4 17 24.15 17 16.57 24.573 18 26 28 16 18 6z"/></symbol><symbol id="i-cafe" viewBox="0 0 32 32"><path d="M2 28H30V30H2z"/><path d="M24.5,11H8a2.002,2.002,0,0,0-2,2v8a5.0059,5.0059,0,0,0,5,5h8a5.0059,5.0059,0,0,0,5-5V20h.5a4.5,4.5,0,0,0,0-9ZM22,21a3.0033,3.0033,0,0,1-3,3H11a3.0033,3.0033,0,0,1-3-3V13H22Zm2.5-3H24V13h.5a2.5,2.5,0,0,1,0,5Z"/><path d="M19,9H17V8.854a1.9883,1.9883,0,0,0-1.1055-1.7886L13.2109,5.7236A3.9788,3.9788,0,0,1,11,2.146V1h2V2.146a1.9892,1.9892,0,0,0,1.1055,1.7886l2.6836,1.3418A3.9792,3.9792,0,0,1,19,8.854Z"/></symbol><symbol id="i-checkmark" viewBox="0 0 32 32"><path d="M13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24z"/></symbol><symbol id="i-chevron--down" viewBox="0 0 32 32"><path d="M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z"/></symbol><symbol id="i-chip" viewBox="0 0 32 32"><path d="M11,11V21H21V11Zm8,8H13V13h6Z"/><path d="M30,13V11H26V8a2,2,0,0,0-2-2H21V2H19V6H13V2H11V6H8A2,2,0,0,0,6,8v3H2v2H6v6H2v2H6v3a2,2,0,0,0,2,2h3v4h2V26h6v4h2V26h3a2,2,0,0,0,2-2V21h4V19H26V13ZM24,24H8V8H24Z"/></symbol><symbol id="i-code" viewBox="0 0 32 32"><path d="M31 16 24 23 22.59 21.59 28.17 16 22.59 10.41 24 9 31 16z"/><path d="M1 16 8 9 9.41 10.41 3.83 16 9.41 21.59 8 23 1 16z"/><path d="M5.91 15H26.080000000000002V17H5.91z" transform="rotate(-75 15.996 16)"/></symbol><symbol id="i-document" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></symbol><symbol id="i-download" viewBox="0 0 32 32"><path d="M26,24v4H6V24H4v4H4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2h0V24Z"/><path d="M26 14 24.59 12.59 17 20.17 17 2 15 2 15 20.17 7.41 12.59 6 14 16 24 26 14z"/></symbol><symbol id="i-flash" viewBox="0 0 32 32"><path d="M11.61,29.92a1,1,0,0,1-.6-1.07L12.83,17H8a1,1,0,0,1-1-1.23l3-13A1,1,0,0,1,11,2H21a1,1,0,0,1,.78.37,1,1,0,0,1,.2.85L20.25,11H25a1,1,0,0,1,.9.56,1,1,0,0,1-.11,1l-13,17A1,1,0,0,1,12,30,1.09,1.09,0,0,1,11.61,29.92ZM17.75,13l2-9H11.8L9.26,15h5.91L13.58,25.28,23,13Z"/></symbol><symbol id="i-information" viewBox="0 0 32 32"><path d="M17 22 17 14 13 14 13 16 15 16 15 22 12 22 12 24 20 24 20 22 17 22z"/><path d="M16,8a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,8Z"/><path d="M16,30A14,14,0,1,1,30,16,14,14,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12,12,0,0,0,16,4Z"/></symbol><symbol id="i-launch" viewBox="0 0 32 32"><path d="M26,28H6a2.0027,2.0027,0,0,1-2-2V6A2.0027,2.0027,0,0,1,6,4H16V6H6V26H26V16h2V26A2.0027,2.0027,0,0,1,26,28Z"/><path d="M20 2 20 4 26.586 4 18 12.586 19.414 14 28 5.414 28 12 30 12 30 2 20 2z"/></symbol><symbol id="i-locked" viewBox="0 0 32 32"><path d="M24,14H22V8A6,6,0,0,0,10,8v6H8a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V16A2,2,0,0,0,24,14ZM12,8a4,4,0,0,1,8,0v6H12ZM24,28H8V16H24Z"/></symbol><symbol id="i-logo--github" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16,2a14,14,0,0,0-4.43,27.28c.7.13,1-.3,1-.67s0-1.21,0-2.38c-3.89.84-4.71-1.88-4.71-1.88A3.71,3.71,0,0,0,6.24,22.3c-1.27-.86.1-.85.1-.85A2.94,2.94,0,0,1,8.48,22.9a3,3,0,0,0,4.08,1.16,2.93,2.93,0,0,1,.88-1.87c-3.1-.36-6.37-1.56-6.37-6.92a5.4,5.4,0,0,1,1.44-3.76,5,5,0,0,1,.14-3.7s1.17-.38,3.85,1.43a13.3,13.3,0,0,1,7,0c2.67-1.81,3.84-1.43,3.84-1.43a5,5,0,0,1,.14,3.7,5.4,5.4,0,0,1,1.44,3.76c0,5.38-3.27,6.56-6.39,6.91a3.33,3.33,0,0,1,.95,2.59c0,1.87,0,3.38,0,3.84s.25.81,1,.67A14,14,0,0,0,16,2Z"/></symbol><symbol id="i-paste" viewBox="0 0 32 32"><path d="M26,20H17.83l2.58-2.59L19,16l-5,5,5,5,1.41-1.41L17.83,22H26v8h2V22A2,2,0,0,0,26,20Z"/><path d="M23.71,9.29l-7-7A1,1,0,0,0,16,2H6A2,2,0,0,0,4,4V28a2,2,0,0,0,2,2h8V28H6V4h8v6a2,2,0,0,0,2,2h6v2h2V10A1,1,0,0,0,23.71,9.29ZM16,4.41,21.59,10H16Z"/></symbol><symbol id="i-restart" viewBox="0 0 32 32"><path d="M26,18A10,10,0,1,1,16,8h6.1821l-3.5844,3.5854L20,13l6-6L20,1,18.5977,2.414,22.1851,6H16A12,12,0,1,0,28,18Z"/></symbol><symbol id="i-table" viewBox="0 0 32 32"><path d="M29,5a2,2,0,0,0-2-2H5A2,2,0,0,0,3,5V27a2,2,0,0,0,2,2H27a2,2,0,0,0,2-2ZM27,5V9H5V5Zm0,22H5V23H27Zm0-6H5V17H27Zm0-6H5V11H27Z"/></symbol><symbol id="i-translate" viewBox="0 0 32 32"><path d="M27.85,29H30L24,14H21.65l-6,15H17.8l1.6-4h6.85ZM20.2,23l2.62-6.56L25.45,23Z"/><path d="M18,7V5H11V2H9V5H2V7H12.74a14.71,14.71,0,0,1-3.19,6.18A13.5,13.5,0,0,1,7.26,9H5.16a16.47,16.47,0,0,0,3,5.58A16.84,16.84,0,0,1,3,18l.75,1.86A18.47,18.47,0,0,0,9.53,16a16.92,16.92,0,0,0,5.76,3.84L16,18a14.48,14.48,0,0,1-5.12-3.37A17.64,17.64,0,0,0,14.8,7Z"/></symbol></svg>
+<a class="skip" href="#main">本文へ移動</a><header class="shell"><div class="shell-in"><a class="brand" href="./"><img src="../favicon.svg" width="24" height="24" alt=""><span>Unscan</span></a><nav class="shell-nav" aria-label="メインナビゲーション"><a href="./#features">機能</a><a href="./#how-it-works">使い方</a><a href="../models/">モデル (英語)</a><a href="./#faq">よくある質問</a></nav><div class="shell-end"><details class="language-picker"><summary class="language-trigger" aria-label="サイトの言語 (日本語)" title="サイトの言語"><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-translate"/></svg><span class="language-name" lang="ja">日本語</span><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><ul class="language-menu" aria-label="サイトの言語"><li><a href="../" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../cs/" hreflang="cs" lang="cs"><span>Čeština</span></a></li><li><a href="../de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../fr/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../it/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../pl/" hreflang="pl" lang="pl"><span>Polski</span></a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../zh-cn/" hreflang="zh-CN" lang="zh-CN"><span>简体中文</span></a></li><li><a href="./" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg></a></li></ul></details><a class="shell-icon" href="https://github.com/Steigner/OCR-TextGrab" rel="noopener" aria-label="GitHub"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-logo--github"/></svg></a><a class="btn btn-primary btn-sm" href="./#download">ダウンロード</a></div></div></header><main id="main"><section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid"><div class="hero-copy"><h1 id="hero-title">スキャン、スクリーンショット、PDF を編集できる Word・Excel に変換</h1><p class="lead">Word で見出し、リスト、表をそのまま編集できます。表は Excel や Google スプレッドシートで開ける形式で保存できます。処理はお使いのコンピューターで行われます。</p><div class="dl" data-dl="hero"><a class="btn btn-primary" data-os="windows" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan-Setup.exe" data-primary="Windows 版をダウンロード" data-secondary="Windows 版"><span>Windows 版をダウンロード</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a><a class="btn btn-tertiary" data-os="macos" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan.dmg" data-primary="macOS 版をダウンロード" data-secondary="macOS 版"><span>macOS 版</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a></div><p class="dl-mobile" hidden>Windows PC または Apple シリコン搭載の Mac で Unscan をダウンロードしてください。 <a href="mailto:?subject=Unscan%E3%80%81%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%B3%E3%82%92%20Word%E3%83%BBExcel%20%E3%81%AB%E5%A4%89%E6%8F%9B%E3%81%99%E3%82%8B%E7%84%A1%E6%96%99%E3%83%84%E3%83%BC%E3%83%AB&body=https%3A//steigner.github.io/OCR-TextGrab/ja/">リンクをメールで送る</a></p><ul class="facts"><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>無料のオープンソース（MIT ライセンス）</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>オフラインで変換。ファイルは手元に残ります。</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>アカウント不要、透かしなし、ページ数の制限なし</span></li></ul><p class="stats" data-stats hidden><span data-version="バージョン {v}"></span><span data-downloads="ダウンロード {n} 回"></span></p><a class="textlink" href="https://github.com/Steigner/OCR-TextGrab" rel="noopener">GitHub でソースコードを見る<svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-launch"/></svg></a></div><div class="hero-demo"><div class="demo play" data-demo role="group" aria-label="スキャンしたページと変換後の Word 文書の例"><div class="demo-bar"><button type="button" class="ghost" data-replay><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg><span>もう一度見る</span></button></div><div class="demo-stage"><figure class="pane scan"><figcaption>スキャン画像</figcaption><div class="scan-frame"><img src="../img/scan-ja.webp" width="640" height="456" fetchpriority="high" alt="春の講習会の案内と費用をまとめたスキャン。段落、リスト、費用表が含まれています。"><span class="scan-line" aria-hidden="true"></span><i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i></div></figure><div class="demo-arrow" aria-hidden="true"><svg class="i" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg></div><figure class="pane word"><figcaption>Word 文書</figcaption><div class="sheet"><p class="w-title" data-step="1"><span class="tg">見出し 1</span><span lang="ja">春の講習会：日程と予算</span></p><p class="w-text" data-step="2"><span class="tg">段落</span><span lang="ja"><span class="ln">受付は 3 月 3 日からです。</span> <span class="ln">定員は 24 名です。</span></span></p><div class="w-list" data-step="3"><span class="tg">リスト</span><ul lang="ja"><li>ノートパソコンを持参</li><li>昼食付き</li><li>修了証はメールで送付</li></ul></div><div class="w-table" data-step="4"><span class="tg">表</span><table lang="ja"><thead><tr><th>項目</th><th>数量</th><th>費用</th></tr></thead><tbody><tr><td>会場費</td><td>1</td><td>18,000 円</td></tr><tr><td>コーヒーと昼食</td><td>24</td><td>28,800 円</td></tr><tr><td>資料代</td><td>24</td><td>9,600 円</td></tr></tbody></table></div></div></figure></div><p class="demo-caption">青いラベルは Word で編集できる要素を示しています。表は Excel ファイルにも保存できます。</p></div></div></div></section><section class="band band-white" id="why" aria-labelledby="why-title"><div class="wrap split"><div><h2 id="why-title">変換した文書をそのまま編集</h2><p class="intro">ページの構造を再現するので、変換したテキストや表をそのまま使えます。</p></div><ul class="rows"><li><h3>段落を編集</h3><p>文字を変更すると段落の折り返しが調整されます。Word では見出しをナビゲーションや目次に使えます。</p></li><li><h3>表を再利用</h3><p>行、列、結合セルを再現します。Excel では数値や日付をそのまま計算に使えます。</p></li><li><h3>ファイルはコンピューター上に保存</h3><p>モデルを一度ダウンロードすれば、オフラインで変換できます。</p></li><li><h3>さまざまな文字を認識</h3><p>高速モデルは多言語 OCR でさまざまな文字やアクセント記号を読み取ります。共有する前に変換結果をご確認ください。</p></li></ul></div></section><section class="band" id="features" aria-labelledby="features-title"><div class="wrap"><h2 id="features-title">Unscan でできること</h2><ul class="tiles"><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-document"/></svg><h3>Word で構造ごと編集</h3><p>見出し、リスト、表を編集できる Word の要素として保存します。画像も保持されます。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-locked"/></svg><h3>手元のコンピューターで変換</h3><p>文書はお使いのコンピューターに保存されます。アカウント登録、利用状況の送信、広告はありません。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-paste"/></svg><h3>スクリーンショットを貼り付け</h3><p>スクリーンショットをコピーしてアプリのウィンドウで <kbd>Ctrl+V</kbd> を押します。ファイルをドラッグすることもできます。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-table"/></svg><h3>Word、Excel、LibreOffice に対応</h3><p>文書は Word または ODT、表は Excel または ODS、テキストは TXT または Markdown で保存できます。対応するファイルは Google ドキュメントやスプレッドシートでも開けます。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-translate"/></svg><h3>10 言語のインターフェース</h3><p>日本語、英語、チェコ語、フランス語、ドイツ語、スペイン語、ブラジルポルトガル語、簡体字中国語、イタリア語、ポーランド語から選べます。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-flash"/></svg><h3>ノートパソコンで動作</h3><p>標準モデルは一般的なノートパソコンで 1 ページあたり約 3～15 秒かかります。CPU だけで動作します。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><h3>オープンソース</h3><p>MIT ライセンスのもとでコードを確認、ビルド、変更できます。Unscan は <a href="https://github.com/docling-project/docling" rel="noopener">Docling</a> を使用しています。</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-chip"/></svg><h3>認識モデルを選べる</h3><p>まずは高速モデルをお使いください。読み取りにくいスキャンには詳細モデルを試したり、<a href="../models/">英語のモデル一覧</a>から別のモデルを選んだりできます。</p></li></ul></div></section><section class="band band-white" id="how-it-works" aria-labelledby="how-title"><div class="wrap split split-wide"><div><h2 id="how-title">スクリーンショットを Word・Excel に変換する手順</h2><ol class="steps"><li><h3>ファイルを追加</h3><p>ファイルをドロップするか「ファイルを選択」を押します。スクリーンショットは <kbd>Ctrl+V</kbd>（Mac では <kbd>Cmd+V</kbd>）で貼り付けできます。PNG、JPG、GIF、WEBP、デジタル PDF、スキャン PDF に対応しています。</p></li><li><h3>出力形式を選択</h3><p>Word、Excel、ODT、ODS、テキスト、Markdown のいずれかを選んで変換を開始します。</p></li><li><h3>結果を開く</h3><p>プレビューが表示され、元のファイルと同じフォルダーに保存されます。Word、Excel、LibreOffice で開けます。Google ドキュメントなどで使う場合は Google ドライブにアップロードしてください。</p></li></ol><div class="note" role="note"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-information"/></svg><p><strong>初回の起動</strong> 高速モデル（562 MB）のダウンロード前に確認画面が表示されます。取得後はオフラインで変換できます。</p></div></div><div class="shots" data-shots data-shot="ready"><div class="switch shots-switch" role="group" aria-label="アプリ画面"><button type="button" data-shot="ready" aria-pressed="true">ファイル選択後</button><button type="button" data-shot="done" aria-pressed="false">変換結果</button></div><figure class="shot shot-ready"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/app-ready-dark-ja.webp"><img src="../img/app-ready-light-ja.webp" width="1200" height="760" loading="lazy" alt="スキャンしたページを選択し、出力形式を Word にした Unscan の画面。"></picture></figure><figure class="shot shot-done"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/app-done-dark-ja.webp"><img src="../img/app-done-light-ja.webp" width="1200" height="760" loading="lazy" alt="見出し、段落、リスト、表を含む変換結果を表示した Unscan の画面。"></picture></figure></div></div></section><section class="band" id="use-cases" aria-labelledby="use-title"><div class="wrap"><h2 id="use-title">活用例</h2><ul class="uses"><li><h3>スクリーンショットを Word に</h3><p>記事、スライド、表のスクリーンショットから、引用や編集に使えるテキストを取得できます。</p></li><li><h3>スキャン PDF を Word に</h3><p>手紙、契約書、配布資料のスキャンを編集できる文書に変換できます。デジタル PDF のテキストは保持されます。</p></li><li><h3>表の画像を Excel に</h3><p>表の写真やスキャンを表計算ファイルに変換できます。数値は計算に使えます。</p></li><li><h3>画像をテキストや Markdown に</h3><p>画像の文字をコピーしたり、メモ用に Markdown で保存したりできます。</p></li></ul></div></section><section class="band band-white" id="speed" aria-labelledby="speed-title"><div class="wrap split"><div><h2 id="speed-title">日常の文書には高速モデル</h2><p class="intro">最初は標準の高速モデルをお使いください。読み取りにくいページには詳細モデルを試せます。</p><p class="intro">ほかのモデルは<a href="../models/">英語のモデル一覧</a>で確認できます。</p></div><div><table class="dt models-table"><caption>内蔵の 2 つのモデル</caption><thead><tr><th scope="col">項目</th><th scope="col">高速（標準）</th><th scope="col">詳細（試験版）</th></tr></thead><tbody><tr><th scope="row">用途</th><td>スクリーンショット、ウェブの切り抜き、デジタル PDF、鮮明なスキャン</td><td>高速モデルで読み取りにくいページ</td></tr><tr><th scope="row">ダウンロード容量</th><td>562 MB</td><td>約 2.7 GB</td></tr><tr><th scope="row">1 ページの処理時間</th><td>約 3～15 秒</td><td>数分</td></tr><tr><th scope="row">変換時のメモリー</th><td>約 1.4 GB</td><td>約 5～6 GB</td></tr></tbody></table><p class="small">Ryzen 7 4800H を搭載し、外部 GPU を使わないノートパソコンで測定しました。テストページでは高速モデルの精度は詳細モデルと同程度で、処理は 25～40 倍速くなりました。</p></div></div></section><section class="band" id="privacy" aria-labelledby="privacy-title"><div class="wrap split"><div><h2 id="privacy-title">プライバシーとインターネット接続</h2><p class="intro">Unscan は文書をお使いのコンピューターで処理します。インターネット接続を使う場面は次の 4 つです。</p></div><div><ul class="checks"><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>認識モデルのダウンロードを許可したとき。</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>「モデルを追加」を開いてモデル一覧を取得するとき。オフラインでは内蔵の一覧を使います。</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>設定で GitHub の新しいバージョンを確認する機能を有効にしたとき。初期設定では無効です。</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>プロジェクト支援のウィンドウを開いている間に、Ko-fi のフォームを表示するとき。</span></li></ul><p class="intro">文書は手元のコンピューターに残ります。一時ファイルは変換後に削除され、利用状況やクラッシュレポートは送信されません。<a href="licences/">ライセンスとクレジット</a>や<a href="https://github.com/Steigner/OCR-TextGrab" rel="noopener">ソースコード</a>をご覧ください。</p></div></div></section><section class="band band-white" id="faq" aria-labelledby="faq-title"><div class="wrap split"><h2 id="faq-title">よくある質問</h2><div class="accs"><details class="acc"><summary><span>Unscan は無料ですか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>はい。MIT ライセンスのオープンソースです。アカウント登録は不要で、広告、透かし、ページ数の制限はありません。Ko-fi での支援は任意です。</p></div></details><details class="acc"><summary><span>文書はインターネットに送信されますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>認識処理はお使いのコンピューターで行われます。モデルのダウンロード後はオフラインで変換できます。<a href="#privacy">接続を使う場面</a>をご覧ください。</p></div></details><details class="acc"><summary><span>どのコンピューターで使えますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Windows 10 と 11（64 ビット）、および Apple シリコン（M1 以降）搭載の Mac に対応しています。</p></div></details><details class="acc"><summary><span>スキャン PDF を編集できる Word 文書にできますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>はい。スキャンしたページには文字認識を行います。デジタル PDF に含まれる既存のテキストは保持されます。</p></div></details><details class="acc"><summary><span>画像に写った表を Excel に保存できますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>はい。Excel を選ぶと、検出した表が別々のシートに保存されます。数値、日付、結合セルは保持され、先頭がゼロのコードはテキストになります。表がない場合はアプリがお知らせします。</p></div></details><details class="acc"><summary><span>Google ドキュメントやスプレッドシートで使えますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>はい。出力した DOCX、XLSX、ODT、ODS を Google ドライブにアップロードして開いてください。Unscan はまずファイルをお使いのコンピューターに保存します。</p></div></details><details class="acc"><summary><span>LibreOffice で使えますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>はい。Writer で使う文書は ODT、Calc で使う表は ODS を選んでください。LibreOffice では Word と Excel のファイルも開けます。</p></div></details><details class="acc"><summary><span>Windows、macOS、Office に付属する OCR とどう違いますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Unscan は文字を抽出するとともに文書構造を再現します。見出し、リスト、表は Word で編集できます。</p></div></details><details class="acc"><summary><span>どの言語の文字を認識できますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>内蔵の高速モデルは日本語、チェコ語、英語、フランス語、ドイツ語、イタリア語、ポーランド語、ポルトガル語、スペイン語、簡体字中国語を認識します。</p></div></details><details class="acc"><summary><span>認識の精度はどのくらいですか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>鮮明なスクリーンショットやスキャンに適しています。ぼやけた写真や印影、手書き文字などを含む重要な文書は結果を確認してください。詳細モデルは試験版で、処理に時間がかかります。</p></div></details><details class="acc"><summary><span>インストール時に警告が表示されるのはなぜですか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>初期バージョンにはコード署名がありません。Windows SmartScreen では詳細情報を開いて実行を確認できます。macOS ではシステム設定の「プライバシーとセキュリティ」を確認してください。インストーラーは公開ソースコードから GitHub Actions で作成されています。</p></div></details><details class="acc"><summary><span>アプリの容量が大きいのはなぜですか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>ローカルで動く文字認識エンジンを含むため、インストール後に約 1.1 GB を使用します。562 MB のモデルは確認後に別途ダウンロードされます。</p></div></details><details class="acc"><summary><span>自動で更新されますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>設定で GitHub の新しいバージョンを確認する機能をオンにできます。更新が見つかると、手動でインストールするためのリンクが表示されます。</p></div></details><details class="acc"><summary><span>Unscan は Docling や IBM の製品ですか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Unscan は独立したプロジェクトです。Docling ライブラリを使用し、画面は IBM Carbon のデザインシステムを参考にしています。</p></div></details><details class="acc"><summary><span>不具合や機能の要望はどこで伝えられますか？</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p><a href="https://github.com/Steigner/OCR-TextGrab/issues" rel="noopener">GitHub</a> に Issue を作成してください。プルリクエストも歓迎します。</p></div></details></div></div></section><section class="band band-blue" id="download" aria-labelledby="download-title"><div class="wrap split"><div><h2 id="download-title">次のスキャンを編集できるファイルに</h2><p class="intro">Windows と Apple シリコン搭載の Mac 向けの無料オープンソースアプリ。</p><div class="dl" data-dl="footer"><a class="btn btn-primary" data-os="windows" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan-Setup.exe" data-primary="Windows 版をダウンロード" data-secondary="Windows 版"><span>Windows 版をダウンロード</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a><a class="btn btn-tertiary" data-os="macos" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan.dmg" data-primary="macOS 版をダウンロード" data-secondary="macOS 版"><span>macOS 版</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a></div><p class="small">初期バージョンにはコード署名がありません。Windows SmartScreen や macOS でインストールの確認が表示される場合があります。<a href="#faq">詳しく見る</a></p><a class="textlink" href="https://github.com/Steigner/OCR-TextGrab/releases/latest" rel="noopener">GitHub ですべてのバージョンを見る<svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-launch"/></svg></a></div><div><h3>動作環境</h3><ul class="checks"><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Windows 10 または 11（64 ビット）、または Apple シリコン（M1 以降）搭載の Mac</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>約 2 GB の空き容量。高速モデルの変換には約 1.4 GB のメモリーが必要です。</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>認識モデルを最初にダウンロードするためのインターネット接続</span></li></ul><div class="support"><p>Unscan が役に立ったら、コーヒーを贈って開発を支援できます。</p><a class="btn btn-ghost-blue" href="https://ko-fi.com/A0N42B6J2P" rel="noopener"><span>コーヒーを贈る</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-cafe"/></svg></a></div></div></div></section></main><footer class="foot"><div class="wrap foot-grid"><div class="foot-about"><p class="foot-brand">Unscan</p><p>Unscan は独立したオープンソースプロジェクトです。IBM、Docling、Microsoft、Google、The Document Foundation、Apple との提携はありません。Word と Excel は Microsoft の商標です。Google ドキュメントとスプレッドシートは Google LLC の商標、LibreOffice は The Document Foundation の商標です。サイトのデザインは IBM Carbon に基づいています。</p><p>このサイトは Cookie やアクセス解析を使用しません。</p></div><div class="foot-col"><h2>アプリ</h2><ul><li><a href="./">ホーム</a></li><li><a href="./#features">機能</a></li><li><a href="./#how-it-works">使い方</a></li><li><a href="./#faq">よくある質問</a></li><li><a href="../models/">モデル一覧 (英語)</a></li></ul></div><div class="foot-col"><h2>プロジェクト</h2><ul><li><a href="https://github.com/Steigner/OCR-TextGrab">GitHub</a></li><li><a href="https://github.com/Steigner/OCR-TextGrab/releases">リリース</a></li><li><a href="https://github.com/Steigner/OCR-TextGrab/issues">問題を報告</a></li><li><a href="https://github.com/Steigner/OCR-TextGrab/blob/main/LICENSE">MIT ライセンス</a></li><li><a href="licences/">ライセンスとクレジット</a></li></ul></div></div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

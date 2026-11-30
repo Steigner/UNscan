@@ -110,14 +110,15 @@ def test_hare_mixed_pdf_replaces_only_scanned_text(
     assert "Digital QqXx 012345" in markdown
 
 
+@pytest.mark.parametrize("language", ["en"])
 def test_hare_is_offline(
-    models_home: Path, data_dir: Path, monkeypatch: pytest.MonkeyPatch
+    models_home: Path, data_dir: Path, monkeypatch: pytest.MonkeyPatch, language: str
 ) -> None:
     def reject_connection(*args: object, **kwargs: object) -> None:
         raise AssertionError("Conversion attempted to connect to the network")
 
     monkeypatch.setattr(socket, "connect", reject_connection)
-    document = convert(data_dir / "ouxqq.gif", "hare", "en")
+    document = convert(data_dir / "ouxqq.gif", "hare", language)
 
     assert "INVOICE" in document.export_to_text()
 

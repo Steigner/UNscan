@@ -12,6 +12,7 @@ import logging
 import sys
 import webbrowser
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import cast
 
@@ -29,6 +30,7 @@ from .models import models_ready
 from .settings import (
     ICONS,
     LANGUAGE_CODES,
+    LANGUAGES,
     OUTPUT_FORMATS,
     SPEEDS,
     THEMES,
@@ -41,7 +43,7 @@ from .settings import (
     save_settings,
 )
 from .source_info import SourceInfo, describe_source, is_supported
-from .texts import LANGUAGES, t, texts_for
+from .texts import t, texts_for
 from .updates import RELEASES_PAGE, check_for_update
 from .workflow import Job, Workflow, WorkflowBusyError
 
@@ -111,8 +113,12 @@ class Api:
         """Switch the interface language and remember it."""
         if code not in LANGUAGE_CODES:
             return _error("error.generic", f"unknown language {code!r}")
-        self._settings.language = cast(Language, code)
-        save_settings(self._settings)
+        language = cast(Language, code)
+        try:
+            save_settings(replace(self._settings, language=language))
+        except OSError as exc:
+            return _error("settings.save_failed", str(exc))
+        self._settings.language = language
         return {"texts": texts_for(code)}
 
     def set_option(self, name: str, value: object) -> dict[str, object]:

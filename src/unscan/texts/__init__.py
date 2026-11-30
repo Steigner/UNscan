@@ -4,21 +4,30 @@ The web interface receives a whole language at once and formats numbers itself.
 Python only needs ``t`` for the command line and for error messages.
 """
 
+from ..settings import LANGUAGES as LANGUAGES
 from .cs import TEXTS as _CS
 from .de import TEXTS as _DE
 from .en import TEXTS as _EN
+from .es import TEXTS as _ES
 from .fr import TEXTS as _FR
 from .it import TEXTS as _IT
+from .ja import TEXTS as _JA
+from .pl import TEXTS as _PL
+from .pt_br import TEXTS as _PT_BR
+from .zh_cn import TEXTS as _ZH_CN
 
-LANGUAGES: dict[str, str] = {
-    "en": "English",
-    "cs": "Čeština",
-    "de": "Deutsch",
-    "fr": "Français",
-    "it": "Italiano",
+TEXTS: dict[str, dict[str, str]] = {
+    "en": _EN,
+    "cs": _CS,
+    "de": _DE,
+    "es": _ES,
+    "fr": _FR,
+    "it": _IT,
+    "pl": _PL,
+    "pt-BR": _PT_BR,
+    "zh-CN": _ZH_CN,
+    "ja": _JA,
 }
-
-TEXTS: dict[str, dict[str, str]] = {"en": _EN, "cs": _CS, "de": _DE, "fr": _FR, "it": _IT}
 
 
 def texts_for(language: str) -> dict[str, str]:

@@ -12,7 +12,7 @@ import html
 
 from .config import Page, asset_url
 from .markup import icon, inline, plain
-from .sample import SAMPLES
+from .sample import SAMPLES, sample_language
 from .texts import Texts
 
 
@@ -23,7 +23,8 @@ def _tag(label: str) -> str:
 
 def _document(page: Page, texts: Texts) -> str:
     """Return the Word page of the demo."""
-    sample = SAMPLES[page.lang]
+    lang = sample_language(page.lang)
+    sample = SAMPLES[lang]
     esc = html.escape
     sentences = " ".join(f'<span class="ln">{esc(s)}</span>' for s in sample.sentences)
     bullets = "".join(f"<li>{esc(item)}</li>" for item in sample.bullets)
@@ -34,12 +35,13 @@ def _document(page: Page, texts: Texts) -> str:
     return (
         '<div class="sheet">'
         f'<p class="w-title" data-step="1">{_tag(texts("demo.tag_heading"))}'
-        f"{esc(sample.title)}</p>"
-        f'<p class="w-text" data-step="2">{_tag(texts("demo.tag_text"))}{sentences}</p>'
+        f'<span lang="{lang}">{esc(sample.title)}</span></p>'
+        f'<p class="w-text" data-step="2">{_tag(texts("demo.tag_text"))}'
+        f'<span lang="{lang}">{sentences}</span></p>'
         f'<div class="w-list" data-step="3">{_tag(texts("demo.tag_list"))}'
-        f"<ul>{bullets}</ul></div>"
+        f'<ul lang="{lang}">{bullets}</ul></div>'
         f'<div class="w-table" data-step="4">{_tag(texts("demo.tag_table"))}'
-        f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>"
+        f'<table lang="{lang}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
         "</div>"
     )
 
@@ -55,7 +57,7 @@ def _controls(texts: Texts) -> str:
 
 def demo(page: Page, texts: Texts) -> str:
     """Return the complete hero demo."""
-    scan = asset_url(page, f"img/scan-{page.lang}.webp")
+    scan = asset_url(page, f"img/scan-{sample_language(page.lang)}.webp")
     corners = "".join(f'<i class="corner c-{name}"></i>' for name in ("tl", "tr", "bl", "br"))
     return (
         f'<div class="demo play" data-demo role="group" '

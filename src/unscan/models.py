@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 from .extra_models import delete_extra, download_extra, expected_bytes, read_snapshot
 from .settings import SPEEDS, Speed, app_dirs, is_model_id
 
+FAST_OCR_LANGUAGE = "cs"
 _OFFLINE_ENV = ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_DATASETS_OFFLINE")
 _SHARED_LAYOUT_DIR = "docling-project--docling-layout-heron"
 _GLM_TRANSFORMERS_REPO = "zai-org/GLM-OCR"
@@ -124,7 +125,9 @@ def _download_hare(root: Path) -> None:
     ocr_dir = root / "RapidOcr"
     ocr_dir.mkdir(exist_ok=True)
     with TemporaryDirectory(prefix=".download-", dir=ocr_dir) as staging:
-        RapidOcrModel.download_models(backend="onnxruntime", lang="iso:cs", local_dir=Path(staging))
+        RapidOcrModel.download_models(
+            backend="onnxruntime", lang=f"iso:{FAST_OCR_LANGUAGE}", local_dir=Path(staging)
+        )
         for path in Path(staging).iterdir():
             path.replace(ocr_dir / path.name)
 

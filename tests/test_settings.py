@@ -90,13 +90,29 @@ def test_unknown_keys_are_ignored(tmp_path: Path) -> None:
     assert load_settings(path) == Settings("hare", "de")
 
 
-def test_system_language_reads_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    ("locale", "language"),
+    [
+        ("cs_CZ.UTF-8", "cs"),
+        ("es-MX", "es"),
+        ("ja_JP.UTF-8", "ja"),
+        ("pl-PL", "pl"),
+        ("pt_BR.UTF-8", "pt-BR"),
+        ("pt-PT", "pt-BR"),
+        ("zh_Hans_SG", "zh-CN"),
+        ("zh_CN.UTF-8", "zh-CN"),
+        ("zh-Hant-TW", "en"),
+        ("nl-NL", "en"),
+    ],
+)
+def test_system_language_reads_the_environment(
+    monkeypatch: pytest.MonkeyPatch, locale: str, language: str
+) -> None:
     """Map the locale name to a supported language and fall back to English."""
     monkeypatch.delenv("LC_ALL", raising=False)
-    monkeypatch.setenv("LANG", "cs_CZ.UTF-8")
-    assert system_language() == "cs"
-    monkeypatch.setenv("LANG", "pt-BR")
-    assert system_language() == "en"
+    monkeypatch.delenv("LC_MESSAGES", raising=False)
+    monkeypatch.setenv("LANG", locale)
+    assert system_language() == language
 
 
 def test_there_are_24_distinct_pictures() -> None:

@@ -4,13 +4,11 @@ from __future__ import annotations
 
 from xml.sax.saxutils import escape
 
-from .config import APP_NAME, LATEST_URL, PAGES, REPO_URL, SITE_URL, Page, find_page
+from unscan.settings import LANGUAGES
+
+from .config import APP_NAME, LATEST_URL, PAGES, REPO_URL, SITE_URL, alternates, find_page
 from .markup import strip_marks
 from .texts import Texts
-
-
-def _alternates(page: Page) -> list[Page]:
-    return [p for p in PAGES if p.key == page.key]
 
 
 def sitemap() -> str:
@@ -18,7 +16,7 @@ def sitemap() -> str:
     entries = []
     for page in PAGES:
         links = ""
-        versions = _alternates(page)
+        versions = alternates(page)
         if len(versions) > 1:
             links = "".join(
                 f'<xhtml:link rel="alternate" hreflang="{p.lang}" href="{escape(p.url)}"/>'
@@ -62,7 +60,7 @@ def llms() -> str:
         "- LibreOffice reads the OpenDocument files; Google Docs and Google Sheets open all",
         "  of them (no direct Google export)",
         "- Systems: Windows 10 and 11 (64-bit), macOS on Apple silicon",
-        "- Languages: English, Czech, German, French, Italian",
+        f"- Interface languages: {', '.join(LANGUAGES.values())}",
         *[f"- {fact}" for fact in facts],
         "",
         "## Links",

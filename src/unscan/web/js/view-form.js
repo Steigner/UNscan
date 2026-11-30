@@ -7,14 +7,16 @@
 
   function header() {
     const langOpen = S.menu === 'lang';
+    const language = S.languages[S.lang] || S.lang;
     return [
       h('div', { class: 'hactions' },
         h('div', { class: 'hwrap', 'data-menu-root': '' },
           h('button', {
             type: 'button', class: 'hbtn' + (langOpen ? ' on' : ''), 'data-f': 'lang',
             'aria-haspopup': 'menu', 'aria-expanded': String(langOpen),
-            'aria-label': t('header.language'), onclick: () => OTG.act.toggleMenu('lang'),
-          }, icon('lang'), h('span', null, S.lang.toUpperCase()), icon('chev')),
+            'aria-label': `${t('header.language')} (${language})`,
+            title: t('header.language'), onclick: () => OTG.act.toggleMenu('lang'),
+          }, icon('lang'), h('span', { lang: S.lang }, language), icon('chev')),
           langOpen && OTG.views.languageMenu()),
         h('button', {
           type: 'button', class: 'hbtn', 'data-f': 'settings', 'aria-label': t('header.settings'),

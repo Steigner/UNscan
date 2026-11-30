@@ -1,0 +1,205 @@
+"""Japanese interface texts."""
+
+TEXTS: dict[str, str] = {
+    "header.language": "アプリの言語",
+    "header.settings": "設定",
+    "main.title": "文書を変換",
+    "main.subtitle": (
+        "画像や PDF を編集できるファイルに変換します。処理はお使いのコンピューターで行われます。"
+    ),
+    "step.file": "ファイル",
+    "step.output": "出力",
+    "drop.title": "画像や PDF をここにドラッグ",
+    "drop.subtitle": "または {paste} でスクリーンショットを貼り付け",
+    "drop.choose": "ファイルを選択",
+    "drop.formats": "PNG、JPG、GIF、WEBP、PDF",
+    "drop.release": "ウィンドウ内でファイルをドロップ",
+    "file.remove": "ファイルを取り除く",
+    "file.hint": "別のファイルをドロップすると入れ替わります。× を押すと取り除けます。",
+    "file.preview_alt": "選択したファイルのプレビュー",
+    "file.pasted_name": "貼り付けたスクリーンショット",
+    "model.label": "認識モデル",
+    "model.hare.name": "高速",
+    "model.hare.desc": (
+        "スクリーンショット、ウェブの切り抜き、デジタル PDF 向け。通常は 1 ページあたり "
+        "3～15 秒です。"
+    ),
+    "model.turtle.name": "詳細（試験版）",
+    "model.turtle.desc": (
+        "読み取りにくいスキャン向け。1 ページあたり数分かかり、{size} のダウンロードが必要です。"
+    ),
+    "model.tag_installed": "インストール済み",
+    "model.tag_download": "要ダウンロード",
+    "model.help_installed": "インストール済み · {size} · オフラインで使用可能",
+    "model.help_missing": "初回の使用前に {size} のダウンロードが必要です。",
+    "format.label": "出力形式",
+    "format.docx": "Word",
+    "format.xlsx": "Excel",
+    "format.odt": "ODT",
+    "format.ods": "ODS",
+    "format.txt": "テキスト",
+    "format.md": "Markdown",
+    "format.help.docx": "見出し、段落、リスト、表は Word で編集できる形式で保存されます。",
+    "format.help.xlsx": "検出した表はそれぞれ別のシートに保存されます。",
+    "format.help.odt": (
+        "編集できる見出し、リスト、表を保持する OpenDocument 文書です。LibreOffice、Google "
+        "ドキュメント、Word で開けます。"
+    ),
+    "format.help.ods": (
+        "LibreOffice、Google スプレッドシート、Excel で開ける OpenDocument "
+        "表計算ファイルです。表ごとに別のシートに保存されます。"
+    ),
+    "format.help.txt": "書式なしのプレーンテキストです。",
+    "format.help.md": "見出し、リスト、表の構造を保持するテキストです。",
+    "format.convert.docx": "Word に変換",
+    "format.convert.xlsx": "Excel に変換",
+    "format.convert.odt": "ODT に変換",
+    "format.convert.ods": "ODS に変換",
+    "format.convert.txt": "テキストに変換",
+    "format.convert.md": "Markdown に変換",
+    "out.label": "保存先",
+    "out.change": "変更…",
+    "out.file": "ファイル：{name}",
+    "footer.need_file": "変換するファイルを選択してください。",
+    "footer.local": "処理はこのコンピューターで行われます。",
+    "convert.retry": "再試行",
+    "busy.label": "変換中",
+    "busy.title": "文書を読み込んでいます…",
+    "busy.loading_models": "初回使用のためモデルを読み込んでいます…",
+    "busy.stage": "文字と表を認識しています…",
+    "busy.page": "{total} ページ中 {current} ページ",
+    "busy.cancel": "キャンセル",
+    "busy.aria": "文書の変換",
+    "busy.refused": "現在の変換が終わるまでお待ちください。",
+    "done.title": "{seconds} 秒で完了",
+    "done.saved": "{name} を {folder} に保存しました",
+    "done.not_saved": "文書を読み込みました。保存先を選んで保存してください。",
+    "done.show_in_folder": "フォルダーに表示",
+    "done.tabs": "変換結果のプレビュー",
+    "done.tab_doc": "文書",
+    "done.tab_md": "Markdown",
+    "done.copy": "テキストをコピー",
+    "done.copied": "テキストをクリップボードにコピーしました。",
+    "done.new": "別の文書を変換",
+    "done.save_more": "別の形式でも保存…",
+    "done.more_formats": "その他の形式",
+    "done.open": "ファイルを開く",
+    "done.save_word": "Word で保存",
+    "done.saved_as": "{name} として保存しました",
+    "done.empty": "文書からテキストが見つかりませんでした。",
+    "result.no_tables": (
+        "表が見つかりませんでした。文書を保存するには Word 形式を選択してください。"
+    ),
+    "error.convert_title": "変換できませんでした",
+    "error.unsupported": (
+        "このファイル形式には対応していません。PNG、JPG、GIF、WEBP、PDF を選択してください。"
+    ),
+    "error.unreadable": (
+        "ファイルを読み取れませんでした。ファイルを開けるか確認するか、別の画像や PDF "
+        "を選択してください。"
+    ),
+    "error.clipboard_empty": (
+        "クリップボードに画像がありません。先にスクリーンショットをコピーしてください。"
+    ),
+    "error.models_missing": "変換に必要なモデルをダウンロードしてください。",
+    "error.generic": "変換を完了できませんでした。詳細をコピーして問題を報告できます。",
+    "error.save_failed": (
+        "ファイルを保存できませんでした。ほかのアプリで開いている場合は閉じてから再試行してく"
+        "ださい。"
+    ),
+    "error.cell_too_long": (
+        "セルの内容が Excel の上限（32,767 文字）を超えています。Word 形式で保存してください。"
+    ),
+    "error.open_failed": "ファイルを開けませんでした。保存先のフォルダーから開いてみてください。",
+    "error.copy_details": "詳細をコピー",
+    "error.copied": "詳細をクリップボードにコピーしました。",
+    "settings.title": "設定",
+    "settings.save_failed": "アプリの言語を保存できませんでした。もう一度お試しください。",
+    "settings.close": "設定を閉じる",
+    "settings.models": "モデル",
+    "settings.installed": "インストール済み · {size}",
+    "settings.missing": "要ダウンロード · {size}",
+    "settings.delete": "削除",
+    "settings.download": "ダウンロード",
+    "settings.path": "モデルの保存先は {path} です",
+    "settings.appearance": "外観",
+    "settings.theme_system": "システム設定に従う",
+    "settings.theme_light": "ライト",
+    "settings.theme_dark": "ダーク",
+    "settings.updates": "アップデート",
+    "settings.auto_update": "新しいバージョンを自動で確認",
+    "settings.auto_update_note": (
+        "GitHub Releases で更新を確認します。文書はこのコンピューターに保存されたままです。"
+    ),
+    "settings.add_model": "モデルを追加…",
+    "settings.edit_model": "編集",
+    "settings.support": "プロジェクトを支援",
+    "settings.support_note": "Unscan が役に立ったら、開発者にコーヒーを贈って開発を支援できます。",
+    "settings.support_button": "プロジェクトを支援",
+    "settings.version": "バージョン {version} · MIT ライセンス",
+    "settings.licenses": "モデルとライブラリのライセンス",
+    "catalog.title": "モデルを追加",
+    "catalog.intro": (
+        "Docling の追加モデルです。ノートパソコンでは 1 "
+        "ページに数分かかる場合があります。モデルの説明は英語です。"
+    ),
+    "catalog.loading": "一覧を読み込んでいます…",
+    "catalog.failed": "モデル一覧を読み込めませんでした。",
+    "catalog.source_site": "プロジェクトサイトのモデル一覧",
+    "catalog.source_bundled": (
+        "プロジェクトサイトに接続できなかったため、保存済みの一覧を表示しています。"
+    ),
+    "catalog.fit_light": "ノートパソコンでは 1 ページに数分",
+    "catalog.fit_slow": "グラフィックカードがない環境では非常に低速",
+    "catalog.fit_heavy": "高性能なグラフィックカードが必要",
+    "catalog.reason_newer_app": "新しいバージョンのアプリが必要",
+    "catalog.reason_server": "専用のサーバーが必要",
+    "catalog.reason_own_code": "独自のコードを実行するため無効",
+    "catalog.reason_apple_only": "Apple シリコン搭載の Mac のみ",
+    "catalog.installed": "インストール済み",
+    "catalog.license": "ライセンス：{license}",
+    "edit.title": "名前とアイコン",
+    "edit.name": "名前",
+    "edit.icon": "アイコン",
+    "edit.save": "保存",
+    "edit.reset": "既定値に戻す",
+    "support.title": "Ko-fi でプロジェクトを支援",
+    "support.frame": "Ko-fi の支援ページ",
+    "support.privacy": (
+        "このウィンドウを開いている間だけ Ko-fi に接続します。文書はこのコンピューターに保存"
+        "されたままです。"
+    ),
+    "support.browser": "ブラウザーで開く",
+    "models.label": "「{name}」モデル",
+    "models.confirm_title": "認識モデルをダウンロード",
+    "models.body": (
+        "初回に約 {size} のダウンロードが必要です。モデルは {path} "
+        "に保存されます。ダウンロード後はこのコンピューターでオフライン変換できます。"
+    ),
+    "models.download": "ダウンロード",
+    "models.not_now": "後で",
+    "models.downloading": "モデルをダウンロードしています…",
+    "models.progress": "ダウンロード中… {percent}%",
+    "models.progress_unknown": "ダウンロード中…",
+    "models.of_size": "（全 {size}）",
+    "models.cancel": "キャンセル",
+    "models.retry": "再試行",
+    "models.failed": (
+        "ダウンロードできませんでした。インターネット接続を確認して再試行してください。"
+    ),
+    "models.done": "モデルを使用できます。",
+    "models.delete_title": "モデル「{name}」を削除しますか？",
+    "models.delete_body": (
+        "モデルはこのコンピューターから削除されます。必要なときに再ダウンロードできます。"
+    ),
+    "models.deleted": "モデルを削除しました。",
+    "models.busy": "変換やダウンロードが終わってからモデルを変更してください。",
+    "update.available": "新しいバージョン {version} が利用できます。",
+    "update.open": "ダウンロードページを開く",
+    "update.latest": "最新バージョンをお使いです。",
+    "update.failed": (
+        "新しいバージョンを確認できませんでした。インターネット接続を確認してください。"
+    ),
+    "licenses.title": "モデルとライブラリのライセンス",
+    "dialog.close": "閉じる",
+}

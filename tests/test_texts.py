@@ -14,7 +14,18 @@ WEB_JS = Path(__file__).resolve().parents[1] / "src" / "unscan" / "web" / "js"
 
 def test_all_languages_have_all_keys() -> None:
     """Require a matching set of UI keys for every supported language."""
-    assert list(LANGUAGES) == ["en", "cs", "de", "fr", "it"]
+    assert set(LANGUAGES) == {
+        "en",
+        "cs",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "pl",
+        "pt-BR",
+        "zh-CN",
+    }
     assert TEXTS.keys() == LANGUAGES.keys()
     for language, translations in TEXTS.items():
         assert translations.keys() == TEXTS["en"].keys(), language
@@ -80,7 +91,7 @@ def test_every_key_used_by_the_page_exists() -> None:
 
 
 def test_every_message_is_used() -> None:
-    """Keep the catalogue lean: unused messages are dead weight in five languages."""
+    """Keep the catalogue free of unused messages."""
     source = "\n".join(path.read_text(encoding="utf-8") for path in WEB_JS.glob("*.js"))
     source += "\n".join(path.read_text(encoding="utf-8") for path in WEB_JS.parents[1].glob("*.py"))
     unused = [key for key in TEXTS["en"] if key not in source and not _is_dynamic_key(key)]
@@ -93,7 +104,7 @@ def _is_dynamic_key(key: str) -> bool:
     )
 
 
-@pytest.mark.parametrize("language", ["cs", "de", "fr", "it"])
+@pytest.mark.parametrize("language", [code for code in LANGUAGES if code != "en"])
 def test_translations_differ_from_english(language: str) -> None:
     """A translation that equals English everywhere was probably forgotten."""
     same = [k for k, v in TEXTS[language].items() if v == TEXTS["en"][k]]

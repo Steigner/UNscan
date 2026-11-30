@@ -11,6 +11,7 @@
   let convertToken = 0;
   let downloadToken = 0;
   let returnFocus = null;
+  let savingLanguage = false;
 
   // ----- small helpers -------------------------------------------------------------------------
 
@@ -53,7 +54,9 @@
   // ----- menus, panels and dialogs -------------------------------------------------------------
 
   function toggleMenu(name) {
-    set({ menu: S.menu === name ? null : name });
+    const menu = S.menu === name ? null : name;
+    if (menu === 'lang') OTG.restoreFocus('lang-' + S.lang);
+    set({ menu });
   }
 
   function closeOverlay() {
@@ -85,11 +88,21 @@
   }
 
   async function setLanguage(code) {
-    const result = await api().set_language(code);
-    if (result.error) return problem(result);
-    OTG.i18n.setLanguage(code, result.texts);
-    set({ lang: code, menu: null });
+    if (savingLanguage) return;
     OTG.restoreFocus('lang');
+    set({ menu: null });
+    if (code === S.lang) return;
+    savingLanguage = true;
+    try {
+      const result = await api().set_language(code);
+      if (result.error) return problem(result);
+      OTG.i18n.setLanguage(code, result.texts);
+      set({ lang: code });
+    } catch (error) {
+      problem({ error: 'settings.save_failed' });
+    } finally {
+      savingLanguage = false;
+    }
   }
 
   function setModel(id) {

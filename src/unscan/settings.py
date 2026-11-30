@@ -12,11 +12,24 @@ from typing import Literal, cast
 from . import APP_NAME
 
 Speed = Literal["hare", "turtle"]
-Language = Literal["en", "cs", "de", "fr", "it"]
+Language = Literal["en", "cs", "de", "es", "fr", "it", "pl", "pt-BR", "zh-CN", "ja"]
 OutputFormat = Literal["docx", "xlsx", "odt", "ods", "txt", "md"]
 Theme = Literal["system", "light", "dark"]
 SPEEDS: tuple[Speed, ...] = ("hare", "turtle")
-LANGUAGE_CODES: tuple[Language, ...] = ("en", "cs", "de", "fr", "it")
+# The app and website show the same names in the same order.
+LANGUAGES: dict[Language, str] = {
+    "en": "English",
+    "cs": "Čeština",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "it": "Italiano",
+    "pl": "Polski",
+    "pt-BR": "Português (Brasil)",
+    "zh-CN": "简体中文",
+    "ja": "日本語",
+}
+LANGUAGE_CODES = tuple(LANGUAGES)
 OUTPUT_FORMATS: tuple[OutputFormat, ...] = ("docx", "xlsx", "odt", "ods", "txt", "md")
 THEMES: tuple[Theme, ...] = ("system", "light", "dark")
 # Any model: one of the two built-in speeds, or the id of a model added from the catalogue.
@@ -181,12 +194,19 @@ def system_language() -> Language:
     Returns:
         The matching language code, or English when the system language is not supported.
     """
-    name = os.environ.get("LC_ALL") or os.environ.get("LANG") or ""
+    name = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG")
     if not name and sys.platform == "win32":
         from ctypes import create_unicode_buffer, windll
 
         buffer = create_unicode_buffer(85)  # LOCALE_NAME_MAX_LENGTH
         if windll.kernel32.GetUserDefaultLocaleName(buffer, len(buffer)):
             name = buffer.value
-    code = name.replace("_", "-").split("-")[0].lower()
+    locale = (name or "").split(".", 1)[0].split("@", 1)[0].replace("_", "-").lower()
+    code, *variants = locale.split("-")
+    if code == "pt":
+        return "pt-BR"
+    if code == "zh":
+        if "hans" in variants or not {"hant", "tw", "hk", "mo"}.intersection(variants):
+            return "zh-CN"
+        return "en"
     return cast(Language, code) if code in LANGUAGE_CODES else "en"

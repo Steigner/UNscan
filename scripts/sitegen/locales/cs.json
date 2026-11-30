@@ -1,0 +1,341 @@
+{
+  "locale": "cs_CZ",
+  "skip": "Přeskočit na obsah",
+  "meta": {
+    "title": "Převod skenů a PDF do Wordu a Excelu zdarma | Unscan",
+    "description": "Převeďte skeny, snímky obrazovky a PDF na upravitelné soubory pro Word a Excel. Unscan je zdarma, pracuje offline a funguje ve Windows i na Macu.",
+    "image_alt": "Unscan převádí naskenovanou stránku na upravitelný dokument Wordu nebo tabulku Excelu.",
+    "tagline": "Bezplatný offline převod skenů do Wordu a Excelu pro Windows a macOS",
+    "card_title": "Ze skenu do Wordu a Excelu",
+    "card_tag": "Zdarma a offline · Windows a macOS"
+  },
+  "nav": {
+    "label": "Hlavní nabídka",
+    "features": "Funkce",
+    "how": "Jak to funguje",
+    "models": "Modely",
+    "faq": "Dotazy",
+    "download": "Stáhnout",
+    "language": "Jazyk webu",
+    "breadcrumb": "Drobečková navigace"
+  },
+  "hero": {
+    "title": "Převádějte skeny, snímky obrazovky a PDF do Wordu a Excelu",
+    "lead": "Nadpisy, seznamy i tabulky můžete ve Wordu rovnou upravovat. Tabulky lze uložit pro Excel nebo Tabulky Google. Převod probíhá ve vašem počítači.",
+    "download_windows": "Stáhnout pro Windows",
+    "download_macos": "Stáhnout pro macOS",
+    "also_windows": "Také pro Windows",
+    "also_macos": "Také pro macOS",
+    "source": "Zdrojový kód na GitHubu",
+    "facts": [
+      "Zdarma a open source (licence MIT)",
+      "Funguje offline. Nic se nenahrává.",
+      "Bez účtu, bez vodoznaku, bez limitu stran"
+    ],
+    "version": "Verze {v}",
+    "downloads": "Staženo {n}×",
+    "mobile": "Unscan stáhnete do počítače s Windows nebo do Macu s čipem Apple.",
+    "mobile_link": "Pošlete si odkaz e-mailem",
+    "mobile_subject": "Unscan: bezplatný převod skenů do Wordu a Excelu"
+  },
+  "demo": {
+    "label": "Ukázka: naskenovaná stránka a dokument Wordu, který z ní vznikne",
+    "scan": "Naskenovaná stránka",
+    "word": "Dokument Wordu",
+    "scan_alt": "Naskenovaná stránka s nadpisem Jarní workshop: plán a rozpočet, krátkým odstavcem, seznamem o třech bodech a tabulkou se třemi položkami a cenami.",
+    "replay": "Přehrát znovu",
+    "caption": "Modré štítky ukazují, co vidí Word: skutečný nadpis, odstavec, seznam a tabulku. Upravujete to jako dokument, který jste napsali sami, a text se zalamuje. Tabulku můžete poslat do Excelu jako skutečnou tabulku.",
+    "tag_heading": "Nadpis 1",
+    "tag_text": "Odstavec",
+    "tag_list": "Seznam",
+    "tag_table": "Tabulka"
+  },
+  "why": {
+    "title": "Převedený soubor má smysl, jen když se dá upravit",
+    "intro": "Spousta bezplatných převodníků vám dá soubor, který vypadá správně a brání se, jakmile změníte slovo. Unscan je postavený na tom, co přichází po převodu: na práci s výsledkem.",
+    "items": [
+      {
+        "title": "Textová pole kazí úpravy",
+        "text": "Odstavce jsou obyčejné odstavce, které se při psaní zalamují. Nadpisy jsou skutečné nadpisy Wordu, takže funguje navigační podokno i obsah."
+      },
+      {
+        "title": "Tabulky se rozpadají",
+        "text": "Řádky, sloupce i sloučené buňky se složí do skutečné tabulky Wordu. Pošlete tabulku raději do Excelu a čísla i data tam dorazí jako čísla a data."
+      },
+      {
+        "title": "Vaše soubory putují na cizí server",
+        "text": "Online převodníky potřebují dokument nahrát. Unscan to nedělá nikdy. Po jednorázovém stažení modelů funguje bez internetu."
+      },
+      {
+        "title": "Ztrácí se diakritika",
+        "text": "Rychlý model umí rozpoznat diakritiku i různá písma. Před odesláním si výsledek raději zkontrolujte."
+      }
+    ]
+  },
+  "features": {
+    "title": "Co dostanete",
+    "items": [
+      {
+        "icon": "document",
+        "title": "Skutečná struktura Wordu",
+        "text": "Nadpisy, seznamy a tabulky jsou skutečné prvky Wordu. Obrázky zůstanou obrázky. Žádná textová pole, žádné absolutní umístění."
+      },
+      {
+        "icon": "locked",
+        "title": "Soukromí od základu",
+        "text": "Vaše dokumenty neopustí počítač. Bez účtu, bez telemetrie, bez reklam."
+      },
+      {
+        "icon": "paste",
+        "title": "Vložte screenshot",
+        "text": "Zkopírujte screenshot, v okně stiskněte `Ctrl+V` a převeďte. Soubor můžete do okna i přetáhnout."
+      },
+      {
+        "icon": "table",
+        "title": "Word, Excel, LibreOffice",
+        "text": "Dokument uložte jako Word nebo text OpenDocument, tabulky jako Excel nebo tabulku OpenDocument, případně jako čistý text a Markdown pro poznámky. Soubory otevřou také Dokumenty a Tabulky Google."
+      },
+      {
+        "icon": "translate",
+        "title": "Rozhraní v 10 jazycích",
+        "text": "Unscan můžete používat česky, anglicky, francouzsky, německy, španělsky, v brazilské portugalštině, ve zjednodušené čínštině, japonsky, italsky nebo polsky."
+      },
+      {
+        "icon": "flash",
+        "title": "Rychlé na běžném notebooku",
+        "text": "Výchozí model přečte stránku asi za 3 až 15 sekund na procesoru notebooku. Grafická karta není potřeba."
+      },
+      {
+        "icon": "code",
+        "title": "Open source",
+        "text": "Licence MIT. Kód si můžete přečíst, sestavit, opravit i rozvětvit. Vychází z knihovny [Docling](https://github.com/docling-project/docling)."
+      },
+      {
+        "icon": "chip",
+        "title": "Další modely, když chcete",
+        "text": "Začněte s Rychlým modelem. Na obtížné skeny zkuste Důkladný nebo vyberte další model z [katalogu v angličtině](@models)."
+      }
+    ]
+  },
+  "how": {
+    "title": "Od screenshotu k Wordu nebo Excelu ve třech krocích",
+    "steps": [
+      {
+        "title": "Přidejte soubor",
+        "text": "Přetáhněte ho do okna, klikněte na Vybrat soubor, nebo vložte screenshot pomocí `Ctrl+V` (na macOS `Cmd+V`). Funguje PNG, JPG, GIF, WEBP a PDF, digitální i naskenované."
+      },
+      {
+        "title": "Vyberte výstup",
+        "text": "Zvolte Word, Excel, ODT, ODS, Text nebo Markdown a stiskněte Převést."
+      },
+      {
+        "title": "Otevřete výsledek",
+        "text": "Uloží se vedle vašeho souboru a zobrazí se v náhledu. Otevřete ho ve Wordu, Excelu nebo LibreOffice, nahrajte ho na Disk Google pro Dokumenty nebo Tabulky Google, nebo přes Uložit také jako získáte jiný formát."
+      }
+    ],
+    "note_title": "První spuštění:",
+    "note": "Aplikace se zeptá, než stáhne Rychlý model (562 MB). Pak můžete převádět soubory offline.",
+    "shots": "Okno aplikace",
+    "shot_ready": "Soubor vybrán",
+    "shot_done": "Výsledek",
+    "alt_ready": "Unscan s vybranou naskenovanou stránkou a výstupem Word.",
+    "alt_done": "Unscan ukazuje převedenou stránku: nadpis, text, seznam a tabulku."
+  },
+  "use": {
+    "title": "K čemu to lidé používají",
+    "items": [
+      {
+        "title": "Screenshot do Wordu",
+        "text": "Vystřihněte článek, snímek prezentace nebo tabulku z webu a získejte text, který můžete citovat, upravovat a znovu použít."
+      },
+      {
+        "title": "Naskenované PDF do Wordu",
+        "text": "Z naskenovaného dopisu, smlouvy nebo skripta uděláte dokument, který můžete upravit. Digitální PDF si ponechají přesný text."
+      },
+      {
+        "title": "Obrázek tabulky do Excelu",
+        "text": "Screenshot nebo sken tabulky se změní v tabulku Excelu, kde jsou čísla opravdu čísla."
+      },
+      {
+        "title": "Obrázek na text nebo Markdown",
+        "text": "Vyberte text z obrázku, nebo ho uložte jako Markdown do svých poznámek."
+      }
+    ]
+  },
+  "models": {
+    "title": "Rychlý model pro běžné dokumenty",
+    "intro": "Většina stránek nepotřebuje nic než výchozí model. Druhý model je tu pro vzácnou stránku, kde by mohl pomoci.",
+    "caption": "Dva vestavěné modely",
+    "head": [
+      "Parametr",
+      "Rychlý (výchozí)",
+      "Důkladný (experimentální)"
+    ],
+    "rows": [
+      [
+        "Vhodný pro",
+        "Screenshoty, výstřižky, digitální a čistě naskenovaná PDF",
+        "Obtížné stránky, se kterými si Rychlý neporadí"
+      ],
+      [
+        "Stažení",
+        "562 MB",
+        "asi 2,7 GB"
+      ],
+      [
+        "Čas na stránku",
+        "asi 3 až 15 sekund",
+        "minuty"
+      ],
+      [
+        "Paměť při převodu",
+        "asi 1,4 GB",
+        "asi 5 až 6 GB"
+      ]
+    ],
+    "note": "Měřeno na notebooku s procesorem Ryzen 7 4800H bez samostatné grafické karty. Na našich testovacích stránkách byl Rychlý stejně přesný jako Důkladný a 25–40krát rychlejší.",
+    "more": "Chcete vyzkoušet další modely? [Prohlédněte si katalog v angličtině](@models)."
+  },
+  "privacy": {
+    "title": "Soukromí a přístup k internetu",
+    "intro": "Unscan zpracovává dokumenty ve vašem počítači. Internet používá ve čtyřech situacích.",
+    "items": [
+      "Když kliknete na Stáhnout, aby si vzal rozpoznávací model.",
+      "Když otevřete Přidat model, aby načetl seznam modelů z tohoto webu. Bez připojení použije kopii zabudovanou v aplikaci.",
+      "Jen když to zapnete v Nastavení: kontrola nové verze na GitHubu. Ve výchozím stavu je vypnutá.",
+      "Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi."
+    ],
+    "outro": "Vaše dokumenty neopustí počítač, dočasné soubory se po každém převodu smažou a neexistuje žádná telemetrie ani hlášení pádů. Viz [licence a poděkování](@licences) nebo [zdrojový kód]({repo})."
+  },
+  "cta": {
+    "title": "Ať je váš další sken upravitelný",
+    "text": "Bezplatná aplikace s otevřeným kódem pro Windows a Macy s čipem Apple.",
+    "requirements_title": "Co potřebujete",
+    "requirements": [
+      "Windows 10 nebo 11 (64bitové), nebo Mac s čipem Apple (M1 a novější)",
+      "Asi 2 GB volného místa na disku. Model Fast potřebuje při převodu asi 1,4 GB paměti",
+      "Internet jednou, ke stažení rozpoznávacího modelu"
+    ],
+    "warning": "První verze nejsou podepsané certifikátem, takže vás Windows SmartScreen nebo macOS mohou požádat o potvrzení instalace. [Proč?](#faq)",
+    "support": "Líbí se vám? Autorovi můžete koupit kávu. Je to zcela dobrovolné.",
+    "support_button": "Koupit kávu",
+    "all_downloads": "Všechny verze na GitHubu"
+  },
+  "footer": {
+    "product": "Produkt",
+    "project": "Projekt",
+    "releases": "Verze ke stažení",
+    "issues": "Nahlásit chybu",
+    "licence": "Licence MIT",
+    "licences": "Licence a poděkování",
+    "models": "Katalog modelů",
+    "home": "Úvod",
+    "no_tracking": "Tento web nenastavuje cookies a nemá žádnou analytiku.",
+    "disclaimer": "Unscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon.",
+    "english_only": "anglicky"
+  },
+  "faq": {
+    "title": "Na co se lidé ptají",
+    "items": [
+      {
+        "q": "Je Unscan opravdu zdarma?",
+        "a": "Ano. Je to open source s licencí MIT, bez reklam, bez vodoznaku, bez registrace a bez limitu stran. Pokud vám ušetří čas, můžete autorovi koupit kávu na Ko-fi, ale nic v aplikaci na tom nezávisí."
+      },
+      {
+        "q": "Nahrávají se mé dokumenty někam na internet?",
+        "a": "Ne. Rozpoznávání běží ve vašem počítači a po stažení modelů aplikace funguje offline. [Úplný seznam](#privacy) těch několika situací, kdy používá internet, najdete výše."
+      },
+      {
+        "q": "Na kterých počítačích funguje?",
+        "a": "Na Windows 10 a 11 (64bitových) a na Macích s čipem Apple (M1 a novější). Macy s Intelem, Linux a telefony zatím nejsou podporované."
+      },
+      {
+        "q": "Převede naskenované PDF na upravitelný Word?",
+        "a": "Ano. Čte digitální i naskenovaná PDF. Naskenované stránky vždy projdou rozpoznáváním textu a digitální PDF si ponechají přesný text."
+      },
+      {
+        "q": "Udělá z obrázku tabulky soubor Excelu?",
+        "a": "Ano. Zvolte Excel a každá tabulka z obrázku nebo PDF se stane vlastním listem. Čísla a data se zapíšou jako čísla a data, sloučené buňky zůstanou sloučené a kódy s úvodními nulami zůstanou textem. Stránka bez tabulek nemá co do tabulky vložit a aplikace vám to řekne."
+      },
+      {
+        "q": "Funguje to s Dokumenty a Tabulkami Google?",
+        "a": "Přes soubory ano. Unscan ukládá běžné soubory Wordu (.docx), Excelu (.xlsx) a OpenDocument (.odt, .ods) a Dokumenty i Tabulky Google je otevřou: nahrajte soubor na Disk Google a otevřete ho tam. Přímý export do vlastních formátů Googlu aplikace nemá, protože by potřeboval účet Google a nahrávání z aplikace, a vaše dokumenty zůstávají v počítači."
+      },
+      {
+        "q": "Dá se to používat s LibreOffice?",
+        "a": "Ano. Zvolte ODT pro textový dokument nebo ODS pro tabulky, tedy domácí formáty LibreOffice Writer a Calc. Výsledek má stejné skutečné nadpisy, seznamy a tabulky jako soubor Wordu. LibreOffice otevře i soubory Wordu a Excelu."
+      },
+      {
+        "q": "Čím se liší od OCR zabudovaného ve Windows, macOS nebo Office?",
+        "a": "Vestavěné nástroje se hodí ke zkopírování pár řádků textu. Unscan zachová strukturu, takže nadpisy, seznamy a tabulky přijdou do Wordu jako skutečné nadpisy, seznamy a tabulky."
+      },
+      {
+        "q": "Ve kterých jazycích Unscan rozpoznává text?",
+        "a": "Vestavěný Rychlý model čte text v češtině, angličtině, francouzštině, němčině, italštině, polštině, portugalštině, španělštině, japonštině a zjednodušené čínštině."
+      },
+      {
+        "q": "Jak je přesný?",
+        "a": "U čistých screenshotů a skenů čte text i tabulky spolehlivě. Rozmazané fotky z telefonu, razítka a ručně psaný text jsou těžší a žádné OCR není dokonalé, proto důležité dokumenty zkontrolujte. Na obtížné stránce můžete zkusit model Thorough, ale je experimentální a pomalý."
+      },
+      {
+        "q": "Proč mě Windows nebo macOS při instalaci varují?",
+        "a": "První verze zatím nejsou podepsané certifikátem. Windows SmartScreen může zobrazit varování (zvolte Další informace a pak Přesto spustit) a macOS může chtít, abyste aplikaci povolili v Nastavení systému, Soukromí a zabezpečení. Instalátory sestavuje z veřejného zdrojového kódu GitHub Actions a podepisování je v plánu."
+      },
+      {
+        "q": "Proč je aplikace tak velká?",
+        "a": "Nese si vlastní engine pro rozpoznávání textu, takže nainstalovaná zabírá asi 1,1 GB. Rozpoznávací model (562 MB) se stahuje zvlášť a při prvním spuštění ho schvalujete vy."
+      },
+      {
+        "q": "Aktualizuje se sama?",
+        "a": "Nikdy si nic sama nenainstaluje. Volitelné nastavení, ve výchozím stavu vypnuté, zkontroluje na GitHubu novou verzi a ukáže vám odkaz."
+      },
+      {
+        "q": "Má něco společného s Doclingem nebo IBM?",
+        "a": "Ne. Je to nezávislý projekt postavený na open source knihovně Docling a vzhled vychází z designového systému IBM Carbon."
+      },
+      {
+        "q": "Kam nahlásím chybu nebo pošlu nápad?",
+        "a": "Založte issue na [GitHubu]({repo}/issues). Pull requesty jsou vítané."
+      }
+    ]
+  },
+  "licences": {
+    "title": "Licence a poděkování",
+    "meta_title": "Licence a poděkování | Unscan",
+    "meta_description": "Unscan je pod licencí MIT a staví na open source knihovnách a modelech. Podívejte se na každou součást, co dělá a pod jakou licencí je vydaná.",
+    "breadcrumb": "Licence a poděkování",
+    "intro": "Unscan je vydaný pod [licencí MIT]({repo}/blob/main/LICENSE). Stojí na práci jiných. Tahle stránka vypisuje hlavní součásti, co která dělá a pod jakou licencí je zveřejněná. Přesné podmínky používané verze najdete na stránce každého projektu.",
+    "head": [
+      "Součást",
+      "Co tu dělá",
+      "Licence"
+    ],
+    "groups": [
+      "Software",
+      "Modely",
+      "Vzhled a obrázky"
+    ],
+    "full": "Úplná znění licencí najdete v souboru [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Licence volitelných modelů uvádí [katalog v angličtině](@models).",
+    "purposes": {
+      "unscan": "Samotná aplikace",
+      "docling": "Čte dokumenty a skládá jejich strukturu",
+      "rapidocr": "Rozpoznává text v Rychlém modelu pomocí PaddleOCR",
+      "pytorch": "Spouští modely rozvržení a tabulek",
+      "pywebview": "Zobrazuje okno aplikace",
+      "python_docx": "Zapisuje soubory Wordu",
+      "openpyxl": "Zapisuje soubory Excelu",
+      "pillow": "Čte a zapisuje obrázky",
+      "pyinstaller": "Balí desktopovou aplikaci",
+      "heron": "Najde nadpisy, odstavce, seznamy, tabulky a obrázky",
+      "tableformer": "Složí řádky, sloupce a sloučené buňky tabulek",
+      "glm_ocr": "Důkladný model, který si můžete stáhnout",
+      "plex": "Písmo aplikace i tohoto webu",
+      "carbon": "Designový systém a ikony",
+      "noto": "Obrázky zajíce, želvy a kávy"
+    },
+    "terms": {
+      "pytorch": "BSD-3-Clause a další",
+      "pyinstaller": "GPL-2.0 s výjimkou pro bootloader"
+    }
+  }
+}

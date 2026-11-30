@@ -5,8 +5,7 @@ TEXTS: dict[str, str] = {
     "header.settings": "Settings",
     "main.title": "Convert a document",
     "main.subtitle": (
-        "We turn an image or PDF into a document you can edit. "
-        "Everything is processed offline on your computer."
+        "Turn an image or PDF into an editable file. Conversion runs on your computer."
     ),
     "step.file": "File",
     "step.output": "Output",
@@ -87,7 +86,7 @@ TEXTS: dict[str, str] = {
     "result.no_tables": "No tables found. Save as Word instead.",
     "error.convert_title": "Conversion failed",
     "error.unsupported": "This file type is not supported. Use PNG, JPG, GIF, WEBP or PDF.",
-    "error.unreadable": "This file could not be read. Is it really an image or a PDF?",
+    "error.unreadable": "Could not read this file. Try opening it or choose another image or PDF.",
     "error.clipboard_empty": "The clipboard has no image. Copy a screenshot first.",
     "error.models_missing": "The models for this mode are not downloaded yet.",
     "error.generic": "The conversion failed. You can copy the details and report the problem.",
@@ -101,6 +100,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Copy details",
     "error.copied": "The details were copied to the clipboard.",
     "settings.title": "Settings",
+    "settings.save_failed": "Could not save the app language. Try again.",
     "settings.close": "Close settings",
     "settings.models": "Models",
     "settings.installed": "Installed · {size}",
@@ -121,10 +121,8 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Edit",
     "catalog.title": "Add a model",
     "catalog.intro": (
-        "Optional models from the official Docling catalogue, for enthusiasts. On a "
-        "laptop they are much slower than the built-in Fast model, and we have not "
-        "tested them on every language. For most documents the built-in models are "
-        "the better choice."
+        "Optional models from Docling. They can take minutes per page on a laptop. Model "
+        "descriptions are in English."
     ),
     "catalog.loading": "Loading the list…",
     "catalog.failed": "The list of models could not be loaded.",
@@ -158,9 +156,8 @@ TEXTS: dict[str, str] = {
     "models.label": "Model “{name}”",
     "models.confirm_title": "Download a recognition model",
     "models.body": (
-        "The app needs to download about {size} once. The model is stored on this computer "
-        "in {path}. After that the app works completely offline and your documents never "
-        "leave your computer."
+        "Unscan needs to download about {size} once. The model is stored in {path}. You can "
+        "then convert files offline on this computer."
     ),
     "models.download": "Download",
     "models.not_now": "Not now",

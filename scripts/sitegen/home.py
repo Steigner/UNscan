@@ -157,7 +157,7 @@ def models(page: Page, texts: Texts) -> str:
         f'<div><h2 id="speed-title">{texts("models.title")}</h2>'
         f'<p class="intro">{inline(texts("models.intro"), page)}</p>'
         f'<p class="intro">{inline(texts("models.more"), page)}</p></div>'
-        f'<div><table class="dt"><caption>{texts("models.caption")}</caption>'
+        f'<div><table class="dt models-table"><caption>{texts("models.caption")}</caption>'
         f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
         f'<p class="small">{inline(texts("models.note"), page)}</p></div></div></section>'
     )
@@ -227,7 +227,7 @@ def render(page: Page, texts: Texts) -> str:
     )
     ld = seo.graph(
         seo.website(page, texts),
-        seo.software(page, texts, SITE_URL + image),
+        seo.software(page, texts, f"{SITE_URL}img/app-done-light-{page.lang}.webp"),
         seo.faq(texts),
     )
     return shell(

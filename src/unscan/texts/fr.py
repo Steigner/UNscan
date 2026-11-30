@@ -5,8 +5,8 @@ TEXTS: dict[str, str] = {
     "header.settings": "Paramètres",
     "main.title": "Convertir un document",
     "main.subtitle": (
-        "Nous transformons une image ou un PDF en document modifiable. "
-        "Tout est traité hors ligne sur votre ordinateur."
+        "Convertissez une image ou un PDF en fichier modifiable. La conversion se fait sur "
+        "votre ordinateur."
     ),
     "step.file": "Fichier",
     "step.output": "Sortie",
@@ -95,7 +95,10 @@ TEXTS: dict[str, str] = {
     "result.no_tables": "Aucun tableau trouvé. Enregistrez plutôt le document au format Word.",
     "error.convert_title": "La conversion a échoué",
     "error.unsupported": "Format non pris en charge. Utilisez PNG, JPG, GIF, WEBP ou PDF.",
-    "error.unreadable": "Impossible de lire le fichier. Est-ce bien une image ou un PDF ?",
+    "error.unreadable": (
+        "Impossible de lire ce fichier. Essayez de l’ouvrir ou choisissez une autre image ou un "
+        "autre PDF."
+    ),
     "error.clipboard_empty": (
         "Le presse-papiers ne contient pas d’image. Copiez d’abord une capture d’écran."
     ),
@@ -116,6 +119,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Copier les détails",
     "error.copied": "Les détails ont été copiés dans le presse-papiers.",
     "settings.title": "Paramètres",
+    "settings.save_failed": "Impossible d’enregistrer la langue de l’application. Réessayez.",
     "settings.close": "Fermer les paramètres",
     "settings.models": "Modèles",
     "settings.installed": "Installé · {size}",
@@ -136,10 +140,8 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Modifier",
     "catalog.title": "Ajouter un modèle",
     "catalog.intro": (
-        "Modèles facultatifs du catalogue officiel de Docling, pour les passionnés. "
-        "Sur un portable, ils sont bien plus lents que le modèle intégré Rapide, et "
-        "nous ne les avons pas testés dans toutes les langues. Pour la plupart des "
-        "documents, les modèles intégrés sont le meilleur choix."
+        "Modèles facultatifs de Docling. Sur un portable, le traitement peut prendre plusieurs "
+        "minutes par page. Les descriptions des modèles sont en anglais."
     ),
     "catalog.loading": "Chargement de la liste…",
     "catalog.failed": "La liste des modèles n’a pas pu être chargée.",
@@ -176,9 +178,8 @@ TEXTS: dict[str, str] = {
     "models.label": "Modèle « {name} »",
     "models.confirm_title": "Télécharger un modèle de reconnaissance",
     "models.body": (
-        "L’application doit télécharger environ {size} une seule fois. Le modèle est stocké "
-        "sur cet ordinateur dans {path}. Ensuite, l’application fonctionne entièrement hors "
-        "ligne et vos documents ne quittent jamais votre ordinateur."
+        "Unscan doit télécharger environ {size} une seule fois. Le modèle est enregistré dans "
+        "{path}. Vous pourrez ensuite convertir vos fichiers hors connexion sur cet ordinateur."
     ),
     "models.download": "Télécharger",
     "models.not_now": "Pas maintenant",

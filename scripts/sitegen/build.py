@@ -24,7 +24,7 @@ def render_page(page: Page) -> str:
 def render_all() -> dict[Path, str]:
     """Render everything. The result maps each file to its text."""
     result = {page.file: render_page(page) for page in PAGES}
-    result[SITE_DIR / "404.html"] = subpages.not_found(Texts("en"), Texts("cs"))
+    result[SITE_DIR / "404.html"] = subpages.not_found(Texts("en"))
     result[SITE_DIR / "sitemap.xml"] = files.sitemap()
     result[SITE_DIR / "robots.txt"] = files.robots()
     result[SITE_DIR / "llms.txt"] = files.llms()

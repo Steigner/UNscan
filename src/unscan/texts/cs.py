@@ -5,8 +5,8 @@ TEXTS: dict[str, str] = {
     "header.settings": "Nastavení",
     "main.title": "Převést dokument",
     "main.subtitle": (
-        "Z obrázku nebo PDF vytvoříme dokument, který půjde upravovat. "
-        "Vše se zpracuje offline ve vašem počítači."
+        "Převeďte obrázek nebo PDF na soubor, který můžete upravovat. Převod probíhá ve vašem "
+        "počítači."
     ),
     "step.file": "Soubor",
     "step.output": "Výstup",
@@ -90,7 +90,9 @@ TEXTS: dict[str, str] = {
     "result.no_tables": "Nepodařilo se najít žádné tabulky. Uložte dokument jako Word.",
     "error.convert_title": "Převod se nezdařil",
     "error.unsupported": "Nepodporovaný typ souboru. Použijte PNG, JPG, GIF, WEBP nebo PDF.",
-    "error.unreadable": "Soubor se nepodařilo přečíst. Je to opravdu obrázek nebo PDF?",
+    "error.unreadable": (
+        "Soubor se nepodařilo přečíst. Zkuste ho otevřít nebo vyberte jiný obrázek či PDF."
+    ),
     "error.clipboard_empty": "Ve schránce není obrázek. Nejprve zkopírujte snímek obrazovky.",
     "error.models_missing": "Modely pro tento režim ještě nejsou stažené.",
     "error.generic": "Převod se nezdařil. Můžete zkopírovat podrobnosti a nahlásit problém.",
@@ -104,6 +106,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Kopírovat podrobnosti",
     "error.copied": "Podrobnosti byly zkopírovány do schránky.",
     "settings.title": "Nastavení",
+    "settings.save_failed": "Jazyk aplikace se nepodařilo uložit. Zkuste to znovu.",
     "settings.close": "Zavřít nastavení",
     "settings.models": "Modely",
     "settings.installed": "Nainstalováno · {size}",
@@ -124,9 +127,8 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Upravit",
     "catalog.title": "Přidat model",
     "catalog.intro": (
-        "Volitelné modely z oficiálního katalogu Docling, pro nadšence. Na notebooku "
-        "jsou mnohem pomalejší než vestavěný model Rychlý a nezkoušeli jsme je ve "
-        "všech jazycích. Pro většinu dokumentů jsou lepší volbou vestavěné modely."
+        "Volitelné modely od Doclingu. Na notebooku může převod jedné stránky trvat několik "
+        "minut. Popisy modelů jsou v angličtině."
     ),
     "catalog.loading": "Načítám seznam…",
     "catalog.failed": "Seznam modelů se nepodařilo načíst.",
@@ -161,9 +163,8 @@ TEXTS: dict[str, str] = {
     "models.label": "Model „{name}“",
     "models.confirm_title": "Stáhnout model pro rozpoznávání",
     "models.body": (
-        "Aplikace potřebuje jednorázově stáhnout přibližně {size}. "
-        "Model se uloží do {path}. Potom aplikace funguje zcela offline "
-        "a vaše dokumenty nikdy neopustí počítač."
+        "Unscan potřebuje jednorázově stáhnout asi {size}. Model se uloží do {path}. Pak můžete "
+        "převádět soubory offline ve svém počítači."
     ),
     "models.download": "Stáhnout",
     "models.not_now": "Teď ne",

@@ -1,7 +1,8 @@
 /* Unscan website. Small progressive enhancements; the page works without this file.
  *   1. puts the visitor's system first in the download buttons,
  *   2. shows the version and the download count (from the public GitHub API),
- *   3. replays the hero demo and switches the app screenshots. */
+ *   3. replays the hero demo and switches the app screenshots,
+ *   4. dismisses the language picker when the visitor moves away. */
 (function () {
   'use strict';
 
@@ -61,6 +62,7 @@
   }
 
   async function loadStats() {
+    if (!document.querySelector('[data-stats]')) return;
     const key = 'unscan-stats';
     try {
       const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
@@ -94,5 +96,23 @@
       shots.dataset.shot = button.dataset.shot;
       shots.querySelectorAll('button[data-shot]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
     }));
+  }
+
+  /* ----- 4. language picker ----- */
+  const picker = document.querySelector('.language-picker');
+  if (picker) {
+    const trigger = picker.querySelector('summary');
+    document.addEventListener('click', (event) => {
+      if (!picker.contains(event.target)) picker.open = false;
+    });
+    picker.addEventListener('focusout', (event) => {
+      if (!picker.contains(event.relatedTarget)) picker.open = false;
+    });
+    picker.addEventListener('keydown', (event) => {
+      if (!picker.open || event.key !== 'Escape') return;
+      event.preventDefault();
+      picker.open = false;
+      trigger.focus();
+    });
   }
 }());

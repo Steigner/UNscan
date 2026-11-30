@@ -1,0 +1,341 @@
+{
+  "locale": "pl_PL",
+  "skip": "Przejdź do treści",
+  "meta": {
+    "title": "Darmowa konwersja skanów do Worda i Excela | Unscan",
+    "description": "Zamień skany, zrzuty ekranu i PDF-y na edytowalne pliki Worda i Excela. Darmowy OCR o otwartym kodzie dla Windows i macOS. Działa offline.",
+    "image_alt": "Unscan zamienia zeskanowaną stronę na edytowalny dokument Worda lub arkusz Excela.",
+    "tagline": "Darmowy konwerter skanów do Worda i Excela działający offline na Windows i macOS",
+    "card_title": "Ze skanu do Worda i Excela",
+    "card_tag": "Za darmo i offline · Windows i macOS"
+  },
+  "nav": {
+    "label": "Menu główne",
+    "features": "Funkcje",
+    "how": "Jak to działa",
+    "models": "Modele",
+    "faq": "Pytania",
+    "download": "Pobierz",
+    "language": "Język witryny",
+    "breadcrumb": "Ścieżka nawigacji"
+  },
+  "hero": {
+    "title": "Zamieniaj skany, zrzuty ekranu i PDF-y na edytowalne pliki Worda i Excela",
+    "lead": "Edytuj nagłówki, listy i tabele bezpośrednio w Wordzie. Zapisuj tabele do Excela lub Arkuszy Google. Konwersja odbywa się na Twoim komputerze.",
+    "download_windows": "Pobierz na Windows",
+    "download_macos": "Pobierz na macOS",
+    "also_windows": "Także na Windows",
+    "also_macos": "Także na macOS",
+    "source": "Zobacz kod na GitHubie",
+    "facts": [
+      "Za darmo, z otwartym kodem na licencji MIT",
+      "Konwersja offline, pliki pozostają na komputerze",
+      "Bez konta, znaku wodnego i limitu stron"
+    ],
+    "version": "Wersja {v}",
+    "downloads": "Liczba pobrań: {n}",
+    "mobile": "Pobierz Unscan na komputer z Windows lub Maca z układem Apple.",
+    "mobile_link": "Wyślij sobie link e-mailem",
+    "mobile_subject": "Unscan, darmowa konwersja skanów do Worda i Excela"
+  },
+  "demo": {
+    "label": "Przykład zeskanowanej strony i utworzonego z niej dokumentu Worda",
+    "scan": "Zeskanowana strona",
+    "word": "Dokument Worda",
+    "scan_alt": "Skan planu i budżetu wiosennych warsztatów z akapitem, listą i tabelą kosztów.",
+    "replay": "Odtwórz ponownie",
+    "caption": "Niebieskie etykiety wskazują elementy, które możesz edytować w Wordzie. Tabelę możesz też zapisać w Excelu.",
+    "tag_heading": "Nagłówek 1",
+    "tag_text": "Akapit",
+    "tag_list": "Lista",
+    "tag_table": "Tabela"
+  },
+  "why": {
+    "title": "Pracuj dalej z przekonwertowanym dokumentem",
+    "intro": "Unscan odtwarza strukturę strony, aby tekst i tabele od razu nadawały się do edycji.",
+    "items": [
+      {
+        "title": "Edytowalne akapity",
+        "text": "Tekst dopasowuje się po zmianie akapitu. Word używa nagłówków do nawigacji i tworzenia spisu treści."
+      },
+      {
+        "title": "Tabele gotowe do użycia",
+        "text": "Wiersze, kolumny i scalone komórki zostają odtworzone. W Excelu możesz od razu używać liczb i dat."
+      },
+      {
+        "title": "Pliki na własnym komputerze",
+        "text": "Po jednorazowym pobraniu modelu Unscan przetwarza pliki na Twoim komputerze, również bez internetu."
+      },
+      {
+        "title": "Polskie znaki i inne alfabety",
+        "text": "Szybki model korzysta z wielojęzycznego OCR. Sprawdź wynik przed udostępnieniem."
+      }
+    ]
+  },
+  "features": {
+    "title": "Funkcje Unscan",
+    "items": [
+      {
+        "icon": "document",
+        "title": "Struktura do edycji w Wordzie",
+        "text": "Nagłówki, listy i tabele zapisują się jako edytowalne elementy Worda. Obrazy zostają zachowane."
+      },
+      {
+        "icon": "locked",
+        "title": "Prywatna konwersja",
+        "text": "Dokumenty pozostają na Twoim komputerze. Aplikacja działa bez konta, telemetrii i reklam."
+      },
+      {
+        "icon": "paste",
+        "title": "Wklejanie zrzutów ekranu",
+        "text": "Skopiuj zrzut i naciśnij `Ctrl+V` w oknie aplikacji. Możesz też przeciągnąć plik."
+      },
+      {
+        "icon": "table",
+        "title": "Word, Excel i LibreOffice",
+        "text": "Zapisuj dokumenty w formacie Word lub ODT, tabele w Excel lub ODS, a tekst jako TXT lub Markdown. Dokumenty i Arkusze Google także otwierają zgodne pliki."
+      },
+      {
+        "icon": "translate",
+        "title": "Interfejs w 10 językach",
+        "text": "Interfejs jest dostępny po polsku, angielsku, czesku, francusku, niemiecku, hiszpańsku, portugalsku (Brazylia), po chińsku uproszczonym, japońsku i włosku."
+      },
+      {
+        "icon": "flash",
+        "title": "Szybka konwersja na laptopie",
+        "text": "Na zwykłym laptopie domyślny model potrzebuje około 3–15 sekund na stronę. Wystarczy procesor."
+      },
+      {
+        "icon": "code",
+        "title": "Otwarty kod",
+        "text": "Możesz przejrzeć, skompilować i zmieniać kod na licencji MIT. Unscan korzysta z biblioteki [Docling](https://github.com/docling-project/docling)."
+      },
+      {
+        "icon": "chip",
+        "title": "Wybór modelu",
+        "text": "Zacznij od modelu Szybki. W przypadku trudnego skanu wypróbuj Dokładny lub wybierz inny model z [katalogu w języku angielskim](@models)."
+      }
+    ]
+  },
+  "how": {
+    "title": "Od zrzutu ekranu do Worda lub Excela w trzech krokach",
+    "steps": [
+      {
+        "title": "Dodaj plik",
+        "text": "Przeciągnij go do okna, kliknij „Wybierz plik” lub wklej zrzut ekranu przez `Ctrl+V` (`Cmd+V` na Macu). Obsługiwane formaty to PNG, JPG, GIF, WEBP oraz cyfrowe i zeskanowane PDF-y."
+      },
+      {
+        "title": "Wybierz format",
+        "text": "Wybierz Word, Excel, ODT, ODS, tekst lub Markdown i uruchom konwersję."
+      },
+      {
+        "title": "Otwórz wynik",
+        "text": "Unscan zapisuje wynik obok pliku źródłowego i pokazuje podgląd. Otwórz plik w Wordzie, Excelu lub LibreOffice. W przypadku Dokumentów lub Arkuszy Google prześlij go na Dysk Google."
+      }
+    ],
+    "note_title": "Przy pierwszym uruchomieniu",
+    "note": "Unscan poprosi o zgodę na pobranie modelu Szybki (562 MB). Potem możesz konwertować pliki offline.",
+    "shots": "Okno aplikacji",
+    "shot_ready": "Wybrany plik",
+    "shot_done": "Wynik",
+    "alt_ready": "Unscan z wybraną zeskanowaną stroną i formatem Word.",
+    "alt_done": "Unscan pokazuje wynik konwersji z nagłówkiem, akapitem, listą i tabelą."
+  },
+  "use": {
+    "title": "Przykłady zastosowań",
+    "items": [
+      {
+        "title": "Zrzut ekranu do Worda",
+        "text": "Wyodrębnij tekst ze zrzutu artykułu, slajdu lub tabeli, aby go cytować, edytować i wykorzystać ponownie."
+      },
+      {
+        "title": "Zeskanowany PDF do Worda",
+        "text": "Zamień zeskanowane listy, umowy czy karty pracy na edytowalne dokumenty. Cyfrowe PDF-y zachowują oryginalny tekst."
+      },
+      {
+        "title": "Tabela z obrazu do Excela",
+        "text": "Zamień zdjęcie lub skan tabeli na arkusz kalkulacyjny. Liczby możesz wykorzystać w formułach."
+      },
+      {
+        "title": "Obraz na tekst lub Markdown",
+        "text": "Skopiuj tekst z obrazu lub zapisz go w Markdown do swoich notatek."
+      }
+    ]
+  },
+  "models": {
+    "title": "Szybki do codziennych dokumentów",
+    "intro": "Zacznij od domyślnego modelu. Przy trudnym skanie możesz spróbować modelu Dokładny.",
+    "caption": "Dwa wbudowane modele",
+    "head": [
+      "Parametr",
+      "Szybki (domyślny)",
+      "Dokładny (eksperymentalny)"
+    ],
+    "rows": [
+      [
+        "Zastosowanie",
+        "Zrzuty ekranu, wycinki i czytelne PDF-y z tekstem lub skanem",
+        "Strony trudne do rozpoznania dla modelu Szybki"
+      ],
+      [
+        "Pobieranie",
+        "562 MB",
+        "około 2,7 GB"
+      ],
+      [
+        "Czas na stronę",
+        "około 3–15 sekund",
+        "kilka minut"
+      ],
+      [
+        "Pamięć podczas konwersji",
+        "około 1,4 GB",
+        "około 5–6 GB"
+      ]
+    ],
+    "note": "Pomiary na laptopie z Ryzen 7 4800H bez osobnej karty graficznej. Na stronach testowych Szybki był równie dokładny jak Dokładny i od 25 do 40 razy szybszy.",
+    "more": "Inne modele znajdziesz w [katalogu w języku angielskim](@models)."
+  },
+  "privacy": {
+    "title": "Prywatność i dostęp do internetu",
+    "intro": "Unscan przetwarza dokumenty na Twoim komputerze. Łączy się z internetem w czterech sytuacjach.",
+    "items": [
+      "Gdy zezwolisz na pobranie modelu rozpoznawania.",
+      "Gdy otworzysz „Dodaj model”, aby pobrać listę. Bez połączenia Unscan używa lokalnej kopii.",
+      "Gdy w ustawieniach włączysz sprawdzanie nowych wersji na GitHubie. Opcja jest domyślnie wyłączona.",
+      "Gdy otwarte jest okno wsparcia projektu, aby pokazać formularz Ko-fi."
+    ],
+    "outro": "Dokumenty pozostają na Twoim komputerze. Pliki tymczasowe są usuwane po konwersji. Aplikacja działa bez telemetrii i raportów o awariach. Zobacz [licencje i podziękowania](@licences) lub [kod źródłowy]({repo})."
+  },
+  "cta": {
+    "title": "Zamień kolejny skan na edytowalny plik",
+    "text": "Bezpłatna aplikacja o otwartym kodzie dla Windows i Maców z układem Apple.",
+    "requirements_title": "Wymagania",
+    "requirements": [
+      "Windows 10 lub 11 (64 bity) albo Mac z układem Apple (M1 lub nowszym)",
+      "Około 2 GB wolnego miejsca. Model Szybki potrzebuje około 1,4 GB pamięci.",
+      "Internet do jednorazowego pobrania modelu"
+    ],
+    "warning": "Pierwsze wersje nie mają jeszcze podpisu cyfrowego. Windows SmartScreen lub macOS mogą poprosić o potwierdzenie instalacji. [Dowiedz się więcej](#faq)",
+    "support": "Jeśli Unscan Ci pomaga, możesz wesprzeć rozwój, stawiając kawę.",
+    "support_button": "Postaw kawę",
+    "all_downloads": "Wszystkie wersje na GitHubie"
+  },
+  "footer": {
+    "product": "Produkt",
+    "project": "Projekt",
+    "releases": "Wersje",
+    "issues": "Zgłoś problem",
+    "licence": "Licencja MIT",
+    "licences": "Licencje i podziękowania",
+    "models": "Katalog modeli",
+    "home": "Strona główna",
+    "no_tracking": "Ta witryna działa bez plików cookie i analityki.",
+    "disclaimer": "Unscan to niezależny projekt open source, bez powiązań z IBM, Docling, Microsoft, Google, The Document Foundation ani Apple. Word i Excel są znakami towarowymi Microsoft. Dokumenty i Arkusze Google są znakami Google LLC. LibreOffice to znak The Document Foundation. Witryna korzysta z reguł projektowych IBM Carbon.",
+    "english_only": "po angielsku"
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {
+        "q": "Czy Unscan jest darmowy?",
+        "a": "Tak. To projekt o otwartym kodzie na licencji MIT. Aplikacja działa bez konta, reklam, znaku wodnego i limitu stron. Wsparcie przez Ko-fi jest dobrowolne."
+      },
+      {
+        "q": "Czy dokumenty są wysyłane do internetu?",
+        "a": "Rozpoznawanie działa na Twoim komputerze. Po pobraniu modelu możesz konwertować offline. Zobacz [kiedy aplikacja korzysta z internetu](#privacy)."
+      },
+      {
+        "q": "Na jakich komputerach działa Unscan?",
+        "a": "Na Windows 10 i 11 (64 bity) oraz Macach z układem Apple (M1 lub nowszym)."
+      },
+      {
+        "q": "Czy zamienię zeskanowany PDF na edytowalny plik Worda?",
+        "a": "Tak. Unscan rozpoznaje tekst na zeskanowanych stronach i zachowuje tekst cyfrowych PDF-ów."
+      },
+      {
+        "q": "Czy zapiszę tabelę z obrazu jako plik Excela?",
+        "a": "Tak. Wybierz Excel, a każda rozpoznana tabela trafi do osobnego arkusza. Liczby, daty i scalone komórki zostaną zachowane. Kody zaczynające się od zera pozostaną tekstem. Aplikacja poinformuje Cię, jeśli nie wykryje tabel."
+      },
+      {
+        "q": "Czy otworzę wynik w Dokumentach lub Arkuszach Google?",
+        "a": "Tak. Prześlij plik DOCX, XLSX, ODT lub ODS na Dysk Google i otwórz go tam. Unscan najpierw zapisuje wynik lokalnie."
+      },
+      {
+        "q": "Czy mogę używać LibreOffice?",
+        "a": "Tak. Wybierz ODT dla Writera lub ODS dla Calca. LibreOffice otwiera też pliki Worda i Excela."
+      },
+      {
+        "q": "Czym się to różni od OCR w Windows, macOS lub Office?",
+        "a": "Unscan wydobywa tekst i odtwarza strukturę strony. Nagłówki, listy i tabele możesz edytować bezpośrednio w Wordzie."
+      },
+      {
+        "q": "Jakie języki rozpoznaje Unscan?",
+        "a": "Wbudowany model Szybki rozpoznaje polski, czeski, angielski, francuski, niemiecki, włoski, portugalski, hiszpański, japoński i chiński uproszczony."
+      },
+      {
+        "q": "Jak dokładne jest rozpoznawanie?",
+        "a": "Najlepiej sprawdzają się czytelne zrzuty i skany. Sprawdzaj ważne wyniki, zwłaszcza przy rozmazanych zdjęciach, stemplach i piśmie odręcznym. Model Dokładny jest eksperymentalny i wymaga więcej czasu."
+      },
+      {
+        "q": "Dlaczego system ostrzega podczas instalacji?",
+        "a": "Wczesne wersje nie mają podpisu cyfrowego. W Windows SmartScreen wybierz „Więcej informacji”, a potem „Uruchom mimo to”. Na Macu opcja jest w Ustawieniach systemowych w sekcji „Prywatność i ochrona”. Instalatory powstają z publicznego kodu w GitHub Actions."
+      },
+      {
+        "q": "Dlaczego aplikacja zajmuje tyle miejsca?",
+        "a": "Zainstalowana aplikacja zajmuje około 1,1 GB, ponieważ zawiera lokalny silnik rozpoznawania. Model 562 MB pobierasz osobno po wyrażeniu zgody."
+      },
+      {
+        "q": "Czy Unscan aktualizuje się sam?",
+        "a": "W ustawieniach możesz włączyć sprawdzanie wersji na GitHubie. Gdy ukaże się aktualizacja, aplikacja pokaże link do ręcznej instalacji."
+      },
+      {
+        "q": "Czy Unscan należy do Docling lub IBM?",
+        "a": "Unscan to niezależny projekt korzystający z biblioteki Docling i interfejsu wzorowanego na IBM Carbon."
+      },
+      {
+        "q": "Gdzie mogę zgłosić błąd lub zaproponować funkcję?",
+        "a": "Otwórz zgłoszenie na [GitHubie]({repo}/issues). Propozycje zmian w kodzie też są mile widziane."
+      }
+    ]
+  },
+  "licences": {
+    "title": "Licencje i podziękowania",
+    "meta_title": "Licencje i podziękowania | Unscan",
+    "meta_description": "Unscan działa na licencji MIT. Poznaj użyte biblioteki, modele i zasoby projektu oraz ich licencje.",
+    "breadcrumb": "Licencje i podziękowania",
+    "intro": "Unscan jest dostępny na [licencji MIT]({repo}/blob/main/LICENSE). Tutaj znajdziesz zastosowane komponenty i ich licencje. Dokładne warunki użytej wersji są na stronie danego projektu.",
+    "head": [
+      "Komponent",
+      "Zastosowanie",
+      "Licencja"
+    ],
+    "groups": [
+      "Oprogramowanie",
+      "Modele",
+      "Projekt i ilustracje"
+    ],
+    "full": "Pełne teksty licencji znajdziesz w [NOTICE.md]({repo}/blob/main/src/unscan/assets/NOTICE.md). Licencje opcjonalnych modeli są w [katalogu po angielsku](@models).",
+    "purposes": {
+      "unscan": "Aplikacja komputerowa",
+      "docling": "Czyta dokumenty i odtwarza ich strukturę",
+      "rapidocr": "Rozpoznaje tekst przez PaddleOCR dla modelu Szybki",
+      "pytorch": "Uruchamia modele układu strony i tabel",
+      "pywebview": "Wyświetla okno aplikacji",
+      "python_docx": "Zapisuje pliki Worda",
+      "openpyxl": "Zapisuje pliki Excela",
+      "pillow": "Odczytuje i zapisuje obrazy",
+      "pyinstaller": "Pakuje aplikację komputerową",
+      "heron": "Wykrywa nagłówki, akapity, listy, tabele i obrazy",
+      "tableformer": "Odtwarza wiersze, kolumny i scalone komórki",
+      "glm_ocr": "Model Dokładny do opcjonalnego pobrania",
+      "plex": "Krój pisma aplikacji i witryny",
+      "carbon": "System projektu i ikony",
+      "noto": "Ilustracje zająca, żółwia i kawy"
+    },
+    "terms": {
+      "pytorch": "BSD-3-Clause i inne",
+      "pyinstaller": "GPL-2.0 z wyjątkiem dla programu rozruchowego"
+    }
+  }
+}

@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
+from unscan.settings import LANGUAGES
+
 from .config import (
     APP_NAME,
     BING_TOKEN,
-    LANGUAGES,
     MACOS_FILE,
     MIN_DOWNLOADS_SHOWN,
-    PAGES,
     RELEASES_URL,
     REPO,
     REPO_URL,
@@ -16,6 +16,7 @@ from .config import (
     SITE_URL,
     WINDOWS_FILE,
     Page,
+    alternates,
     asset_url,
     find_page,
     relative_url,
@@ -28,12 +29,10 @@ CSP = (
     "font-src 'self'; connect-src https://api.github.com; base-uri 'self'; form-action 'none'"
 )
 PRELOAD_FONTS = ("ibm-plex-sans-latin-400-normal", "ibm-plex-sans-latin-300-normal")
-PRELOAD_FONTS_CS = ("ibm-plex-sans-latin-ext-400-normal", "ibm-plex-sans-latin-ext-300-normal")
-
-
-def alternates(page: Page) -> list[Page]:
-    """Return the same page in every language it exists in (including itself)."""
-    return [p for p in PAGES if p.key == page.key]
+PRELOAD_FONTS_LATIN_EXT = (
+    "ibm-plex-sans-latin-ext-400-normal",
+    "ibm-plex-sans-latin-ext-300-normal",
+)
 
 
 def head(page: Page, texts: Texts, title: str, description: str, ld: str, image: str) -> str:
@@ -79,7 +78,7 @@ def head(page: Page, texts: Texts, title: str, description: str, ld: str, image:
         for p in versions
         if p.lang != page.lang
     ]
-    fonts = PRELOAD_FONTS + (PRELOAD_FONTS_CS if page.lang == "cs" else ())
+    fonts = PRELOAD_FONTS + (PRELOAD_FONTS_LATIN_EXT if page.lang in {"cs", "pl"} else ())
     lines += [
         f'<link rel="preload" href="{asset_url(page, f"fonts/{name}.woff2")}" as="font" '
         'type="font/woff2" crossorigin>'
@@ -96,20 +95,46 @@ def head(page: Page, texts: Texts, title: str, description: str, ld: str, image:
     return "<head>\n" + "\n".join(lines) + "\n</head>"
 
 
+def language_picker(page: Page, texts: Texts, *, root: str = "") -> str:
+    """Link to the matching page in each language, falling back to its home page."""
+    options = []
+    for lang, name in LANGUAGES.items():
+        target = find_page(page.key, lang) or find_page("home", lang)
+        assert target is not None
+        href = relative_url(page, target)
+        if root:
+            href = root + (f"{target.directory}/" if target.directory else "")
+        current = ' aria-current="true"' if lang == page.lang else ""
+        check = icon("checkmark", 16) if current else ""
+        options.append(
+            f'<li><a href="{href}" hreflang="{lang}" lang="{lang}"{current}>'
+            f"<span>{plain(name)}</span>{check}</a></li>"
+        )
+    label = plain(texts("nav.language"))
+    name = plain(LANGUAGES[page.lang])
+    return (
+        '<details class="language-picker">'
+        f'<summary class="language-trigger" aria-label="{label} ({name})" title="{label}">'
+        f'{icon("translate", 16)}<span class="language-name" lang="{page.lang}">{name}</span>'
+        f"{icon('chevron--down', 16)}</summary>"
+        f'<ul class="language-menu" aria-label="{label}">{"".join(options)}</ul></details>'
+    )
+
+
 def header(page: Page, texts: Texts) -> str:
     """Return the top bar (a Carbon UI shell header)."""
     home = find_page("home", page.lang)
     assert home is not None
+    models = texts("nav.models")
+    if page.lang != "en":
+        models += f" ({texts('footer.english_only')})"
     nav = [
         (texts("nav.features"), page_link(page, "home", "#features")),
         (texts("nav.how"), page_link(page, "home", "#how-it-works")),
-        (texts("nav.models"), page_link(page, "models")),
+        (models, page_link(page, "models")),
         (texts("nav.faq"), page_link(page, "home", "#faq")),
     ]
     links = "".join(f'<a href="{href}">{label}</a>' for label, href in nav)
-    other = next((p for p in LANGUAGES if p != page.lang), page.lang)
-    switch = find_page(page.key, other) or find_page("home", other)
-    assert switch is not None
     return (
         '<header class="shell"><div class="shell-in">'
         f'<a class="brand" href="{relative_url(page, home)}">'
@@ -117,9 +142,7 @@ def header(page: Page, texts: Texts) -> str:
         f"<span>{APP_NAME}</span></a>"
         f'<nav class="shell-nav" aria-label="{plain(texts("nav.label"))}">{links}</nav>'
         '<div class="shell-end">'
-        f'<a class="shell-link" href="{relative_url(page, switch)}" hreflang="{other}" '
-        f'lang="{other}" title="{plain(texts("nav.language_hint"))}">'
-        f"{texts('nav.language')}</a>"
+        f"{language_picker(page, texts)}"
         f'<a class="shell-icon" href="{REPO_URL}" rel="noopener" aria-label="GitHub">'
         f"{icon('logo--github')}</a>"
         f'<a class="btn btn-primary btn-sm" href="{page_link(page, "home", "#download")}">'

@@ -70,7 +70,10 @@ button.fld:hover { background: var(--hover); }
 }
 .menu { left: 0; right: 0; top: 100%; }
 .menu.up { top: auto; bottom: 100%; left: auto; width: 100%; min-width: 14rem; }
-.hmenu { top: 100%; right: 0; width: 15rem; background: var(--layer); }
+.hmenu {
+  top: 100%; right: 0; width: min(15rem, 100vw); max-height: calc(100dvh - 3rem);
+  overflow-y: auto; background: var(--layer);
+}
 .mi {
   display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 2.5rem; padding: 0.625rem 1rem;
   background: transparent; border: 0; border-top: 1px solid var(--bs); text-align: left; cursor: pointer; color: var(--text);

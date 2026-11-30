@@ -8,7 +8,7 @@ from PIL import Image
 
 from unscan import ui_api
 from unscan.extra_models import read_snapshot
-from unscan.settings import ICONS, Settings, app_dirs, load_settings
+from unscan.settings import ICONS, LANGUAGES, Settings, app_dirs, load_settings
 from unscan.ui_api import Api
 
 
@@ -50,7 +50,7 @@ def test_bootstrap_has_everything_for_the_first_screen(app_home: Path, window: F
     """Send texts, languages, settings and the model list in one call."""
     boot = Api(Settings(language="cs")).bootstrap()
     assert boot["language"] == "cs" and boot["texts"]["main.title"] == "Převést dokument"
-    assert set(boot["languages"]) == {"en", "cs", "de", "fr", "it"}
+    assert list(boot["languages"].items()) == list(LANGUAGES.items())
     assert boot["settings"] == {
         "model": "hare",
         "output_format": "docx",
@@ -62,16 +62,20 @@ def test_bootstrap_has_everything_for_the_first_screen(app_home: Path, window: F
     assert boot["support_embed"].startswith("https://ko-fi.com/")
 
 
-def test_language_and_options_are_saved(app_home: Path) -> None:
+@pytest.mark.parametrize(
+    ("language", "title"),
+    [("de", "Dokument umwandeln"), ("pt-BR", "Converter um documento"), ("zh-CN", "转换文档")],
+)
+def test_language_and_options_are_saved(app_home: Path, language: str, title: str) -> None:
     """Persist what the user picks and refuse anything else."""
     api = Api(Settings())
-    assert api.set_language("de")["texts"]["main.title"] == "Dokument umwandeln"
+    assert api.set_language(language)["texts"]["main.title"] == title
     assert api.set_language("xx")["error"] == "error.generic"
     assert api.set_option("model", "turtle") == {}
     assert api.set_option("output_format", "md") == {}
     assert api.set_option("auto_update", True) == {}
     assert api.set_option("theme", "dark") == {}
-    assert load_settings() == Settings("turtle", "de", "md", True, "dark")
+    assert load_settings() == Settings("turtle", language, "md", True, "dark")
     for name, value in (("model", "rocket"), ("output_format", "pdf"), ("theme", "blue")):
         assert api.set_option(name, value)["error"] == "error.generic"
 

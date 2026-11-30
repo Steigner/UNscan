@@ -2,20 +2,18 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
-from .config import CATALOG_URL, REPO_URL
-from .texts_cs import TEXTS as CS_BASE
-from .texts_cs_more import TEXTS as CS_MORE
-from .texts_en import TEXTS as EN_BASE
-from .texts_en_more import TEXTS as EN_MORE
+from .config import CATALOG_URL, LANGUAGES, REPO_URL
 
-EN = {**EN_BASE, **EN_MORE}
-CS = {**CS_BASE, **CS_MORE}
-
-_BY_LANGUAGE = {"en": EN, "cs": CS}
-# Texts that exist only in English (the catalogue page has no Czech version).
-ENGLISH_ONLY = {"catalog"}
+LOCALES_DIR = Path(__file__).with_name("locales")
+TRANSLATIONS = {
+    language: json.loads((LOCALES_DIR / f"{language}.json").read_text(encoding="utf-8"))
+    for language in LANGUAGES
+}
+ENGLISH_ONLY = {"catalog", "notfound"}
 
 
 def _fill(value: Any) -> Any:
@@ -33,9 +31,9 @@ class Texts:
     """The texts of one language."""
 
     def __init__(self, language: str) -> None:
-        """Load the texts of ``language`` (``en`` or ``cs``)."""
+        """Load the texts for a supported website language."""
         self.language = language
-        self.data: dict[str, Any] = _fill(_BY_LANGUAGE[language])
+        self.data: dict[str, Any] = _fill(TRANSLATIONS[language])
 
     def raw(self, path: str) -> Any:
         """Return the value at a dotted key: a string, a list or a nested dict."""
