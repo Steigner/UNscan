@@ -1,0 +1,957 @@
+{
+  "schema": 1,
+  "generated": "2026-11-27",
+  "source": "https://docling-project.github.io/docling/usage/model_catalog/",
+  "docling_version": "2.151.1",
+  "stages": [
+    {
+      "id": "layout",
+      "label": "Layout",
+      "purpose": "Detects document elements (paragraphs, tables, figures, headers, etc.)"
+    },
+    {
+      "id": "ocr",
+      "label": "OCR",
+      "purpose": "Extracts text from images and scanned documents"
+    },
+    {
+      "id": "table_structure",
+      "label": "Table Structure",
+      "purpose": "Recognizes table structure (rows, columns, cells) and relationships"
+    },
+    {
+      "id": "picture_classifier",
+      "label": "Picture Classifier",
+      "purpose": "Classifies pictures into categories (Chart, Diagram, Natural Image, etc.)"
+    },
+    {
+      "id": "vlm_convert",
+      "label": "VLM Convert",
+      "purpose": "Converts entire document pages to structured formats (DocTags or Markdown)"
+    },
+    {
+      "id": "picture_description",
+      "label": "Picture Description",
+      "purpose": "Generates natural language descriptions of images and figures"
+    },
+    {
+      "id": "code_formula",
+      "label": "Code & Formula",
+      "purpose": "Extracts and recognizes code blocks and mathematical formulas"
+    }
+  ],
+  "models": [
+    {
+      "id": "granite_docling",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Granite-Docling-258M",
+      "params": "258M",
+      "params_m": 258.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": "Ollama",
+        "vllm": false
+      },
+      "output": "DocTags",
+      "in_docling": true,
+      "repos": {
+        "transformers": "ibm-granite/granite-docling-258M",
+        "mlx": "ibm-granite/granite-docling-258M-mlx"
+      },
+      "revisions": {
+        "transformers": "main",
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 525,
+        "mlx": 640
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/ibm-granite/granite-docling-258M",
+      "note": "Tiny page reader from IBM that writes Docling's own format. Strong on tables and formulas; English is its main language."
+    },
+    {
+      "id": "smoldocling",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "SmolDocling-256M",
+      "params": "256M",
+      "params_m": 256.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": false,
+        "vllm": false
+      },
+      "output": "DocTags",
+      "in_docling": true,
+      "repos": {
+        "transformers": "docling-project/SmolDocling-256M-preview",
+        "mlx": "docling-project/SmolDocling-256M-preview-mlx-bf16"
+      },
+      "revisions": {
+        "transformers": "main",
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 518,
+        "mlx": 518
+      },
+      "license": "cdla-permissive-2.0",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/docling-project/SmolDocling-256M-preview",
+      "note": "The earlier preview of Granite-Docling (Hugging Face and IBM). Mostly useful for comparison."
+    },
+    {
+      "id": "deepseek_ocr",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "DeepSeek-OCR-3B",
+      "params": "3B",
+      "params_m": 3000.0,
+      "engines": {
+        "transformers": false,
+        "mlx": false,
+        "api": "Ollama, LM Studio",
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {},
+      "revisions": {},
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {},
+      "license": "unknown",
+      "gated": false,
+      "fit": "heavy",
+      "note": "Needs its own server (Ollama or LM Studio), so it cannot run inside this app."
+    },
+    {
+      "id": "granite_vision",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Granite-Vision-3.3-2B",
+      "params": "2B",
+      "params_m": 2000.0,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": "Ollama, LM Studio",
+        "vllm": true
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "ibm-granite/granite-vision-3.3-2b"
+      },
+      "revisions": {
+        "transformers": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 5956
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "slow",
+      "model_card": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b",
+      "note": "IBM's general 2B vision model. Reads documents and charts, but is slow without a graphics card."
+    },
+    {
+      "id": "pixtral",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Pixtral-12B",
+      "params": "12B",
+      "params_m": 12000.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "mistral-community/pixtral-12b",
+        "mlx": "mlx-community/pixtral-12b-bf16"
+      },
+      "revisions": {
+        "transformers": "main",
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 25375,
+        "mlx": 25383
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "heavy",
+      "model_card": "https://huggingface.co/mistral-community/pixtral-12b",
+      "note": "Mistral's general 12B vision model. Very large; meant for a powerful graphics card."
+    },
+    {
+      "id": "got_ocr",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "GOT-OCR-2.0",
+      "params": "561M",
+      "params_m": 561,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "stepfun-ai/GOT-OCR-2.0-hf"
+      },
+      "revisions": {
+        "transformers": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 1140
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/stepfun-ai/GOT-OCR-2.0-hf",
+      "note": "General-purpose OCR model (about 0.6B) for text, tables, formulas and charts."
+    },
+    {
+      "id": "phi4",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Phi-4-Multimodal",
+      "params": "5.574B",
+      "params_m": 5574,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": false,
+        "vllm": true
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "microsoft/Phi-4-multimodal-instruct"
+      },
+      "revisions": {
+        "transformers": "93f923e1a7727d1c4f446756212d9d3e8fcc5d81"
+      },
+      "remote_code": {
+        "transformers": true,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 12878
+      },
+      "license": "mit",
+      "gated": false,
+      "fit": "heavy",
+      "model_card": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct",
+      "note": "Microsoft's multimodal model (5.6B). Large, and it runs its own code, which this app does not allow."
+    },
+    {
+      "id": "qwen",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Qwen2.5-VL-3B",
+      "params": "3B",
+      "params_m": 3000.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "mlx": "mlx-community/Qwen2.5-VL-3B-Instruct-bf16"
+      },
+      "revisions": {
+        "transformers": "main",
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 7521,
+        "mlx": 7525
+      },
+      "license": "qwen-research",
+      "gated": false,
+      "fit": "slow",
+      "model_card": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct",
+      "note": "Alibaba's general 3B vision model with good document reading. Research licence: check it before commercial use."
+    },
+    {
+      "id": "nanonets_ocr2",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Nanonets-OCR2-3B",
+      "params": "3B",
+      "params_m": 3000.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": "OpenAI-compatible, LM Studio",
+        "vllm": true
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "nanonets/Nanonets-OCR2-3B",
+        "mlx": "mlx-community/Nanonets-OCR2-3B-bf16"
+      },
+      "revisions": {
+        "transformers": "main",
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 7525,
+        "mlx": 7525
+      },
+      "license": "unknown",
+      "gated": false,
+      "fit": "slow",
+      "model_card": "https://huggingface.co/nanonets/Nanonets-OCR2-3B",
+      "note": "OCR-to-Markdown model (3B) made for tables, equations and checkboxes. Slow without a graphics card."
+    },
+    {
+      "id": "nemotron_parse_v2",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "NVIDIA Nemotron Parse 2.0",
+      "params": "0.9B",
+      "params_m": 900.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": false,
+        "vllm": true
+      },
+      "output": "Native layout with Markdown text and LaTeX tables",
+      "in_docling": true,
+      "repos": {
+        "transformers": "nvidia/NVIDIA-Nemotron-Parse-2.0",
+        "mlx": "mlx-community/Nemotron-Parse-2.0-8bit"
+      },
+      "revisions": {
+        "transformers": "b6742064f4a8cf22a10383ece5e7fbead355ac04",
+        "mlx": "e7e89479657fb3631028ac12b6bc0d5a59ceafe4"
+      },
+      "remote_code": {
+        "transformers": true,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 3629,
+        "mlx": 1666
+      },
+      "license": "openmdw-1.1",
+      "gated": false,
+      "fit": "slow",
+      "model_card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0",
+      "note": "NVIDIA's compact page parser (0.9B) that also finds the layout. It runs its own code, which this app does not allow."
+    },
+    {
+      "id": "nemotron_parse_v3_5",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "NVIDIA Nemotron 3.5 Parse",
+      "params": "0.6B",
+      "params_m": 600.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": "OpenAI-compatible",
+        "vllm": false
+      },
+      "output": "Native layout with Markdown text, LaTeX tables, and chart data",
+      "in_docling": true,
+      "repos": {
+        "transformers": "nvidia/Nemotron-3.5-Parse"
+      },
+      "revisions": {
+        "transformers": "e7ea79242a87ea0ad3919b672bfedb429a683206"
+      },
+      "remote_code": {
+        "transformers": true,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 2731
+      },
+      "license": "openmdw-1.1",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/nvidia/Nemotron-3.5-Parse",
+      "note": "NVIDIA's newest compact page parser (0.6B). On Windows and Linux it runs its own code, which this app does not allow."
+    },
+    {
+      "id": "mineru2_pro",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "MinerU2.5-Pro-2604",
+      "params": "1.2B",
+      "params_m": 1200.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": "OpenAI-compatible, LM Studio",
+        "vllm": false
+      },
+      "output": "Native two-step layout, text, formulas, and OTSL tables",
+      "in_docling": true,
+      "repos": {
+        "transformers": "opendatalab/MinerU2.5-Pro-2604-1.2B",
+        "mlx": "carlesonielfa/MinerU2.5-Pro-2604-1.2B-mlx-bf16"
+      },
+      "revisions": {
+        "transformers": "main",
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 2328,
+        "mlx": 2326
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/opendatalab/MinerU2.5-Pro-2604-1.2B",
+      "note": "MinerU 2.5 Pro (1.2B): finds the layout first, then reads every region. Built mainly for Chinese and English."
+    },
+    {
+      "id": "gemma_12b",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Gemma-3-12B",
+      "params": "12B",
+      "params_m": 12000.0,
+      "engines": {
+        "transformers": false,
+        "mlx": true,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "mlx": "mlx-community/gemma-3-12b-it-bf16"
+      },
+      "revisions": {
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "mlx": 26395
+      },
+      "license": "gemma",
+      "gated": false,
+      "fit": "heavy",
+      "model_card": "https://huggingface.co/google/gemma-3-12b-it",
+      "note": "Google's Gemma 3 (12B) as a general page reader. Apple Silicon only, and very large."
+    },
+    {
+      "id": "gemma_27b",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Gemma-3-27B",
+      "params": "27B",
+      "params_m": 27000.0,
+      "engines": {
+        "transformers": false,
+        "mlx": true,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "mlx": "mlx-community/gemma-3-27b-it-bf16"
+      },
+      "revisions": {
+        "mlx": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "mlx": 57690
+      },
+      "license": "gemma",
+      "gated": false,
+      "fit": "heavy",
+      "model_card": "https://huggingface.co/google/gemma-3-27b-it",
+      "note": "Google's Gemma 3 (27B) as a general page reader. Apple Silicon only, and enormous."
+    },
+    {
+      "id": "dolphin",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Dolphin",
+      "params": "398M",
+      "params_m": 398,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "ByteDance/Dolphin"
+      },
+      "revisions": {
+        "transformers": "main"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 808
+      },
+      "license": "mit",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/ByteDance/Dolphin",
+      "note": "ByteDance's compact page parser (about 0.4B), built mainly for Chinese and English."
+    },
+    {
+      "id": "unlimited_ocr",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Unlimited-OCR",
+      "params": "3.34B (MoE)",
+      "params_m": 3340.0,
+      "engines": {
+        "transformers": false,
+        "mlx": false,
+        "api": "OpenAI-compatible",
+        "vllm": true
+      },
+      "output": "Markdown with layout blocks",
+      "in_docling": true,
+      "repos": {},
+      "revisions": {},
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {},
+      "license": "mit",
+      "gated": false,
+      "fit": "heavy",
+      "model_card": "https://huggingface.co/baidu/Unlimited-OCR",
+      "note": "Baidu's OCR model. Needs its own server, so it cannot run inside this app."
+    },
+    {
+      "id": "unlimited_ocr2",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Unlimited-OCR 2",
+      "params": "3.34B (MoE)",
+      "params_m": 3340.0,
+      "engines": {
+        "transformers": false,
+        "mlx": false,
+        "api": "OpenAI-compatible",
+        "vllm": false
+      },
+      "output": "Native layout blocks with HTML tables, one page per request",
+      "in_docling": true,
+      "repos": {},
+      "revisions": {},
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {},
+      "license": "mit",
+      "gated": false,
+      "fit": "heavy",
+      "model_card": "https://huggingface.co/baidu/Unlimited-OCR-2",
+      "note": "Baidu's newer OCR model. Needs its own graphics-card server, so it cannot run inside this app."
+    },
+    {
+      "id": "unlimited_ocr2_mlx",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Unlimited-OCR 2 (MLX)",
+      "params": "3.34B (MoE)",
+      "params_m": 3340.0,
+      "engines": {
+        "transformers": false,
+        "mlx": true,
+        "api": false,
+        "vllm": false
+      },
+      "output": "Native layout blocks with HTML tables, one page per request",
+      "in_docling": true,
+      "repos": {
+        "mlx": "mlx-community/Unlimited-OCR-2-bf16"
+      },
+      "revisions": {
+        "mlx": "850d1e483f5a82a0597f0a45aac31b07ba840df2"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "mlx": 6691
+      },
+      "license": "mit",
+      "gated": false,
+      "fit": "slow",
+      "model_card": "https://huggingface.co/mlx-community/Unlimited-OCR-2-bf16",
+      "note": "Baidu's newer OCR model converted for Apple Silicon. Large."
+    },
+    {
+      "id": "lightonocr3_08b",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "LightOnOCR-3-0.8B",
+      "params": "0.8B",
+      "params_m": 800.0,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": "OpenAI-compatible",
+        "vllm": true
+      },
+      "output": "Markdown with layout blocks, HTML tables, and chart data",
+      "in_docling": true,
+      "repos": {
+        "transformers": "lightonai/LightOnOCR-3-0.8B"
+      },
+      "revisions": {
+        "transformers": "36d8636925327c671bd8e479c517a004f7566bd9"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 1736
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/lightonai/LightOnOCR-3-0.8B",
+      "note": "Small OCR model (0.8B) from LightOn that reads whole pages to Markdown."
+    },
+    {
+      "id": "lightonocr3_4b",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "LightOnOCR-3-4B",
+      "params": "4B",
+      "params_m": 4000.0,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": "OpenAI-compatible",
+        "vllm": true
+      },
+      "output": "Markdown with layout blocks, HTML tables, and chart data",
+      "in_docling": true,
+      "repos": {
+        "transformers": "lightonai/LightOnOCR-3-4B"
+      },
+      "revisions": {
+        "transformers": "b71010f095dc3735de7ee6b9969bff8f8f50b39a"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 9109
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "slow",
+      "model_card": "https://huggingface.co/lightonai/LightOnOCR-3-4B",
+      "note": "The larger (4B) LightOn OCR model. Slower on a laptop."
+    },
+    {
+      "id": "surya_ocr2_5",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "Surya-OCR-2.5",
+      "params": "689M",
+      "params_m": 689.0,
+      "engines": {
+        "transformers": true,
+        "mlx": true,
+        "api": "OpenAI-compatible",
+        "vllm": true
+      },
+      "output": "Native layout blocks with HTML tables and math",
+      "in_docling": true,
+      "repos": {
+        "transformers": "datalab-to/surya-ocr-2.5",
+        "mlx": "datalab-to/surya-ocr-2.5"
+      },
+      "revisions": {
+        "transformers": "00c843e9cae45611dca0a6dc2c9bbbf2dadaaed3",
+        "mlx": "00c843e9cae45611dca0a6dc2c9bbbf2dadaaed3"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 1383,
+        "mlx": 1383
+      },
+      "license": "openrail",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/datalab-to/surya-ocr-2.5",
+      "note": "Datalab's OCR model (0.7B) for complex layouts. Modified OpenRAIL-M licence: free for personal use and small organisations; read it before commercial use."
+    },
+    {
+      "id": "minicpm_ocr",
+      "kind": "vlm_page",
+      "stage": "vlm_convert",
+      "name": "MiniCPM-OCR 1.0",
+      "params": "1.3B",
+      "params_m": 1300.0,
+      "engines": {
+        "transformers": true,
+        "mlx": false,
+        "api": "OpenAI-compatible",
+        "vllm": false
+      },
+      "output": "Markdown",
+      "in_docling": true,
+      "repos": {
+        "transformers": "openbmb/MiniCPM-OCR-1.0"
+      },
+      "revisions": {
+        "transformers": "c5833cddb363aa62f1cb60ddde48c832e8f1a92c"
+      },
+      "remote_code": {
+        "transformers": false,
+        "mlx": false
+      },
+      "size_mb": {
+        "transformers": 2621
+      },
+      "license": "apache-2.0",
+      "gated": false,
+      "fit": "light",
+      "model_card": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
+      "note": "OpenBMB's OCR model (1.3B). It reads only English and Chinese pages, so it is a poor fit for Czech."
+    },
+    {
+      "id": "ocr_tesseract",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "Tesseract",
+      "backend": "CLI or tesserocr",
+      "languages_text": "100+ languages",
+      "note": "Most widely used, good accuracy"
+    },
+    {
+      "id": "ocr_easyocr",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "EasyOCR",
+      "backend": "PyTorch",
+      "languages_text": "80+ languages",
+      "note": "GPU-accelerated, good for Asian languages"
+    },
+    {
+      "id": "ocr_rapidocr",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "RapidOCR",
+      "backend": "ONNX/OpenVINO/Paddle",
+      "languages_text": "Multiple",
+      "note": "Fast, multiple backend options"
+    },
+    {
+      "id": "ocr_macos_vision",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "macOS Vision",
+      "backend": "Native macOS",
+      "languages_text": "20+ languages",
+      "note": "macOS only, excellent quality"
+    },
+    {
+      "id": "ocr_suryaocr",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "SuryaOCR",
+      "backend": "PyTorch",
+      "languages_text": "90+ languages",
+      "note": "Modern, good for complex layouts"
+    },
+    {
+      "id": "ocr_auto",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "Auto",
+      "backend": "Automatic",
+      "languages_text": "Varies",
+      "note": "Automatically selects best available engine"
+    },
+    {
+      "id": "layout_docling_layout_heron",
+      "kind": "component",
+      "stage": "layout",
+      "name": "docling-layout-heron",
+      "default": true
+    },
+    {
+      "id": "layout_docling_layout_heron_101",
+      "kind": "component",
+      "stage": "layout",
+      "name": "docling-layout-heron-101",
+      "default": false
+    },
+    {
+      "id": "layout_docling_layout_egret_medium",
+      "kind": "component",
+      "stage": "layout",
+      "name": "docling-layout-egret-medium",
+      "default": false
+    },
+    {
+      "id": "layout_docling_layout_egret_large",
+      "kind": "component",
+      "stage": "layout",
+      "name": "docling-layout-egret-large",
+      "default": false
+    },
+    {
+      "id": "layout_docling_layout_egret_xlarge",
+      "kind": "component",
+      "stage": "layout",
+      "name": "docling-layout-egret-xlarge",
+      "default": false
+    },
+    {
+      "id": "table_structure_tableformer_accurate_mode",
+      "kind": "component",
+      "stage": "table_structure",
+      "name": "TableFormer (accurate mode)",
+      "default": true
+    },
+    {
+      "id": "table_structure_tableformer_fast_mode",
+      "kind": "component",
+      "stage": "table_structure",
+      "name": "TableFormer (fast mode)",
+      "default": false
+    },
+    {
+      "id": "table_structure_granite_vision_4_1_4b",
+      "kind": "component",
+      "stage": "table_structure",
+      "name": "granite-vision-4.1-4b",
+      "default": false
+    },
+    {
+      "id": "picture_classifier_documentfigureclassifier_v2_5",
+      "kind": "component",
+      "stage": "picture_classifier",
+      "name": "DocumentFigureClassifier-v2.5",
+      "default": true
+    },
+    {
+      "id": "picture_description_smolvlm_256m",
+      "kind": "component",
+      "stage": "picture_description",
+      "name": "SmolVLM-256M",
+      "default": true
+    },
+    {
+      "id": "picture_description_granite_vision_3_3_2b",
+      "kind": "component",
+      "stage": "picture_description",
+      "name": "Granite-Vision-3.3-2B",
+      "default": false
+    },
+    {
+      "id": "picture_description_pixtral_12b",
+      "kind": "component",
+      "stage": "picture_description",
+      "name": "Pixtral-12B",
+      "default": false
+    },
+    {
+      "id": "picture_description_qwen2_5_vl_3b",
+      "kind": "component",
+      "stage": "picture_description",
+      "name": "Qwen2.5-VL-3B",
+      "default": false
+    },
+    {
+      "id": "code_formula_codeformulav2",
+      "kind": "component",
+      "stage": "code_formula",
+      "name": "CodeFormulaV2",
+      "default": true
+    },
+    {
+      "id": "code_formula_granite_docling_258m",
+      "kind": "component",
+      "stage": "code_formula",
+      "name": "Granite-Docling-258M",
+      "default": false
+    }
+  ]
+}

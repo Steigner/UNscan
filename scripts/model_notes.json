@@ -1,0 +1,71 @@
+{
+  "granite_docling": {
+    "note": "Tiny page reader from IBM that writes Docling's own format. Strong on tables and formulas; English is its main language."
+  },
+  "smoldocling": {
+    "note": "The earlier preview of Granite-Docling (Hugging Face and IBM). Mostly useful for comparison."
+  },
+  "deepseek_ocr": {
+    "note": "Needs its own server (Ollama or LM Studio), so it cannot run inside this app."
+  },
+  "granite_vision": {
+    "note": "IBM's general 2B vision model. Reads documents and charts, but is slow without a graphics card."
+  },
+  "pixtral": {
+    "note": "Mistral's general 12B vision model. Very large; meant for a powerful graphics card."
+  },
+  "got_ocr": {
+    "note": "General-purpose OCR model (about 0.6B) for text, tables, formulas and charts."
+  },
+  "phi4": {
+    "note": "Microsoft's multimodal model (5.6B). Large, and it runs its own code, which this app does not allow."
+  },
+  "qwen": {
+    "note": "Alibaba's general 3B vision model with good document reading. Research licence: check it before commercial use."
+  },
+  "nanonets_ocr2": {
+    "note": "OCR-to-Markdown model (3B) made for tables, equations and checkboxes. Slow without a graphics card."
+  },
+  "nemotron_parse_v2": {
+    "note": "NVIDIA's compact page parser (0.9B) that also finds the layout. It runs its own code, which this app does not allow."
+  },
+  "nemotron_parse_v3_5": {
+    "note": "NVIDIA's newest compact page parser (0.6B). On Windows and Linux it runs its own code, which this app does not allow.",
+    "remote_code": {
+      "transformers": true
+    }
+  },
+  "mineru2_pro": {
+    "note": "MinerU 2.5 Pro (1.2B): finds the layout first, then reads every region. Built mainly for Chinese and English."
+  },
+  "gemma_12b": {
+    "note": "Google's Gemma 3 (12B) as a general page reader. Apple Silicon only, and very large."
+  },
+  "gemma_27b": {
+    "note": "Google's Gemma 3 (27B) as a general page reader. Apple Silicon only, and enormous."
+  },
+  "dolphin": {
+    "note": "ByteDance's compact page parser (about 0.4B), built mainly for Chinese and English."
+  },
+  "unlimited_ocr": {
+    "note": "Baidu's OCR model. Needs its own server, so it cannot run inside this app."
+  },
+  "unlimited_ocr2": {
+    "note": "Baidu's newer OCR model. Needs its own graphics-card server, so it cannot run inside this app."
+  },
+  "unlimited_ocr2_mlx": {
+    "note": "Baidu's newer OCR model converted for Apple Silicon. Large."
+  },
+  "lightonocr3_08b": {
+    "note": "Small OCR model (0.8B) from LightOn that reads whole pages to Markdown."
+  },
+  "lightonocr3_4b": {
+    "note": "The larger (4B) LightOn OCR model. Slower on a laptop."
+  },
+  "surya_ocr2_5": {
+    "note": "Datalab's OCR model (0.7B) for complex layouts. Modified OpenRAIL-M licence: free for personal use and small organisations; read it before commercial use."
+  },
+  "minicpm_ocr": {
+    "note": "OpenBMB's OCR model (1.3B). It reads only English and Chinese pages, so it is a poor fit for Czech."
+  }
+}
