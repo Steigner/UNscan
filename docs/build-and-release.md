@@ -20,9 +20,11 @@ into one folder and adds a small launcher, so users don't need Python.
    It installs per user into `%LOCALAPPDATA%\Programs\<App>` without admin rights, adds a Start
    menu entry and an uninstaller, and speaks Czech and English.
 3. **macOS:** `hdiutil` packs the `.app` into `<App>.dmg`. Users drag the app to Applications.
-4. **Models are not in the installer.** They are downloaded on first run. The model catalogue
-   (`assets/models.json`, the offline copy of the website's `models.json`) is: regenerate both with
-   `uv run python scripts/build_model_catalog.py` before a release and after upgrading Docling.
+4. **Models are not in the installer.** They are downloaded on first run. The app shows the
+   bundled catalogue (`assets/models.json`) by default. Before a release, run
+   `uv run python scripts/build_model_catalog.py --check`. If there are differences, rebuild both
+   copies with `uv run python scripts/build_model_catalog.py`, rebuild the site with
+   `uv run python scripts/build_site.py`, and commit. See [catalog-maintenance.md](catalog-maintenance.md).
 5. **Icon:** `assets/icon.ico` (Windows), `assets/icon.icns` (macOS) and `web/img/icon.svg`
    (favicon), all drawn from one list of shapes in `scripts/icon_art.py`. Run
    `uv run python scripts/make_icons.py --icon-only` after changing it.

@@ -42,7 +42,7 @@ All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for 
 | `ui_api.py` | `Api`: every method the page may call; turns exceptions into text keys |
 | `workflow.py` | One conversion at a time in a thread: progress, auto-save, previews, "save as" |
 | `model_manager.py` | The one running model download and the delete guard |
-| `catalog.py` | Read the model catalogue (website copy or bundled copy); what can run on this computer |
+| `catalog.py` | Read the bundled model catalogue by default or the website copy when the user switches it on. Show what can run on this computer and the note in the interface language. |
 | `extra_models.py` | Extra models from the catalogue: description file, download (child), delete |
 | `source_info.py` | Name, size, pixel size and a thumbnail of the chosen file (first page for a PDF) |
 | `export_files.py` | Safe, non-overwriting file names; write a format; open or show a file |

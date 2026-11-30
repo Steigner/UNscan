@@ -67,8 +67,8 @@ Windows. docling-core has no Word export, so the app writes Word itself (`export
   status file. The page polls it, shows progress, can terminate the child to cancel, and offers a retry.
   Either pipeline writes its `<speed>.ready` marker only after every artifact is verified on disk.
 - The main app process sets `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` before Docling is imported and loads
-  every model from `models/`. Model downloads, the opt-in version check and the Ko-fi pop-up
-  ([rules.md](rules.md#offline-and-privacy)) are the only network operations.
+  every model from `models/`. Model downloads, the opt-in version check, the opt-in latest model
+  list and the Ko-fi pop-up ([rules.md](rules.md#offline-and-privacy)) are the only network operations.
 
 ## Extra models from the catalogue
 
@@ -80,10 +80,12 @@ SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and 
 - **The catalogue** is `site/models.json`, built by `scripts/build_model_catalog.py` and published
   with the project website (GitHub Pages). The script reads the official page, adds repositories
   and revisions from the installed Docling, download size and licence from the Hugging Face API,
-  and our one-line notes from `scripts/model_notes.json`. It also lists the OCR engines and the
-  building blocks (layout, tables, ...) for the website; the app offers only the full-page models.
-  The same file is bundled as `assets/models.json`, the fallback when the website cannot be reached.
-  Re-run the script when Docling is upgraded, then check its warnings.
+  and our notes from `scripts/model_notes.json`. It also lists OCR engines and building blocks
+  (layout, tables, ...) for the website. The app only offers full-page models.
+  By default, "Add a model…" reads the bundled `assets/models.json`. Turn on "Load the latest
+  model list from the website" under Updates in Settings to use the website copy. The app falls
+  back to the bundled copy if the request fails. Notes are available in 10 languages, with English
+  as the fallback. See the monthly check in [catalog-maintenance.md](catalog-maintenance.md#the-monthly-check).
 - **Recommendation, not a limit:** every model gets `fit` (`light`, `slow`, `heavy`) from its
   parameters and download size. On a laptop CPU even `light` means minutes per page: Granite-Docling
   (258M) needed more than 18 minutes for a dense Czech table page and then stopped at its

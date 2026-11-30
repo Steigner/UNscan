@@ -2,8 +2,8 @@
 
 The project website is a static site in `site/`, published with GitHub Pages. Its job is to get
 the app downloaded: explain the promise in one screen, show the result, answer the doubts and rank
-in search engines. Home and licences pages are available in all 10 interface languages. The
-model catalogue is in English, with a language label on links from localized pages.
+in search engines. Home, licences and model catalogue pages are available in all 12 interface
+languages.
 
 ## What is in `site/`
 
@@ -11,16 +11,16 @@ model catalogue is in English, with a language label on links from localized pag
 |---|---|---|
 | `index.html`, `<locale>/index.html` | `scripts/build_site.py` | Home pages |
 | `licences/`, `cs/licence/`, `<locale>/licences/` | `scripts/build_site.py` | Component licences |
-| `models/` | `scripts/build_site.py` | The model catalogue, rendered from `models.json` |
+| `models/`, `cs/modely/`, `<locale>/models/` | `scripts/build_site.py` | Model catalogue pages rendered from `models.json`. Notes use the page's language, with English as the fallback. |
 | `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` | `scripts/build_site.py` | Support files |
 | `css/`, `js/`, `fonts/` | by hand | IBM Carbon look, IBM Plex (OFL), a small script |
 | `img/`, `favicon.*` | `scripts/make_site_images.py` | Scans, app screenshots, social cards |
-| `models.json` | `scripts/build_model_catalog.py` | The catalogue the app downloads |
+| `models.json` | `scripts/build_model_catalog.py` | The single catalogue endpoint for all languages |
 
 English lives at the root. Other home pages use lowercase locale directories, for example `es/`,
 `pt-br/` and `zh-cn/`. The app and website use the same language names and order from
 `src/unscan/settings.py`. The generator writes plain HTML, including the picker links, which work
-without JavaScript.
+without JavaScript. Links to the model catalogue use the current page language.
 
 ## Change things
 
@@ -36,6 +36,8 @@ without JavaScript.
   `scripts/sitegen/sample.py`. It is our own text, so no third-party material appears.
 - Then run `uv run python scripts/build_site.py`. `--check` only reports stale files, and
   `tests/test_site.py` fails when they are stale.
+
+After rebuilding `models.json`, run `uv run python scripts/build_site.py` to regenerate the site.
 
 ## Look at it locally
 

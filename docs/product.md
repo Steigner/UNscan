@@ -42,8 +42,9 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
   converts and works offline. The model list shows what each model is good for; Settings let users
   download or delete each one, rename it and give it one of 24 pictures.
 - **Extra models (for enthusiasts):** "Add a model…" in Settings lists the full-page models of
-  Docling's official catalogue with a one-line note, size, licence and a recommendation for an
-  ordinary office laptop. The list lives on the project website; the app has an offline copy.
+  Docling's official catalogue with a one-line note in the interface language, size, licence and a
+  recommendation for an ordinary office laptop. The list comes with the app. An off-by-default
+  switch in Settings loads the latest list from the project website.
 - **Updates:** an off-by-default switch in Settings checks GitHub Releases for a newer version
   and shows a link. It never installs anything and sends nothing about the documents.
 - **Looks:** IBM Carbon: Gray 10 and Gray 100 themes (they follow the system; Settings can force Light or Dark), square corners,
@@ -75,8 +76,8 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
 ## Anti-goals (a failure even if it "works")
 
 - Word output that looks right but is painful to edit.
-- Any network access other than a model download the user agreed to, the opt-in version check
-  or the Ko-fi pop-up the user opened.
+- Any network access other than a model download the user agreed to, the opt-in version check,
+  the opt-in latest model list or the Ko-fi pop-up the user opened.
 - Silently invented, repeated or dropped text.
 - Code that only its author understands.
 

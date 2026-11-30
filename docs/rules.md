@@ -62,8 +62,9 @@ A module docstring says in 1–3 lines what the module is for and what it must n
 
 - Only four things may use the network: the download child process started by `models.py`, only
   after the user clicks "Download"; `updates.py`, only while the user has switched on
-  "Check for new versions automatically" in Settings (off by default); `catalog.py`, only when the
-  user opens "Add a model…" (one request for `models.json` on the project website; the app falls
+  "Check for new versions automatically" in Settings (off by default); `catalog.py`, only while the
+  user has switched on "Load the latest model list from the website" in Settings (off by default)
+  and opens "Add a model…" (one request for `models.json` on the project website; the app falls
   back to its own copy when that fails); and the Ko-fi iframe of the "Support me" pop-up, which
   exists only while the user has that pop-up open.
 - The model catalogue is data, never code. It can only name Docling presets that the installed
