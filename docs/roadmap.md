@@ -7,7 +7,7 @@ Done:
 - All modules from [architecture.md](architecture.md#modules), with fast tests and slow tests on real models.
 - Both speeds convert every sample in `data/` offline; timings in
   [ocr-and-models.md](ocr-and-models.md#ocr-pipelines).
-- UI in five languages, light and dark mode; icon and images.
+- UI in 10 languages, light and dark mode, icons and images.
 - PyInstaller spec, Inno Setup script and GitHub Actions workflows (CI and release).
 
 Still open for M1:
@@ -16,7 +16,7 @@ Still open for M1:
 - The macOS build is produced by GitHub Actions but stays untested until someone tries it on an Apple Silicon
   Mac.
 
-Done when every sample converts in the built app, the UI looks polished in all five languages and in light and
+Done when every sample converts in the built app, the UI looks polished in all 10 languages and in light and
 dark mode, and all checks in [rules.md](rules.md) pass.
 
 ## M2: Comparison and hard inputs

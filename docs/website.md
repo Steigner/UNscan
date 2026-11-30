@@ -2,30 +2,33 @@
 
 The project website is a static site in `site/`, published with GitHub Pages. Its job is to get
 the app downloaded: explain the promise in one screen, show the result, answer the doubts and rank
-in search engines. It has two languages (English at the root, Czech under `cs/`), a licences page
-in both and an English-only model catalogue.
+in search engines. Home and licences pages are available in all 10 interface languages. The
+model catalogue is in English, with a language label on links from localized pages.
 
 ## What is in `site/`
 
 | Path | Written by | What it is |
 |---|---|---|
-| `index.html`, `cs/index.html` | `scripts/build_site.py` | Home page in English and Czech |
-| `licences/`, `cs/licence/` | `scripts/build_site.py` | Every component and its licence |
+| `index.html`, `<locale>/index.html` | `scripts/build_site.py` | Home pages |
+| `licences/`, `cs/licence/`, `<locale>/licences/` | `scripts/build_site.py` | Component licences |
 | `models/` | `scripts/build_site.py` | The model catalogue, rendered from `models.json` |
 | `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` | `scripts/build_site.py` | Support files |
 | `css/`, `js/`, `fonts/` | by hand | IBM Carbon look, IBM Plex (OFL), a small script |
 | `img/`, `favicon.*` | `scripts/make_site_images.py` | Scans, app screenshots, social cards |
 | `models.json` | `scripts/build_model_catalog.py` | The catalogue the app downloads |
 
-The HTML is generated because two languages share one header, footer, structured data and
-language links. Written by hand they would drift apart, which hurts search ranking. The generator
-is the standard library only (`scripts/sitegen/`); what it writes is plain HTML.
+English lives at the root. Other home pages use lowercase locale directories, for example `es/`,
+`pt-br/` and `zh-cn/`. The app and website use the same language names and order from
+`src/unscan/settings.py`. The generator writes plain HTML, including the picker links, which work
+without JavaScript.
 
 ## Change things
 
-- **Texts:** `scripts/sitegen/texts_en*.py` and `texts_cs*.py`. A test checks that both languages
-  have the same keys. Marks inside a text: `**bold**`, `` `Ctrl+V` `` for a key, `[words](target)`
-  where the target is a web address, `@page` or `#anchor`.
+- **Website texts:** `scripts/sitegen/locales/<code>.json`, using locale codes such as `pt-BR`.
+  A test checks that translations have the same keys. A string can use `**bold**`,
+  `` `Ctrl+V` `` for a key or `[words](target)` with a web address, `@page` or `#anchor`.
+- **App texts:** `src/unscan/texts/`. Match the English keys and keep named placeholders such as
+  `{name}` and `{size}`. Translations can be submitted as ordinary pull requests.
 - **Layout and sections:** `scripts/sitegen/home.py`, `layout.py`, `demo.py`, `subpages.py`.
 - **Look:** `site/css/base.css` (tokens, header, footer, buttons) and `sections.css` (the hero demo and
   the sections). No inline styles or scripts: the page's CSP forbids them (a test checks).
@@ -57,10 +60,11 @@ verification meta tags.
 
 ## Pictures
 
-`UNSCAN_HOME=.test-home uv run python scripts/make_site_images.py` draws the sample page,
+`UNSCAN_HOME=.test-home uv run python scripts/make_site_images.py` draws the sample pages,
 makes it look scanned, converts it with the real Fast model, photographs the app window (light and
 dark) around that real result and draws the social cards. Run it again when the app's look
-changes, then rebuild the site. Edge or Chrome must be installed.
+changes, then rebuild the site. Pass `--lang pt-BR` to regenerate one language. Edge or Chrome
+must be installed.
 
 ## Publishing
 
@@ -81,7 +85,8 @@ repository Settings, Pages, Source: GitHub Actions.
 ## Search engine optimisation
 
 Done in the generated pages: one `h1` per page and sensible `h2`/`h3` structure; titles under 65
-and descriptions under 160 characters; canonical address; `hreflang` between the languages;
+and descriptions under 160 characters; self-canonical addresses; reciprocal `hreflang` links
+with English as `x-default`;
 Open Graph and Twitter cards with a 1200x630 picture; JSON-LD (`WebSite`, `SoftwareApplication`,
 `FAQPage`, `BreadcrumbList`); `sitemap.xml`, `robots.txt`, `llms.txt`; self-hosted fonts, no
 framework, lazy images with sizes, a first screen that needs no image to render; the model

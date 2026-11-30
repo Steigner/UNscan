@@ -11,6 +11,7 @@ Edge (Windows) or Chrome must be installed.
 
 from __future__ import annotations
 
+import argparse
 import html
 import os
 import random
@@ -27,7 +28,9 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from sitegen.sample import SAMPLES, Sample  # noqa: E402
+from sitegen.config import LANGUAGES  # noqa: E402
+from sitegen.sample import SAMPLES, Sample, sample_language  # noqa: E402
+from sitegen.texts import Texts  # noqa: E402
 from web_snapshot import find_browser, mock_data, take_snapshots  # noqa: E402
 
 PAGE_CSS = """
@@ -43,7 +46,7 @@ td:nth-child(n+2), th:nth-child(n+2) { text-align: right; }
 """
 
 
-def page_html(sample: Sample) -> str:
+def page_html(sample: Sample, language: str) -> str:
     """Return the printed sample page as a small HTML document."""
     esc = html.escape
     head = "".join(f"<th>{esc(cell)}</th>" for cell in sample.header)
@@ -52,7 +55,8 @@ def page_html(sample: Sample) -> str:
     )
     bullets = "".join(f"<li>{esc(item)}</li>" for item in sample.bullets)
     return (
-        f'<!doctype html><meta charset="utf-8"><style>{PAGE_CSS}</style><div class="page">'
+        f'<!doctype html><html lang="{language}"><meta charset="utf-8">'
+        f'<style>{PAGE_CSS}</style><div class="page">'
         f"<h1>{esc(sample.title)}</h1><p>{esc(' '.join(sample.sentences))}</p>"
         f"<ul>{bullets}</ul><table><tr>{head}</tr>{rows}</table></div>"
     )
@@ -74,6 +78,9 @@ def shoot(html_text: str, target: Path, size: tuple[int, int], scale: int = 1) -
             find_browser(),
             "--headless=new",
             "--disable-gpu",
+            "--disable-background-networking",
+            "--no-first-run",
+            f"--user-data-dir={Path(temp) / 'profile'}",
             "--hide-scrollbars",
             f"--window-size={size[0]},{size[1]}",
             f"--force-device-scale-factor={scale}",
@@ -140,7 +147,7 @@ def social_card(language: str, title: str, tag: str, shot: Path) -> None:
         + "')}"
     )
     card = (
-        f'<!doctype html><meta charset="utf-8"><style>{face}'
+        f'<!doctype html><html lang="{language}"><meta charset="utf-8"><style>{face}'
         "body{margin:0;width:1200px;height:630px;background:#0f62fe;color:#fff;"
         "font-family:P,Arial,sans-serif;overflow:hidden;position:relative}"
         ".brand{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:16px;"
@@ -170,27 +177,41 @@ def favicons() -> None:
     flat.resize((180, 180), Image.Resampling.LANCZOS).save(site / "apple-touch-icon.png")
 
 
+def make_language_images(language: str, work: Path) -> None:
+    """Generate a real conversion example and screenshots in the interface language."""
+    document_language = sample_language(language)
+    sample = SAMPLES[document_language]
+    raw = work / f"raw-{document_language}.png"
+    scan = work / f"scan-{document_language}.png"
+    if not scan.exists():
+        shoot(page_html(sample, document_language), raw, (796, 560), scale=2)
+        make_scan(raw, scan)
+        save_web(scan, SITE_IMG / f"scan-{document_language}.webp", 640)
+    document = convert_scan(scan, document_language)
+    app_screens(language, document, scan, sample, work)
+    texts = Texts(language)
+    social_card(
+        language,
+        texts("meta.card_title"),
+        texts("meta.card_tag"),
+        SITE_IMG / f"app-done-light-{language}.webp",
+    )
+
+
 def main() -> None:
     """Make every picture."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--lang", choices=LANGUAGES, action="append", help="generate one locale")
+    args = parser.parse_args()
     if "UNSCAN_HOME" not in os.environ:
         raise SystemExit("Set UNSCAN_HOME to a folder with the Fast model, e.g. .test-home")
     SITE_IMG.mkdir(parents=True, exist_ok=True)
-    cards = {
-        "en": ("Scan to Word. Free and offline.", "For Windows and macOS. Open source."),
-        "cs": ("Sken do Wordu. Zdarma a offline.", "Pro Windows a macOS. Open source."),
-    }
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        for language, sample in SAMPLES.items():
-            raw = work / f"raw-{language}.png"
-            shoot(page_html(sample), raw, (796, 560), scale=2)
-            scan = work / f"scan-{language}.png"
-            make_scan(raw, scan)
-            save_web(scan, SITE_IMG / f"scan-{language}.webp", 640)
-            document = convert_scan(scan, language)
-            app_screens(language, document, scan, sample, work)
-            social_card(language, *cards[language], SITE_IMG / f"app-done-light-{language}.webp")
-    favicons()
+        for language in args.lang or LANGUAGES:
+            make_language_images(language, work)
+    if not args.lang:
+        favicons()
 
 
 if __name__ == "__main__":

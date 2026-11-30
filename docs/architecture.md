@@ -47,13 +47,13 @@ All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for 
 | `source_info.py` | Name, size, pixel size and a thumbnail of the chosen file (first page for a PDF) |
 | `export_files.py` | Safe, non-overwriting file names; write a format; open or show a file |
 | `updates.py` | Opt-in look for a newer GitHub release (off by default) |
-| `texts/` | All UI texts: one module per language (`en`, `cs`, `de`, `fr`, `it`) and `t()` |
+| `texts/` | One module per interface language and the `t()` lookup |
 | `convert.py`, `pipelines.py` | Public conversion API; the cached Docling converters (hare, turtle, extra full-page model) |
+| `pipeline_stages.py` | Stage cancellation and scan detection shared by the converters |
 | `export_docx.py`, `export_other.py` | Word; Excel, text, Markdown and the HTML preview |
 | `export_odt.py`, `export_ods.py` | OpenDocument text and spreadsheet; `odt_styles.py` (page and styles), `odf.py` (XML, text, zip) |
-| `models.py`, `settings.py` | Model status, download (child process) and delete; settings and app folders |
+| `models.py`, `settings.py` | Model lifecycle, preferences, app folders and the shared language list |
 
-`pipelines.py` is at the limit. Split it by responsibility if it needs to grow.
 Only `ui_*` modules import `webview`. The others never import a UI library, so they can be tested
 without a window. The web files live in `web/`:
 

@@ -35,7 +35,8 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
   button ("Convert to Word"). Fast (hare, Docling's standard pipeline) is the default; Thorough
   (turtle, experimental) is a slow option. The result is saved automatically and shown in a
   preview; "Also save as…" writes the other formats.
-- **App language:** English by default, with Czech, German, French and Italian also available.
+- **App language:** 10 interface languages match the website. The header picker remembers the
+  selection. English is the fallback when the system locale is unavailable.
 - **Models:** on first start, the app asks before downloading the Fast model (562 MB). If the
   user defers, "Convert" asks again while the model is missing. After the download, the app
   converts and works offline. The model list shows what each model is good for; Settings let users

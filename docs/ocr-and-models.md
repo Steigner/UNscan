@@ -23,7 +23,8 @@ hard inputs (phone photos, poor scans, formulas, handwriting) is not proven yet;
 
 - RapidOCR beat EasyOCR on the Czech samples: the same diacritics, 2–4× faster, better punctuation and table
   cells. EasyOCR was removed from the dependencies.
-- OCR runs at a 1.5× render scale. The same checkpoints serve all five app languages.
+- OCR runs at a 1.5× render scale. The bundled checkpoints recognise Czech, English, French,
+  German, Italian, Japanese, Polish, Portuguese, Simplified Chinese and Spanish.
 - Digital PDFs keep their exact text. A page where one image covers at least 90 % is OCR'd in full, replacing
   any copier text layer.
 - Known slips: visually similar letters in bold fonts (`dráždlvost`, `HI.`).

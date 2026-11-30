@@ -25,8 +25,12 @@ is a slow option for difficult scans. The window adapts to any screen, from a sm
 
 ## Languages
 
-The app and its text recognition speak English (default), Czech, German, French and Italian.
-Czech diacritics are a priority.
+The app and website offer English, Czech, French, German, Spanish, Brazilian Portuguese,
+Simplified Chinese, Japanese, Italian and Polish. Choose the interface language in the
+header. The app remembers your choice.
+
+The built-in Fast OCR model reads Czech, English, French, German, Italian, Japanese, Polish,
+Portuguese, Simplified Chinese and Spanish.
 
 ## First run: model download
 
@@ -99,7 +103,7 @@ so each system builds its own installer.
 
 ### Build the website
 
-The project website in `site/` (GitHub Pages, English and Czech) is generated from texts and templates:
+The project website in `site/` is generated from the locale files and templates for GitHub Pages.
 
 ```bash
 uv run python scripts/build_site.py                                     # write the pages

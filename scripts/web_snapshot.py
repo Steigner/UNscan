@@ -43,12 +43,12 @@ def mock_data(
     sys.path.insert(0, str(ROOT))
     from docling_core.types.doc import DocItemLabel, DoclingDocument
 
+    from tests.conftest import _sample_table
     from unscan.catalog import listing, load_catalog
     from unscan.export_other import document_html, document_markdown, document_text
     from unscan.settings import ICONS
     from unscan.source_info import describe_source
     from unscan.texts import LANGUAGES, texts_for
-    from tests.conftest import _sample_table
 
     def offline(url: str) -> bytes:
         raise OSError("the snapshot never uses the network")
@@ -128,6 +128,9 @@ def take_snapshots(
                     browser,
                     "--headless=new",
                     "--disable-gpu",
+                    "--disable-background-networking",
+                    "--no-first-run",
+                    f"--user-data-dir={Path(temp) / 'profile'}",
                     "--hide-scrollbars",
                     f"--window-size={size.replace('x', ',')}",
                     f"--force-device-scale-factor={scale}",
@@ -135,7 +138,9 @@ def take_snapshots(
                     f"--screenshot={target}",
                     (site / "index.html").as_uri() + "#" + state,
                 ]
-                subprocess.run(command, check=False, capture_output=True, timeout=60)
+                subprocess.run(command, check=True, capture_output=True, timeout=60)
+                if not target.is_file():
+                    raise RuntimeError(f"No screenshot was saved to {target}")
                 saved.append(target)
     return saved
 
