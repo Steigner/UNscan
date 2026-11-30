@@ -132,8 +132,7 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Upravit",
     "catalog.title": "Přidat model",
     "catalog.intro": (
-        "Volitelné modely od Doclingu. Na notebooku může převod jedné stránky trvat několik "
-        "minut. Popisy modelů jsou v angličtině."
+        "Volitelné modely od Doclingu. Na notebooku může převod jedné stránky trvat několik minut."
     ),
     "catalog.loading": "Načítám seznam…",
     "catalog.failed": "Seznam modelů se nepodařilo načíst.",

@@ -149,8 +149,7 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "Licenças de modelos e bibliotecas",
     "catalog.title": "Adicionar modelo",
     "catalog.intro": (
-        "Modelos opcionais do Docling. Em um notebook, cada página pode levar alguns "
-        "minutos. As descrições estão em inglês."
+        "Modelos opcionais do Docling. Em um notebook, cada página pode levar alguns minutos."
     ),
     "catalog.loading": "Carregando a lista…",
     "catalog.failed": "Não foi possível carregar a lista de modelos.",

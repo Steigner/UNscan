@@ -37,7 +37,11 @@
   }
 
   /** The small note on what an added model is; empty for the built-in ones. */
-  const note = (id) => (isBuiltin(id) ? '' : known(id).note || '');
+  function note(id) {
+    if (isBuiltin(id)) return '';
+    const model = known(id);
+    return (model.notes || {})[S.lang] || model.note || '';
+  }
 
   /** The models the user can pick: both built-in ones, then the downloaded extra ones. */
   const shown = () => Object.keys(S.models).filter((id) => isBuiltin(id) || S.models[id].installed);

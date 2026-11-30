@@ -138,7 +138,7 @@ TEXTS: dict[str, str] = {
     "catalog.title": "Aggiungi un modello",
     "catalog.intro": (
         "Modelli facoltativi di Docling. Su un portatile l’elaborazione può richiedere qualche "
-        "minuto per pagina. Le descrizioni dei modelli sono in inglese."
+        "minuto per pagina."
     ),
     "catalog.loading": "Caricamento dell’elenco…",
     "catalog.failed": "Impossibile caricare l’elenco dei modelli.",

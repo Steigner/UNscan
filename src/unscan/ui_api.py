@@ -284,7 +284,7 @@ class Api:
         installed = {
             name for name, info in self._models.overview().items() if info.get("installed")
         }
-        rows = listing(models, installed)
+        rows = listing(models, installed, language=self._settings.language)
         return {"source": source, "models": rows}
 
     def set_model_label(self, model: str, name: str, icon: str) -> dict[str, object]:

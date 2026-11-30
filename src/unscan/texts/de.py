@@ -147,8 +147,7 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Bearbeiten",
     "catalog.title": "Modell hinzufügen",
     "catalog.intro": (
-        "Optionale Modelle von Docling. Auf einem Laptop kann eine Seite mehrere Minuten "
-        "dauern. Die Modellbeschreibungen sind auf Englisch."
+        "Optionale Modelle von Docling. Auf einem Laptop kann eine Seite mehrere Minuten dauern."
     ),
     "catalog.loading": "Liste wird geladen…",
     "catalog.failed": "Die Modellliste konnte nicht geladen werden.",

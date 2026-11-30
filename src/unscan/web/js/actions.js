@@ -12,6 +12,9 @@
   let downloadToken = 0;
   let returnFocus = null;
   let savingLanguage = false;
+  let savingOnlineCatalog = false;
+  let settingsSave = Promise.resolve(); // the last language or switch save; list reads wait for it
+  let catalogRequest = Promise.resolve();
 
   // ----- small helpers -------------------------------------------------------------------------
 
@@ -94,7 +97,9 @@
     if (code === S.lang) return;
     savingLanguage = true;
     try {
-      const result = await api().set_language(code);
+      const save = api().set_language(code);
+      settingsSave = save.catch(() => {});
+      const result = await save;
       if (result.error) return problem(result);
       OTG.i18n.setLanguage(code, result.texts);
       set({ lang: code });
@@ -148,10 +153,24 @@
   }
 
   async function toggleOnlineCatalog() {
+    if (savingOnlineCatalog) return; // one save at a time, like the language
+    savingOnlineCatalog = true;
     const value = !S.onlineCatalog;
-    // The next "Add a model…" reads the list again from the chosen source.
-    set({ onlineCatalog: value, catalog: { state: 'idle', source: '', models: [] } });
-    await api().set_option('online_catalog', value);
+    set({ onlineCatalog: value });
+    // A list opened right after the switch must be read with the new choice (see loadCatalog).
+    const save = api().set_option('online_catalog', value);
+    settingsSave = save.catch(() => {});
+    let result;
+    try {
+      result = await save;
+    } catch (error) {
+      result = { error: 'settings.save_failed' };
+    } finally {
+      savingOnlineCatalog = false;
+    }
+    if (!result.error) return;
+    set({ onlineCatalog: !value }); // Python kept the old value, so the switch shows it again.
+    problem(result);
   }
 
   async function checkUpdate(announceLatest) {
@@ -378,16 +397,33 @@
   // ----- adding a model from the catalogue and naming models ----------------------------------
 
   async function loadCatalog() {
-    set({ catalog: { state: 'loading', source: '', models: [] } });
-    const result = await api().catalog();
+    const loading = { state: 'loading', source: '', models: [] };
+    set({ catalog: loading });
+    // Wait for a language or switch that is still being saved, and read one list at a time: the
+    // bridge remembers the last list for downloads. A newer read makes this one obsolete.
+    const request = catalogRequest.then(async () => {
+      await settingsSave;
+      return S.catalog === loading ? api().catalog() : null;
+    });
+    catalogRequest = request.catch(() => {});
+    let result;
+    try {
+      result = await request;
+    } catch (error) {
+      result = { error: 'catalog.failed' };
+    }
+    if (S.catalog !== loading || result === null) return;
     if (result.error) return set({ catalog: { state: 'error', source: '', models: [] } });
     set({ catalog: { state: 'ready', source: result.source, models: result.models } });
   }
 
   function openCatalog() {
+    // From Settings the list is read again: the switch, the language or the website may have
+    // changed. Back from a declined download, the list that was shown stays.
+    const fresh = S.panel === 'settings' || S.catalog.state !== 'ready';
     if (!S.modal && !S.panel) rememberFocus();
     set({ panel: null, menu: null, modal: { type: 'catalog' } });
-    if (S.catalog.state !== 'ready') loadCatalog();
+    if (fresh) loadCatalog();
   }
 
   function addCatalogModel(entry) {

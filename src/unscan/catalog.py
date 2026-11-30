@@ -22,7 +22,7 @@ from importlib.util import find_spec
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from .settings import SPEEDS, is_model_id
+from .settings import LANGUAGE_CODES, SPEEDS, is_model_id
 
 CATALOG_URL = "https://steigner.github.io/OCR-TextGrab/models.json"
 BUNDLED_CATALOG = Path(__file__).with_name("assets") / "models.json"
@@ -42,6 +42,7 @@ class CatalogModel:
     output: str
     license: str
     note: str
+    notes: dict[str, str]
     fit: str
     size_mb: dict[str, int]
     repos: dict[str, str]
@@ -53,6 +54,24 @@ class CatalogModel:
 
 def _text(value: object, limit: int = 300) -> str:
     return " ".join(str(value).split())[:limit] if isinstance(value, str) else ""
+
+
+def clean_notes(value: object) -> dict[str, str]:
+    """Keep bounded, nonempty model notes for supported interface languages.
+
+    Args:
+        value: The decoded translations from a catalogue entry or installed snapshot.
+
+    Returns:
+        Cleaned translations by language, or an empty dictionary for invalid input.
+    """
+    if not isinstance(value, dict):
+        return {}
+    notes = {}
+    for language, note in value.items():
+        if language in LANGUAGE_CODES and (text := _text(note, 400)):
+            notes[language] = text
+    return notes
 
 
 def _engine_map(value: object, kind: type, keep: Callable[[object], bool]) -> dict:
@@ -77,6 +96,7 @@ def _parse_model(item: object) -> CatalogModel | None:
         output=_text(item.get("output"), 120),
         license=_text(item.get("license"), 40) or "unknown",
         note=_text(item.get("note"), 400),
+        notes=clean_notes(item.get("notes")),
         fit=item.get("fit") if item.get("fit") in _FITS else "heavy",
         size_mb=_engine_map(item.get("size_mb"), int, lambda v: 0 <= v <= 500_000),
         repos=_engine_map(item.get("repos"), str, bool),
@@ -198,19 +218,30 @@ def size_for(model: CatalogModel, engine: str | None) -> int:
 _FIT_ORDER = {"light": 0, "slow": 1, "heavy": 2}
 
 
-def listing(models: list[CatalogModel], installed: set[str]) -> list[dict[str, object]]:
+def note_for(model: CatalogModel, language: str) -> tuple[str, str]:
+    """Return the requested translation and its language, falling back to English."""
+    note = model.notes.get(language)
+    return (note, language) if note else (model.note, "en")
+
+
+def listing(
+    models: list[CatalogModel], installed: set[str], language: str = "en"
+) -> list[dict[str, object]]:
     """Describe models for the page, the ones that can run here first and the lightest first.
 
     Args:
         models: The catalogue models.
         installed: Ids of the models that are already downloaded.
+        language: Interface language to use for model notes when available.
 
     Returns:
-        One dictionary per model with what the page shows and whether it can run here.
+        One dictionary per model with what the page shows, the note language and whether
+        it can run here.
     """
     rows = []
     for model in models:
         engine, reason = availability(model)
+        note, note_lang = note_for(model, language)
         rows.append(
             {
                 "id": model.id,
@@ -218,7 +249,8 @@ def listing(models: list[CatalogModel], installed: set[str]) -> list[dict[str, o
                 "params": model.params,
                 "output": model.output,
                 "license": model.license,
-                "note": model.note,
+                "note": note,
+                "note_lang": note_lang,
                 "fit": model.fit,
                 "size_mb": size_for(model, engine),
                 "available": engine is not None,

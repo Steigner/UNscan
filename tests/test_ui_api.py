@@ -284,6 +284,7 @@ def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> list[bool]:
             "license": "mit",
             "fit": "light",
             "note": "Note.",
+            "notes": {"cs": "Malý model."},
         }
         for model_id in ids
     ]
@@ -318,6 +319,15 @@ def test_the_catalogue_lists_models_and_remembers_what_it_showed(
 
     monkeypatch.setattr(ui_api, "load_catalog", broken)
     assert api.catalog()["error"] == "catalog.failed"
+
+
+def test_the_catalogue_uses_the_interface_language(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Show the Czech note through the bridge when the interface language is Czech."""
+    _catalog(monkeypatch, "tiny_ocr")
+    entry = Api(Settings(language="cs")).catalog()["models"][0]
+    assert (entry["note"], entry["note_lang"]) == ("Malý model.", "cs")
 
 
 def test_only_models_from_the_shown_list_can_be_downloaded(

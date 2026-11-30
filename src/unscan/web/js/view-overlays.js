@@ -196,7 +196,7 @@
     return h('div', { class: 'cat-row' + (entry.available ? '' : ' off') },
       h('div', { class: 'grow' },
         h('div', { class: 'cat-top' }, h('span', { class: 'rt' }, entry.name), tag),
-        h('div', { class: 'cat-note', lang: 'en' }, entry.note),
+        h('div', { class: 'cat-note', lang: entry.note_lang || 'en' }, entry.note),
         h('div', { class: 'meta' }, meta)),
       action);
   }

@@ -26,6 +26,7 @@ def _model(model_id: str = "granite_docling", name: str = "Granite-Docling") -> 
         output="DocTags",
         license="apache-2.0",
         note="Tiny page reader.",
+        notes={"cs": "Malý model."},
         fit="light",
         size_mb={"transformers": 525},
         repos={"transformers": "ibm-granite/granite-docling-258M"},
@@ -54,6 +55,7 @@ def test_the_description_survives_a_round_trip(tmp_path: Path) -> None:
         525,
     )
     assert entry["note"] == "Tiny page reader."
+    assert entry["notes"] == {"cs": "Malý model."}
 
 
 @pytest.mark.parametrize("model_id", ["hare", "turtle", "../x", "Bad Id", "", "x" * 60])
@@ -77,7 +79,8 @@ def test_a_damaged_description_is_ignored(tmp_path: Path, contents: str) -> None
     assert read_snapshot("granite_docling", tmp_path) is None
 
 
-def test_stored_text_and_size_are_bounded(tmp_path: Path) -> None:
+@pytest.mark.parametrize("notes", [None, ["Malý model."], {"cs": 42, "xx": "Unknown"}])
+def test_stored_text_and_size_are_bounded(tmp_path: Path, notes: object) -> None:
     """A hand-edited file cannot inject huge or wrongly typed values."""
     data = {
         "id": "granite_docling",
@@ -86,10 +89,13 @@ def test_stored_text_and_size_are_bounded(tmp_path: Path) -> None:
         "name": "n" * 900,
         "note": 5,
     }
+    if notes is not None:
+        data["notes"] = notes
     (tmp_path / "granite_docling.json").write_text(json.dumps(data), encoding="utf-8")
     entry = read_snapshot("granite_docling", tmp_path)
     assert entry is not None
     assert len(str(entry["name"])) == 400 and entry["note"] == "" and entry["size_mb"] == 0
+    assert entry["notes"] == {}
     assert expected_bytes("granite_docling", tmp_path) == 1_000_000
 
 

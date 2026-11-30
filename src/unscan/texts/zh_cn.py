@@ -120,9 +120,7 @@ TEXTS: dict[str, str] = {
     "settings.version": "版本 {version} · MIT 许可证",
     "settings.licenses": "模型和软件库的许可证",
     "catalog.title": "添加模型",
-    "catalog.intro": (
-        "Docling 提供的可选模型。在笔记本电脑上处理一页可能需要几分钟。模型说明为英文。"
-    ),
+    "catalog.intro": ("Docling 提供的可选模型。在笔记本电脑上处理一页可能需要几分钟。"),
     "catalog.loading": "正在加载列表…",
     "catalog.failed": "无法加载模型列表。",
     "catalog.source_site": "来自项目网站的模型列表",

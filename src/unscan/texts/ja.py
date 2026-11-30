@@ -145,8 +145,7 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "モデルとライブラリのライセンス",
     "catalog.title": "モデルを追加",
     "catalog.intro": (
-        "Docling の追加モデルです。ノートパソコンでは 1 "
-        "ページに数分かかる場合があります。モデルの説明は英語です。"
+        "Docling の追加モデルです。ノートパソコンでは 1 ページに数分かかる場合があります。"
     ),
     "catalog.loading": "一覧を読み込んでいます…",
     "catalog.failed": "モデル一覧を読み込めませんでした。",

@@ -125,10 +125,7 @@ TEXTS: dict[str, str] = {
     "settings.add_model": "Add a model…",
     "settings.edit_model": "Edit",
     "catalog.title": "Add a model",
-    "catalog.intro": (
-        "Optional models from Docling. They can take minutes per page on a laptop. Model "
-        "descriptions are in English."
-    ),
+    "catalog.intro": "Optional models from Docling. They can take minutes per page on a laptop.",
     "catalog.loading": "Loading the list…",
     "catalog.failed": "The list of models could not be loaded.",
     "catalog.source_site": "List from the project website",

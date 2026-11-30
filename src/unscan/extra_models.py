@@ -16,7 +16,7 @@ import shutil
 from collections.abc import Callable
 from pathlib import Path
 
-from .catalog import ENGINES, CatalogModel
+from .catalog import ENGINES, CatalogModel, clean_notes
 from .settings import SPEEDS, is_model_id
 
 _FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,150}")
@@ -48,6 +48,7 @@ def write_snapshot(model: CatalogModel, engine: str, size_mb: int, root: Path) -
         "output": model.output,
         "license": model.license,
         "note": model.note,
+        "notes": model.notes,
         "fit": model.fit,
         "model_card": model.model_card,
         "engine": engine,
@@ -81,6 +82,7 @@ def read_snapshot(model_id: str, root: Path) -> dict[str, object] | None:
         "id": model_id,
         "engine": data["engine"],
         "size_mb": size if isinstance(size, int) and 0 <= size <= 500_000 else 0,
+        "notes": clean_notes(data.get("notes")),
     }
     for key in _TEXT_FIELDS:
         checked[key] = _store_text(data.get(key), 400)

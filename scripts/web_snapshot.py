@@ -67,7 +67,7 @@ def mock_data(
         "html": document_html(document),
         "markdown": document_markdown(document),
         "text": document_text(document),
-        "catalog": listing(load_catalog(False)[0], set()),
+        "catalog": listing(load_catalog(False)[0], set(), language),
         "icons": list(ICONS),
     }
 

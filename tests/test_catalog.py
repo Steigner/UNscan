@@ -100,6 +100,39 @@ def test_a_foreign_document_is_not_a_catalogue(document: object) -> None:
         parse_catalog(document)
 
 
+def test_clean_notes_keeps_only_supported_nonempty_text() -> None:
+    """Normalize whitespace, limit length and ignore malformed translations."""
+    assert catalog.clean_notes(["Czech"]) == {}
+    assert catalog.clean_notes(
+        {"cs": "  Malý\n\tmodel. ", "pt-BR": "x" * 410, "xx": "Unknown", "de": 42, "fr": " \t"}
+    ) == {"cs": "Malý model.", "pt-BR": "x" * 400}
+
+
+def test_a_parsed_model_carries_its_notes() -> None:
+    """Keep the English note and the supported translations from a schema 1 entry."""
+    model = _model(notes={"cs": " Malý model. ", "xx": "Unknown"})
+    assert model.note == "A tiny model."
+    assert model.notes == {"cs": "Malý model."}
+
+
+def test_note_for_uses_the_requested_language_or_english() -> None:
+    """Return the language of the text that was selected."""
+    model = _model(notes={"cs": "Malý model."})
+    assert catalog.note_for(model, "cs") == ("Malý model.", "cs")
+    assert catalog.note_for(model, "de") == ("A tiny model.", "en")
+
+
+def test_listing_labels_the_language_of_each_note() -> None:
+    """The catalogue can contain translated and English notes side by side."""
+    models = [_model(notes={"cs": "Malý model."}), _model(id="plain_model")]
+    rows = {row["id"]: row for row in listing(models, set(), language="cs")}
+    assert (rows["tiny_ocr"]["note"], rows["tiny_ocr"]["note_lang"]) == ("Malý model.", "cs")
+    assert (rows["plain_model"]["note"], rows["plain_model"]["note_lang"]) == (
+        "A tiny model.",
+        "en",
+    )
+
+
 def test_offline_catalogue_uses_the_bundled_copy_without_fetching() -> None:
     """Keep the catalogue offline unless the user opts in."""
 
