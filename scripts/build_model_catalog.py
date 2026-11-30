@@ -482,7 +482,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.check:
             raise
         traceback.print_exc()
-        catalog_diff.write_report(catalog_diff.failure_report(error), args.report)
+        catalog_diff.write_failure_report(error, args.report)
         return 2
     text = json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n"
     SITE_COPY.parent.mkdir(parents=True, exist_ok=True)

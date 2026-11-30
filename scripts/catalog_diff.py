@@ -6,6 +6,7 @@ Used by ``build_model_catalog.py --check``, which rebuilds the catalogue and han
 
 import json
 import re
+import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -262,6 +263,18 @@ def write_report(markdown: str, path: Path | None) -> None:
     """Write a report as UTF-8 with Unix line ends, or do nothing when there is no path."""
     if path is not None:
         path.write_text(markdown, encoding="utf-8", newline="\n")
+
+
+def write_failure_report(error: BaseException, path: Path | None) -> None:
+    """Write the report of a failed check, if possible.
+
+    A report that cannot be written is only printed as a problem, so the check still ends with
+    exit code 2 (failed) and never with an uncaught error, whose code 1 means "differences".
+    """
+    try:
+        write_report(failure_report(error), path)
+    except OSError as write_error:
+        print(f"Could not write the report: {write_error}", file=sys.stderr)
 
 
 def check(
