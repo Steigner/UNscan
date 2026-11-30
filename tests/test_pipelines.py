@@ -1,0 +1,274 @@
+"""Test the converter helpers that need no models."""
+
+import gc
+import logging
+import subprocess
+import sys
+import threading
+from functools import lru_cache
+from types import SimpleNamespace
+
+import pytest
+from docling.datamodel.base_models import Cluster, VlmStopReason
+from docling_core.types.doc import BoundingBox, DocItemLabel, Size
+from PIL import Image
+
+from unscan import pipelines
+from unscan.pipelines import (
+    hare_converter,
+    turtle_converter,
+    turtle_image_scale,
+    turtle_text_scale,
+    turtle_thread_count,
+)
+
+
+def test_turtle_page_images_are_downscaled() -> None:
+    assert turtle_image_scale(4000, 3000) == 0.5
+    assert turtle_image_scale(3000, 4000) == 0.5
+    assert turtle_image_scale(800, 600) == 2.0
+
+
+def test_turtle_text_crops_are_enlarged_within_the_size_cap() -> None:
+    assert turtle_text_scale(500, 20) == 4.0
+    assert turtle_text_scale(1000, 50) == 2.0
+    assert turtle_text_scale(5000, 800) == 0.4
+    assert 600 * turtle_text_scale(600, 40) <= 2000
+    assert turtle_text_scale(0, 0) == 4.0
+
+
+@pytest.mark.parametrize(
+    ("cpus", "threads"), [(None, 4), (2, 4), (8, 4), (12, 6), (16, 8), (64, 8)]
+)
+def test_turtle_thread_count(cpus: int | None, threads: int) -> None:
+    assert turtle_thread_count(cpus) == threads
+
+
+def test_importing_the_converters_does_not_load_docling() -> None:
+    code = (
+        "import sys, unscan.convert, unscan.pipelines;"
+        "assert not [m for m in sys.modules if m.split('.')[0] in {'docling', 'huggingface_hub'}]"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def _fake_builders(monkeypatch: pytest.MonkeyPatch) -> None:
+    @lru_cache(maxsize=1)
+    def build_hare(root: object, language: object) -> object:
+        return object()
+
+    @lru_cache(maxsize=1)
+    def build_turtle(root: object) -> object:
+        return object()
+
+    @lru_cache(maxsize=1)
+    def build_page(root: object, preset: object, engine: object) -> object:
+        return object()
+
+    monkeypatch.setattr(pipelines, "_cached_hare", build_hare)
+    monkeypatch.setattr(pipelines, "_cached_turtle", build_turtle)
+    monkeypatch.setattr(pipelines, "_cached_page_vlm", build_page)
+
+
+@pytest.mark.parametrize("first", ["hare", "turtle"])
+def test_only_one_speed_stays_cached(monkeypatch: pytest.MonkeyPatch, first: str) -> None:
+    _fake_builders(monkeypatch)
+    collected: list[bool] = []
+    monkeypatch.setattr(gc, "collect", lambda *args: collected.append(True) or 0)
+    builds = {
+        "hare": lambda: hare_converter("models", "en"),
+        "turtle": lambda: turtle_converter("models"),
+    }
+    caches = {"hare": pipelines._cached_hare, "turtle": pipelines._cached_turtle}
+    second = "turtle" if first == "hare" else "hare"
+
+    first_converter = builds[first]()
+    assert builds[first]() is first_converter
+    assert not collected
+    builds[second]()
+
+    assert caches[first].cache_info().currsize == 0
+    assert caches[second].cache_info().currsize == 1
+    assert collected
+    assert builds[first]() is not first_converter
+    assert caches[second].cache_info().currsize == 0
+
+
+def _page(clusters: list[Cluster]) -> SimpleNamespace:
+    layout = SimpleNamespace(clusters=clusters)
+    backend = SimpleNamespace(is_valid=lambda: True, get_bitmap_rects=lambda: [])
+    return SimpleNamespace(
+        page_no=3,
+        size=Size(width=200, height=100),
+        _backend=backend,
+        predictions=SimpleNamespace(layout=layout, tablestructure=None),
+        get_image=lambda scale, cropbox: Image.new("RGB", (80, 20), "white"),
+    )
+
+
+def _stage(stop_reason: VlmStopReason, text: str = "partial text") -> SimpleNamespace:
+    prediction = SimpleNamespace(stop_reason=stop_reason, text=text)
+    return SimpleNamespace(
+        options=SimpleNamespace(model_spec=SimpleNamespace(prompt="Text Recognition:")),
+        process_images=lambda images, prompt: iter([prediction]),
+    )
+
+
+def _text_cluster(cluster_id: int = 0) -> Cluster:
+    bbox = BoundingBox(l=10, t=10, r=150, b=30)
+    return Cluster(id=cluster_id, label=DocItemLabel.TEXT, bbox=bbox)
+
+
+def test_region_cut_by_the_token_limit_keeps_text_and_marks_it(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    page = _page([_text_cluster()])
+
+    with caplog.at_level(logging.WARNING, logger="unscan.pipelines"):
+        texts = pipelines._recognize_turtle_page(page, _stage(VlmStopReason.LENGTH))
+
+    assert texts == {0: "partial text […]"}
+    assert "page 3, region 0" in caplog.text
+
+
+def test_region_with_an_inference_error_still_fails() -> None:
+    page = _page([_text_cluster()])
+
+    with pytest.raises(RuntimeError, match="GLM-OCR"):
+        pipelines._recognize_turtle_page(page, _stage(VlmStopReason.INFERENCE_ERROR))
+
+
+def test_finished_region_has_no_marker() -> None:
+    page = _page([_text_cluster()])
+
+    texts = pipelines._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE, "# Done"))
+
+    assert texts == {0: "Done"}
+
+
+@pytest.mark.parametrize("picture_ids", [[], [0], [0, 4]])
+def test_page_with_only_pictures_is_read_as_a_whole(picture_ids: list[int]) -> None:
+    bbox = BoundingBox(l=10, t=10, r=50, b=30)
+    pictures = [Cluster(id=i, label=DocItemLabel.PICTURE, bbox=bbox) for i in picture_ids]
+    page = _page(pictures)
+
+    texts = pipelines._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE, "INVOICE"))
+
+    page_cluster = page.predictions.layout.clusters[-1]
+    assert page_cluster.label == DocItemLabel.TEXT
+    assert page_cluster.id == max([*picture_ids, -1]) + 1
+    assert page_cluster.bbox.as_tuple() == (0, 0, 200, 100)
+    assert texts == {page_cluster.id: "INVOICE"}
+
+
+@pytest.mark.parametrize(
+    "cut",
+    ["| a | b |\n|---|---|\n| 1 | 2 |", "| a | b |\n|---|---|\n| 1 | 2"],
+    ids=["after-pipe", "mid-cell"],
+)
+def test_cut_table_keeps_the_marker_in_its_last_cell(cut: str) -> None:
+    cluster = Cluster(id=0, label=DocItemLabel.TABLE, bbox=BoundingBox(l=0, t=0, r=10, b=10))
+    content = cut + pipelines._TRUNCATION_MARKER
+
+    table = pipelines._turtle_table(SimpleNamespace(page_no=1), cluster, content)
+
+    assert table.num_cols == 2
+    assert table.table_cells[-1].text == "2 […]"
+
+
+def test_page_with_a_text_region_gets_no_extra_cluster() -> None:
+    page = _page([_text_cluster()])
+
+    pipelines._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE))
+
+    assert len(page.predictions.layout.clusters) == 1
+
+
+def _regions(count: int) -> list[Cluster]:
+    return [_text_cluster(index) for index in range(count)]
+
+
+def test_turtle_stops_between_regions_once_cancelled() -> None:
+    cancel = threading.Event()
+    read: list[str] = []
+
+    def process_images(images: object, prompt: str) -> object:
+        read.append(prompt)
+        cancel.set()  # The user cancels while the first region is being read.
+        return iter([SimpleNamespace(stop_reason=VlmStopReason.END_OF_SEQUENCE, text="text")])
+
+    stage = _stage(VlmStopReason.END_OF_SEQUENCE)
+    stage.process_images = process_images
+
+    with pipelines.cancel_scope(cancel), pytest.raises(pipelines._Cancelled):
+        pipelines._recognize_turtle_page(_page(_regions(4)), stage)
+
+    assert len(read) == 1
+
+
+def test_cancel_scope_is_inactive_outside_its_block() -> None:
+    cancel = threading.Event()
+    cancel.set()
+    with pipelines.cancel_scope(cancel):
+        pass
+
+    texts = pipelines._recognize_turtle_page(_page(_regions(2)), _stage(VlmStopReason.LENGTH))
+
+    assert sorted(texts) == [0, 1]
+
+
+def _stage_models(**models: object) -> SimpleNamespace:
+    names = "preprocessing layout ocr table assemble".split()
+    return SimpleNamespace(**{f"{name}_model": models.get(name, lambda *_: []) for name in names})
+
+
+def test_guarded_stage_stops_the_remaining_pages_once_cancelled() -> None:
+    cancel = threading.Event()
+    processed: list[int] = []
+
+    def layout(result: object, pages: list[int]) -> list[int]:
+        processed.extend(pages)
+        if pages == [2]:
+            cancel.set()
+        return pages
+
+    pipeline = _stage_models(layout=layout)
+    pipelines._guard_stages(pipeline)
+    failures = 0
+    with pipelines.cancel_scope(cancel):
+        for page in range(1, 6):
+            try:
+                pipeline.layout_model(None, [page])
+            except pipelines._Cancelled:
+                failures += 1
+
+    assert processed == [1, 2]
+    assert failures == 3
+
+
+def test_every_stage_model_is_guarded() -> None:
+    pipeline = _stage_models()
+    originals = vars(pipeline).copy()
+    cancel = threading.Event()
+    cancel.set()
+
+    pipelines._guard_stages(pipeline)
+
+    with pipelines.cancel_scope(cancel):
+        for name, original in originals.items():
+            assert getattr(pipeline, name) is not original
+            with pytest.raises(pipelines._Cancelled):
+                getattr(pipeline, name)(None, [])
+
+
+def test_the_page_reader_shares_the_one_model_rule(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Building it drops the built-in converters, and they drop it."""
+    _fake_builders(monkeypatch)
+    monkeypatch.setattr(gc, "collect", lambda *args: 0)
+    hare = hare_converter("models", "en")
+    page = pipelines.page_vlm_converter("models", "tiny_ocr", "transformers")
+    assert pipelines.page_vlm_converter("models", "tiny_ocr", "transformers") is page
+    assert pipelines._cached_hare.cache_info().currsize == 0
+    turtle_converter("models")
+    assert pipelines._cached_page_vlm.cache_info().currsize == 0
+    assert hare_converter("models", "en") is not hare
