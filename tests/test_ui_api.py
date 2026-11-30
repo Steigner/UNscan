@@ -385,6 +385,23 @@ def test_an_installed_extra_model_can_be_chosen_named_and_deleted(app_home: Path
     assert api.set_option("model", "tiny_ocr")["error"] == "error.generic"
 
 
+def test_names_and_deletions_save_under_the_settings_lock(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A slower save of a name must never write an older online switch over a newer choice."""
+    _install_extra()
+    api = Api(Settings())
+    held: list[bool] = []
+
+    def save(settings: Settings) -> None:
+        held.append(api._settings_lock.locked())
+
+    monkeypatch.setattr(ui_api, "save_settings", save)
+    api.set_model_label("tiny_ocr", "Moje", "")
+    api.delete_model("tiny_ocr")
+    assert held == [True, True]
+
+
 def test_bootstrap_falls_back_to_the_fast_model_when_the_chosen_one_is_gone(
     app_home: Path, window: FakeWindow
 ) -> None:

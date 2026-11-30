@@ -80,7 +80,7 @@ class Api:
         self._folder: Path | None = None  # set when the user picks a folder
         self._bound = False
         self._catalog: dict[str, CatalogModel] = {}  # what the last "Add a model" list showed
-        self._settings_lock = threading.Lock()
+        self._settings_lock = threading.Lock()  # held by every change and save of the settings
 
     # ----- start-up and settings -------------------------------------------------------------
 
@@ -291,11 +291,12 @@ class Api:
         if _usable_model(model) is None:
             return _error("error.generic", f"unknown model {model!r}")
         label = clean_label(name, icon)
-        if label:
-            self._settings.model_labels[model] = label
-        else:
-            self._settings.model_labels.pop(model, None)
-        save_settings(self._settings)
+        with self._settings_lock:  # see _save: never write an older copy over a newer choice
+            if label:
+                self._settings.model_labels[model] = label
+            else:
+                self._settings.model_labels.pop(model, None)
+            save_settings(self._settings)
         return {"labels": self._settings.model_labels}
 
     def download_model(self, model: str) -> dict[str, object]:
@@ -336,8 +337,9 @@ class Api:
             return _error("models.busy")
         except OSError as exc:
             return _error("error.save_failed", str(exc))
-        if self._settings.model_labels.pop(model, None) is not None:
-            save_settings(self._settings)
+        with self._settings_lock:
+            if self._settings.model_labels.pop(model, None) is not None:
+                save_settings(self._settings)
         return {"models": self._models.overview(), "labels": self._settings.model_labels}
 
     def shutdown(self) -> None:
