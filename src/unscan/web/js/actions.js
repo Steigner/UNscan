@@ -75,7 +75,9 @@
       set({ modal: null });
       return OTG.restoreFocus('edit-' + id);
     }
-    set({ menu: null, panel: null, modal: null });
+    // A list still loading belongs to its dialog: closing the dialog drops the read.
+    const catalog = S.catalog.state === 'loading' ? { state: 'idle', models: [] } : S.catalog;
+    set({ menu: null, panel: null, modal: null, catalog });
     OTG.restoreFocus(returnFocus);
   }
 
@@ -406,7 +408,8 @@
     const loading = { state: 'loading', models: [] };
     set({ catalog: loading });
     // Wait for a language or switch that is still being saved, and read one list at a time: the
-    // bridge remembers the last list for downloads. A newer read makes this one obsolete.
+    // bridge remembers the last list for downloads. A newer read, or closing the dialog, makes
+    // this one obsolete.
     const request = catalogRequest.then(async () => {
       await settingsSave;
       return S.catalog === loading ? api().catalog() : null;
