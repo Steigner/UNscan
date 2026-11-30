@@ -445,7 +445,7 @@ def latest_docling_version() -> str | None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Build the catalogue, then check it (any failure is exit code 2) or write both copies."""
+    """Build the catalogue, then check it (any failure is exit code 2) or write site/models.json."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--page", type=Path, help="use a saved copy of the page instead of fetching"

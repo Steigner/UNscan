@@ -46,16 +46,17 @@ The workflow has `contents: read` and `issues: write` permissions.
 
 Any exception while building or comparing returns 2. Docling's page layout might have changed or
 a website might be unreachable. A failed Hugging Face lookup also returns 2 because the sizes and
-licences would be wrong. The workflow treats every outcome except "code 1 with a report" as a
-failed check.
+licences would be wrong. A report that cannot be written does not change the code. The workflow
+treats code 2, and code 1 without a report, as a failed check.
 
 If an open issue already has the label, the workflow updates its description and adds a comment
 to that issue. The report is in English because the repository is public. It shows the locked
 Docling version and the latest on PyPI, and ends with a link to the run.
 
 The check matches models by `id` and reports additions and removals. It compares all entry fields
-except `params_m`, which is derived from `params`. It reports a `size_mb` change only when the
-download size changes by more than 10 %. It compares all top-level fields except `generated`.
+except `params_m`, which is derived from `params`. It reports a changed `size_mb` value only when
+the download size changes by more than 10 %. A size that appears or disappears is always
+reported. It compares all top-level fields except `generated`.
 The comparison, the report and the check are in `scripts/catalog_diff.py` (the build script
 passes the PyPI lookup in). `tests/test_catalog_diff.py` tests them without network access.
 

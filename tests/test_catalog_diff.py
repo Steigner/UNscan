@@ -172,6 +172,8 @@ def test_report_includes_differences_facts_and_triage() -> None:
     assert "## Warnings from the build\n\n- Example warning" in report
     assert "## What to do\n\n| What changed | What we do | New app release? |" in report
     assert "| No |\n" in report and "| Yes |\n" in report and "| Depends |\n" in report
+    assert "`uv run python scripts/build_site.py`" in report  # the pages show the list too
+    assert "next release" not in report  # the app has no copy of the list to wait for
     assert "The full procedure is in `docs/catalog-maintenance.md`." in report
 
 
