@@ -1,0 +1,70 @@
+"""Test command-line behavior without opening the desktop app."""
+
+import sys
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from unscan import __main__
+from unscan.__main__ import main
+from unscan.settings import Speed, app_dirs
+
+
+def test_main_usage_error_returns_2(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--convert", "input.png"]) == 2
+    assert "usage:" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_main_download_status_file(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, fails: bool
+) -> None:
+    def download(speed: Speed, root: Path, report: Callable[[float | None], None]) -> None:
+        assert speed == "hare"
+        assert root == app_dirs().models == app_home / "models"
+        report(None)
+        report(0.5)
+        if fails:
+            raise OSError("Download failed\nConnection ended.")
+        report(1.0)
+
+    monkeypatch.setattr(__main__, "run_download", download)
+    status = app_home.parent / "download status.txt"
+
+    assert main(["--download", "hare", "--status-file", str(status)]) == int(fails)
+    terminal = ["error Download failed Connection ended."] if fails else ["progress 1.0", "done"]
+    assert status.read_text(encoding="utf-8").splitlines() == [
+        "progress ?",
+        "progress 0.5",
+        *terminal,
+    ]
+
+
+def test_main_replaces_missing_std_streams(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A windowed PyInstaller app on Windows starts with sys.stdout and sys.stderr set to None.
+    monkeypatch.setattr("sys.stdout", None)
+    monkeypatch.setattr("sys.stderr", None)
+
+    assert main(["--convert", "input.png"]) == 2
+    assert sys.stdout is not None
+    assert sys.stderr is not None
+    sys.stderr.write("libraries such as tqdm may write here\n")
+
+
+@pytest.mark.parametrize(
+    "name", ["out.docx", "out.XLSX", "out.odt", "out.ods", "out.txt", "out.md"]
+)
+def test_main_accepts_every_output_format(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    called: list[tuple[Path, Path]] = []
+    monkeypatch.setattr(
+        __main__, "_convert", lambda source, output, *_: called.append((source, output)) or 0
+    )
+
+    assert main(["--convert", "in.png", name]) == 0
+    assert called == [(Path("in.png"), Path(name))]
+
+
+def test_main_rejects_an_unknown_output_format(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--convert", "in.png", "out.pdf"]) == 2
+    assert "output must end in .docx, .xlsx, .odt, .ods, .txt, or .md" in capsys.readouterr().err

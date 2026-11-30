@@ -1,0 +1,133 @@
+"""Launch the desktop app or run a local conversion or model download."""
+
+from __future__ import annotations
+
+import argparse
+import multiprocessing
+import os
+import sys
+from pathlib import Path
+from typing import cast
+
+from . import APP_NAME
+from .models import enable_offline_mode, run_download
+from .settings import (
+    LANGUAGE_CODES,
+    OUTPUT_FORMATS,
+    Language,
+    OutputFormat,
+    app_dirs,
+    is_model_id,
+)
+
+
+def _download(speed: str, status_file: Path) -> int:
+    try:
+        with status_file.open("w", encoding="utf-8", buffering=1) as status:
+
+            def report(progress: float | None) -> None:
+                status.write(f"progress {'?' if progress is None else progress}\n")
+
+            try:
+                run_download(speed, app_dirs().models, report)
+            except Exception as exc:
+                message = " ".join(str(exc).splitlines()) or type(exc).__name__
+                status.write(f"error {message}\n")
+                return 1
+            status.write("done\n")
+            return 0
+    except OSError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+
+
+def _convert(source: Path, output: Path, speed: str, language: Language) -> int:
+    from .convert import ConversionError, convert
+    from .export_files import exporters
+    from .export_other import NoTablesError
+    from .texts import t
+
+    try:
+        exporters()[_output_format(output)](convert(source, speed, language), output)
+    except ConversionError as exc:
+        print(t(exc.text_key, language), file=sys.stderr)
+        if exc.details:
+            print(exc.details, file=sys.stderr)
+        return 1
+    except NoTablesError:
+        print(t("result.no_tables", language), file=sys.stderr)
+        return 1
+    except OSError as exc:
+        print(t("error.save_failed", language), exc, file=sys.stderr)
+        return 1
+    return 0
+
+
+def _output_format(output: Path) -> OutputFormat:
+    """Return the format an output file name asks for; the extension is not case-sensitive."""
+    return cast(OutputFormat, output.suffix.lower().lstrip("."))
+
+
+def _model_argument(text: str) -> str:
+    """Accept ``hare``, ``turtle`` or the id of an extra model."""
+    if not is_model_id(text):
+        raise argparse.ArgumentTypeError(f"invalid model id {text!r}")
+    return text
+
+
+def _ensure_std_streams() -> None:
+    """Give a windowed app (no console) real streams, because libraries may write to them."""
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Dispatch the app, offline conversion, or online download child.
+
+    Args:
+        argv: Arguments to parse, defaulting to the process arguments.
+
+    Returns:
+        The exit code for the selected command.
+    """
+    multiprocessing.freeze_support()
+    _ensure_std_streams()
+    arguments = sys.argv[1:] if argv is None else argv
+    if not arguments:
+        enable_offline_mode()
+        from .ui_main import run_app
+
+        run_app()
+        return 0
+
+    parser = argparse.ArgumentParser(prog=APP_NAME)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--download", metavar="MODEL", type=_model_argument)
+    mode.add_argument("--convert", nargs=2, type=Path, metavar=("INPUT", "OUTPUT"))
+    parser.add_argument("--status-file", type=Path)
+    parser.add_argument("--speed", metavar="MODEL", type=_model_argument)
+    parser.add_argument("--language", choices=LANGUAGE_CODES)
+    try:
+        args = parser.parse_args(arguments)
+        if args.download is not None:
+            if args.status_file is None or args.speed is not None or args.language is not None:
+                parser.error("--download requires --status-file and accepts no conversion options")
+            return _download(args.download, args.status_file)
+
+        source, output = args.convert
+        if args.status_file is not None:
+            parser.error("--status-file requires --download")
+        if _output_format(output) not in OUTPUT_FORMATS:
+            endings = [f".{fmt}" for fmt in OUTPUT_FORMATS]
+            parser.error(f"output must end in {', '.join(endings[:-1])}, or {endings[-1]}")
+    except SystemExit as exc:
+        return int(exc.code)
+
+    enable_offline_mode()
+    return _convert(source, output, args.speed or "hare", args.language or "en")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
