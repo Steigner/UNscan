@@ -1,0 +1,173 @@
+"""The smaller pages: licences and credits, the model catalogue and the 404 page."""
+
+from __future__ import annotations
+
+import html
+import json
+
+from unscan.catalog import CatalogModel, parse_catalog
+
+from . import seo
+from .config import APP_NAME, SITE_DIR, Page, base_path
+from .layout import CSP, shell
+from .markup import inline, page_link
+from .texts import Texts
+
+
+def _crumbs(page: Page, label: str) -> str:
+    """Return the breadcrumb trail of a sub page."""
+    return (
+        '<nav class="crumbs" aria-label="Breadcrumb"><ol>'
+        f'<li><a href="{page_link(page, "home")}">Unscan</a></li>'
+        f'<li aria-current="page">{html.escape(label)}</li></ol></nav>'
+    )
+
+
+def _page_head(page: Page, texts: Texts, label: str, title: str, intro: str) -> str:
+    """Return the top of a sub page: breadcrumbs, the one h1 and an intro."""
+    return (
+        '<section class="band band-white page-head"><div class="wrap">'
+        f"{_crumbs(page, label)}<h1>{html.escape(title)}</h1>"
+        f'<p class="intro">{inline(intro, page)}</p></div></section>'
+    )
+
+
+def _sub_page(
+    page: Page, texts: Texts, *, title: str, description: str, body: str, label: str
+) -> str:
+    """Wrap sub page content with the shared shell and breadcrumb data."""
+    image = f"img/social-{page.lang}.png"
+    ld = seo.graph(seo.website(page, texts), seo.breadcrumb(page, label))
+    return shell(page, texts, title=title, description=description, body=body, ld=ld, image=image)
+
+
+def licences(page: Page, texts: Texts) -> str:
+    """Build the licences and credits page."""
+    head = "".join(f'<th scope="col">{cell}</th>' for cell in texts.raw("licences.head"))
+    groups = []
+    for name, rows in zip(texts.raw("licences.groups"), texts.raw("licences.rows"), strict=True):
+        body = "".join(
+            f'<tr><th scope="row"><a href="{url}" rel="noopener">{html.escape(label)}</a></th>'
+            f"<td>{html.escape(purpose)}</td><td>{html.escape(licence)}</td></tr>"
+            for label, url, purpose, licence in rows
+        )
+        groups.append(
+            f"<h2>{html.escape(name)}</h2>"
+            f'<table class="dt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+        )
+    full = f'<p class="intro">{inline(texts("licences.full"), page)}</p>'
+    content = (
+        _page_head(
+            page,
+            texts,
+            texts("licences.breadcrumb"),
+            texts("licences.title"),
+            texts("licences.intro"),
+        )
+        + '<section class="band"><div class="wrap prose">'
+        + "".join(groups)
+        + full
+        + "</div></section>"
+    )
+    return _sub_page(
+        page,
+        texts,
+        title=texts("licences.meta_title"),
+        description=texts("licences.meta_description"),
+        body=content,
+        label=texts("licences.breadcrumb"),
+    )
+
+
+def runs_in_app(model: CatalogModel) -> str:
+    """Say whether the app can run a model, in a way that does not depend on the computer."""
+    if not model.in_docling or model.api_only or not model.repos:
+        return "api"
+    if "transformers" in model.repos and not model.remote_code.get("transformers", False):
+        return "yes"
+    if all(model.remote_code.get(engine, False) for engine in model.repos):
+        return "code"
+    return "mac"
+
+
+def _size(model: CatalogModel) -> str:
+    """Return the smallest download size of a model in a readable form."""
+    if not model.size_mb:
+        return "–"
+    megabytes = min(model.size_mb.values())
+    return f"{megabytes / 1000:.1f} GB" if megabytes >= 1000 else f"{megabytes} MB"
+
+
+def _model_row(model: CatalogModel, texts: Texts) -> str:
+    """Return one row of the catalogue table."""
+    name = html.escape(model.name)
+    if model.model_card:
+        name = f'<a href="{html.escape(model.model_card)}" rel="noopener">{name}</a>'
+    params = f'<span class="small">{html.escape(model.params)}</span>' if model.params else ""
+    return (
+        f'<tr><th scope="row">{name}<br>{params}</th>'
+        f'<td class="nowrap">{_size(model)}</td><td>{html.escape(model.license)}</td>'
+        f"<td>{texts(f'catalog.fit.{model.fit}')}</td>"
+        f"<td>{texts(f'catalog.runs.{runs_in_app(model)}')}</td>"
+        f"<td>{html.escape(model.note)}</td></tr>"
+    )
+
+
+def catalog(page: Page, texts: Texts) -> str:
+    """Build the model catalogue page from site/models.json."""
+    data = json.loads((SITE_DIR / "models.json").read_text(encoding="utf-8"))
+    models = sorted(parse_catalog(data), key=lambda m: (runs_in_app(m) != "yes", m.name.lower()))
+    head = "".join(f'<th scope="col">{cell}</th>' for cell in texts.raw("catalog.head"))
+    rows = "".join(_model_row(model, texts) for model in models)
+    generated = texts("catalog.generated").replace("{date}", data["generated"])
+    generated = generated.replace("{version}", data["docling_version"])
+    content = (
+        _page_head(
+            page,
+            texts,
+            texts("catalog.breadcrumb"),
+            texts("catalog.title"),
+            texts("catalog.intro"),
+        )
+        + '<section class="band"><div class="wrap">'
+        + f'<div class="note" role="note"><p><strong>{texts("catalog.warning_title")}</strong> '
+        + f"{inline(texts('catalog.warning'), page)}</p></div>"
+        + f'<div class="table-scroll"><table class="dt dt-wide"><thead><tr>{head}</tr></thead>'
+        + f"<tbody>{rows}</tbody></table></div>"
+        + f'<p class="small">{html.escape(generated)}</p></div></section>'
+    )
+    return _sub_page(
+        page,
+        texts,
+        title=texts("catalog.meta_title"),
+        description=texts("catalog.meta_description"),
+        body=content,
+        label=texts("catalog.breadcrumb"),
+    )
+
+
+def not_found(texts_en: Texts, texts_cs: Texts) -> str:
+    """Build 404.html. It is served at any address, so it is small and its links are absolute."""
+    root = base_path()
+    title = f"{texts_en('notfound.title')} | {APP_NAME}"
+    return (
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"<title>{html.escape(title)}</title>\n"
+        '<meta name="robots" content="noindex">\n'
+        f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n'
+        f'<link rel="stylesheet" href="{root}css/base.css">\n'
+        f'<link rel="stylesheet" href="{root}css/sections.css">\n'
+        f'<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">\n</head>\n<body>\n'
+        '<header class="shell"><div class="shell-in">'
+        f'<a class="brand" href="{root}"><img src="{root}favicon.svg" width="24" height="24" '
+        f'alt=""><span>{APP_NAME}</span></a></div></header>\n'
+        '<main id="main"><section class="band band-white page-head"><div class="wrap">'
+        f"<h1>{texts_en('notfound.title')}</h1>"
+        f'<p class="intro">{texts_en("notfound.text")}</p>'
+        f'<p class="actions"><a class="btn btn-primary" href="{root}">'
+        f"{texts_en('notfound.home')}</a> "
+        f'<a class="btn btn-tertiary" href="{root}cs/" hreflang="cs" lang="cs">'
+        f"{texts_cs('notfound.home')}</a></p>"
+        "</div></section></main>\n</body>\n</html>\n"
+    )
