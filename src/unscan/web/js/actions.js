@@ -19,8 +19,9 @@
   // ----- small helpers -------------------------------------------------------------------------
 
   function trackSave(save) {
-    // A quicker save must not let a list read overtake a slower one that is still running.
-    settingsSave = Promise.all([settingsSave, save.catch(() => {})]);
+    // A list read waits for every save still running, failed ones too, and keeps no answers.
+    const settled = save.then(() => {}, () => {});
+    settingsSave = settingsSave.then(() => settled);
   }
 
   function toast(kind, text, action) {
