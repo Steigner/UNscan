@@ -13,6 +13,36 @@
       "ja": "IBM のごく小さなページ読み取りモデルで、Docling 独自の形式で出力します。表や数式の読み取りが得意で、主に英語を扱います。"
     }
   },
+  "granite_docling_v2_500m": {
+    "note": "Second generation of IBM's Granite-Docling (494M). It reads whole pages into Docling's DocLang format.",
+    "notes": {
+      "cs": "Druhá generace modelu Granite-Docling od IBM (494M). Čte celé stránky a výsledek ukládá ve formátu DocLang nástroje Docling.",
+      "de": "Zweite Generation von Granite-Docling von IBM (494M). Es liest ganze Seiten und gibt sie im DocLang-Format von Docling aus.",
+      "es": "Segunda generación de Granite-Docling de IBM (494M). Lee páginas completas y genera el formato DocLang de Docling.",
+      "fr": "Deuxième génération de Granite-Docling d’IBM (494M). Il lit des pages entières et produit le format DocLang de Docling.",
+      "it": "Seconda generazione di Granite-Docling di IBM (494M). Legge pagine intere e produce il formato DocLang di Docling.",
+      "pl": "Druga generacja modelu Granite-Docling od IBM (494M). Odczytuje całe strony i zapisuje wynik w formacie DocLang narzędzia Docling.",
+      "pt-BR": "Segunda geração do Granite-Docling da IBM (494M). Lê páginas inteiras e gera o formato DocLang do Docling.",
+      "zh-CN": "这是 IBM Granite-Docling 的第二代模型（494M）。它读取整页内容，并以 Docling 的 DocLang 格式输出。",
+      "ja": "IBM の Granite-Docling の第2世代モデル（494M）です。ページ全体を読み取り、Docling の DocLang 形式で出力します。"
+    },
+    "fit": "light"
+  },
+  "granite_docling_v2_2b": {
+    "note": "The larger model of IBM's second Granite-Docling generation (2.2B). Slower on a laptop.",
+    "notes": {
+      "cs": "Větší model druhé generace Granite-Docling od IBM (2.2B). Na notebooku pracuje pomaleji.",
+      "de": "Das größere Modell der zweiten Generation von Granite-Docling von IBM (2.2B). Es läuft auf einem Laptop langsamer.",
+      "es": "El modelo más grande de la segunda generación de Granite-Docling de IBM (2.2B). Funciona más despacio en un portátil.",
+      "fr": "Le plus grand modèle de la deuxième génération de Granite-Docling d’IBM (2.2B). Il est plus lent sur un portable.",
+      "it": "Il modello più grande della seconda generazione di Granite-Docling di IBM (2.2B). È più lento su un portatile.",
+      "pl": "Większy model drugiej generacji Granite-Docling od IBM (2.2B). Działa wolniej na laptopie.",
+      "pt-BR": "O modelo maior da segunda geração do Granite-Docling da IBM (2.2B). É mais lento em um notebook.",
+      "zh-CN": "这是 IBM Granite-Docling 第二代中较大的模型（2.2B）。在笔记本电脑上运行较慢。",
+      "ja": "IBM の Granite-Docling 第2世代の大きい方のモデル（2.2B）です。ノートパソコンでは動作が遅くなります。"
+    },
+    "fit": "slow"
+  },
   "smoldocling": {
     "note": "The earlier preview of Granite-Docling (Hugging Face and IBM). Mostly useful for comparison.",
     "notes": {
