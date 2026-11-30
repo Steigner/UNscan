@@ -1,9 +1,12 @@
 # ruff: noqa: E501
 """Test reading the official Docling catalogue page, without the network."""
 
+import json
+
 import pytest
 
 from scripts import build_model_catalog as build
+from unscan.settings import LANGUAGE_CODES
 
 PAGE = """
 <article>
@@ -71,3 +74,99 @@ def test_building_blocks_and_ocr_engines_are_read_for_the_website() -> None:
 def test_the_laptop_rating(params_m: float | None, size_mb: int | None, fit: str) -> None:
     """Judge by parameters and download size together; unknown means cautious."""
     assert build.rate(params_m, size_mb) == fit
+
+
+def test_localized_notes_use_app_order_and_warn_about_unknown_and_missing_languages() -> None:
+    """Keep usable translations and group the warnings by reason."""
+    entry = {
+        "notes": {
+            "ja": "  Last\t translation ",
+            "xx": "Unknown",
+            "cs": "First\n  translation",
+            "en": "English",
+            "de": " \t ",
+            "es": 123,
+            "fr": "",
+        }
+    }
+    warnings: list[str] = []
+
+    result = build.localized_notes("example", entry, warnings)
+
+    assert list(result.items()) == [("cs", "First translation"), ("ja", "Last translation")]
+    assert warnings == [
+        "example: notes in unknown languages: en, xx",
+        "example: notes missing for de, es, fr, it, pl, pt-BR, zh-CN",
+    ]
+
+
+@pytest.mark.parametrize("entry", [{}, {"notes": ["translation"]}])
+def test_localized_notes_treat_absent_or_invalid_translation_maps_as_empty(entry: dict) -> None:
+    """Report every translation as missing when the entry lacks a dictionary."""
+    warnings: list[str] = []
+
+    assert build.localized_notes("example", entry, warnings) == {}
+    assert warnings == [
+        "example: notes missing for cs, de, es, fr, it, pl, pt-BR, zh-CN, ja",
+    ]
+
+
+def test_localized_notes_skip_models_without_an_entry() -> None:
+    """Leave warnings about an absent entry to the caller."""
+    warnings: list[str] = []
+
+    assert build.localized_notes("example", None, warnings) == {}
+    assert warnings == []
+
+
+def test_enrich_keeps_the_plain_note_and_empty_translations_without_an_entry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Use the fallback note and warn once when a model has no entry."""
+    model = build.parse_full_page(build.parse_tables(PAGE))[0]
+    model["engines"].update(transformers=False, mlx=False)
+    monkeypatch.setattr(build, "_docling_facts", lambda _: {"in_docling": True})
+    warnings: list[str] = []
+
+    result = build.enrich(model, {}, warnings)
+
+    assert result["note"] == "Granite-Docling-258M: DocTags output."
+    assert result["notes"] == {}
+    assert warnings == [
+        "granite_docling: no entry in scripts/model_notes.json, using a plain note",
+    ]
+
+
+def test_enrich_copies_the_note_and_its_translations(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A model with an entry gets our English note and the cleaned translations."""
+    model = build.parse_full_page(build.parse_tables(PAGE))[0]
+    model["engines"].update(transformers=False, mlx=False)
+    monkeypatch.setattr(build, "_docling_facts", lambda _: {"in_docling": True})
+    notes = {
+        "granite_docling": {"note": "Tiny.", "notes": {"cs": " Malý\n model. ", "de": "Klein."}}
+    }
+    warnings: list[str] = []
+
+    result = build.enrich(model, notes, warnings)
+
+    assert result["note"] == "Tiny."
+    assert result["notes"] == {"cs": "Malý model.", "de": "Klein."}
+    assert warnings == ["granite_docling: notes missing for es, fr, it, pl, pt-BR, zh-CN, ja"]
+
+
+def test_committed_model_notes_use_known_languages_and_non_empty_text() -> None:
+    """Check the shape and content of the committed translation maps.
+
+    A missing translation is only a warning of the build script, so an entry may lack some
+    languages or the whole map.
+    """
+    entries = json.loads(build.NOTES.read_text(encoding="utf-8"))
+    known = set(LANGUAGE_CODES) - {"en"}
+
+    for model_id, entry in entries.items():
+        translations = entry.get("notes", {})
+        assert isinstance(translations, dict), model_id
+        assert translations.keys() <= known, model_id
+        assert all(isinstance(text, str) and text.strip() for text in translations.values()), (
+            model_id
+        )

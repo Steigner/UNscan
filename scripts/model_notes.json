@@ -1,71 +1,313 @@
 {
   "granite_docling": {
-    "note": "Tiny page reader from IBM that writes Docling's own format. Strong on tables and formulas; English is its main language."
+    "note": "Tiny page reader from IBM that writes Docling's own format. Strong on tables and formulas; English is its main language.",
+    "notes": {
+      "cs": "Drobný model od IBM čte stránky a výsledek ukládá ve vlastním formátu nástroje Docling. Dobře si poradí s tabulkami a vzorci a jeho hlavním jazykem je angličtina.",
+      "de": "Ein winziges Modell von IBM, das Seiten liest und das Ergebnis im eigenen Format von Docling ausgibt. Seine Stärken sind Tabellen und Formeln, seine Hauptsprache ist Englisch.",
+      "es": "Modelo diminuto de IBM que lee páginas y genera resultados en el formato propio de Docling. Se le dan bien las tablas y las fórmulas y su idioma principal es el inglés.",
+      "fr": "Tout petit modèle d’IBM qui lit les pages et produit un résultat dans le format propre à Docling. Il traite bien les tableaux et les formules, et sa langue principale est l’anglais.",
+      "it": "Piccolissimo modello di IBM che legge le pagine e produce risultati nel formato proprio di Docling. È efficace con tabelle e formule e la sua lingua principale è l’inglese.",
+      "pl": "Malutki model IBM odczytuje strony i zapisuje wynik we własnym formacie narzędzia Docling. Dobrze radzi sobie z tabelami i wzorami, a jego głównym językiem jest angielski.",
+      "pt-BR": "Modelo minúsculo da IBM que lê páginas e gera resultados no formato próprio do Docling. Lida bem com tabelas e fórmulas e tem o inglês como idioma principal.",
+      "zh-CN": "这是 IBM 的微型页面读取模型，输出采用 Docling 自有格式。它擅长处理表格和公式，主要语言是英语。",
+      "ja": "IBM のごく小さなページ読み取りモデルで、Docling 独自の形式で出力します。表や数式の読み取りが得意で、主に英語を扱います。"
+    }
   },
   "smoldocling": {
-    "note": "The earlier preview of Granite-Docling (Hugging Face and IBM). Mostly useful for comparison."
+    "note": "The earlier preview of Granite-Docling (Hugging Face and IBM). Mostly useful for comparison.",
+    "notes": {
+      "cs": "Dřívější zkušební verze modelu Granite-Docling od Hugging Face a IBM. Hodí se hlavně ke srovnání.",
+      "de": "Die frühere Vorschauversion von Granite-Docling (Hugging Face und IBM). Vor allem zum Vergleich nützlich.",
+      "es": "Versión preliminar de Granite-Docling (Hugging Face e IBM). Sirve sobre todo para comparar.",
+      "fr": "Version préliminaire de Granite-Docling (Hugging Face et IBM). Elle sert surtout de point de comparaison.",
+      "it": "Versione di anteprima di Granite-Docling (Hugging Face e IBM). Utile soprattutto per un confronto.",
+      "pl": "Wcześniejsza wersja zapoznawcza modelu Granite-Docling (Hugging Face i IBM). Przydaje się głównie do porównań.",
+      "pt-BR": "Versão preliminar do Granite-Docling (Hugging Face e IBM). É útil principalmente para comparação.",
+      "zh-CN": "这是 Granite-Docling 的早期预览版（Hugging Face 和 IBM）。主要可用作比较的参照。",
+      "ja": "Granite-Docling の初期プレビュー版（Hugging Face と IBM）です。主に比較に役立ちます。"
+    }
   },
   "deepseek_ocr": {
-    "note": "Needs its own server (Ollama or LM Studio), so it cannot run inside this app."
+    "note": "Needs its own server (Ollama or LM Studio), so it cannot run inside this app.",
+    "notes": {
+      "cs": "Vyžaduje vlastní serverový program (Ollama nebo LM Studio), takže v této aplikaci neběží.",
+      "de": "Braucht ein eigenes Serverprogramm (Ollama oder LM Studio) und kann daher nicht in dieser App laufen.",
+      "es": "Requiere un servidor propio (Ollama o LM Studio), por lo que no puede ejecutarse dentro de esta aplicación.",
+      "fr": "Demande son propre programme serveur (Ollama ou LM Studio) et ne peut donc pas fonctionner dans cette app.",
+      "it": "Richiede un proprio programma server (Ollama o LM Studio), quindi non può essere eseguito in quest’app.",
+      "pl": "Wymaga osobnego serwera (Ollama lub LM Studio), więc nie może działać w tej aplikacji.",
+      "pt-BR": "Requer um servidor próprio (Ollama ou LM Studio), por isso não pode ser executado dentro deste aplicativo.",
+      "zh-CN": "需要独立的服务程序（Ollama 或 LM Studio），因此无法在此应用内运行。",
+      "ja": "専用のサーバー（Ollama または LM Studio）が必要なため、このアプリ内では実行できません。"
+    }
   },
   "granite_vision": {
-    "note": "IBM's general 2B vision model. Reads documents and charts, but is slow without a graphics card."
+    "note": "IBM's general 2B vision model. Reads documents and charts, but is slow without a graphics card.",
+    "notes": {
+      "cs": "Univerzální model od IBM pro práci s obrazem (2B). Čte dokumenty i grafy, bez grafické karty je ale pomalý.",
+      "de": "Vielseitiges Computer-Vision-Modell von IBM (2B). Es liest Dokumente und Diagramme, ist ohne Grafikkarte aber langsam.",
+      "es": "Modelo de visión de propósito general de IBM (2B). Lee documentos y gráficos, pero es lento sin tarjeta gráfica.",
+      "fr": "Modèle de vision généraliste d’IBM (2B). Il lit les documents et les graphiques, mais il est lent sans carte graphique.",
+      "it": "Modello di visione generico di IBM (2B). Legge documenti e grafici, ma è lento senza scheda grafica.",
+      "pl": "Uniwersalny model wizyjny IBM (2B). Odczytuje dokumenty i wykresy, ale bez karty graficznej działa wolno.",
+      "pt-BR": "Modelo de visão de uso geral da IBM (2B). Lê documentos e gráficos, mas é lento sem placa de vídeo.",
+      "zh-CN": "这是 IBM 的通用视觉模型（2B）。它能读取文档和图表，但没有显卡时速度较慢。",
+      "ja": "IBM の汎用ビジョンモデル（2B）です。文書やグラフを読み取れますが、グラフィックカードがない環境では低速です。"
+    }
   },
   "pixtral": {
-    "note": "Mistral's general 12B vision model. Very large; meant for a powerful graphics card."
+    "note": "Mistral's general 12B vision model. Very large; meant for a powerful graphics card.",
+    "notes": {
+      "cs": "Univerzální model od společnosti Mistral pro práci s obrazem (12B). Je velmi velký a určený pro výkonnou grafickou kartu.",
+      "de": "Vielseitiges Computer-Vision-Modell von Mistral (12B). Es ist sehr groß und für eine leistungsstarke Grafikkarte ausgelegt.",
+      "es": "Modelo de visión de propósito general de Mistral (12B). Es muy grande y está pensado para una tarjeta gráfica potente.",
+      "fr": "Modèle de vision généraliste de Mistral (12B). Il est très volumineux et conçu pour une carte graphique puissante.",
+      "it": "Modello di visione generico di Mistral (12B). È molto grande e pensato per una scheda grafica potente.",
+      "pl": "Uniwersalny model wizyjny Mistral (12B). Jest bardzo duży i przeznaczony do pracy na wydajnej karcie graficznej.",
+      "pt-BR": "Modelo de visão de uso geral da Mistral (12B). É muito grande e foi projetado para rodar em uma placa de vídeo potente.",
+      "zh-CN": "这是 Mistral 的通用视觉模型（12B）。模型很大，适合在高性能显卡上运行。",
+      "ja": "Mistral の汎用ビジョンモデル（12B）です。非常に大きく、高性能なグラフィックカードでの使用を想定しています。"
+    }
   },
   "got_ocr": {
-    "note": "General-purpose OCR model (about 0.6B) for text, tables, formulas and charts."
+    "note": "General-purpose OCR model (about 0.6B) for text, tables, formulas and charts.",
+    "notes": {
+      "cs": "Univerzální model OCR (přibližně 0.6B) pro čtení textu, tabulek, vzorců a grafů.",
+      "de": "Vielseitiges OCR-Modell (rund 0.6B) für Texte, Tabellen, Formeln und Diagramme.",
+      "es": "Modelo OCR de propósito general (aprox. 0.6B) para texto, tablas, fórmulas y gráficos.",
+      "fr": "Modèle OCR généraliste (environ 0.6B) pour les textes, les tableaux, les formules et les graphiques.",
+      "it": "Modello OCR di uso generale (circa 0.6B) per testo, tabelle, formule e grafici.",
+      "pl": "Uniwersalny model OCR (około 0.6B) do odczytywania tekstu, tabel, wzorów i wykresów.",
+      "pt-BR": "Modelo de OCR de uso geral (cerca de 0.6B) para textos, tabelas, fórmulas e gráficos.",
+      "zh-CN": "通用 OCR 模型（约 0.6B），用于读取文本、表格、公式和图表。",
+      "ja": "テキスト、表、数式、グラフを読み取る汎用 OCR モデル（約 0.6B）です。"
+    }
   },
   "phi4": {
-    "note": "Microsoft's multimodal model (5.6B). Large, and it runs its own code, which this app does not allow."
+    "note": "Microsoft's multimodal model (5.6B). Large, and it runs its own code, which this app does not allow.",
+    "notes": {
+      "cs": "Multimodální model od společnosti Microsoft (5.6B). Je velký a spouští vlastní kód, což tato aplikace nepovoluje.",
+      "de": "Multimodales Modell von Microsoft (5.6B). Es ist groß und führt eigenen Code aus, was diese App nicht erlaubt.",
+      "es": "Modelo multimodal de Microsoft (5.6B). Es grande y ejecuta código propio, algo que esta aplicación no permite.",
+      "fr": "Modèle multimodal de Microsoft (5.6B). Il est volumineux et exécute son propre code, ce que cette app n’autorise pas.",
+      "it": "Modello multimodale di Microsoft (5.6B). È grande ed esegue codice proprio, cosa che quest’app non consente.",
+      "pl": "Model multimodalny Microsoft (5.6B). Jest duży i uruchamia własny kod, na co ta aplikacja nie pozwala.",
+      "pt-BR": "Modelo multimodal da Microsoft (5.6B). É grande e executa código próprio, o que este aplicativo não permite.",
+      "zh-CN": "这是 Microsoft 的多模态模型（5.6B）。模型体积较大，而且会运行自身代码，而此应用不允许这样做。",
+      "ja": "Microsoft のマルチモーダルモデル（5.6B）です。モデルは大きく、このアプリで許可されていない独自のコードを実行します。"
+    }
   },
   "qwen": {
-    "note": "Alibaba's general 3B vision model with good document reading. Research licence: check it before commercial use."
+    "note": "Alibaba's general 3B vision model with good document reading. Research licence: check it before commercial use.",
+    "notes": {
+      "cs": "Univerzální model od společnosti Alibaba pro práci s obrazem (3B), který dobře čte dokumenty. Před komerčním použitím si ověřte podmínky licence pro výzkum.",
+      "de": "Vielseitiges Computer-Vision-Modell von Alibaba (3B), das Dokumente gut liest. Prüfen Sie die Forschungslizenz vor der kommerziellen Nutzung.",
+      "es": "Modelo de visión de propósito general de Alibaba (3B) que lee bien los documentos. Revisa su licencia de investigación antes de usarlo con fines comerciales.",
+      "fr": "Modèle de vision généraliste d’Alibaba (3B) qui lit bien les documents. Vérifiez les conditions de la licence de recherche avant tout usage commercial.",
+      "it": "Modello di visione generico di Alibaba (3B) che legge bene i documenti. Controlla la licenza per la ricerca prima dell’uso commerciale.",
+      "pl": "Uniwersalny model wizyjny Alibaba (3B), który dobrze radzi sobie z odczytywaniem dokumentów. Przed użyciem komercyjnym sprawdź warunki licencji badawczej.",
+      "pt-BR": "Modelo de visão de uso geral da Alibaba (3B) que lê bem documentos. Confira a licença de pesquisa antes de usá-lo para fins comerciais.",
+      "zh-CN": "这是 Alibaba 的通用视觉模型（3B），擅长读取文档。商用前，请先查看其研究用途许可证的条款。",
+      "ja": "Alibaba の汎用ビジョンモデル（3B）で、文書の読み取りが得意です。商用利用の前に、研究用ライセンスをご確認ください。"
+    }
   },
   "nanonets_ocr2": {
-    "note": "OCR-to-Markdown model (3B) made for tables, equations and checkboxes. Slow without a graphics card."
+    "note": "OCR-to-Markdown model (3B) made for tables, equations and checkboxes. Slow without a graphics card.",
+    "notes": {
+      "cs": "Model OCR (3B) navržený pro převod tabulek, rovnic a zaškrtávacích polí do formátu Markdown. Bez grafické karty je pomalý.",
+      "de": "OCR-Modell (3B) mit Markdown-Ausgabe, das für Tabellen, Gleichungen und Kontrollkästchen entwickelt wurde. Ohne Grafikkarte ist es langsam.",
+      "es": "Modelo OCR (3B) con salida en Markdown, diseñado para tablas, ecuaciones y casillas de verificación. Es lento sin tarjeta gráfica.",
+      "fr": "Modèle OCR (3B) qui produit du Markdown, conçu pour les tableaux, les équations et les cases à cocher. Il est lent sans carte graphique.",
+      "it": "Modello OCR (3B) con output in Markdown, pensato per tabelle, equazioni e caselle di controllo. È lento senza scheda grafica.",
+      "pl": "Model OCR (3B) stworzony z myślą o zapisywaniu tabel, równań i pól wyboru w formacie Markdown. Bez karty graficznej działa wolno.",
+      "pt-BR": "Modelo de OCR (3B) com saída em Markdown, feito para tabelas, equações e caixas de seleção. É lento sem placa de vídeo.",
+      "zh-CN": "这是输出 Markdown 的 OCR 模型（3B），专为表格、方程式和复选框设计。没有显卡时速度较慢。",
+      "ja": "表、方程式、チェックボックスの読み取り用に作られた、Markdown 出力の OCR モデル（3B）です。グラフィックカードがない環境では低速です。"
+    }
   },
   "nemotron_parse_v2": {
-    "note": "NVIDIA's compact page parser (0.9B) that also finds the layout. It runs its own code, which this app does not allow."
+    "note": "NVIDIA's compact page parser (0.9B) that also finds the layout. It runs its own code, which this app does not allow.",
+    "notes": {
+      "cs": "Malý model od společnosti NVIDIA (0.9B) analyzuje stránky a rozpoznává i jejich rozvržení. Spouští vlastní kód, což tato aplikace nepovoluje.",
+      "de": "Kompaktes Modell von NVIDIA (0.9B) zur Seitenanalyse, das auch das Layout erkennt. Es führt eigenen Code aus, was diese App nicht erlaubt.",
+      "es": "Modelo compacto de NVIDIA (0.9B) que analiza páginas y también detecta su estructura. Ejecuta código propio, algo que esta aplicación no permite.",
+      "fr": "Modèle compact de NVIDIA (0.9B) qui analyse les pages et repère aussi leur mise en page. Il exécute son propre code, ce que cette app n’autorise pas.",
+      "it": "Modello compatto di NVIDIA (0.9B) che analizza le pagine e ne rileva anche l’impaginazione. Esegue codice proprio, cosa che quest’app non consente.",
+      "pl": "Kompaktowy model NVIDIA (0.9B), który analizuje strony i wykrywa ich układ. Uruchamia własny kod, na co ta aplikacja nie pozwala.",
+      "pt-BR": "Modelo compacto da NVIDIA (0.9B) que analisa páginas e também identifica o layout. Executa código próprio, o que este aplicativo não permite.",
+      "zh-CN": "这是 NVIDIA 的小型页面解析模型（0.9B），也能检测页面布局。它会运行自身代码，而此应用不允许这样做。",
+      "ja": "NVIDIA の小型ページ解析モデル（0.9B）で、レイアウトも検出します。このアプリで許可されていない独自のコードを実行します。"
+    }
   },
   "nemotron_parse_v3_5": {
     "note": "NVIDIA's newest compact page parser (0.6B). On Windows and Linux it runs its own code, which this app does not allow.",
+    "notes": {
+      "cs": "Nejnovější malý model od společnosti NVIDIA pro analýzu stránek (0.6B). V systémech Windows a Linux spouští vlastní kód, což tato aplikace nepovoluje.",
+      "de": "Das neueste kompakte Modell von NVIDIA zur Seitenanalyse (0.6B). Unter Windows und Linux führt es eigenen Code aus, was diese App nicht erlaubt.",
+      "es": "El modelo compacto más reciente de NVIDIA para analizar páginas (0.6B). En Windows y Linux ejecuta código propio, algo que esta aplicación no permite.",
+      "fr": "Le dernier modèle compact de NVIDIA pour l’analyse de pages (0.6B). Sous Windows et Linux, il exécute son propre code, ce que cette app n’autorise pas.",
+      "it": "Il più recente modello compatto di NVIDIA per analizzare le pagine (0.6B). Su Windows e Linux esegue codice proprio, cosa che quest’app non consente.",
+      "pl": "Najnowszy kompaktowy model NVIDIA do analizy stron (0.6B). W systemach Windows i Linux uruchamia własny kod, na co ta aplikacja nie pozwala.",
+      "pt-BR": "Modelo compacto mais recente da NVIDIA para análise de páginas (0.6B). No Windows e no Linux, executa código próprio, o que este aplicativo não permite.",
+      "zh-CN": "这是 NVIDIA 最新的小型页面解析模型（0.6B）。它会在 Windows 和 Linux 上运行自身代码，而此应用不允许这样做。",
+      "ja": "NVIDIA の最新の小型ページ解析モデル（0.6B）です。Windows と Linux では、このアプリで許可されていない独自のコードを実行します。"
+    },
     "remote_code": {
       "transformers": true
     }
   },
   "mineru2_pro": {
-    "note": "MinerU 2.5 Pro (1.2B): finds the layout first, then reads every region. Built mainly for Chinese and English."
+    "note": "MinerU 2.5 Pro (1.2B): finds the layout first, then reads every region. Built mainly for Chinese and English.",
+    "notes": {
+      "cs": "MinerU 2.5 Pro (1.2B) nejprve rozpozná rozvržení stránky a pak přečte každou její část. Je určený hlavně pro čínštinu a angličtinu.",
+      "de": "MinerU 2.5 Pro (1.2B) erkennt zuerst das Layout und liest dann jeden Bereich. Es wurde hauptsächlich für Chinesisch und Englisch entwickelt.",
+      "es": "MinerU 2.5 Pro (1.2B) detecta primero la estructura de la página y luego lee cada zona. Está diseñado principalmente para chino e inglés.",
+      "fr": "MinerU 2.5 Pro (1.2B) repère d’abord la mise en page, puis lit chaque zone. Il est conçu surtout pour le chinois et l’anglais.",
+      "it": "MinerU 2.5 Pro (1.2B) rileva prima l’impaginazione e poi legge ogni area. È progettato soprattutto per il cinese e l’inglese.",
+      "pl": "MinerU 2.5 Pro (1.2B) najpierw wykrywa układ strony, a potem odczytuje każdy obszar. Powstał głównie z myślą o języku chińskim i angielskim.",
+      "pt-BR": "MinerU 2.5 Pro (1.2B) primeiro identifica o layout e depois lê cada região da página. Foi feito principalmente para chinês e inglês.",
+      "zh-CN": "MinerU 2.5 Pro（1.2B）先检测页面布局，再逐一读取各个区域。主要面向中文和英文。",
+      "ja": "MinerU 2.5 Pro（1.2B）は、まずレイアウトを検出し、次に各領域を読み取ります。主に中国語と英語向けに作られています。"
+    }
   },
   "gemma_12b": {
-    "note": "Google's Gemma 3 (12B) as a general page reader. Apple Silicon only, and very large."
+    "note": "Google's Gemma 3 (12B) as a general page reader. Apple Silicon only, and very large.",
+    "notes": {
+      "cs": "Gemma 3 od společnosti Google (12B) slouží jako univerzální model pro čtení stránek. Je velmi velký a běží jen na Macu s čipem Apple.",
+      "de": "Gemma 3 von Google (12B) zum allgemeinen Lesen von Seiten. Das Modell ist sehr groß und läuft nur auf Macs mit Apple-Chip.",
+      "es": "Gemma 3 de Google (12B) para la lectura de páginas en general. Es muy grande y solo funciona en Mac con chip de Apple.",
+      "fr": "Gemma 3 de Google (12B) pour la lecture de pages en général. Ce modèle très volumineux est réservé aux Mac à puce Apple.",
+      "it": "Gemma 3 di Google (12B) per la lettura generica di pagine. È un modello molto grande, disponibile solo per Mac con chip Apple.",
+      "pl": "Gemma 3 od Google (12B) do uniwersalnego odczytywania stron. To bardzo duży model przeznaczony wyłącznie na Maki z układem Apple.",
+      "pt-BR": "Gemma 3 do Google (12B) para leitura de páginas em geral. É um modelo muito grande que roda somente em Mac com chip da Apple.",
+      "zh-CN": "这是 Google 的 Gemma 3（12B），用于通用页面读取。模型体积很大，仅适用于搭载 Apple 芯片的 Mac。",
+      "ja": "Google の Gemma 3（12B）を汎用のページ読み取りに使います。非常に大きなモデルで、Apple シリコン搭載の Mac でのみ動作します。"
+    }
   },
   "gemma_27b": {
-    "note": "Google's Gemma 3 (27B) as a general page reader. Apple Silicon only, and enormous."
+    "note": "Google's Gemma 3 (27B) as a general page reader. Apple Silicon only, and enormous.",
+    "notes": {
+      "cs": "Gemma 3 od společnosti Google (27B) slouží jako univerzální model pro čtení stránek. Je obrovský a běží jen na Macu s čipem Apple.",
+      "de": "Gemma 3 von Google (27B) zum allgemeinen Lesen von Seiten. Das Modell ist riesig und läuft nur auf Macs mit Apple-Chip.",
+      "es": "Gemma 3 de Google (27B) para la lectura de páginas en general. Es enorme y solo funciona en Mac con chip de Apple.",
+      "fr": "Gemma 3 de Google (27B) pour la lecture de pages en général. Ce modèle énorme est réservé aux Mac à puce Apple.",
+      "it": "Gemma 3 di Google (27B) per la lettura generica di pagine. È un modello enorme, disponibile solo per Mac con chip Apple.",
+      "pl": "Gemma 3 od Google (27B) do uniwersalnego odczytywania stron. To ogromny model przeznaczony wyłącznie na Maki z układem Apple.",
+      "pt-BR": "Gemma 3 do Google (27B) para leitura de páginas em geral. É um modelo enorme que roda somente em Mac com chip da Apple.",
+      "zh-CN": "这是 Google 的 Gemma 3（27B），用于通用页面读取。模型体积极大，仅适用于搭载 Apple 芯片的 Mac。",
+      "ja": "Google の Gemma 3（27B）を汎用のページ読み取りに使います。巨大なモデルで、Apple シリコン搭載の Mac でのみ動作します。"
+    }
   },
   "dolphin": {
-    "note": "ByteDance's compact page parser (about 0.4B), built mainly for Chinese and English."
+    "note": "ByteDance's compact page parser (about 0.4B), built mainly for Chinese and English.",
+    "notes": {
+      "cs": "Malý model od společnosti ByteDance pro analýzu stránek (přibližně 0.4B), určený hlavně pro čínštinu a angličtinu.",
+      "de": "Kompaktes Modell von ByteDance zur Seitenanalyse (rund 0.4B), das hauptsächlich für Chinesisch und Englisch entwickelt wurde.",
+      "es": "Modelo compacto de ByteDance para analizar páginas (aprox. 0.4B), diseñado principalmente para chino e inglés.",
+      "fr": "Modèle compact de ByteDance pour l’analyse de pages (environ 0.4B), conçu surtout pour le chinois et l’anglais.",
+      "it": "Modello compatto di ByteDance per analizzare le pagine (circa 0.4B), progettato soprattutto per il cinese e l’inglese.",
+      "pl": "Kompaktowy model ByteDance do analizy stron (około 0.4B), stworzony głównie z myślą o języku chińskim i angielskim.",
+      "pt-BR": "Modelo compacto da ByteDance para análise de páginas (cerca de 0.4B), feito principalmente para chinês e inglês.",
+      "zh-CN": "这是 ByteDance 的小型页面解析模型（约 0.4B），主要面向中文和英文。",
+      "ja": "主に中国語と英語向けに作られた ByteDance の小型ページ解析モデル（約 0.4B）です。"
+    }
   },
   "unlimited_ocr": {
-    "note": "Baidu's OCR model. Needs its own server, so it cannot run inside this app."
+    "note": "Baidu's OCR model. Needs its own server, so it cannot run inside this app.",
+    "notes": {
+      "cs": "Model OCR od společnosti Baidu. Vyžaduje vlastní serverový program, takže v této aplikaci neběží.",
+      "de": "OCR-Modell von Baidu. Es braucht ein eigenes Serverprogramm und kann daher nicht in dieser App laufen.",
+      "es": "Modelo OCR de Baidu. Requiere un servidor propio, por lo que no puede ejecutarse dentro de esta aplicación.",
+      "fr": "Modèle OCR de Baidu. Il demande son propre programme serveur et ne peut donc pas fonctionner dans cette app.",
+      "it": "Modello OCR di Baidu. Richiede un proprio programma server, quindi non può essere eseguito in quest’app.",
+      "pl": "Model OCR Baidu. Wymaga osobnego serwera, więc nie może działać w tej aplikacji.",
+      "pt-BR": "Modelo de OCR da Baidu. Requer um servidor próprio, por isso não pode ser executado dentro deste aplicativo.",
+      "zh-CN": "这是 Baidu 的 OCR 模型。它需要独立的服务程序，因此无法在此应用内运行。",
+      "ja": "Baidu の OCR モデルです。専用のサーバーが必要なため、このアプリ内では実行できません。"
+    }
   },
   "unlimited_ocr2": {
-    "note": "Baidu's newer OCR model. Needs its own graphics-card server, so it cannot run inside this app."
+    "note": "Baidu's newer OCR model. Needs its own graphics-card server, so it cannot run inside this app.",
+    "notes": {
+      "cs": "Novější model OCR od společnosti Baidu. Vyžaduje vlastní serverový program na počítači s grafickou kartou, takže v této aplikaci neběží.",
+      "de": "Neueres OCR-Modell von Baidu. Es braucht ein eigenes Serverprogramm auf einem Rechner mit Grafikkarte und kann daher nicht in dieser App laufen.",
+      "es": "Una versión más reciente del modelo OCR de Baidu. Requiere un servidor propio con tarjeta gráfica, por lo que no puede ejecutarse dentro de esta aplicación.",
+      "fr": "Modèle OCR plus récent de Baidu. Il demande son propre programme serveur sur une machine équipée d’une carte graphique et ne peut donc pas fonctionner dans cette app.",
+      "it": "Una versione più recente del modello OCR di Baidu. Richiede un proprio programma server su un computer con scheda grafica, quindi non può essere eseguita in quest’app.",
+      "pl": "Nowszy model OCR Baidu. Wymaga osobnego serwera z kartą graficzną, więc nie może działać w tej aplikacji.",
+      "pt-BR": "Uma versão mais nova do modelo de OCR da Baidu. Requer um servidor próprio com placa de vídeo, por isso não pode ser executada dentro deste aplicativo.",
+      "zh-CN": "这是 Baidu 较新的 OCR 模型。它需要在配有显卡的电脑上运行独立的服务程序，因此无法在此应用内运行。",
+      "ja": "Baidu の新しい方の OCR モデルです。グラフィックカードを搭載した専用のサーバーが必要なため、このアプリ内では実行できません。"
+    }
   },
   "unlimited_ocr2_mlx": {
-    "note": "Baidu's newer OCR model converted for Apple Silicon. Large."
+    "note": "Baidu's newer OCR model converted for Apple Silicon. Large.",
+    "notes": {
+      "cs": "Novější model OCR od společnosti Baidu upravený pro Mac s čipem Apple. Je velký.",
+      "de": "Neueres OCR-Modell von Baidu, angepasst für Macs mit Apple-Chip. Das Modell ist groß.",
+      "es": "Una versión más reciente del modelo OCR de Baidu, convertida para Mac con chip de Apple. Es grande.",
+      "fr": "Modèle OCR plus récent de Baidu, adapté aux Mac à puce Apple. Il est volumineux.",
+      "it": "Una versione più recente del modello OCR di Baidu, convertita per Mac con chip Apple. È un modello grande.",
+      "pl": "Nowszy model OCR Baidu przystosowany do pracy na Makach z układem Apple. Jest duży.",
+      "pt-BR": "Uma versão mais nova do modelo de OCR da Baidu, convertida para Mac com chip da Apple. É um modelo grande.",
+      "zh-CN": "这是 Baidu 较新的 OCR 模型，已转换为适用于搭载 Apple 芯片的 Mac 的版本。模型体积较大。",
+      "ja": "Baidu の新しい方の OCR モデルを Apple シリコン搭載の Mac 向けに変換したものです。モデルは大きめです。"
+    }
   },
   "lightonocr3_08b": {
-    "note": "Small OCR model (0.8B) from LightOn that reads whole pages to Markdown."
+    "note": "Small OCR model (0.8B) from LightOn that reads whole pages to Markdown.",
+    "notes": {
+      "cs": "Malý model OCR od společnosti LightOn (0.8B), který čte celé stránky a převádí je do formátu Markdown.",
+      "de": "Kleines OCR-Modell von LightOn (0.8B), das ganze Seiten liest und als Markdown ausgibt.",
+      "es": "Modelo OCR pequeño de LightOn (0.8B) que lee páginas enteras y genera Markdown.",
+      "fr": "Petit modèle OCR de LightOn (0.8B) qui lit des pages entières et produit du Markdown.",
+      "it": "Piccolo modello OCR di LightOn (0.8B) che legge pagine intere e produce risultati in Markdown.",
+      "pl": "Mały model OCR LightOn (0.8B), który odczytuje całe strony i zapisuje je w formacie Markdown.",
+      "pt-BR": "Modelo de OCR pequeno da LightOn (0.8B) que lê páginas inteiras e gera saída em Markdown.",
+      "zh-CN": "这是 LightOn 的小型 OCR 模型（0.8B），能读取整页并输出 Markdown。",
+      "ja": "ページ全体を読み取って Markdown で出力する、LightOn の小型 OCR モデル（0.8B）です。"
+    }
   },
   "lightonocr3_4b": {
-    "note": "The larger (4B) LightOn OCR model. Slower on a laptop."
+    "note": "The larger (4B) LightOn OCR model. Slower on a laptop.",
+    "notes": {
+      "cs": "Větší model OCR od společnosti LightOn (4B). Na notebooku pracuje pomaleji.",
+      "de": "Das größere OCR-Modell von LightOn (4B). Es läuft auf einem Laptop langsamer.",
+      "es": "Una variante más grande del modelo OCR de LightOn (4B). Funciona más despacio en un portátil.",
+      "fr": "Version plus volumineuse du modèle OCR de LightOn (4B). Elle est plus lente sur un portable.",
+      "it": "Una versione più grande del modello OCR di LightOn (4B). È più lenta su un portatile.",
+      "pl": "Większy model OCR LightOn (4B). Działa wolniej na laptopie.",
+      "pt-BR": "Modelo de OCR maior da LightOn (4B). É mais lento em um notebook.",
+      "zh-CN": "这是 LightOn 较大的 OCR 模型（4B）。在笔记本电脑上运行较慢。",
+      "ja": "LightOn の大きい方の OCR モデル（4B）です。ノートパソコンでは動作が遅くなります。"
+    }
   },
   "surya_ocr2_5": {
-    "note": "Datalab's OCR model (0.7B) for complex layouts. Modified OpenRAIL-M licence: free for personal use and small organisations; read it before commercial use."
+    "note": "Datalab's OCR model (0.7B) for complex layouts. Modified OpenRAIL-M licence: free for personal use and small organisations; read it before commercial use.",
+    "notes": {
+      "cs": "Model OCR od společnosti Datalab (0.7B) pro složitě rozvržené stránky. Před komerčním použitím si přečtěte licenci Modified OpenRAIL-M, podle níž je model zdarma pro osobní účely a pro malé organizace.",
+      "de": "OCR-Modell von Datalab (0.7B) für komplexe Layouts. Lesen Sie vor der kommerziellen Nutzung die Lizenz Modified OpenRAIL-M, die eine kostenlose Nutzung für persönliche Zwecke und für kleine Organisationen erlaubt.",
+      "es": "Modelo OCR de Datalab (0.7B) para páginas con estructuras complejas. La licencia Modified OpenRAIL-M permite el uso gratuito a nivel personal y en organizaciones pequeñas, y conviene leerla antes de usar el modelo con fines comerciales.",
+      "fr": "Modèle OCR de Datalab (0.7B) pour les mises en page complexes. Avant tout usage commercial, lisez la licence Modified OpenRAIL-M, qui autorise l’usage gratuit à titre personnel et pour les petites organisations.",
+      "it": "Modello OCR di Datalab (0.7B) per impaginazioni complesse. È gratuito per uso personale e per le piccole organizzazioni secondo la licenza Modified OpenRAIL-M, da leggere prima dell’uso commerciale.",
+      "pl": "Model OCR Datalab (0.7B) do stron o złożonym układzie. Licencja Modified OpenRAIL-M pozwala na bezpłatne korzystanie osobom prywatnym i małym organizacjom, a przed użyciem komercyjnym należy ją przeczytać.",
+      "pt-BR": "Modelo de OCR da Datalab (0.7B) para layouts complexos. O uso pessoal e por pequenas organizações é gratuito pela licença Modified OpenRAIL-M, que deve ser lida antes do uso comercial.",
+      "zh-CN": "这是 Datalab 面向复杂页面布局的 OCR 模型（0.7B）。根据 Modified OpenRAIL-M 许可证，个人和小型组织可免费使用，商业使用前请阅读该许可证。",
+      "ja": "複雑なレイアウトに対応する Datalab の OCR モデル（0.7B）です。Modified OpenRAIL-M ライセンスに基づき、個人利用や小規模組織での利用は無料ですが、商用利用の前にライセンスをお読みください。"
+    }
   },
   "minicpm_ocr": {
-    "note": "OpenBMB's OCR model (1.3B). It reads only English and Chinese pages, so it is a poor fit for Czech."
+    "note": "OpenBMB's OCR model (1.3B). It reads only English and Chinese pages.",
+    "notes": {
+      "cs": "Model OCR od OpenBMB (1.3B). Čte jen stránky v angličtině a čínštině.",
+      "de": "OCR-Modell von OpenBMB (1.3B). Es liest nur englische und chinesische Seiten.",
+      "es": "Modelo OCR de OpenBMB (1.3B). Solo lee páginas en inglés y chino.",
+      "fr": "Modèle OCR d’OpenBMB (1.3B). Il ne lit que les pages en anglais et en chinois.",
+      "it": "Modello OCR di OpenBMB (1.3B). Legge solo pagine in inglese e cinese.",
+      "pl": "Model OCR OpenBMB (1.3B). Odczytuje tylko strony po angielsku i chińsku.",
+      "pt-BR": "Modelo de OCR da OpenBMB (1.3B). Lê somente páginas em inglês e chinês.",
+      "zh-CN": "这是 OpenBMB 的 OCR 模型（1.3B）。它只能读取英文和中文页面。",
+      "ja": "OpenBMB の OCR モデル（1.3B）です。英語と中国語のページのみ読み取れます。"
+    }
   }
 }

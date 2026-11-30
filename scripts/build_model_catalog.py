@@ -367,9 +367,46 @@ def enrich(model: dict, notes: dict, warnings: list[str]) -> dict:
         warnings.append(f"{model['id']}: no entry in scripts/model_notes.json, using a plain note")
         note = {"note": f"{model['name']}: {model['output']} output."}
     model["note"] = note["note"]
+    model["notes"] = localized_notes(model["id"], notes.get(model["id"]), warnings)
     if "fit" in note:
         model["fit"] = note["fit"]
     return model
+
+
+def localized_notes(model_id: str, entry: dict | None, warnings: list[str]) -> dict[str, str]:
+    """Return the translations of a model's note in the app's language order.
+
+    English stays in the existing ``note`` field. Missing or unknown languages produce
+    warnings so releases can proceed while translations are incomplete.
+
+    Args:
+        model_id: The model's preset ID.
+        entry: The model's entry in the notes file, or None if absent.
+        warnings: The list to append translation warnings to.
+
+    Returns:
+        Non-empty translations with whitespace collapsed.
+    """
+    from unscan.settings import LANGUAGE_CODES
+
+    if entry is None:
+        return {}
+    translations = entry.get("notes")
+    if not isinstance(translations, dict):
+        translations = {}
+    known = [code for code in LANGUAGE_CODES if code != "en"]
+    unknown = translations.keys() - known
+    if unknown:
+        warnings.append(f"{model_id}: notes in unknown languages: {', '.join(sorted(unknown))}")
+    result: dict[str, str] = {}
+    for code in known:
+        text = translations.get(code)
+        if isinstance(text, str) and text.strip():
+            result[code] = " ".join(text.split())
+    missing = [code for code in known if code not in result]
+    if missing:
+        warnings.append(f"{model_id}: notes missing for {', '.join(missing)}")
+    return result
 
 
 def build(html: str, notes: dict) -> tuple[dict, list[str]]:
