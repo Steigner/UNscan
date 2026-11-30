@@ -1,0 +1,79 @@
+name: Model catalogue check
+
+# Once a month, rebuild the model catalogue from Docling's model catalogue page and compare it
+# with site/models.json. A difference opens or updates one issue labelled catalog-diff; a failed
+# build opens or updates one labelled catalog-check-failed. No difference, no issue.
+# Monthly, not quarterly: GitHub switches scheduled workflows off after 60 days without activity
+# in the repository. What to do with an issue: docs/catalog-maintenance.md.
+
+on:
+  schedule:
+    - cron: "23 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: catalog-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # Windows like ci.yml: there the locked PyTorch is the small CPU-only build.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.14"
+      - run: uv sync --frozen
+
+      - name: Rebuild the catalogue and compare it with site/models.json
+        id: check
+        shell: bash
+        run: |
+          set +e
+          uv run python scripts/build_model_catalog.py --check --report catalog-report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the issue
+        id: issue
+        if: steps.check.outputs.code != '0'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.check.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # Only exit code 1 with a report is a difference; anything else is a failed check.
+          if [ "$CODE" = "1" ] && [ -s catalog-report.md ]; then
+            kind="diff"
+            label="catalog-diff"
+            title="Model catalogue changed"
+          else
+            kind="failed"
+            label="catalog-check-failed"
+            title="Model catalogue check failed"
+            if [ ! -s catalog-report.md ]; then
+              echo "The check stopped with exit code $CODE before it wrote a report." > catalog-report.md
+            fi
+          fi
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          { echo; echo "---"; echo "Run: $RUN_URL"; } >> catalog-report.md
+          gh label create "$label" --color "d4c5f9" --description "Raised by the monthly model catalogue check" --force
+          number=$(gh issue list --state open --label "$label" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file catalog-report.md
+            gh issue comment "$number" --body "The monthly check ran again on $(date -u +%F) and updated the description."
+          else
+            gh issue create --title "$title" --label "$label" --body-file catalog-report.md
+          fi
+
+      - name: Fail the run when the catalogue could not be built
+        if: steps.issue.outputs.kind == 'failed'
+        run: exit 1
