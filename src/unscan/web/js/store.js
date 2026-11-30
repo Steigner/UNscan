@@ -18,7 +18,7 @@
     models: { hare: { installed: false, size_mb: 0 }, turtle: { installed: false, size_mb: 0 } },
     labels: {}, // the user's name and picture per model: { id: { name, icon } }
     icons: [], // the pictures the user may choose from
-    catalog: { state: 'idle', source: '', models: [] }, // idle | loading | ready | error
+    catalog: { state: 'idle', models: [] }, // idle | loading | ready | error
     menu: null, // lang | model | export
     panel: null, // settings
     modal: null, // { type: confirm | downloading | delete | licenses | support | catalog | edit, ... }

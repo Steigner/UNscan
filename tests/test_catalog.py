@@ -9,7 +9,6 @@ import pytest
 
 from unscan import catalog
 from unscan.catalog import (
-    BUNDLED_CATALOG,
     CatalogModel,
     availability,
     listing,
@@ -48,10 +47,9 @@ def _model(**changes: object) -> CatalogModel:
     return parsed[0]
 
 
-def test_the_bundled_catalogue_is_valid_and_matches_the_site_copy() -> None:
-    """Ship exactly what the website serves, and only models the app can understand."""
-    assert BUNDLED_CATALOG.read_bytes() == SITE_COPY.read_bytes()
-    document = json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8"))
+def test_the_site_catalogue_is_valid() -> None:
+    """Publish a catalogue the app can understand."""
+    document = json.loads(SITE_COPY.read_text(encoding="utf-8"))
     models = parse_catalog(document)
     assert len(models) >= 20
     assert len({model.id for model in models}) == len(models)
@@ -133,29 +131,46 @@ def test_listing_labels_the_language_of_each_note() -> None:
     )
 
 
-def test_offline_catalogue_uses_the_bundled_copy_without_fetching() -> None:
+def test_offline_catalogue_is_empty_without_fetching() -> None:
     """Keep the catalogue offline unless the user opts in."""
 
     def unexpected_fetch(url: str) -> bytes:
         pytest.fail(f"Unexpected fetch: {url}")
 
-    bundled = parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8")))
-    assert load_catalog(False, unexpected_fetch) == (bundled, "offline")
+    assert load_catalog(False, unexpected_fetch) == []
 
 
-def test_the_website_list_is_preferred_and_the_bundled_one_is_the_fallback() -> None:
-    """Fall back to the shipped copy for every kind of failure."""
-    body = json.dumps({"schema": 1, "models": [_entry(id="from_site")]}).encode()
-    assert load_catalog(True, lambda url: body) == (parse_catalog(json.loads(body)), "site")
-    assert catalog.CATALOG_URL.startswith("https://")
+def test_the_online_catalogue_loads_the_website_list() -> None:
+    """Fetch and parse the list from the project website."""
+    body = SITE_COPY.read_bytes()
 
-    def offline(url: str) -> bytes:
+    def fetch(url: str) -> bytes:
+        assert url == catalog.CATALOG_URL
+        assert url.startswith("https://")
+        return body
+
+    assert load_catalog(True, fetch) == parse_catalog(json.loads(body))
+
+
+def test_a_website_request_failure_propagates() -> None:
+    """Report a failed request to the caller."""
+
+    def broken(url: str) -> bytes:
         raise OSError("no network")
 
-    nested = b"[" * 10_000 + b"]" * 10_000
-    bundled = parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8")))
-    for fetch in (offline, lambda url: b"<html>", lambda url: b'{"schema": 9}', lambda url: nested):
-        assert load_catalog(True, fetch) == (bundled, "bundled")
+    with pytest.raises((OSError, ValueError)):
+        load_catalog(True, broken)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [b"<html>", b'{"schema": 9}', b"[" * 10_000 + b"]" * 10_000],
+    ids=["html", "schema", "nested"],
+)
+def test_an_invalid_website_list_raises_value_error(body: bytes) -> None:
+    """Report invalid catalogues, including deeply nested JSON, as ValueError."""
+    with pytest.raises(ValueError):
+        load_catalog(True, lambda url: body)
 
 
 def test_a_huge_answer_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:

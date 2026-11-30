@@ -110,7 +110,8 @@ TEXTS: dict[str, str] = {
     "settings.auto_update_note": "应用会查询 GitHub Releases。你的文档会保留在本机。",
     "settings.online_catalog": "从网站加载最新的模型列表",
     "settings.online_catalog_note": (
-        "开启后，“添加模型…”会从项目网站加载列表。关闭后，将显示应用自带的列表。"
+        "开启后，“模型”下会显示“添加模型…”，其中的列表来自项目网站。"
+        "关闭后，应用仅提供两个默认模型。"
     ),
     "settings.add_model": "添加模型…",
     "settings.edit_model": "编辑",
@@ -122,10 +123,8 @@ TEXTS: dict[str, str] = {
     "catalog.title": "添加模型",
     "catalog.intro": ("Docling 提供的可选模型。在笔记本电脑上处理一页可能需要几分钟。"),
     "catalog.loading": "正在加载列表…",
-    "catalog.failed": "无法加载模型列表。",
+    "catalog.failed": "无法从项目网站加载模型列表。请检查互联网连接。",
     "catalog.source_site": "来自项目网站的模型列表",
-    "catalog.source_bundled": "项目网站无法访问，正在显示本地列表。",
-    "catalog.source_offline": "当前显示应用自带的列表。可在“设置”中启用从网站加载最新列表。",
     "catalog.fit_light": "笔记本电脑上每页需几分钟",
     "catalog.fit_slow": "没有显卡时速度很慢",
     "catalog.fit_heavy": "需要高性能显卡",

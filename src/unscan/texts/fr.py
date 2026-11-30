@@ -138,8 +138,8 @@ TEXTS: dict[str, str] = {
     ),
     "settings.online_catalog": "Charger la liste de modèles la plus récente depuis le site web",
     "settings.online_catalog_note": (
-        "« Ajouter un modèle… » charge alors la liste depuis le site du projet. Si l’option "
-        "est désactivée, la liste fournie avec l’application s’affiche."
+        "Affiche « Ajouter un modèle… » dans « Modèles », avec la liste du site du projet. Si "
+        "l’option est désactivée, l’application propose uniquement ses deux modèles par défaut."
     ),
     "settings.add_model": "Ajouter un modèle…",
     "settings.edit_model": "Modifier",
@@ -149,13 +149,11 @@ TEXTS: dict[str, str] = {
         "minutes par page."
     ),
     "catalog.loading": "Chargement de la liste…",
-    "catalog.failed": "La liste des modèles n’a pas pu être chargée.",
-    "catalog.source_site": "Liste du site du projet",
-    "catalog.source_bundled": "Copie hors ligne de la liste. Le site du projet est inaccessible.",
-    "catalog.source_offline": (
-        "Liste fournie avec l’application. Les « Paramètres » permettent de charger la liste "
-        "la plus récente depuis le site du projet."
+    "catalog.failed": (
+        "La liste des modèles n’a pas pu être chargée depuis le site du projet. Vérifiez votre "
+        "connexion Internet."
     ),
+    "catalog.source_site": "Liste du site du projet",
     "catalog.fit_light": "Lent sur un portable : des minutes par page",
     "catalog.fit_slow": "Très lent sans carte graphique",
     "catalog.fit_heavy": "Demande une carte graphique puissante",

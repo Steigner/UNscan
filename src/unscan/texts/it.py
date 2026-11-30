@@ -130,8 +130,8 @@ TEXTS: dict[str, str] = {
     ),
     "settings.online_catalog": "Carica l’elenco aggiornato dei modelli dal sito web",
     "settings.online_catalog_note": (
-        "«Aggiungi un modello…» carica l’elenco dal sito del progetto. Se l’opzione è "
-        "disattivata, mostra l’elenco incluso nell’app."
+        "Mostra «Aggiungi un modello…» in «Modelli», con l’elenco dal sito del progetto. Se "
+        "l’opzione è disattivata, l’app offre solo i suoi due modelli predefiniti."
     ),
     "settings.add_model": "Aggiungi un modello…",
     "settings.edit_model": "Modifica",
@@ -141,14 +141,11 @@ TEXTS: dict[str, str] = {
         "minuto per pagina."
     ),
     "catalog.loading": "Caricamento dell’elenco…",
-    "catalog.failed": "Impossibile caricare l’elenco dei modelli.",
+    "catalog.failed": (
+        "Impossibile caricare l’elenco dei modelli dal sito del progetto. Controlla la "
+        "connessione a Internet."
+    ),
     "catalog.source_site": "Elenco dal sito del progetto",
-    "catalog.source_bundled": (
-        "Copia offline dell’elenco. Il sito del progetto non è raggiungibile."
-    ),
-    "catalog.source_offline": (
-        "Elenco incluso nell’app. In «Impostazioni» può caricare l’elenco aggiornato dal sito."
-    ),
     "catalog.fit_light": "Lento su un portatile: minuti per pagina",
     "catalog.fit_slow": "Molto lento senza scheda grafica",
     "catalog.fit_heavy": "Richiede una scheda grafica potente",

@@ -1,10 +1,9 @@
 """Read the model catalogue: the list of extra models the user may download.
 
-The catalogue is a JSON file kept on the project website (built by
-``scripts/build_model_catalog.py`` from the official Docling model catalogue). The app reads
-the website copy only when the user has turned on "Load the latest model list from the website"
-in Settings (off by default) and opens "Add a model". Otherwise, or if the website copy fails,
-the app uses the copy shipped inside the app.
+The catalogue is a JSON file on the project website. The app reads it when the user opens
+"Add a model…" with "Load the latest model list from the website" turned on in Settings
+(off by default). The app ships no copy, so with the switch off it offers only its two
+default models.
 
 The catalogue is data, never code: it can only name models that Docling in this app already
 knows (by preset id), so a changed or hostile catalogue cannot make the app download or run
@@ -19,13 +18,11 @@ import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 from importlib.util import find_spec
-from pathlib import Path
 from urllib.request import Request, urlopen
 
 from .settings import LANGUAGE_CODES, SPEEDS, is_model_id
 
 CATALOG_URL = "https://steigner.github.io/OCR-TextGrab/models.json"
-BUNDLED_CATALOG = Path(__file__).with_name("assets") / "models.json"
 _MAX_BYTES = 2_000_000
 _TIMEOUT_SECONDS = 8
 _FITS = ("light", "slow", "heavy")
@@ -143,30 +140,28 @@ def _fetch(url: str) -> bytes:
     return body
 
 
-def load_catalog(
-    online: bool, fetch: Callable[[str], bytes] = _fetch
-) -> tuple[list[CatalogModel], str]:
-    """Read the bundled catalogue, optionally trying the website first.
+def load_catalog(online: bool, fetch: Callable[[str], bytes] = _fetch) -> list[CatalogModel]:
+    """Read the model catalogue from the project website after opt-in.
 
     Args:
-        online: Whether to try the project website first.
+        online: Whether to load the project website's catalogue.
         fetch: Function returning the body of a URL; replaced in tests.
 
     Returns:
-        The models and their source: ``site`` if fetched, ``bundled`` on fallback,
-        or ``offline`` when the website was skipped.
+        The website's models, or an empty list when the website was skipped.
 
     Raises:
-        OSError: The bundled copy cannot be read.
-        ValueError: The bundled copy is not a catalogue.
+        OSError: The catalogue could not be fetched.
+        ValueError: The response is too large or is not a valid catalogue.
     """
-    if online:
-        try:
-            return parse_catalog(json.loads(fetch(CATALOG_URL))), "site"
-        except (OSError, ValueError, RecursionError):
-            pass
-    models = parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8")))
-    return models, "bundled" if online else "offline"
+    if not online:
+        return []
+    body = fetch(CATALOG_URL)
+    try:
+        data = json.loads(body)
+    except RecursionError as error:
+        raise ValueError("not a model catalogue") from error
+    return parse_catalog(data)
 
 
 def usable_engines(model: CatalogModel) -> list[str]:

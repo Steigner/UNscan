@@ -290,35 +290,42 @@ def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> list[bool]:
     ]
     calls: list[bool] = []
 
-    def load(online: bool) -> tuple[list[CatalogModel], str]:
+    def load(online: bool) -> list[CatalogModel]:
         calls.append(online)
-        return parse_catalog({"schema": 1, "models": entries}), "site" if online else "offline"
+        return parse_catalog({"schema": 1, "models": entries}) if online else []
 
     monkeypatch.setattr(ui_api, "load_catalog", load)
     monkeypatch.setattr("unscan.catalog.sys.platform", "win32")
     return calls
 
 
-def test_the_catalogue_lists_models_and_remembers_what_it_showed(
+def test_the_catalogue_lists_models_only_after_opt_in(
     app_home: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Describe every model for the page and report where the list came from."""
+    """Offer extra models after the user turns on the website list."""
     calls = _catalog(monkeypatch, "tiny_ocr", "other_ocr")
     api = Api(Settings())
+    assert api.catalog() == {"models": []}
+    assert api.set_option("online_catalog", True) == {}
     result = api.catalog()
-    assert result["source"] == "offline"
+    assert set(result) == {"models"}
     assert [row["id"] for row in result["models"]] == ["other_ocr", "tiny_ocr"]
     assert result["models"][0]["available"] is True and result["models"][0]["size_mb"] == 500
-
-    assert api.set_option("online_catalog", True) == {}
-    assert api.catalog()["source"] == "site"
     assert calls == [False, True]
 
+
+@pytest.mark.parametrize("error", [OSError, ValueError])
+def test_the_catalogue_reports_load_errors(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, error: type[Exception]
+) -> None:
+    """Show the same error for a failed website request or invalid list."""
+
     def broken(online: bool) -> object:
-        raise OSError("gone")
+        assert online
+        raise error("bad catalogue")
 
     monkeypatch.setattr(ui_api, "load_catalog", broken)
-    assert api.catalog()["error"] == "catalog.failed"
+    assert Api(Settings(online_catalog=True)).catalog()["error"] == "catalog.failed"
 
 
 def test_the_catalogue_uses_the_interface_language(
@@ -326,7 +333,7 @@ def test_the_catalogue_uses_the_interface_language(
 ) -> None:
     """Show the Czech note through the bridge when the interface language is Czech."""
     _catalog(monkeypatch, "tiny_ocr")
-    entry = Api(Settings(language="cs")).catalog()["models"][0]
+    entry = Api(Settings(language="cs", online_catalog=True)).catalog()["models"][0]
     assert (entry["note"], entry["note_lang"]) == ("Malý model.", "cs")
 
 
@@ -339,6 +346,7 @@ def test_only_models_from_the_shown_list_can_be_downloaded(
     _catalog(monkeypatch, "tiny_ocr")
     api = Api(Settings())
     assert api.download_model("tiny_ocr")["error"] == "error.generic"  # the list was never shown
+    assert api.set_option("online_catalog", True) == {}
     api.catalog()
     assert api.download_model("tiny_ocr") == {}
     assert api.download_model("not_listed")["error"] == "error.generic"

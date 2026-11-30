@@ -397,7 +397,7 @@
   // ----- adding a model from the catalogue and naming models ----------------------------------
 
   async function loadCatalog() {
-    const loading = { state: 'loading', source: '', models: [] };
+    const loading = { state: 'loading', models: [] };
     set({ catalog: loading });
     // Wait for a language or switch that is still being saved, and read one list at a time: the
     // bridge remembers the last list for downloads. A newer read makes this one obsolete.
@@ -413,8 +413,8 @@
       result = { error: 'catalog.failed' };
     }
     if (S.catalog !== loading || result === null) return;
-    if (result.error) return set({ catalog: { state: 'error', source: '', models: [] } });
-    set({ catalog: { state: 'ready', source: result.source, models: result.models } });
+    if (result.error) return set({ catalog: { state: 'error', models: [] } });
+    set({ catalog: { state: 'ready', models: result.models } });
   }
 
   function openCatalog() {

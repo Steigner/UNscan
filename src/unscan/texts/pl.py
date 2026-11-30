@@ -130,8 +130,8 @@ TEXTS: dict[str, str] = {
     ),
     "settings.online_catalog": "Wczytuj najnowszą listę modeli z witryny",
     "settings.online_catalog_note": (
-        "„Dodaj model…” wczyta wtedy listę z witryny projektu. Gdy opcja jest wyłączona, "
-        "zobaczysz listę dołączoną do aplikacji."
+        "W sekcji „Modele” pojawi się przycisk „Dodaj model…” z listą z witryny projektu. Gdy "
+        "opcja jest wyłączona, aplikacja oferuje tylko dwa domyślne modele."
     ),
     "settings.add_model": "Dodaj model…",
     "settings.edit_model": "Edytuj",
@@ -145,13 +145,10 @@ TEXTS: dict[str, str] = {
         "Opcjonalne modele Docling. Na laptopie odczyt strony może zająć kilka minut."
     ),
     "catalog.loading": "Wczytywanie listy…",
-    "catalog.failed": "Nie udało się wczytać listy modeli.",
-    "catalog.source_site": "Lista z witryny projektu",
-    "catalog.source_bundled": "Witryna projektu jest niedostępna. Wyświetlana jest kopia lokalna.",
-    "catalog.source_offline": (
-        "Lista dołączona do aplikacji. W sekcji „Ustawienia” możesz włączyć wczytywanie "
-        "najnowszej listy z witryny."
+    "catalog.failed": (
+        "Nie udało się wczytać listy modeli z witryny projektu. Sprawdź połączenie z internetem."
     ),
+    "catalog.source_site": "Lista z witryny projektu",
     "catalog.fit_light": "Kilka minut na stronę na laptopie",
     "catalog.fit_slow": "Bardzo wolny bez karty graficznej",
     "catalog.fit_heavy": "Wymaga wydajnej karty graficznej",

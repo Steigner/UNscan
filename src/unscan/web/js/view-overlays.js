@@ -77,7 +77,7 @@
       h('div', { class: 'pb' },
         h('h3', { class: 'sh' }, t('settings.models')),
         info().shown().map(modelRow),
-        h('div', { class: 'after-models' },
+        S.onlineCatalog && h('div', { class: 'after-models' },
           h('button', { type: 'button', class: 'btn tertiary md', 'data-f': 'add-model', onclick: OTG.act.openCatalog },
             h('span', null, t('settings.add_model')), icon('add'))),
         h('div', { class: 'help flat' }, t('settings.path', { path: S.app.modelsPath })),
@@ -216,12 +216,7 @@
 
   function catalogModal() {
     const catalog = S.catalog;
-    const sourceText = {
-      site: 'catalog.source_site',
-      bundled: 'catalog.source_bundled',
-      offline: 'catalog.source_offline',
-    };
-    const source = catalog.state === 'ready' ? t(sourceText[catalog.source]) : '';
+    const source = catalog.state === 'ready' ? t('catalog.source_site') : '';
     return modalShell(null, t('catalog.title'), 'm-catalog',
       [h('div', { class: 'cat-intro' }, t('catalog.intro')), catalogBody()],
       h('div', { class: 'sf' }, h('span', { class: 'grow' }, source)),

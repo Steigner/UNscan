@@ -137,8 +137,8 @@ TEXTS: dict[str, str] = {
     ),
     "settings.online_catalog": "Carregar a lista de modelos mais recente do site",
     "settings.online_catalog_note": (
-        "“Adicionar modelo…” carrega a lista do site do projeto. Com a opção desativada, "
-        "aparece a lista que veio com o aplicativo."
+        "Mostra “Adicionar modelo…” em “Modelos”, com a lista do site do projeto. Com a opção "
+        "desativada, o aplicativo oferece apenas seus dois modelos padrão."
     ),
     "settings.add_model": "Adicionar modelo…",
     "settings.edit_model": "Editar",
@@ -152,15 +152,11 @@ TEXTS: dict[str, str] = {
         "Modelos opcionais do Docling. Em um notebook, cada página pode levar alguns minutos."
     ),
     "catalog.loading": "Carregando a lista…",
-    "catalog.failed": "Não foi possível carregar a lista de modelos.",
+    "catalog.failed": (
+        "Não foi possível carregar a lista de modelos do site do projeto. Verifique sua conexão "
+        "com a internet."
+    ),
     "catalog.source_site": "Lista do site do projeto",
-    "catalog.source_bundled": (
-        "A cópia local está sendo exibida porque o site do projeto está indisponível."
-    ),
-    "catalog.source_offline": (
-        "Lista que veio com o aplicativo. Em “Configurações”, você pode carregar a lista "
-        "mais recente do site."
-    ),
     "catalog.fit_light": "Alguns minutos por página em um notebook",
     "catalog.fit_slow": "Muito lento sem placa de vídeo",
     "catalog.fit_heavy": "Requer placa de vídeo potente",

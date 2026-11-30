@@ -125,8 +125,8 @@ TEXTS: dict[str, str] = {
     ),
     "settings.online_catalog": "Načítat aktuální seznam modelů z webu",
     "settings.online_catalog_note": (
-        "„Přidat model…“ pak načte seznam z webu projektu. Když je vypnuto, ukáže seznam, "
-        "který přišel s aplikací."
+        "V části Modely přibude „Přidat model…“ se seznamem z webu projektu. Když je vypnuto, "
+        "aplikace nabízí jen své dva výchozí modely."
     ),
     "settings.add_model": "Přidat model…",
     "settings.edit_model": "Upravit",
@@ -135,12 +135,10 @@ TEXTS: dict[str, str] = {
         "Volitelné modely od Doclingu. Na notebooku může převod jedné stránky trvat několik minut."
     ),
     "catalog.loading": "Načítám seznam…",
-    "catalog.failed": "Seznam modelů se nepodařilo načíst.",
-    "catalog.source_site": "Seznam z webu projektu",
-    "catalog.source_bundled": "Offline kopie seznamu. Web projektu je nedostupný.",
-    "catalog.source_offline": (
-        "Seznam, který přišel s aplikací. Aktuální seznam lze zapnout v Nastavení."
+    "catalog.failed": (
+        "Seznam modelů se nepodařilo načíst z webu projektu. Zkontrolujte připojení k internetu."
     ),
+    "catalog.source_site": "Seznam z webu projektu",
     "catalog.fit_light": "Na notebooku pomalý: minuty na stránku",
     "catalog.fit_slow": "Bez grafické karty velmi pomalý",
     "catalog.fit_heavy": "Vyžaduje výkonnou grafickou kartu",

@@ -43,9 +43,8 @@
       }),
       set_language: async (code) => { D.language = code; return { texts: D.texts[code] }; },
       set_option: async () => ({}),
-      // The list's source follows the switch; 'unreachable' imitates a website that did not answer.
-      catalog: async () => ({
-        source: !flags.has('online') ? 'offline' : flags.has('unreachable') ? 'bundled' : 'site',
+      // 'unreachable' imitates a failed request for the website's model list.
+      catalog: async () => flags.has('unreachable') ? { error: 'catalog.failed' } : ({
         models: D.catalog.map((m) => ({ ...m, installed: Boolean(models[m.id]) })),
       }),
       set_model_label: async (id, name, icon) => { if (name || icon) labels[id] = { name, icon }; else delete labels[id]; return { labels }; },

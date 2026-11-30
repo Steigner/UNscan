@@ -44,7 +44,7 @@ def mock_data(
     from docling_core.types.doc import DocItemLabel, DoclingDocument
 
     from tests.conftest import _sample_table
-    from unscan.catalog import listing, load_catalog
+    from unscan.catalog import listing, parse_catalog
     from unscan.export_other import document_html, document_markdown, document_text
     from unscan.settings import ICONS
     from unscan.source_info import describe_source
@@ -57,6 +57,7 @@ def mock_data(
         document.add_table(_sample_table())
     sample = sample or next((ROOT / "data").glob("Tab.-1.5*.png"), None)
     info = describe_source(sample, "Pasted") if sample else None
+    models = parse_catalog(json.loads((ROOT / "site" / "models.json").read_text(encoding="utf-8")))
     return {
         "language": language,
         "languages": LANGUAGES,
@@ -67,7 +68,7 @@ def mock_data(
         "html": document_html(document),
         "markdown": document_markdown(document),
         "text": document_text(document),
-        "catalog": listing(load_catalog(False)[0], set(), language),
+        "catalog": listing(models, set(), language),
         "icons": list(ICONS),
     }
 

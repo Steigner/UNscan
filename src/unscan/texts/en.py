@@ -119,20 +119,19 @@ TEXTS: dict[str, str] = {
     ),
     "settings.online_catalog": "Load the latest model list from the website",
     "settings.online_catalog_note": (
-        "“Add a model…” then reads the list from the project website. When off, it shows the "
-        "list that came with the app."
+        "Shows “Add a model…” under Models, with the list from the project website. When off, the "
+        "app offers only its two default models."
     ),
     "settings.add_model": "Add a model…",
     "settings.edit_model": "Edit",
     "catalog.title": "Add a model",
     "catalog.intro": "Optional models from Docling. They can take minutes per page on a laptop.",
     "catalog.loading": "Loading the list…",
-    "catalog.failed": "The list of models could not be loaded.",
-    "catalog.source_site": "List from the project website",
-    "catalog.source_bundled": "Offline copy of the list. The project website could not be reached.",
-    "catalog.source_offline": (
-        "The list that came with the app. Settings can load the latest one from the website."
+    "catalog.failed": (
+        "The model list could not be loaded from the project website. Check your internet "
+        "connection."
     ),
+    "catalog.source_site": "List from the project website",
     "catalog.fit_light": "Slow on a laptop: minutes per page",
     "catalog.fit_slow": "Very slow without a graphics card",
     "catalog.fit_heavy": "Needs a powerful graphics card",

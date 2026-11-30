@@ -270,13 +270,12 @@ class Api:
     # ----- models ----------------------------------------------------------------------------
 
     def catalog(self) -> dict[str, object]:
-        """List the extra models the user may add, with what each one needs on this computer.
+        """List the models the user can add from the project website.
 
-        The ``source`` is ``site`` for the website copy, ``bundled`` when the website
-        copy fails, or ``offline`` when the user has disabled the online list.
+        With the switch off, the list is empty and the app stays offline.
         """
         try:
-            models, source = load_catalog(self._settings.online_catalog)
+            models = load_catalog(self._settings.online_catalog)
         except (OSError, ValueError):
             LOG.exception("Could not read the model catalogue")
             return _error("catalog.failed")
@@ -285,7 +284,7 @@ class Api:
             name for name, info in self._models.overview().items() if info.get("installed")
         }
         rows = listing(models, installed, language=self._settings.language)
-        return {"source": source, "models": rows}
+        return {"models": rows}
 
     def set_model_label(self, model: str, name: str, icon: str) -> dict[str, object]:
         """Give a model a name and a picture; empty values restore the defaults."""
