@@ -39,7 +39,8 @@ On first start, the app asks before downloading the Fast models (562 MB). If you
 the prompt. After the download, conversions work offline. Your documents never leave your
 computer, and there is no telemetry. Settings show which models are installed and let you
 download, delete, rename or add them (extra models for enthusiasts, from Docling's official
-catalogue). Optional, off-by-default switches check GitHub for a newer version and load the latest model list from the project website.
+catalogue). One switch lets the app check GitHub for a newer version. Another shows "Add a model…"
+in Settings, which loads the list from the project website when opened. Both switches are off by default.
 The "Support me" button in Settings opens a pop-up with the Ko-fi donation form; the app contacts ko-fi.com
 only while that pop-up is open.
 

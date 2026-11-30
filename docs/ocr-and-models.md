@@ -72,8 +72,8 @@ Windows. docling-core has no Word export, so the app writes Word itself (`export
 
 ## Extra models from the catalogue
 
-Settings has "Add a model…" for enthusiasts. The fast and the thorough model are enough for most
-documents; the extra ones are the full-page models of Docling's official
+Settings can show "Add a model…" for enthusiasts. The fast and thorough models are enough for
+most documents. The extra ones are the full-page models of Docling's official
 [model catalogue](https://docling-project.github.io/docling/usage/model_catalog/) (Granite-Docling,
 SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and more).
 
@@ -82,10 +82,11 @@ SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and 
   and revisions from the installed Docling, download size and licence from the Hugging Face API,
   and our notes from `scripts/model_notes.json`. It also lists OCR engines and building blocks
   (layout, tables, ...) for the website. The app only offers full-page models.
-  By default, "Add a model…" reads the bundled `assets/models.json`. Turn on "Load the latest
-  model list from the website" under Updates in Settings to use the website copy. The app falls
-  back to the bundled copy if the request fails. Notes are available in 10 languages, with English
-  as the fallback. See the monthly check in [catalog-maintenance.md](catalog-maintenance.md#the-monthly-check).
+  Turn on "Load the latest model list from the website" under Updates in Settings to show
+  "Add a model…". Each time it opens, the app reads the list from the website. If that fails,
+  it shows an error with "Try again". With the switch off, the app offers only its two default
+  models. Notes are available in 10 languages, with English as the fallback.
+  See the monthly check in [catalog-maintenance.md](catalog-maintenance.md#the-monthly-check).
 - **Recommendation, not a limit:** every model gets `fit` (`light`, `slow`, `heavy`) from its
   parameters and download size. On a laptop CPU even `light` means minutes per page: Granite-Docling
   (258M) needed more than 18 minutes for a dense Czech table page and then stopped at its

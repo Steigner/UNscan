@@ -41,10 +41,11 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
   user defers, "Convert" asks again while the model is missing. After the download, the app
   converts and works offline. The model list shows what each model is good for; Settings let users
   download or delete each one, rename it and give it one of 24 pictures.
-- **Extra models (for enthusiasts):** "Add a model…" in Settings lists the full-page models of
-  Docling's official catalogue with a one-line note in the interface language, size, licence and a
-  recommendation for an ordinary office laptop. The list comes with the app. An off-by-default
-  switch in Settings loads the latest list from the project website.
+- **Extra models (for enthusiasts)** are listed on the project website. Turn on "Load the latest
+  model list from the website" to show "Add a model…" in Settings. The list shows full-page models
+  from Docling's official catalogue with a short note in the interface language, size, licence
+  and a recommendation for an ordinary office laptop. The switch is off by default. With it off,
+  the app offers only its two default models.
 - **Updates:** an off-by-default switch in Settings checks GitHub Releases for a newer version
   and shows a link. It never installs anything and sends nothing about the documents.
 - **Looks:** IBM Carbon: Gray 10 and Gray 100 themes (they follow the system; Settings can force Light or Dark), square corners,

@@ -1,6 +1,6 @@
 # Model catalogue maintenance
 
-Unscan ships a model catalogue and publishes the same list on its website.
+The Unscan website hosts the model catalogue. The app ships no copy of it.
 The monthly check opens an issue for maintainers to review.
 
 ## How the data flows
@@ -9,20 +9,24 @@ The monthly check opens an issue for maintainers to review.
 Docling's catalogue page -+
 Installed Docling --------+
 Hugging Face API ---------+--> scripts/build_model_catalog.py
-scripts/model_notes.json -+        |                   |
-                                   v                   v
-                            site/models.json    src/unscan/assets/models.json
+scripts/model_notes.json -+        |
+                                   v
+                            site/models.json
 ```
 
-`site/models.json` is the source of truth and GitHub Pages publishes it. The script writes both
-copies in one run. A test checks that they are identical. The website has a single `models.json`
-endpoint for all languages.
+The script writes `site/models.json`, and GitHub Pages publishes it. The website serves the same
+file for every language and every app version.
 
 In Settings, under Updates, "Load the latest model list from the website" is off by default. The
-choice is saved as `online_catalog` in `settings.json`. When it is off, "Add a model…" uses the
-bundled copy offline and its footer says so. Users get catalogue changes with the next app release.
-When it is on, opening the list reads the website's `models.json`. If the request fails, the app
-uses the bundled copy. The app never reads Docling's catalogue page.
+choice is saved as `online_catalog` in `settings.json`. With the switch off, there is no
+"Add a model…" button and the catalogue makes no network requests. The app offers only its two
+default models. Any extra models already installed stay visible in Settings and can still be
+used or deleted.
+
+With the switch on, "Add a model…" reads the website's `models.json` each time the user opens it.
+If the request fails or the list cannot be read, the app shows an error with "Try again".
+If a user tries to download a model that their version of Docling does not know, the app reports
+"This model needs a newer version of the app."
 
 ## The monthly check
 
@@ -64,7 +68,7 @@ uv run python scripts/build_model_catalog.py --check
 uv run python scripts/build_model_catalog.py --check --report catalog-report.md
 ```
 
-To update the catalogue, rebuild both copies and then regenerate the site. Run the tests before
+To update the catalogue, rebuild it and then regenerate the site. Run the tests before
 committing.
 
 ```bash
@@ -77,7 +81,7 @@ uv run pytest
 
 | What changed | What we do | New app release? |
 |---|---|---|
-| Information only: notes, sizes, licences, or a new model that the Docling in this repository already knows | Update `scripts/model_notes.json` (with translations), run `uv run python scripts/build_model_catalog.py` and commit. GitHub Pages publishes it; apps that load the latest model list see it at once, the others with the next release. | No |
+| Information only: notes, sizes, licences, or a new model that the Docling in this repository already knows | Update `scripts/model_notes.json` (with translations), rebuild the catalogue and site, and commit. After GitHub Pages publishes them, users who enabled the list see the changes the next time they open it. | No |
 | A new model needs a newer Docling (`in_docling: false`) | Nothing at once: the app lists it as needing a newer version. Later: upgrade Docling, run the tests and one real conversion, then release. | Yes |
 | A model was removed or renamed, or its repository changed | First check what happens to a copy that users already downloaded (its `<id>.ready` marker), then update the catalogue. | Depends |
 
@@ -106,15 +110,14 @@ The translations were machine-made on 2026-11-30. Native speakers can improve th
 
 `CATALOG_URL` in `src/unscan/catalog.py` is `https://steigner.github.io/OCR-TextGrab/models.json`.
 Released apps keep asking that address. GitHub Pages does not redirect it after a repository
-rename. Older apps with the switch on then keep working with their bundled list. With a custom
-domain, the `github.io` address redirects and continues to work. Decide the final address
-before the first public release.
+rename. If the old address stops answering, released apps lose access to the list because they
+ship no copy. With a custom domain, the `github.io` address redirects and continues to work.
+Decide the final address before the first public release.
 
 ## Before a release
 
-Run `uv run python scripts/build_model_catalog.py --check` and make sure it reports that the
-catalogue is up to date. If there are differences, rebuild the catalogue and site and commit
-them so the bundled copy is current.
+Run `uv run python scripts/build_model_catalog.py --check` to check the website list. If there
+are differences, rebuild the catalogue and site and commit them.
 
 ## First run
 
