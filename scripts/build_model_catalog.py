@@ -6,13 +6,12 @@ engines, whether the model runs its own code) and from the Hugging Face API (dow
 licence, languages). Our own one-line descriptions and their translations live in
 ``scripts/model_notes.json``.
 
-The result is written twice, with identical content: ``site/models.json`` (published on the
-project website, the source of truth) and ``src/unscan/assets/models.json`` (the copy the
-app falls back to when the website cannot be reached). Needs the network. Example:
+The result is written to ``site/models.json``, published on the project website, the
+only copy; the app reads it from there. Needs the network. Example:
 
     uv run python scripts/build_model_catalog.py
 
-To compare with the committed catalogue without rewriting either copy:
+To compare with the committed catalogue without rewriting it:
 
     uv run python scripts/build_model_catalog.py --check [--report report.md]
 
@@ -43,7 +42,6 @@ PYPI_URL = "https://pypi.org/pypi/docling/json"
 LOOKUP_FAILED = catalog_diff.LOOKUP_FAILED
 NOTES = ROOT / "scripts" / "model_notes.json"
 SITE_COPY = ROOT / "site" / "models.json"
-APP_COPY = ROOT / "src" / "unscan" / "assets" / "models.json"
 _USER_AGENT = "unscan-catalog-builder"
 _TIMEOUT = 30
 _WEIGHT_SUFFIXES = (".safetensors", ".bin", ".pth", ".pt")
@@ -486,10 +484,9 @@ def main(argv: list[str] | None = None) -> int:
         catalog_diff.write_report(catalog_diff.failure_report(error), args.report)
         return 2
     text = json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n"
-    for path in (SITE_COPY, APP_COPY):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8", newline="\n")
-        print("wrote", path)
+    SITE_COPY.parent.mkdir(parents=True, exist_ok=True)
+    SITE_COPY.write_text(text, encoding="utf-8", newline="\n")
+    print("wrote", SITE_COPY)
     for warning in warnings:
         print("warning:", warning, file=sys.stderr)
     return 0

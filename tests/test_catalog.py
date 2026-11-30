@@ -58,6 +58,12 @@ def test_the_site_catalogue_is_valid() -> None:
     assert all(model.note and model.name for model in models)
 
 
+def test_the_app_ships_no_copy_of_the_list() -> None:
+    """Keep the only model catalogue on the website."""
+    assets = Path(catalog.__file__).with_name("assets")
+    assert not (assets / "models.json").exists()
+
+
 def test_entries_the_app_cannot_use_are_skipped() -> None:
     """A newer or damaged catalogue never breaks the list."""
     document = {
