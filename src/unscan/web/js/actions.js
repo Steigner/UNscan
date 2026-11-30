@@ -161,8 +161,9 @@
     if (savingOnlineCatalog) return; // one save at a time, like the language
     savingOnlineCatalog = true;
     const value = !S.onlineCatalog;
-    set({ onlineCatalog: value });
-    // A list opened right after the switch must be read with the new choice (see loadCatalog).
+    // "Add a model…" follows the switch: off hides it at once, on shows it only once Python has
+    // saved the choice, so the list never opens before the opt-in is stored.
+    if (!value) set({ onlineCatalog: false });
     const save = api().set_option('online_catalog', value);
     trackSave(save);
     let result;
@@ -173,7 +174,7 @@
     } finally {
       savingOnlineCatalog = false;
     }
-    if (!result.error) return;
+    if (!result.error) return set({ onlineCatalog: value });
     set({ onlineCatalog: !value }); // Python kept the old value, so the switch shows it again.
     problem(result);
   }
@@ -408,9 +409,7 @@
     // bridge remembers the last list for downloads. A newer read makes this one obsolete.
     const request = catalogRequest.then(async () => {
       await settingsSave;
-      if (S.catalog !== loading) return null;
-      // A failed save turns the switch back off; then the list must not be read or shown.
-      return S.onlineCatalog ? api().catalog() : { error: 'catalog.failed' };
+      return S.catalog === loading ? api().catalog() : null;
     });
     catalogRequest = request.catch(() => {});
     let result;
