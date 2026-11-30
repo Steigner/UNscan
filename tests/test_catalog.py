@@ -3,6 +3,8 @@
 import json
 import platform
 import sys
+from collections.abc import Callable
+from http.client import IncompleteRead
 from pathlib import Path
 
 import pytest
@@ -179,21 +181,36 @@ def test_an_invalid_website_list_raises_value_error(body: bytes) -> None:
         load_catalog(True, lambda url: body)
 
 
+class _Answer:
+    """A stand-in for the website's HTTP response; ``read`` gives its body."""
+
+    def __init__(self, read: Callable[[int], bytes]) -> None:
+        self.read = read
+
+    def __enter__(self) -> "_Answer":
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+
 def test_a_huge_answer_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     """Read at most a couple of megabytes from the website."""
-
-    class Response:
-        def __enter__(self) -> "Response":
-            return self
-
-        def __exit__(self, *args: object) -> None:
-            return None
-
-        def read(self, size: int) -> bytes:
-            return b"x" * size
-
-    monkeypatch.setattr(catalog, "urlopen", lambda *args, **kwargs: Response())
+    monkeypatch.setattr(
+        catalog, "urlopen", lambda *args, **kwargs: _Answer(lambda size: b"x" * size)
+    )
     with pytest.raises(ValueError):
+        catalog._fetch("https://example.org/models.json")
+
+
+def test_an_interrupted_answer_is_a_network_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A connection that breaks off mid-answer fails like any other network problem."""
+
+    def interrupted(size: int) -> bytes:
+        raise IncompleteRead(b'{"schema": 1')
+
+    monkeypatch.setattr(catalog, "urlopen", lambda *args, **kwargs: _Answer(interrupted))
+    with pytest.raises(OSError):
         catalog._fetch("https://example.org/models.json")
 
 

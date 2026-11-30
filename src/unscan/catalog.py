@@ -17,6 +17,7 @@ import platform
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
+from http.client import HTTPException
 from importlib.util import find_spec
 from urllib.request import Request, urlopen
 
@@ -133,8 +134,11 @@ def parse_catalog(data: object) -> list[CatalogModel]:
 
 def _fetch(url: str) -> bytes:
     request = Request(url, headers={"Accept": "application/json", "User-Agent": "app"})
-    with urlopen(request, timeout=_TIMEOUT_SECONDS) as response:  # noqa: S310 - fixed https URL
-        body = response.read(_MAX_BYTES + 1)
+    try:
+        with urlopen(request, timeout=_TIMEOUT_SECONDS) as response:  # noqa: S310 - fixed https URL
+            body = response.read(_MAX_BYTES + 1)
+    except HTTPException as error:  # for example a connection that broke off mid-answer
+        raise OSError(f"broken answer from {url}") from error
     if len(body) > _MAX_BYTES:
         raise ValueError("catalogue too large")
     return body

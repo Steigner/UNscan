@@ -27,6 +27,7 @@ import sys
 import traceback
 from datetime import date
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -438,7 +439,7 @@ def latest_docling_version() -> str | None:
     """Return the latest Docling version on PyPI if available."""
     try:
         version = json.loads(_get(PYPI_URL))["info"]["version"]
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, HTTPException, ValueError, KeyError, TypeError):
         return None
     return version if isinstance(version, str) else None
 

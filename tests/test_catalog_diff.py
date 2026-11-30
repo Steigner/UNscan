@@ -1,6 +1,7 @@
 """Test catalogue comparison and monthly Markdown reports without the network."""
 
 import json
+from http.client import IncompleteRead
 from pathlib import Path
 
 import pytest
@@ -332,6 +333,17 @@ def test_latest_docling_version_uses_pypi_info(
     monkeypatch.setattr(build, "_get", get)
 
     assert build.latest_docling_version() == expected
+
+
+def test_latest_docling_version_survives_an_interrupted_answer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def get(url: str) -> bytes:
+        raise IncompleteRead(b'{"info"')
+
+    monkeypatch.setattr(build, "_get", get)
+
+    assert build.latest_docling_version() is None
 
 
 def test_repository_and_card_failures_use_the_check_warning_marker(
