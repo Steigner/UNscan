@@ -428,6 +428,7 @@
   }
 
   function openCatalog() {
+    if (!S.onlineCatalog) return; // a button drawn before the switch went off can still be hit
     // From Settings the list is read again: the switch, the language or the website may have
     // changed. Back from a declined download, the list that was shown stays.
     const fresh = S.panel === 'settings' || S.catalog.state !== 'ready';
