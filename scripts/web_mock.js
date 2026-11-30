@@ -1,0 +1,100 @@
+/* A stand-in for the Python side, used only by scripts/web_snapshot.py to draw the page in a
+ * plain browser. The data comes from mock-data.js (generated from the real Python code).
+ * The URL hash picks the screen: #ready, #converting, #done, #error, #settings, #dark ... */
+(function () {
+  'use strict';
+
+  const D = window.MOCK_DATA;
+  const flags = new Set(location.hash.replace('#', '').split(','));
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const models = {
+    hare: { installed: !flags.has('nohare'), size_mb: 562, builtin: true },
+    turtle: { installed: flags.has('turtle'), size_mb: 2657, builtin: true },
+  };
+  if (flags.has('extra')) {
+    models.granite_docling = {
+      installed: true, builtin: false, size_mb: 525, name: 'Granite-Docling-258M', params: '258M',
+      note: 'Tiny page reader from IBM that writes Docling\'s own format.', license: 'apache-2.0', fit: 'light',
+    };
+  }
+  const labels = flags.has('labels') ? { hare: { name: 'Moje rychlé', icon: '🦊' }, granite_docling: { name: 'Malá kachna', icon: '🦆' } } : {};
+  let phase = 'idle';
+  let downloaded = 0;
+
+  if (flags.has('dark') || flags.has('light')) {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query) => (query.includes('prefers-color-scheme')
+      ? { matches: flags.has('dark'), addEventListener() {}, media: query } : real(query));
+  }
+
+  window.pywebview = {
+    api: {
+      bootstrap: async () => ({
+        app_name: 'Unscan', version: '0.1.0', platform: 'win32', paste: 'Ctrl+V',
+        support_embed: 'https://ko-fi.com/steigner/?hidefeed=true&widget=true&embed=true&preview=true',
+        language: D.language, languages: D.languages, texts: D.texts[D.language],
+        settings: { model: flags.has('turtle') ? 'turtle' : 'hare', output_format: flags.has('xlsx') ? 'xlsx' : 'docx', auto_update: false,
+          theme: flags.has('theme-dark') ? 'dark' : flags.has('theme-light') ? 'light' : 'system' },
+        labels, icons: D.icons, models, models_path: 'C:\\Users\\Jana\\AppData\\Local\\Unscan\\models',
+      }),
+      set_language: async (code) => { D.language = code; return { texts: D.texts[code] }; },
+      set_option: async () => ({}),
+      catalog: async () => ({ source: flags.has('offline') ? 'bundled' : 'site', models: D.catalog.map((m) => ({ ...m, installed: Boolean(models[m.id]) })) }),
+      set_model_label: async (id, name, icon) => { if (name || icon) labels[id] = { name, icon }; else delete labels[id]; return { labels }; },
+      notice: async () => '# Third-party notices\n\nIBM Plex is licensed under the SIL Open Font License 1.1.',
+      open_link: async () => {},
+      check_update: async () => ({ state: 'latest' }),
+      choose_file: async () => ({ file: D.file, folder: D.folder, name: D.name }),
+      paste_image: async () => ({ error: 'error.clipboard_empty', details: '' }),
+      clear: async () => { phase = 'idle'; return {}; },
+      choose_folder: async () => ({ folder: 'C:\\Users\\Jana\\Desktop', name: D.name }),
+      plan: async () => ({ folder: D.folder, name: D.name }),
+      start_convert: async () => { phase = flags.has('error') ? 'error' : flags.has('converting') ? 'converting' : 'done'; return {}; },
+      poll: async () => {
+        await sleep(80);
+        if (phase === 'converting') return { phase, elapsed: 7.4, stage: flags.has('pages') ? 'converting' : 'loading_models', page: 2, total_pages: 5 };
+        if (phase === 'error') return { phase, error: { key: 'error.generic', details: 'Traceback (most recent call last): ...' } };
+        return { phase: 'done', seconds: 4.2, saved: flags.has('unsaved') ? null : { name: D.name, folder: D.folder },
+          save_error: flags.has('unsaved') ? { key: 'result.no_tables', details: '' } : null,
+          html: D.html, markdown: D.markdown, text: D.text, has_tables: true };
+      },
+      cancel: async () => { phase = 'idle'; return {}; },
+      save_as: async (fmt) => ({ name: 'Tab. 1.5.' + fmt, folder: D.folder }),
+      open_saved: async () => ({}),
+      show_saved: async () => ({}),
+      download_model: async () => { downloaded = 0; return {}; },
+      download_status: async () => {
+        await sleep(50);
+        downloaded = flags.has('dlerror') ? downloaded : Math.min(1, downloaded + 0.2);
+        return { state: flags.has('dlerror') ? 'error' : 'running', speed: 'turtle', progress: flags.has('dlerror') ? 0.3 : 0.45, models };
+      },
+      cancel_download: async () => ({ models }),
+      delete_model: async (id) => { delete models[id]; delete labels[id]; return { models, labels }; },
+    },
+  };
+
+  /* Drive the page into the requested state once it has started. */
+  window.addEventListener('load', async () => {
+    await sleep(150);
+    const act = window.OTG.act;
+    const wantsFile = ['ready', 'converting', 'done', 'error', 'unsaved', 'settings', 'model-menu', 'lang-menu',
+      'export-menu', 'delete', 'confirm', 'downloading', 'toast', 'md', 'catalog', 'edit', 'catalog-confirm'].some((name) => flags.has(name));
+    if (wantsFile) act.onFileChosen({ file: D.file, folder: D.folder, name: D.name });
+    await sleep(60);
+    if (['converting', 'done', 'error', 'unsaved', 'export-menu', 'md'].some((n) => flags.has(n))) await act.convert();
+    await sleep(500);
+    if (flags.has('md')) act.setTab('md');
+    if (flags.has('settings')) act.openSettings();
+    if (flags.has('support')) act.openSupport();
+    if (flags.has('model-menu')) act.toggleMenu('model');
+    if (flags.has('lang-menu')) act.toggleMenu('lang');
+    if (flags.has('export-menu')) act.toggleMenu('export');
+    if (flags.has('delete')) act.askDelete('hare');
+    if (flags.has('confirm')) act.askDownload('turtle', false);
+    if (flags.has('downloading')) { act.askDownload('turtle', false); await sleep(80); await act.startDownload('turtle', false); }
+    if (flags.has('toast')) act.toast('ok', 'Uloženo jako Tab. 1.5.xlsx');
+    if (flags.has('catalog')) { act.openCatalog(); }
+    if (flags.has('catalog-confirm')) { await act.loadCatalog(); act.addCatalogModel(window.MOCK_DATA.catalog[0]); }
+    if (flags.has('edit')) { act.openSettings(); await sleep(60); act.openEdit('hare'); }
+  });
+})();
