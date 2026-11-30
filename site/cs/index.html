@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Převod skenu a PDF do Wordu a Excelu zdarma | Unscan</title>
+<meta name="description" content="Převeďte screenshot, sken nebo PDF na upravitelný Word nebo Excel se skutečnými nadpisy a tabulkami. Bezplatná OCR pro Windows a macOS, funguje offline.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://steigner.github.io/OCR-TextGrab/cs/">
+<link rel="alternate" hreflang="en" href="https://steigner.github.io/OCR-TextGrab/">
+<link rel="alternate" hreflang="cs" href="https://steigner.github.io/OCR-TextGrab/cs/">
+<link rel="alternate" hreflang="x-default" href="https://steigner.github.io/OCR-TextGrab/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#161616">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'self'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unscan">
+<meta property="og:title" content="Převod skenu a PDF do Wordu a Excelu zdarma | Unscan">
+<meta property="og:description" content="Převeďte screenshot, sken nebo PDF na upravitelný Word nebo Excel se skutečnými nadpisy a tabulkami. Bezplatná OCR pro Windows a macOS, funguje offline.">
+<meta property="og:url" content="https://steigner.github.io/OCR-TextGrab/cs/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://steigner.github.io/OCR-TextGrab/img/social-cs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unscan převádí naskenovanou stránku na upravitelný dokument Wordu nebo tabulku Excelu.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-ext-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/sections.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://steigner.github.io/OCR-TextGrab/#website",
+   "url": "https://steigner.github.io/OCR-TextGrab/",
+   "name": "Unscan",
+   "description": "Bezplatný offline převod skenů do Wordu a Excelu pro Windows a macOS",
+   "inLanguage": "cs"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://steigner.github.io/OCR-TextGrab/#app",
+   "name": "Unscan",
+   "description": "Převeďte screenshot, sken nebo PDF na upravitelný Word nebo Excel se skutečnými nadpisy a tabulkami. Bezplatná OCR pro Windows a macOS, funguje offline.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows 10, Windows 11, macOS",
+   "softwareVersion": "0.1.0",
+   "inLanguage": [
+    "en",
+    "cs",
+    "de",
+    "fr",
+    "it"
+   ],
+   "isAccessibleForFree": true,
+   "license": "https://github.com/Steigner/OCR-TextGrab/blob/main/LICENSE",
+   "downloadUrl": "https://github.com/Steigner/OCR-TextGrab/releases/latest",
+   "screenshot": "https://steigner.github.io/OCR-TextGrab/img/social-cs.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Skutečná struktura Wordu",
+    "Soukromí od základu",
+    "Vložte screenshot",
+    "Word, Excel, LibreOffice",
+    "Pět jazyků",
+    "Rychlé na běžném notebooku",
+    "Open source",
+    "Další modely, když chcete"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Je Unscan opravdu zdarma?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ano. Je to open source s licencí MIT, bez reklam, bez vodoznaku, bez registrace a bez limitu stran. Pokud vám ušetří čas, můžete autorovi koupit kávu na Ko-fi, ale nic v aplikaci na tom nezávisí."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Nahrávají se mé dokumenty někam na internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ne. Rozpoznávání běží ve vašem počítači a po stažení modelů aplikace funguje offline. Úplný seznam těch několika situací, kdy používá internet, najdete výše."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Na kterých počítačích funguje?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Na Windows 10 a 11 (64bitových) a na Macích s čipem Apple (M1 a novější). Macy s Intelem, Linux a telefony zatím nejsou podporované."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Převede naskenované PDF na upravitelný Word?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ano. Čte digitální i naskenovaná PDF. Naskenované stránky vždy projdou rozpoznáváním textu a digitální PDF si ponechají přesný text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Udělá z obrázku tabulky soubor Excelu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ano. Zvolte Excel a každá tabulka z obrázku nebo PDF se stane vlastním listem. Čísla a data se zapíšou jako čísla a data, sloučené buňky zůstanou sloučené a kódy s úvodními nulami zůstanou textem. Stránka bez tabulek nemá co do tabulky vložit a aplikace vám to řekne."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funguje to s Dokumenty a Tabulkami Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Přes soubory ano. Unscan ukládá běžné soubory Wordu (.docx), Excelu (.xlsx) a OpenDocument (.odt, .ods) a Dokumenty i Tabulky Google je otevřou: nahrajte soubor na Disk Google a otevřete ho tam. Přímý export do vlastních formátů Googlu aplikace nemá, protože by potřeboval účet Google a nahrávání z aplikace, a vaše dokumenty zůstávají v počítači."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dá se to používat s LibreOffice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ano. Zvolte ODT pro textový dokument nebo ODS pro tabulky, tedy domácí formáty LibreOffice Writer a Calc. Výsledek má stejné skutečné nadpisy, seznamy a tabulky jako soubor Wordu. LibreOffice otevře i soubory Wordu a Excelu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Čím se liší od OCR zabudovaného ve Windows, macOS nebo Office?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vestavěné nástroje se hodí ke zkopírování pár řádků textu. Unscan zachová strukturu, takže nadpisy, seznamy a tabulky přijdou do Wordu jako skutečné nadpisy, seznamy a tabulky."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Zvládá češtinu a další diakritiku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ano. Podporuje češtinu, angličtinu, němčinu, francouzštinu a italštinu a česká diakritika byla priorita od začátku. Jako u každého OCR si výsledek před odesláním jednou přečtěte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jak je přesný?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "U čistých screenshotů a skenů čte text i tabulky spolehlivě. Rozmazané fotky z telefonu, razítka a ručně psaný text jsou těžší a žádné OCR není dokonalé, proto důležité dokumenty zkontrolujte. Na obtížné stránce můžete zkusit model Thorough, ale je experimentální a pomalý."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Proč mě Windows nebo macOS při instalaci varují?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "První verze zatím nejsou podepsané certifikátem. Windows SmartScreen může zobrazit varování (zvolte Další informace a pak Přesto spustit) a macOS může chtít, abyste aplikaci povolili v Nastavení systému, Soukromí a zabezpečení. Instalátory sestavuje z veřejného zdrojového kódu GitHub Actions a podepisování je v plánu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Proč je aplikace tak velká?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nese si vlastní engine pro rozpoznávání textu, takže nainstalovaná zabírá asi 1,1 GB. Rozpoznávací model (562 MB) se stahuje zvlášť a při prvním spuštění ho schvalujete vy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Aktualizuje se sama?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nikdy si nic sama nenainstaluje. Volitelné nastavení, ve výchozím stavu vypnuté, zkontroluje na GitHubu novou verzi a ukáže vám odkaz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Má něco společného s Doclingem nebo IBM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ne. Je to nezávislý projekt postavený na open source knihovně Docling a vzhled vychází z designového systému IBM Carbon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kam nahlásím chybu nebo pošlu nápad?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Založte issue na GitHubu. Pull requesty jsou vítané."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-repo="Steigner/OCR-TextGrab" data-windows="Unscan-Setup.exe" data-macos="Unscan.dmg" data-min="100">
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-arrow--right" viewBox="0 0 32 32"><path d="M18 6 16.57 7.393 24.15 15 4 15 4 17 24.15 17 16.57 24.573 18 26 28 16 18 6z"/></symbol><symbol id="i-cafe" viewBox="0 0 32 32"><path d="M2 28H30V30H2z"/><path d="M24.5,11H8a2.002,2.002,0,0,0-2,2v8a5.0059,5.0059,0,0,0,5,5h8a5.0059,5.0059,0,0,0,5-5V20h.5a4.5,4.5,0,0,0,0-9ZM22,21a3.0033,3.0033,0,0,1-3,3H11a3.0033,3.0033,0,0,1-3-3V13H22Zm2.5-3H24V13h.5a2.5,2.5,0,0,1,0,5Z"/><path d="M19,9H17V8.854a1.9883,1.9883,0,0,0-1.1055-1.7886L13.2109,5.7236A3.9788,3.9788,0,0,1,11,2.146V1h2V2.146a1.9892,1.9892,0,0,0,1.1055,1.7886l2.6836,1.3418A3.9792,3.9792,0,0,1,19,8.854Z"/></symbol><symbol id="i-checkmark" viewBox="0 0 32 32"><path d="M13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24z"/></symbol><symbol id="i-chevron--down" viewBox="0 0 32 32"><path d="M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z"/></symbol><symbol id="i-chip" viewBox="0 0 32 32"><path d="M11,11V21H21V11Zm8,8H13V13h6Z"/><path d="M30,13V11H26V8a2,2,0,0,0-2-2H21V2H19V6H13V2H11V6H8A2,2,0,0,0,6,8v3H2v2H6v6H2v2H6v3a2,2,0,0,0,2,2h3v4h2V26h6v4h2V26h3a2,2,0,0,0,2-2V21h4V19H26V13ZM24,24H8V8H24Z"/></symbol><symbol id="i-code" viewBox="0 0 32 32"><path d="M31 16 24 23 22.59 21.59 28.17 16 22.59 10.41 24 9 31 16z"/><path d="M1 16 8 9 9.41 10.41 3.83 16 9.41 21.59 8 23 1 16z"/><path d="M5.91 15H26.080000000000002V17H5.91z" transform="rotate(-75 15.996 16)"/></symbol><symbol id="i-document" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></symbol><symbol id="i-download" viewBox="0 0 32 32"><path d="M26,24v4H6V24H4v4H4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2h0V24Z"/><path d="M26 14 24.59 12.59 17 20.17 17 2 15 2 15 20.17 7.41 12.59 6 14 16 24 26 14z"/></symbol><symbol id="i-flash" viewBox="0 0 32 32"><path d="M11.61,29.92a1,1,0,0,1-.6-1.07L12.83,17H8a1,1,0,0,1-1-1.23l3-13A1,1,0,0,1,11,2H21a1,1,0,0,1,.78.37,1,1,0,0,1,.2.85L20.25,11H25a1,1,0,0,1,.9.56,1,1,0,0,1-.11,1l-13,17A1,1,0,0,1,12,30,1.09,1.09,0,0,1,11.61,29.92ZM17.75,13l2-9H11.8L9.26,15h5.91L13.58,25.28,23,13Z"/></symbol><symbol id="i-information" viewBox="0 0 32 32"><path d="M17 22 17 14 13 14 13 16 15 16 15 22 12 22 12 24 20 24 20 22 17 22z"/><path d="M16,8a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,8Z"/><path d="M16,30A14,14,0,1,1,30,16,14,14,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12,12,0,0,0,16,4Z"/></symbol><symbol id="i-launch" viewBox="0 0 32 32"><path d="M26,28H6a2.0027,2.0027,0,0,1-2-2V6A2.0027,2.0027,0,0,1,6,4H16V6H6V26H26V16h2V26A2.0027,2.0027,0,0,1,26,28Z"/><path d="M20 2 20 4 26.586 4 18 12.586 19.414 14 28 5.414 28 12 30 12 30 2 20 2z"/></symbol><symbol id="i-locked" viewBox="0 0 32 32"><path d="M24,14H22V8A6,6,0,0,0,10,8v6H8a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V16A2,2,0,0,0,24,14ZM12,8a4,4,0,0,1,8,0v6H12ZM24,28H8V16H24Z"/></symbol><symbol id="i-logo--github" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16,2a14,14,0,0,0-4.43,27.28c.7.13,1-.3,1-.67s0-1.21,0-2.38c-3.89.84-4.71-1.88-4.71-1.88A3.71,3.71,0,0,0,6.24,22.3c-1.27-.86.1-.85.1-.85A2.94,2.94,0,0,1,8.48,22.9a3,3,0,0,0,4.08,1.16,2.93,2.93,0,0,1,.88-1.87c-3.1-.36-6.37-1.56-6.37-6.92a5.4,5.4,0,0,1,1.44-3.76,5,5,0,0,1,.14-3.7s1.17-.38,3.85,1.43a13.3,13.3,0,0,1,7,0c2.67-1.81,3.84-1.43,3.84-1.43a5,5,0,0,1,.14,3.7,5.4,5.4,0,0,1,1.44,3.76c0,5.38-3.27,6.56-6.39,6.91a3.33,3.33,0,0,1,.95,2.59c0,1.87,0,3.38,0,3.84s.25.81,1,.67A14,14,0,0,0,16,2Z"/></symbol><symbol id="i-paste" viewBox="0 0 32 32"><path d="M26,20H17.83l2.58-2.59L19,16l-5,5,5,5,1.41-1.41L17.83,22H26v8h2V22A2,2,0,0,0,26,20Z"/><path d="M23.71,9.29l-7-7A1,1,0,0,0,16,2H6A2,2,0,0,0,4,4V28a2,2,0,0,0,2,2h8V28H6V4h8v6a2,2,0,0,0,2,2h6v2h2V10A1,1,0,0,0,23.71,9.29ZM16,4.41,21.59,10H16Z"/></symbol><symbol id="i-restart" viewBox="0 0 32 32"><path d="M26,18A10,10,0,1,1,16,8h6.1821l-3.5844,3.5854L20,13l6-6L20,1,18.5977,2.414,22.1851,6H16A12,12,0,1,0,28,18Z"/></symbol><symbol id="i-table" viewBox="0 0 32 32"><path d="M29,5a2,2,0,0,0-2-2H5A2,2,0,0,0,3,5V27a2,2,0,0,0,2,2H27a2,2,0,0,0,2-2ZM27,5V9H5V5Zm0,22H5V23H27Zm0-6H5V17H27Zm0-6H5V11H27Z"/></symbol><symbol id="i-translate" viewBox="0 0 32 32"><path d="M27.85,29H30L24,14H21.65l-6,15H17.8l1.6-4h6.85ZM20.2,23l2.62-6.56L25.45,23Z"/><path d="M18,7V5H11V2H9V5H2V7H12.74a14.71,14.71,0,0,1-3.19,6.18A13.5,13.5,0,0,1,7.26,9H5.16a16.47,16.47,0,0,0,3,5.58A16.84,16.84,0,0,1,3,18l.75,1.86A18.47,18.47,0,0,0,9.53,16a16.92,16.92,0,0,0,5.76,3.84L16,18a14.48,14.48,0,0,1-5.12-3.37A17.64,17.64,0,0,0,14.8,7Z"/></symbol></svg>
+<a class="skip" href="#main">Přeskočit na obsah</a><header class="shell"><div class="shell-in"><a class="brand" href="./"><img src="../favicon.svg" width="24" height="24" alt=""><span>Unscan</span></a><nav class="shell-nav" aria-label="Hlavní nabídka"><a href="./#features">Funkce</a><a href="./#how-it-works">Jak to funguje</a><a href="../models/">Modely</a><a href="./#faq">Dotazy</a></nav><div class="shell-end"><a class="shell-link" href="../" hreflang="en" lang="en" title="This site in English">English</a><a class="shell-icon" href="https://github.com/Steigner/OCR-TextGrab" rel="noopener" aria-label="GitHub"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-logo--github"/></svg></a><a class="btn btn-primary btn-sm" href="./#download">Stáhnout</a></div></div></header><main id="main"><section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid"><div class="hero-copy"><h1 id="hero-title">Převeďte sken, screenshot nebo PDF na Word a Excel, které se dají upravit</h1><p class="lead">Unscan přečte text z obrázku nebo PDF přímo ve vašem počítači a vytvoří skutečný dokument Wordu nebo tabulku Excelu: nadpisy, seznamy a tabulky, které se chovají jako nadpisy, seznamy a tabulky. Soubory otevřete i v Dokumentech a Tabulkách Google.</p><div class="dl" data-dl="hero"><a class="btn btn-primary" data-os="windows" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan-Setup.exe" data-primary="Stáhnout pro Windows" data-secondary="Také pro Windows"><span>Stáhnout pro Windows</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a><a class="btn btn-tertiary" data-os="macos" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan.dmg" data-primary="Stáhnout pro macOS" data-secondary="Také pro macOS"><span>Také pro macOS</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a></div><p class="dl-mobile" hidden>Unscan běží na počítačích s Windows a macOS. Pošlete si odkaz a stáhněte ho tam. <a href="mailto:?subject=Unscan%3A%20bezplatn%C3%BD%20p%C5%99evod%20sken%C5%AF%20do%20Wordu%20a%20Excelu&body=https%3A//steigner.github.io/OCR-TextGrab/cs/">Poslat si odkaz e-mailem</a></p><ul class="facts"><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Zdarma a open source (licence MIT)</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Funguje offline. Nic se nenahrává.</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Bez účtu, bez vodoznaku, bez limitu stran</span></li></ul><p class="stats" data-stats hidden><span data-version="Verze {v}"></span><span data-downloads="Staženo {n}×"></span></p><a class="textlink" href="https://github.com/Steigner/OCR-TextGrab" rel="noopener">Zdrojový kód na GitHubu<svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-launch"/></svg></a></div><div class="hero-demo"><div class="demo play" data-demo role="group" aria-label="Ukázka: naskenovaná stránka a dokument Wordu, který z ní vznikne"><div class="demo-bar"><button type="button" class="ghost" data-replay><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-restart"/></svg><span>Přehrát znovu</span></button></div><div class="demo-stage"><figure class="pane scan"><figcaption>Naskenovaná stránka</figcaption><div class="scan-frame"><img src="../img/scan-cs.webp" width="640" height="456" fetchpriority="high" alt="Naskenovaná stránka s nadpisem Jarní workshop: plán a rozpočet, krátkým odstavcem, seznamem o třech bodech a tabulkou se třemi položkami a cenami."><span class="scan-line" aria-hidden="true"></span><i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i></div></figure><div class="demo-arrow" aria-hidden="true"><svg class="i" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg></div><figure class="pane word"><figcaption>Dokument Wordu</figcaption><div class="sheet"><p class="w-title" data-step="1"><span class="tg">Nadpis 1</span>Jarní workshop: plán a rozpočet</p><p class="w-text" data-step="2"><span class="tg">Odstavec</span><span class="ln">Registrace začíná 3. března.</span> <span class="ln">Počet míst je omezen na 24 osob.</span></p><div class="w-list" data-step="3"><span class="tg">Seznam</span><ul><li>Vezměte si notebook</li><li>Oběd je v ceně</li><li>Osvědčení pošleme e-mailem</li></ul></div><div class="w-table" data-step="4"><span class="tg">Tabulka</span><table><thead><tr><th>Položka</th><th>Počet</th><th>Cena</th></tr></thead><tbody><tr><td>Pronájem sálu</td><td>1</td><td>4 500 Kč</td></tr><tr><td>Káva a oběd</td><td>24</td><td>7 200 Kč</td></tr><tr><td>Materiály</td><td>24</td><td>2 400 Kč</td></tr></tbody></table></div></div></figure></div><p class="demo-caption">Modré štítky ukazují, co vidí Word: skutečný nadpis, odstavec, seznam a tabulku. Upravujete to jako dokument, který jste napsali sami, a text se zalamuje. Tabulku můžete poslat do Excelu jako skutečnou tabulku.</p></div></div></div></section><section class="band band-white" id="why" aria-labelledby="why-title"><div class="wrap split"><div><h2 id="why-title">Převedený soubor má smysl, jen když se dá upravit</h2><p class="intro">Spousta bezplatných převodníků vám dá soubor, který vypadá správně a brání se, jakmile změníte slovo. Unscan je postavený na tom, co přichází po převodu: na práci s výsledkem.</p></div><ul class="rows"><li><h3>Textová pole kazí úpravy</h3><p>Odstavce jsou obyčejné odstavce, které se při psaní zalamují. Nadpisy jsou skutečné nadpisy Wordu, takže funguje navigační podokno i obsah.</p></li><li><h3>Tabulky se rozpadají</h3><p>Řádky, sloupce i sloučené buňky se složí do skutečné tabulky Wordu. Pošlete tabulku raději do Excelu a čísla i data tam dorazí jako čísla a data.</p></li><li><h3>Vaše soubory putují na cizí server</h3><p>Online převodníky potřebují dokument nahrát. Unscan to nedělá nikdy. Po jednorázovém stažení modelů funguje bez internetu.</p></li><li><h3>Mizí diakritika</h3><p>Rozpoznávání funguje česky, anglicky, německy, francouzsky i italsky. Česká diakritika byla priorita od prvního dne.</p></li></ul></div></section><section class="band" id="features" aria-labelledby="features-title"><div class="wrap"><h2 id="features-title">Co dostanete</h2><ul class="tiles"><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-document"/></svg><h3>Skutečná struktura Wordu</h3><p>Nadpisy, seznamy a tabulky jsou skutečné prvky Wordu. Obrázky zůstanou obrázky. Žádná textová pole, žádné absolutní umístění.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-locked"/></svg><h3>Soukromí od základu</h3><p>Vaše dokumenty neopustí počítač. Bez účtu, bez telemetrie, bez reklam.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-paste"/></svg><h3>Vložte screenshot</h3><p>Zkopírujte screenshot, v okně stiskněte <kbd>Ctrl+V</kbd> a převeďte. Soubor můžete do okna i přetáhnout.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-table"/></svg><h3>Word, Excel, LibreOffice</h3><p>Dokument uložte jako Word nebo text OpenDocument, tabulky jako Excel nebo tabulku OpenDocument, případně jako čistý text a Markdown pro poznámky. Soubory otevřou také Dokumenty a Tabulky Google.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-translate"/></svg><h3>Pět jazyků</h3><p>Aplikace i rozpoznávání textu mluví česky, anglicky, německy, francouzsky a italsky.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-flash"/></svg><h3>Rychlé na běžném notebooku</h3><p>Výchozí model přečte stránku asi za 3 až 15 sekund na procesoru notebooku. Grafická karta není potřeba.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><h3>Open source</h3><p>Licence MIT. Kód si můžete přečíst, sestavit, opravit i rozvětvit. Vychází z knihovny <a href="https://github.com/docling-project/docling" rel="noopener">Docling</a>.</p></li><li class="tile"><svg class="i tile-icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-chip"/></svg><h3>Další modely, když chcete</h3><p>Výchozí je Fast. Thorough je pro obtížné stránky. Nadšenci si mohou přidat další z <a href="../models/">katalogu modelů</a>.</p></li></ul></div></section><section class="band band-white" id="how-it-works" aria-labelledby="how-title"><div class="wrap split split-wide"><div><h2 id="how-title">Od screenshotu k Wordu nebo Excelu ve třech krocích</h2><ol class="steps"><li><h3>Přidejte soubor</h3><p>Přetáhněte ho do okna, klikněte na Vybrat soubor, nebo vložte screenshot pomocí <kbd>Ctrl+V</kbd> (na macOS <kbd>Cmd+V</kbd>). Funguje PNG, JPG, GIF, WEBP a PDF, digitální i naskenované.</p></li><li><h3>Vyberte výstup</h3><p>Zvolte Word, Excel, ODT, ODS, Text nebo Markdown a stiskněte Převést.</p></li><li><h3>Otevřete výsledek</h3><p>Uloží se vedle vašeho souboru a zobrazí se v náhledu. Otevřete ho ve Wordu, Excelu nebo LibreOffice, nahrajte ho na Disk Google pro Dokumenty nebo Tabulky Google, nebo přes Uložit také jako získáte jiný formát.</p></li></ol><div class="note" role="note"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-information"/></svg><p><strong>První spuštění:</strong> Aplikace se zeptá, než stáhne model Fast (562 MB). Potom funguje offline.</p></div></div><div class="shots" data-shots data-shot="ready"><div class="switch shots-switch" role="group" aria-label="Okno aplikace"><button type="button" data-shot="ready" aria-pressed="true">Soubor vybrán</button><button type="button" data-shot="done" aria-pressed="false">Výsledek</button></div><figure class="shot shot-ready"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/app-ready-dark-cs.webp"><img src="../img/app-ready-light-cs.webp" width="1200" height="760" loading="lazy" alt="Unscan s vybranou naskenovanou stránkou a výstupem Word."></picture></figure><figure class="shot shot-done"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/app-done-dark-cs.webp"><img src="../img/app-done-light-cs.webp" width="1200" height="760" loading="lazy" alt="Unscan ukazuje převedenou stránku: nadpis, text, seznam a tabulku."></picture></figure></div></div></section><section class="band" id="use-cases" aria-labelledby="use-title"><div class="wrap"><h2 id="use-title">K čemu to lidé používají</h2><ul class="uses"><li><h3>Screenshot do Wordu</h3><p>Vystřihněte článek, snímek prezentace nebo tabulku z webu a získejte text, který můžete citovat, upravovat a znovu použít.</p></li><li><h3>Naskenované PDF do Wordu</h3><p>Z naskenovaného dopisu, smlouvy nebo skripta uděláte dokument, který můžete upravit. Digitální PDF si ponechají přesný text.</p></li><li><h3>Obrázek tabulky do Excelu</h3><p>Screenshot nebo sken tabulky se změní v tabulku Excelu, kde jsou čísla opravdu čísla.</p></li><li><h3>Obrázek na text nebo Markdown</h3><p>Vyberte text z obrázku, nebo ho uložte jako Markdown do svých poznámek.</p></li></ul></div></section><section class="band band-white" id="speed" aria-labelledby="speed-title"><div class="wrap split"><div><h2 id="speed-title">Výchozí je rychlý model, důkladný je po ruce</h2><p class="intro">Většina stránek nepotřebuje nic než výchozí model. Druhý model je tu pro vzácnou stránku, kde by mohl pomoci.</p><p class="intro">Chcete zkusit jiné modely? <a href="../models/">Prohlédněte si katalog</a>.</p></div><div><table class="dt"><caption>Dva vestavěné modely</caption><thead><tr><th scope="col"></th><th scope="col">Fast (výchozí)</th><th scope="col">Thorough (experimentální)</th></tr></thead><tbody><tr><th scope="row">Vhodný pro</th><td>Screenshoty, výstřižky, digitální a čistě naskenovaná PDF</td><td>Obtížné stránky, když si Fast neporadí</td></tr><tr><th scope="row">Stažení</th><td>562 MB</td><td>asi 2,7 GB</td></tr><tr><th scope="row">Čas na stránku</th><td>asi 3 až 15 sekund</td><td>minuty</td></tr><tr><th scope="row">Paměť při převodu</th><td>asi 1,4 GB</td><td>asi 5 až 6 GB</td></tr></tbody></table><p class="small">Změřeno na notebooku s procesorem Ryzen 7 4800H bez grafické karty. Na našich testovacích stránkách byl Fast stejně přesný jako Thorough a 25 až 40krát rychlejší, takže začněte s modelem Fast.</p></div></div></section><section class="band" id="privacy" aria-labelledby="privacy-title"><div class="wrap split"><div><h2 id="privacy-title">Open source a otevřeně o síti</h2><p class="intro">Tohle je úplný seznam situací, kdy Unscan používá internet:</p></div><div><ul class="checks"><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>Když kliknete na Stáhnout, aby si vzal rozpoznávací model.</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>Když otevřete Přidat model, aby načetl seznam modelů z tohoto webu. Bez připojení použije kopii zabudovanou v aplikaci.</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>Jen když to zapnete v Nastavení: kontrola nové verze na GitHubu. Ve výchozím stavu je vypnutá.</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow--right"/></svg><span>Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi.</span></li></ul><p class="intro">Vaše dokumenty neopustí počítač, dočasné soubory se po každém převodu smažou a neexistuje žádná telemetrie ani hlášení pádů. Viz <a href="licence/">licence a poděkování</a> nebo <a href="https://github.com/Steigner/OCR-TextGrab" rel="noopener">zdrojový kód</a>.</p></div></div></section><section class="band band-white" id="faq" aria-labelledby="faq-title"><div class="wrap split"><h2 id="faq-title">Na co se lidé ptají</h2><div class="accs"><details class="acc"><summary><span>Je Unscan opravdu zdarma?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ano. Je to open source s licencí MIT, bez reklam, bez vodoznaku, bez registrace a bez limitu stran. Pokud vám ušetří čas, můžete autorovi koupit kávu na Ko-fi, ale nic v aplikaci na tom nezávisí.</p></div></details><details class="acc"><summary><span>Nahrávají se mé dokumenty někam na internet?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ne. Rozpoznávání běží ve vašem počítači a po stažení modelů aplikace funguje offline. <a href="#privacy">Úplný seznam</a> těch několika situací, kdy používá internet, najdete výše.</p></div></details><details class="acc"><summary><span>Na kterých počítačích funguje?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Na Windows 10 a 11 (64bitových) a na Macích s čipem Apple (M1 a novější). Macy s Intelem, Linux a telefony zatím nejsou podporované.</p></div></details><details class="acc"><summary><span>Převede naskenované PDF na upravitelný Word?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ano. Čte digitální i naskenovaná PDF. Naskenované stránky vždy projdou rozpoznáváním textu a digitální PDF si ponechají přesný text.</p></div></details><details class="acc"><summary><span>Udělá z obrázku tabulky soubor Excelu?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ano. Zvolte Excel a každá tabulka z obrázku nebo PDF se stane vlastním listem. Čísla a data se zapíšou jako čísla a data, sloučené buňky zůstanou sloučené a kódy s úvodními nulami zůstanou textem. Stránka bez tabulek nemá co do tabulky vložit a aplikace vám to řekne.</p></div></details><details class="acc"><summary><span>Funguje to s Dokumenty a Tabulkami Google?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Přes soubory ano. Unscan ukládá běžné soubory Wordu (.docx), Excelu (.xlsx) a OpenDocument (.odt, .ods) a Dokumenty i Tabulky Google je otevřou: nahrajte soubor na Disk Google a otevřete ho tam. Přímý export do vlastních formátů Googlu aplikace nemá, protože by potřeboval účet Google a nahrávání z aplikace, a vaše dokumenty zůstávají v počítači.</p></div></details><details class="acc"><summary><span>Dá se to používat s LibreOffice?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ano. Zvolte ODT pro textový dokument nebo ODS pro tabulky, tedy domácí formáty LibreOffice Writer a Calc. Výsledek má stejné skutečné nadpisy, seznamy a tabulky jako soubor Wordu. LibreOffice otevře i soubory Wordu a Excelu.</p></div></details><details class="acc"><summary><span>Čím se liší od OCR zabudovaného ve Windows, macOS nebo Office?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Vestavěné nástroje se hodí ke zkopírování pár řádků textu. Unscan zachová strukturu, takže nadpisy, seznamy a tabulky přijdou do Wordu jako skutečné nadpisy, seznamy a tabulky.</p></div></details><details class="acc"><summary><span>Zvládá češtinu a další diakritiku?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ano. Podporuje češtinu, angličtinu, němčinu, francouzštinu a italštinu a česká diakritika byla priorita od začátku. Jako u každého OCR si výsledek před odesláním jednou přečtěte.</p></div></details><details class="acc"><summary><span>Jak je přesný?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>U čistých screenshotů a skenů čte text i tabulky spolehlivě. Rozmazané fotky z telefonu, razítka a ručně psaný text jsou těžší a žádné OCR není dokonalé, proto důležité dokumenty zkontrolujte. Na obtížné stránce můžete zkusit model Thorough, ale je experimentální a pomalý.</p></div></details><details class="acc"><summary><span>Proč mě Windows nebo macOS při instalaci varují?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>První verze zatím nejsou podepsané certifikátem. Windows SmartScreen může zobrazit varování (zvolte Další informace a pak Přesto spustit) a macOS může chtít, abyste aplikaci povolili v Nastavení systému, Soukromí a zabezpečení. Instalátory sestavuje z veřejného zdrojového kódu GitHub Actions a podepisování je v plánu.</p></div></details><details class="acc"><summary><span>Proč je aplikace tak velká?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Nese si vlastní engine pro rozpoznávání textu, takže nainstalovaná zabírá asi 1,1 GB. Rozpoznávací model (562 MB) se stahuje zvlášť a při prvním spuštění ho schvalujete vy.</p></div></details><details class="acc"><summary><span>Aktualizuje se sama?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Nikdy si nic sama nenainstaluje. Volitelné nastavení, ve výchozím stavu vypnuté, zkontroluje na GitHubu novou verzi a ukáže vám odkaz.</p></div></details><details class="acc"><summary><span>Má něco společného s Doclingem nebo IBM?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Ne. Je to nezávislý projekt postavený na open source knihovně Docling a vzhled vychází z designového systému IBM Carbon.</p></div></details><details class="acc"><summary><span>Kam nahlásím chybu nebo pošlu nápad?</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><div class="acc-body"><p>Založte issue na <a href="https://github.com/Steigner/OCR-TextGrab/issues" rel="noopener">GitHubu</a>. Pull requesty jsou vítané.</p></div></details></div></div></section><section class="band band-blue" id="download" aria-labelledby="download-title"><div class="wrap split"><div><h2 id="download-title">Ať je váš další sken upravitelný</h2><p class="intro">Zdarma pro Windows a macOS. Bez účtu, bez háčku.</p><div class="dl" data-dl="footer"><a class="btn btn-primary" data-os="windows" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan-Setup.exe" data-primary="Stáhnout pro Windows" data-secondary="Také pro Windows"><span>Stáhnout pro Windows</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a><a class="btn btn-tertiary" data-os="macos" href="https://github.com/Steigner/OCR-TextGrab/releases/latest/download/Unscan.dmg" data-primary="Stáhnout pro macOS" data-secondary="Také pro macOS"><span>Také pro macOS</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a></div><p class="small">První verze nejsou podepsané certifikátem, takže vás Windows SmartScreen nebo macOS mohou požádat o potvrzení instalace. <a href="#faq">Proč?</a></p><a class="textlink" href="https://github.com/Steigner/OCR-TextGrab/releases/latest" rel="noopener">Všechny verze na GitHubu<svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-launch"/></svg></a></div><div><h3>Co potřebujete</h3><ul class="checks"><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Windows 10 nebo 11 (64bitové), nebo Mac s čipem Apple (M1 a novější)</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Asi 2 GB volného místa na disku. Model Fast potřebuje při převodu asi 1,4 GB paměti</span></li><li><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg><span>Internet jednou, ke stažení rozpoznávacího modelu</span></li></ul><div class="support"><p>Líbí se vám? Autorovi můžete koupit kávu. Je to zcela dobrovolné.</p><a class="btn btn-ghost-blue" href="https://ko-fi.com/A0N42B6J2P" rel="noopener"><span>Koupit kávu</span><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-cafe"/></svg></a></div></div></div></section></main><footer class="foot"><div class="wrap foot-grid"><div class="foot-about"><p class="foot-brand">Unscan</p><p>Unscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon.</p><p>Tento web nenastavuje cookies a nemá žádnou analytiku.</p></div><div class="foot-col"><h2>Produkt</h2><ul><li><a href="./">Úvod</a></li><li><a href="./#features">Funkce</a></li><li><a href="./#how-it-works">Jak to funguje</a></li><li><a href="./#faq">Dotazy</a></li><li><a href="../models/">Katalog modelů (anglicky)</a></li></ul></div><div class="foot-col"><h2>Projekt</h2><ul><li><a href="https://github.com/Steigner/OCR-TextGrab">GitHub</a></li><li><a href="https://github.com/Steigner/OCR-TextGrab/releases">Verze ke stažení</a></li><li><a href="https://github.com/Steigner/OCR-TextGrab/issues">Nahlásit chybu</a></li><li><a href="https://github.com/Steigner/OCR-TextGrab/blob/main/LICENSE">Licence MIT</a></li><li><a href="licence/">Licence a poděkování</a></li></ul></div></div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

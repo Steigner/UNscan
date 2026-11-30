@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://steigner.github.io/OCR-TextGrab/sitemap.xml
