@@ -1,0 +1,104 @@
+# OCR, models and offline mode
+
+## OCR pipelines
+
+Measured 2026-11-22 on a Ryzen 7 4800H laptop (8 cores, no GPU), one page per sample from `data/`.
+
+| | Hare (default) | Turtle (experimental) |
+|---|---|---|
+| Docling path | standard pipeline: Heron layout, TableFormer, RapidOCR | standard pipeline: Heron layout, then GLM-OCR reads each region |
+| Seconds per page | 3–15 | 73–637 (tables are the slowest) |
+| First conversion (models load) | about 15–30 s | about 90–250 s |
+| Peak RAM | about 1.4 GB | 5.4–6.2 GB |
+| Download | 562 MB | about 2.7 GB on Windows with Heron already installed |
+
+On the `data/` samples the hare is as accurate as the turtle and 25–40× faster. The turtle's value on really
+hard inputs (phone photos, poor scans, formulas, handwriting) is not proven yet; see the roadmap.
+
+## Hare: standard pipeline
+
+1. the Heron **layout model** finds the blocks: headings, paragraphs, lists, tables, pictures;
+2. **TableFormer** rebuilds rows, columns and merged cells of each table;
+3. **RapidOCR** (PP-OCRv6 small, multilingual, ONNX) reads text where the page has no text layer.
+
+- RapidOCR beat EasyOCR on the Czech samples: the same diacritics, 2–4× faster, better punctuation and table
+  cells. EasyOCR was removed from the dependencies.
+- OCR runs at a 1.5× render scale. The same checkpoints serve all five app languages.
+- Digital PDFs keep their exact text. A page where one image covers at least 90 % is OCR'd in full, replacing
+  any copier text layer.
+- Known slips: visually similar letters in bold fonts (`dráždlvost`, `HI.`).
+
+## Turtle: GLM-OCR ("Thorough" in the window)
+
+- GLM-OCR (Zhipu, 0.9B parameters, MIT licence), weights `zai-org/GLM-OCR` (2.66 GB).
+- Docling 2.151's `glm_ocr` preset runs inside the standard pipeline: Heron finds the regions, GLM-OCR reads each
+  text region, table and formula with the matching prompt, and Docling assembles and orders the page. If Heron
+  finds only pictures on a page, GLM-OCR reads the whole page.
+- Page images: long side at most 2000 px. Text crops are enlarged up to 4× (still at most 2000 px); smaller
+  enlargements broke Czech words.
+- Generation: temperature 0, repetition penalty 1.1, at most 4096 tokens per region.
+- Windows: transformers on the CPU (FP32), 4–8 threads (half the logical cores). Apple Silicon: Docling picks
+  the MLX engine and the `mlx-community/GLM-OCR-bf16` weights (not tested yet).
+- Choose "Thorough" in the model list, or use `--convert ... --speed turtle` on the command line. GLM-OCR can
+  repeat or invent text. Check its output against the source.
+
+## What we install from Docling
+
+`docling[rapidocr,vlm]`: the `docling-slim` standard extras (PyTorch, layout and table models), RapidOCR with
+ONNX Runtime and inline VLM support (transformers; MLX on Apple Silicon). PyTorch is the CPU-only build on
+Windows. docling-core has no Word export, so the app writes Word itself (`export_docx.py`).
+
+## Model downloads
+
+- On first start a dialog explains what the Fast model needs (562 MB), where it is stored and that
+  the app works offline afterwards. The download starts only when the user clicks "Download".
+  Pressing "Convert" while the chosen model is missing opens the same dialog; the conversion
+  starts after a successful download. The user can pick the Thorough model (about 2.7 GB) in the
+  model list: the dialog names the model and its size first.
+- Settings list both models with "Download" or "Delete" (after a confirmation). Nothing can be
+  deleted or downloaded while a conversion or another download is running.
+- Download GLM-OCR from the command line with `<App> --download turtle --status-file PATH`.
+  The download also fetches Heron if it isn't already installed.
+- Models go to the app's `models/` folder (see [architecture.md](architecture.md#files-on-disk)). Heron is
+  shared: deleting one speed keeps it while the other speed is ready.
+- The desktop runs `<App> --download <speed> --status-file PATH` in a short-lived child process
+  (`model_manager.py`). The command writes `progress <0..1|?>`, `done` or `error <message>` to the
+  status file. The page polls it, shows progress, can terminate the child to cancel, and offers a retry.
+  Either pipeline writes its `<speed>.ready` marker only after every artifact is verified on disk.
+- The main app process sets `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` before Docling is imported and loads
+  every model from `models/`. Model downloads, the opt-in version check and the Ko-fi pop-up
+  ([rules.md](rules.md#offline-and-privacy)) are the only network operations.
+
+## Extra models from the catalogue
+
+Settings has "Add a model…" for enthusiasts. The fast and the thorough model are enough for most
+documents; the extra ones are the full-page models of Docling's official
+[model catalogue](https://docling-project.github.io/docling/usage/model_catalog/) (Granite-Docling,
+SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and more).
+
+- **The catalogue** is `site/models.json`, built by `scripts/build_model_catalog.py` and published
+  with the project website (GitHub Pages). The script reads the official page, adds repositories
+  and revisions from the installed Docling, download size and licence from the Hugging Face API,
+  and our one-line notes from `scripts/model_notes.json`. It also lists the OCR engines and the
+  building blocks (layout, tables, ...) for the website; the app offers only the full-page models.
+  The same file is bundled as `assets/models.json`, the fallback when the website cannot be reached.
+  Re-run the script when Docling is upgraded, then check its warnings.
+- **Recommendation, not a limit:** every model gets `fit` (`light`, `slow`, `heavy`) from its
+  parameters and download size. On a laptop CPU even `light` means minutes per page: Granite-Docling
+  (258M) needed more than 18 minutes for a dense Czech table page and then stopped at its
+  8192-token limit, so the list says so and the intro tells people that Fast is the better choice.
+- **Not offered here** (with the reason shown): models that need their own server (API only),
+  models that run their own code (`trust_remote_code`), MLX-only models on other computers than an
+  Apple Silicon Mac, and presets that a newer Docling has but this app does not.
+- **Downloading:** the page sends the preset id; `ui_api.py` stores `<id>.json` and starts the child
+  `<App> --download <id>`. The child asks Docling for the repository and revision of the preset for
+  the chosen engine (Transformers or MLX), downloads into `<repo>--<name>/`, and writes
+  `<id>.ready` containing that folder name. Deleting removes the folder unless another model shares it.
+- **Running:** `pipelines.page_vlm_converter` builds Docling's `VlmPipeline` with the preset (one
+  full page per request); it honours cancel like the other pipelines and releases the other
+  converters first, so only one model is in memory.
+- **Names and pictures:** any model (also the two built-in ones) can be renamed and given one of 24
+  emoji (`settings.ICONS`); they are stored as `model_labels` in `settings.json`.
+- **Not done yet:** EasyOCR, Tesseract, macOS Vision and Surya OCR as OCR engines of the classic
+  pipeline. They are in the catalogue file for the website, but the app cannot run them (EasyOCR
+  would add the `easyocr` package; Tesseract needs a separate installation).

@@ -1,0 +1,109 @@
+# Product
+
+## In one sentence
+
+A tiny, free, open-source desktop app for Windows and macOS that turns a screenshot, web
+clipping, scan, photo or PDF into a Word document you can actually work with. It runs fully
+offline and is built on Docling.
+
+## Why it exists
+
+- Free tools (for example PDF24) often produce Word files that are hard to edit: text split into
+  boxes line by line, broken tables, wrong diacritics.
+- Windows, macOS and Office have built-in OCR, but many people don't know about it, and it mostly
+  copies plain text, not the structure of the document.
+- Online converters need the document uploaded. Many documents must not leave the computer.
+
+## Who it is for
+
+- Ordinary people who clip things from the internet: articles, tables, slides, screenshots.
+  Office workers with scans too. They are not technical and won't read a manual.
+- Inputs are often Czech, so diacritics must be right. English, German, French and Italian
+  matter too.
+- Mostly Windows, some macOS.
+
+It is not for OCR specialists, bulk or automated processing, or developers who need an API.
+
+## What it does in v1
+
+- **Inputs:** PNG, JPG/JPEG, GIF, WEBP, PDF (digital or scanned), a screenshot pasted with
+  Ctrl+V (Cmd+V on macOS), files dropped onto the window or picked with "Choose file".
+- **Outputs:** Word `.docx` (the main output), Excel `.xlsx` (tables), OpenDocument text `.odt`
+  and spreadsheet `.ods` (tables; LibreOffice, Google Docs and Sheets), plain text `.txt` and
+  Markdown `.md`. The Markdown is also shown as a preview inside the app.
+- **Conversion:** the user chooses a file, a model and an output format, then presses one
+  button ("Convert to Word"). Fast (hare, Docling's standard pipeline) is the default; Thorough
+  (turtle, experimental) is a slow option. The result is saved automatically and shown in a
+  preview; "Also save as…" writes the other formats.
+- **App language:** English by default, with Czech, German, French and Italian also available.
+- **Models:** on first start, the app asks before downloading the Fast model (562 MB). If the
+  user defers, "Convert" asks again while the model is missing. After the download, the app
+  converts and works offline. The model list shows what each model is good for; Settings let users
+  download or delete each one, rename it and give it one of 24 pictures.
+- **Extra models (for enthusiasts):** "Add a model…" in Settings lists the full-page models of
+  Docling's official catalogue with a one-line note, size, licence and a recommendation for an
+  ordinary office laptop. The list lives on the project website; the app has an offline copy.
+- **Updates:** an off-by-default switch in Settings checks GitHub Releases for a newer version
+  and shows a link. It never installs anything and sends nothing about the documents.
+- **Looks:** IBM Carbon: Gray 10 and Gray 100 themes (they follow the system; Settings can force Light or Dark), square corners,
+  IBM Plex (bundled, so the app stays offline), inline notifications, a content switcher for the
+  format and a 64 px action bar at the bottom. It scales from a 760 px window to 4K.
+
+## Quality bar: "a Word file you can work with"
+
+- Text flows in normal paragraphs. No text boxes, no absolute positioning.
+- Headings are real Word headings, so a table of contents works.
+- Lists are real Word lists. Tables are real Word tables. Pictures stay pictures.
+- Diacritics and numbers are correct.
+
+## Goals
+
+- Better document structure than other free tools, checked on the sample inputs in `data/`.
+- One window, almost no choices, sensible defaults.
+- Runs on an ordinary laptop: CPU only, 16 GB RAM.
+- A small codebase that a junior developer can read ([rules.md](rules.md)).
+
+## Non-goals for v1
+
+- Editing, merging, splitting or signing PDFs.
+- An editor inside the app. Users fix the result in Word or Excel.
+- Batch or folder processing.
+- Cloud OCR, user accounts, telemetry, automatic installation of updates.
+- GPU acceleration on Windows, Intel Macs, Linux, mobile.
+
+## Anti-goals (a failure even if it "works")
+
+- Word output that looks right but is painful to edit.
+- Any network access other than a model download the user agreed to, the opt-in version check
+  or the Ko-fi pop-up the user opened.
+- Silently invented, repeated or dropped text.
+- Code that only its author understands.
+
+## Success
+
+- Someone drops a clipping into the window and gets a usable Word file without help.
+- People enjoy the app and recommend it to friends and colleagues.
+
+## Alternatives
+
+Research from 2026-11-22. Free tools that already turn scans into Word or Excel:
+
+- **PDF24 Creator** (Windows, free, offline, Czech OCR): two steps, OCR first, then convert.
+- **PDFgear** (Windows and macOS, free): scan to Word with Czech OCR on Windows.
+- **DocWen** (open source, AGPL): similar idea, focused on Chinese documents.
+- **Excel "Data from Picture"** (Microsoft 365): one table from an image straight into cells.
+- **ABBYY FineReader** (paid, about 1,500–2,200 CZK a year): the quality reference.
+
+Small GUIs around Docling exist, but none exports to Word and Excel. Docling alone is therefore
+not our advantage. The advantage must be the quality of the output, simplicity and a pleasant app.
+
+## Name and icon
+
+- The app is called **Unscan** (chosen 2026-11-29): it turns a scan back into something you can edit.
+  It replaced the working name "OCR-TextGrab", which clashed with "Text Grab", an existing
+  open-source OCR app for Windows (PowerToys Text Extractor is based on it). The GitHub repository
+  and its Pages address still use the old slug `OCR-TextGrab` until the repository is renamed (see
+  [website.md](website.md#the-domain-and-the-name)).
+- The icon is our own simple drawing in the IBM Carbon look: scan-frame corners around a letter T.
+  It must not copy the Docling logo or mascot, so nobody mistakes the app for an official Docling
+  product.

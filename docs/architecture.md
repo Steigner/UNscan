@@ -1,0 +1,138 @@
+# Architecture
+
+## Stack
+
+| Part | Choice | Why |
+|---|---|---|
+| Language | Python 3.13 | Docling is a Python library |
+| Reading documents | Docling (`docling-slim` + only the extras we use) | Layout, tables, OCR and GLM-OCR in one library |
+| UI | pywebview + plain HTML, CSS and JavaScript in the IBM Carbon style | The system web view draws it (WebView2 on Windows, WKWebView on macOS), so it scales to any screen |
+| Word / Excel | `python-docx` / `openpyxl` | Small, well known, full control over styles |
+| Packaging | PyInstaller + Inno Setup (Windows) / DMG (macOS) | See [build-and-release.md](build-and-release.md) |
+
+Tauri was considered and dropped: it adds Rust next to Python. The web UI has no framework, no bundler
+and no network access of its own: the page, its scripts, styles and fonts are plain files in
+`web/`. The only outside content is the Ko-fi pop-up (see [rules.md](rules.md#offline-and-privacy)).
+Pandoc (used by the prototype) is dropped: it is a large external program and gives less control
+over Word styles.
+
+## Data flow
+
+```text
+web page (file dialog, drop, Ctrl+V, model and format choice)
+   │  pywebview.api            ▲ JSON results, polled every 250 ms
+   ▼                           │
+ui_api.py ──► workflow.py ──► convert.py ──► DoclingDocument ──┬──► export_docx.py ──► .docx
+ (the bridge)  (one job)       (Docling)                       └──► export_other.py ──► .xlsx / .txt / .md
+                                                                    (+ HTML and Markdown preview)
+```
+
+`settings.py` provides the settings, `texts/` the UI texts and `models.py` the models.
+`convert.py` uses `pipelines.py` to build the Docling converters; only these two modules import Docling.
+The command line accepts either `hare` or `turtle`, the window offers both.
+
+## Modules
+
+All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for `.js` and `.css`).
+
+| Module | Responsibility |
+|---|---|
+| `__main__.py` | Start the app; `--download` (child process) and `--convert` (command line) |
+| `ui_main.py` | Open the window: size and position from the screen, logging, start of the event loop |
+| `ui_api.py` | `Api`: every method the page may call; turns exceptions into text keys |
+| `workflow.py` | One conversion at a time in a thread: progress, auto-save, previews, "save as" |
+| `model_manager.py` | The one running model download and the delete guard |
+| `catalog.py` | Read the model catalogue (website copy or bundled copy); what can run on this computer |
+| `extra_models.py` | Extra models from the catalogue: description file, download (child), delete |
+| `source_info.py` | Name, size, pixel size and a thumbnail of the chosen file (first page for a PDF) |
+| `export_files.py` | Safe, non-overwriting file names; write a format; open or show a file |
+| `updates.py` | Opt-in look for a newer GitHub release (off by default) |
+| `texts/` | All UI texts: one module per language (`en`, `cs`, `de`, `fr`, `it`) and `t()` |
+| `convert.py`, `pipelines.py` | Public conversion API; the cached Docling converters (hare, turtle, extra full-page model) |
+| `export_docx.py`, `export_other.py` | Word; Excel, text, Markdown and the HTML preview |
+| `export_odt.py`, `export_ods.py` | OpenDocument text and spreadsheet; `odt_styles.py` (page and styles), `odf.py` (XML, text, zip) |
+| `models.py`, `settings.py` | Model status, download (child process) and delete; settings and app folders |
+
+`pipelines.py` is at the limit. Split it by responsibility if it needs to grow.
+Only `ui_*` modules import `webview`. The others never import a UI library, so they can be tested
+without a window. The web files live in `web/`:
+
+```text
+web/index.html          the page: a CSP without inline code, the icon sprite, the script list
+web/css/                fonts, tokens (Carbon Gray 10 / Gray 100), base, components, layout
+web/js/                 dom, i18n, store, model-info, view-form, view-result, view-overlays,
+                        view-support, actions, app
+web/fonts/, web/img/    IBM Plex (SIL OFL), the hare, turtle and coffee pictures, icon.svg
+                        (the favicon, drawn by scripts/icon_art.py)
+```
+
+## Main window
+
+1. A header shows only the language menu and Settings (no logo, no name). "Support me" lives in Settings. Below, step 1 is the file
+   (a large drop area, or the chosen file with a preview) and step 2 the output: model, format and
+   folder. The big button at the bottom says what happens, for example "Convert to Word".
+2. The user drops a file, uses "Choose file" or presses Ctrl+V (Cmd+V). Python reads the dropped
+   path itself (pywebview DOM events), so the page never receives file contents.
+3. "Convert" runs the job in the background. The page polls `poll()`: stage, page and elapsed time.
+   "Cancel" returns to step 1 and 2 at once and stops the work at the next safe point. A new job
+   waits for that stop.
+4. When it finishes, the result is saved as `<input name>.<format>` next to the input (the
+   Documents folder for pasted images; never overwriting: `name (2).docx`). The page shows a
+   document preview (Docling HTML) and the Markdown. "Also save as…" writes other formats.
+5. A missing model opens the download dialog first. When it finishes, the conversion starts.
+6. On error: a short human message, a "Copy details" button, full details in the log file.
+
+Light and dark mode follow the system until the user picks Light or Dark in Settings
+("Appearance", saved as `theme` in `settings.json`). All texts come from `texts/`; switching the language needs
+no restart. Preview HTML comes from OCR text, so the page treats it as untrusted: a sanitising
+parser, no inline code (CSP) and no links.
+
+## Responsive layout
+
+Everything is sized in `rem`. The root size grows with the window (16 px up to about 1750 px of
+width, 17 px at Full HD, 20 px at 2560, 28 px at 3840) and is capped by the height. Below 720 px the
+two columns stack; below 640 px of height the intro text goes away. The content is centred and at
+most 100 rem wide. The first window is 70 % × 80 % of the screen, between 1000 × 720 and 2000 × 1300.
+`scripts/web_snapshot.py` draws the page in Edge at any size with a mock of the Python side.
+
+## Conversion (`convert.py`)
+
+- `convert(source, speed, language, on_progress) -> DoclingDocument`. `source` is a file path or
+  a PIL image.
+- Pasted images, GIF and WEBP files are saved as a temporary PNG first (the first frame of a GIF).
+- One Docling converter per speed is built on first use (in `pipelines.py`) and reused, because loading
+  models is slow. Docling is imported on the first conversion, so the window appears instantly.
+- Digital PDF pages: the text layer is read directly, so the text is exact.
+- Scanned pages (one image covering about 90 % or more of the page) are always OCR'd.
+- After conversion, `convert.py` removes page headers and footers whose text (ignoring numbers)
+  repeats on most pages. Every export and the preview use this same cleaned document.
+
+## Word and Excel export
+
+Styles come from one built-in template, `assets/template.docx`. Never use text boxes or absolute
+positioning (a product anti-goal). Headings, lists, tables and pictures become the matching Word
+elements (details in `export_docx.py`). Excel gets one sheet per table ("Table 1", …) with typed
+cells (numbers, unambiguous dates; leading zeros stay text); a document without tables says so.
+
+OpenDocument (`.odt`, `.ods`) is the same result for LibreOffice, written with the standard
+library only (zip and XML, no new dependency). `.odt` copies the Word template's page and
+styles; `.ods` shares the cell rules of the Excel export (`cell_value`, `merged_ranges`). A
+numbered list whose markers are letters (`a)`) keeps them as text, like the Word export.
+Checked against the OASIS ODF 1.2 schema and opened in Word and Excel (see the roadmap).
+
+## Threading
+
+- One background thread runs a conversion. Its result is kept in a `Job`; the page polls it.
+- One conversion at a time. Cancel marks the job and the next job joins the old thread first.
+- API methods run in pywebview's own threads; dialogs are created through the window.
+
+## Files on disk
+
+| What | Windows | macOS |
+|---|---|---|
+| Settings | `%APPDATA%\<App>\settings.json` | `~/Library/Application Support/<App>/settings.json` |
+| Models | `%LOCALAPPDATA%\<App>\models\` | `~/Library/Application Support/<App>/models/` |
+| Extra models | in `models/`: `<id>.json` (description), `<id>.ready` (marker: the folder name), the files in `<repo>/` | same |
+| Logs | `%LOCALAPPDATA%\<App>\logs\` | `~/Library/Logs/<App>/` |
+
+A missing or broken settings file falls back to defaults. The app never crashes because of it.
