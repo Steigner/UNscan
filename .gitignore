@@ -169,8 +169,8 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
+# mkdocs/Zensical documentation build output. The project's own GitHub Pages content in
+# site/ (models.json, later the pages) is committed, so it is not ignored here.
 
 # mypy
 .mypy_cache/
@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+!packaging/*.spec
+.test-home/
+dist/
+build/
+
+data/
+
+.claude/
+.superpowers/
