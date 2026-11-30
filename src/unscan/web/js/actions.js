@@ -13,10 +13,15 @@
   let returnFocus = null;
   let savingLanguage = false;
   let savingOnlineCatalog = false;
-  let settingsSave = Promise.resolve(); // the last language or switch save; list reads wait for it
+  let settingsSave = Promise.resolve(); // all language and switch saves; list reads wait for them
   let catalogRequest = Promise.resolve();
 
   // ----- small helpers -------------------------------------------------------------------------
+
+  function trackSave(save) {
+    // A quicker save must not let a list read overtake a slower one that is still running.
+    settingsSave = Promise.all([settingsSave, save.catch(() => {})]);
+  }
 
   function toast(kind, text, action) {
     clearTimeout(toastTimer);
@@ -98,7 +103,7 @@
     savingLanguage = true;
     try {
       const save = api().set_language(code);
-      settingsSave = save.catch(() => {});
+      trackSave(save);
       const result = await save;
       if (result.error) return problem(result);
       OTG.i18n.setLanguage(code, result.texts);
@@ -159,7 +164,7 @@
     set({ onlineCatalog: value });
     // A list opened right after the switch must be read with the new choice (see loadCatalog).
     const save = api().set_option('online_catalog', value);
-    settingsSave = save.catch(() => {});
+    trackSave(save);
     let result;
     try {
       result = await save;
@@ -403,7 +408,9 @@
     // bridge remembers the last list for downloads. A newer read makes this one obsolete.
     const request = catalogRequest.then(async () => {
       await settingsSave;
-      return S.catalog === loading ? api().catalog() : null;
+      if (S.catalog !== loading) return null;
+      // A failed save turns the switch back off; then the list must not be read or shown.
+      return S.onlineCatalog ? api().catalog() : { error: 'catalog.failed' };
     });
     catalogRequest = request.catch(() => {});
     let result;
