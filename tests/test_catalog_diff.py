@@ -393,3 +393,23 @@ def test_main_keeps_exit_code_2_when_the_report_cannot_be_written(
     assert build.main(["--check", "--page", str(page), "--report", str(report_path)]) == 2
     assert not report_path.exists()
     assert "Could not write the report" in capsys.readouterr().err
+
+
+def test_main_returns_2_when_the_differences_report_cannot_be_written(
+    committed_catalogue: tuple[dict, Path],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    committed, path = committed_catalogue
+    page = tmp_path / "page.html"
+    page.write_text("<article></article>", encoding="utf-8")
+    rebuilt = {**committed, "models": [{**committed["models"][0], "note": "new"}]}
+    monkeypatch.setattr(build, "build", lambda html, notes: (rebuilt, []))
+    monkeypatch.setattr(build, "SITE_COPY", path)
+    monkeypatch.setattr(build, "latest_docling_version", lambda: "2.10")
+    report_path = tmp_path / "missing" / "report.md"
+
+    assert build.main(["--check", "--page", str(page), "--report", str(report_path)]) == 2
+    assert not report_path.exists()
+    assert "Could not write the report" in capsys.readouterr().err
