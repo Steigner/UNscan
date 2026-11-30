@@ -104,6 +104,11 @@
 .note .i { color: var(--info); margin-top: 0.125rem; }
 .band-white .note { background: var(--info-bg); }
 .shots { display: grid; gap: 1rem; align-content: start; }
+.models-table { overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .models-table { table-layout: fixed; font-size: 0.8125rem; }
+  .models-table th, .models-table td { padding: 0.625rem 0.5rem; }
+}
 .shots-switch { display: none; }
 .js .shots-switch { display: flex; }
 .js .shots[data-shot="ready"] .shot-done, .js .shots[data-shot="done"] .shot-ready { display: none; }
