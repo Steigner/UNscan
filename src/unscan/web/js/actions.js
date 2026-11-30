@@ -7,6 +7,7 @@
   const api = () => window.pywebview.api;
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const THEMES = ['system', 'light', 'dark'];
+  const SAVE_WAIT_MS = 5000; // a list read waits no longer for a settings save that hangs
   let toastTimer = null;
   let convertToken = 0;
   let downloadToken = 0;
@@ -408,10 +409,10 @@
     set({ catalog: loading });
     // The read belongs to this open dialog: a newer read, closing it or another dialog drops it.
     const current = () => S.catalog === loading && S.modal && S.modal.type === 'catalog';
-    // Wait for a language or switch that is still being saved, and read one list at a time: the
-    // bridge remembers the last list for downloads.
+    // Wait, a few seconds at most, for a language or switch that is still being saved, and read
+    // one list at a time: the bridge remembers the last list for downloads.
     const request = catalogRequest.then(async () => {
-      await settingsSave;
+      await Promise.race([settingsSave, sleep(SAVE_WAIT_MS)]);
       return current() ? api().catalog() : null;
     });
     catalogRequest = request.catch(() => {});
