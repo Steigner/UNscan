@@ -409,10 +409,11 @@
     set({ catalog: loading });
     // The read belongs to this open dialog: a newer read, closing it or another dialog drops it.
     const current = () => S.catalog === loading && S.modal && S.modal.type === 'catalog';
-    // Wait, a few seconds at most, for a language or switch that is still being saved, and read
-    // one list at a time: the bridge remembers the last list for downloads.
+    // Wait, a few seconds from now at most, for a language or switch that is still being saved,
+    // and read one list at a time: the bridge remembers the last list for downloads.
+    const saved = Promise.race([settingsSave, sleep(SAVE_WAIT_MS)]);
     const request = catalogRequest.then(async () => {
-      await Promise.race([settingsSave, sleep(SAVE_WAIT_MS)]);
+      await saved;
       return current() ? api().catalog() : null;
     });
     catalogRequest = request.catch(() => {});
