@@ -1,14 +1,20 @@
 """Compare two model catalogues and write Markdown for the monthly check.
 
-Used by ``build_model_catalog.py --check``. Requires no network or Docling.
+Used by ``build_model_catalog.py --check``, which rebuilds the catalogue and hands it to
+``check``. Requires no network or Docling: the caller passes the PyPI lookup in.
 """
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 SIZE_TOLERANCE = 0.10
 MISSING = object()
+# The build script puts this in a warning when Hugging Face did not answer; sizes and licences
+# are then unknown, so the comparison would report changes that did not happen.
+LOOKUP_FAILED = "Hugging Face lookup failed"
 
 _TRIAGE = (
     "## What to do\n\n"
@@ -250,3 +256,54 @@ def failure_report(error: BaseException) -> str:
         "`scripts/build_model_catalog.py`; if a website did not answer, run the workflow again "
         "(Actions, Model catalogue check, Run workflow).\n"
     )
+
+
+def write_report(markdown: str, path: Path | None) -> None:
+    """Write a report as UTF-8 with Unix line ends, or do nothing when there is no path."""
+    if path is not None:
+        path.write_text(markdown, encoding="utf-8", newline="\n")
+
+
+def check(
+    rebuilt: dict,
+    warnings: list[str],
+    report_path: Path | None,
+    *,
+    committed_path: Path,
+    latest: Callable[[], str | None],
+) -> int:
+    """Compare a rebuilt catalogue with the committed one and report the result.
+
+    Args:
+        rebuilt: The catalogue the build script just made in memory.
+        warnings: The build script's warnings.
+        report_path: Where to write the Markdown report, or None.
+        committed_path: The committed ``site/models.json``.
+        latest: Returns the newest Docling version on PyPI; asked only when something changed.
+
+    Returns:
+        0 when the catalogue is up to date, 1 when it changed, 2 when a Hugging Face lookup
+        failed and the comparison cannot be trusted.
+    """
+    rebuilt = json.loads(json.dumps(rebuilt))
+    failed_lookups = [warning for warning in warnings if LOOKUP_FAILED in warning]
+    if failed_lookups:
+        markdown = failure_report(RuntimeError("; ".join(failed_lookups)))
+        write_report(markdown, report_path)
+        print(markdown, end="")
+        return 2
+    committed = json.loads(committed_path.read_text(encoding="utf-8"))
+    differences = compare(committed, rebuilt)
+    if not differences:
+        print("The model catalogue is up to date.")
+        return 0
+    markdown = report(
+        differences,
+        committed=committed,
+        rebuilt=rebuilt,
+        latest_docling=latest(),
+        warnings=warnings,
+    )
+    print(markdown, end="")
+    write_report(markdown, report_path)
+    return 1

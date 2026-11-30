@@ -3,13 +3,20 @@
 The page decides which models are officially supported. For every full-page model the script adds
 what the page does not say, taken from the installed Docling (repositories, pinned revisions,
 engines, whether the model runs its own code) and from the Hugging Face API (download size,
-licence, languages). Our own one-line descriptions live in ``scripts/model_notes.json``.
+licence, languages). Our own one-line descriptions and their translations live in
+``scripts/model_notes.json``.
 
 The result is written twice, with identical content: ``site/models.json`` (published on the
 project website, the source of truth) and ``src/unscan/assets/models.json`` (the copy the
 app falls back to when the website cannot be reached). Needs the network. Example:
 
     uv run python scripts/build_model_catalog.py
+
+To compare with the committed catalogue without rewriting either copy:
+
+    uv run python scripts/build_model_catalog.py --check [--report report.md]
+
+Exit codes for the check: 0 (up to date), 1 (differences) and 2 (could not build).
 """
 
 from __future__ import annotations
@@ -18,6 +25,7 @@ import argparse
 import json
 import re
 import sys
+import traceback
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -25,8 +33,14 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import catalog_diff  # noqa: E402
+
 PAGE_URL = "https://docling-project.github.io/docling/usage/model_catalog/"
 HF_API = "https://huggingface.co/api/models/"
+PYPI_URL = "https://pypi.org/pypi/docling/json"
+LOOKUP_FAILED = catalog_diff.LOOKUP_FAILED
 NOTES = ROOT / "scripts" / "model_notes.json"
 SITE_COPY = ROOT / "site" / "models.json"
 APP_COPY = ROOT / "src" / "unscan" / "assets" / "models.json"
@@ -303,7 +317,7 @@ def _hugging_face_facts(
         try:
             repo_info = _repo_facts(repo)
         except OSError as error:
-            warnings.append(f"{model['id']}: Hugging Face lookup of {repo} failed ({error})")
+            warnings.append(f"{model['id']}: {LOOKUP_FAILED} for {repo} ({error})")
             continue
         sizes[engine] = repo_info["size_mb"]
         if info is None or engine == "transformers":
@@ -312,7 +326,7 @@ def _hugging_face_facts(
         try:
             info = _repo_facts(card_repo)
         except OSError as error:
-            warnings.append(f"{model['id']}: Hugging Face lookup of {card_repo} failed ({error})")
+            warnings.append(f"{model['id']}: {LOOKUP_FAILED} for {card_repo} ({error})")
     return sizes, info or {}
 
 
@@ -385,16 +399,55 @@ def build(html: str, notes: dict) -> tuple[dict, list[str]]:
     return catalogue, warnings
 
 
-def main() -> None:
-    """Fetch the page, build the catalogue and write both copies."""
+def latest_docling_version() -> str | None:
+    """Return the latest Docling version on PyPI if available."""
+    try:
+        version = json.loads(_get(PYPI_URL))["info"]["version"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return version if isinstance(version, str) else None
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Build the catalogue, then check it (any failure is exit code 2) or write both copies."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--page", type=Path, help="use a saved copy of the page instead of fetching"
     )
-    args = parser.parse_args()
-    html = args.page.read_text(encoding="utf-8") if args.page else _get(PAGE_URL).decode("utf-8")
-    notes = json.loads(NOTES.read_text(encoding="utf-8"))
-    catalogue, warnings = build(html, notes)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="build the catalogue in memory and compare it with site/models.json; write nothing",
+    )
+    parser.add_argument(
+        "--report",
+        type=Path,
+        metavar="PATH",
+        help="with --check: also write the Markdown report to PATH",
+    )
+    args = parser.parse_args(argv)
+    if args.report is not None and not args.check:
+        parser.error("--report requires --check")
+    try:
+        html = (
+            args.page.read_text(encoding="utf-8") if args.page else _get(PAGE_URL).decode("utf-8")
+        )
+        notes = json.loads(NOTES.read_text(encoding="utf-8"))
+        catalogue, warnings = build(html, notes)
+        if args.check:
+            return catalog_diff.check(
+                catalogue,
+                warnings,
+                args.report,
+                committed_path=SITE_COPY,
+                latest=latest_docling_version,
+            )
+    except Exception as error:
+        if not args.check:
+            raise
+        traceback.print_exc()
+        catalog_diff.write_report(catalog_diff.failure_report(error), args.report)
+        return 2
     text = json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n"
     for path in (SITE_COPY, APP_COPY):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -402,7 +455,8 @@ def main() -> None:
         print("wrote", path)
     for warning in warnings:
         print("warning:", warning, file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

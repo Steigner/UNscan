@@ -1,7 +1,11 @@
 """Test catalogue comparison and monthly Markdown reports without the network."""
 
+import json
+from pathlib import Path
+
 import pytest
 
+from scripts import build_model_catalog as build
 from scripts import catalog_diff
 
 
@@ -199,3 +203,162 @@ def test_failure_report_names_error_and_message() -> None:
     assert report.startswith("The monthly check could not rebuild the model catalogue.")
     assert "```\nValueError: the full-page table is missing\n```" in report
     assert "Actions, Model catalogue check, Run workflow" in report
+
+
+@pytest.fixture
+def committed_catalogue(tmp_path: Path) -> tuple[dict, Path]:
+    document = {
+        "generated": "2026-11-27",
+        "docling_version": "2.9",
+        "source": "https://example.org/catalogue",
+        "models": [{"id": "granite", "name": "Granite", "languages": ["en"]}],
+    }
+    path = tmp_path / "models.json"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    return document, path
+
+
+def _unexpected_latest_lookup() -> str:
+    pytest.fail("PyPI should be queried only after finding differences")
+
+
+def test_check_returns_zero_without_writing_a_report(
+    committed_catalogue: tuple[dict, Path], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    committed, path = committed_catalogue
+    rebuilt = {**committed, "models": [{**committed["models"][0], "languages": ("en",)}]}
+    report_path = tmp_path / "report.md"
+
+    assert (
+        catalog_diff.check(
+            rebuilt, [], report_path, committed_path=path, latest=_unexpected_latest_lookup
+        )
+        == 0
+    )
+    assert not report_path.exists()
+    assert capsys.readouterr().out == "The model catalogue is up to date.\n"
+
+
+def test_check_returns_one_and_writes_a_utf8_report(
+    committed_catalogue: tuple[dict, Path], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    committed, path = committed_catalogue
+    rebuilt = {**committed, "models": [{**committed["models"][0], "note": "čeština"}]}
+    report_path = tmp_path / "report.md"
+
+    assert (
+        catalog_diff.check(
+            rebuilt, ["Example warning"], report_path, committed_path=path, latest=lambda: "2.10"
+        )
+        == 1
+    )
+    content = report_path.read_bytes()
+    report = content.decode("utf-8")
+    assert b"\r" not in content
+    assert '| `note` | — | "čeština" |' in report
+    assert "Newest on PyPI: 2.10." in report
+    assert "- Example warning" in report
+    assert capsys.readouterr().out.rstrip("\n") == report.rstrip("\n")
+    assert json.loads(path.read_text(encoding="utf-8")) == committed
+
+
+def test_check_returns_two_when_a_repository_lookup_failed(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    warnings = [
+        f"granite: {catalog_diff.LOOKUP_FAILED} for owner/repo (timed out)",
+        "ordinary warning",
+        f"smol: {catalog_diff.LOOKUP_FAILED} for owner/smol (timed out)",
+    ]
+    report_path = tmp_path / "report.md"
+
+    assert (
+        catalog_diff.check(
+            {},
+            warnings,
+            report_path,
+            committed_path=tmp_path / "missing.json",
+            latest=_unexpected_latest_lookup,
+        )
+        == 2
+    )
+    report = report_path.read_text(encoding="utf-8")
+    assert report.startswith("The monthly check could not rebuild the model catalogue.")
+    assert f"RuntimeError: {warnings[0]}; {warnings[2]}" in report
+    assert warnings[1] not in report
+    assert capsys.readouterr().out.rstrip("\n") == report.rstrip("\n")
+
+
+def test_main_reports_a_build_failure_from_a_local_page(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = tmp_path / "page.html"
+    page.write_text("<article>No tables here.</article>", encoding="utf-8")
+    report_path = tmp_path / "report.md"
+
+    assert build.main(["--check", "--page", str(page), "--report", str(report_path)]) == 2
+    assert report_path.read_text(encoding="utf-8").startswith(
+        "The monthly check could not rebuild the model catalogue."
+    )
+    assert "Traceback" in capsys.readouterr().err
+
+
+def test_main_rejects_report_without_check(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as error:
+        build.main(["--report", str(tmp_path / "report.md")])
+
+    assert error.value.code == 2
+    assert "--report requires --check" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("payload", "expected"),
+    [
+        (b'{"info":{"version":"2.10"}}', "2.10"),
+        (b"not JSON", None),
+        (b"{}", None),
+        (b'{"info":null}', None),
+    ],
+)
+def test_latest_docling_version_uses_pypi_info(
+    monkeypatch: pytest.MonkeyPatch, payload: bytes, expected: str | None
+) -> None:
+    def get(url: str) -> bytes:
+        assert url == "https://pypi.org/pypi/docling/json"
+        return payload
+
+    monkeypatch.setattr(build, "_get", get)
+
+    assert build.latest_docling_version() == expected
+
+
+def test_repository_and_card_failures_use_the_check_warning_marker(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def repo_facts(repo: str) -> dict:
+        raise OSError(f"{repo} timed out")
+
+    monkeypatch.setattr(build, "_repo_facts", repo_facts)
+    warnings: list[str] = []
+
+    assert build._hugging_face_facts(
+        {"id": "granite", "repos": {"mlx": "owner/mlx"}}, "owner/card", warnings
+    ) == ({}, {})
+    assert len(warnings) == 2
+    assert all(catalog_diff.LOOKUP_FAILED in warning for warning in warnings)
+
+
+def test_main_reports_a_failed_comparison_as_a_failed_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = tmp_path / "page.html"
+    page.write_text("<article></article>", encoding="utf-8")
+    monkeypatch.setattr(build, "build", lambda html, notes: ({"models": []}, []))
+    monkeypatch.setattr(build, "SITE_COPY", tmp_path / "missing.json")
+    report_path = tmp_path / "report.md"
+
+    assert build.main(["--check", "--page", str(page), "--report", str(report_path)]) == 2
+    assert "FileNotFoundError" in report_path.read_text(encoding="utf-8")
+    assert "Traceback" in capsys.readouterr().err
