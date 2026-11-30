@@ -1,0 +1,160 @@
+# -*- mode: python ; coding: utf-8 -*-
+"""PyInstaller recipe for Unscan (one-folder, windowed).
+
+Run from the repository root:  uv run pyinstaller packaging/app.spec --noconfirm
+Windows produces dist/Unscan/Unscan.exe, macOS dist/Unscan.app.
+See docs/build-and-release.md ("Lessons from the prototype") for why each block exists.
+"""
+
+import importlib.util
+import sys
+import tomllib
+from pathlib import Path
+
+from PyInstaller.utils.hooks import (
+    collect_all,
+    collect_data_files,
+    collect_dynamic_libs,
+    collect_submodules,
+    copy_metadata,
+)
+
+ROOT = Path(SPECPATH).parent  # noqa: F821 - SPECPATH is injected by PyInstaller
+SRC = ROOT / "src"
+ASSETS = SRC / "unscan" / "assets"
+WEB = SRC / "unscan" / "web"
+APP_NAME = "Unscan"
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+    "version"
+]
+
+datas = [
+    (str(ASSETS), "unscan/assets"),  # icons, Word template, NOTICE.md
+    (str(WEB), "unscan/web"),  # the page: HTML, CSS, JavaScript, IBM Plex, pictures
+    (str(ROOT / "LICENSE"), "."),
+]
+binaries = []
+hiddenimports = []
+
+
+def add_all(package: str) -> None:
+    """Collect every module, data file and binary of a package."""
+    package_datas, package_binaries, package_imports = collect_all(package)
+    datas.extend(package_datas)
+    binaries.extend(package_binaries)
+    hiddenimports.extend(package_imports)
+
+
+# Docling builds its pipelines from plugins and lazy imports, so take all of it. That includes
+# the standard pipeline (hare) and the VLM stage with its inference engines (turtle).
+for name in ("docling", "docling_core", "docling_ibm_models", "docling_parse", "rapidocr"):
+    add_all(name)
+# pywebview picks its window backend at run time: WebView2 through pythonnet on Windows, WKWebView
+# through PyObjC on macOS. Take the Windows runtime pieces and all of pywebview with its scripts.
+add_all("webview")
+if sys.platform == "win32":
+    for name in ("clr_loader", "pythonnet"):
+        add_all(name)
+if sys.platform == "darwin":  # GLM-OCR runs through MLX on Apple Silicon
+    for name in ("mlx", "mlx_vlm"):
+        if importlib.util.find_spec(name) is not None:
+            add_all(name)
+
+datas += collect_data_files("latex2mathml")
+
+# transformers loads models lazily by name, which PyInstaller cannot see. Keep its core, the
+# Auto* classes and the model code GLM-OCR needs (glm_ocr inherits from glm4v; its processor
+# is glm46v's), and leave out the several hundred other model families.
+_TRANSFORMERS_MODELS = (
+    "transformers.models.auto",
+    "transformers.models.glm_ocr",
+    "transformers.models.glm46v",
+    "transformers.models.glm4v",
+)
+
+
+def _keep_transformers_module(name: str) -> bool:
+    return not name.startswith("transformers.models.") or name.startswith(_TRANSFORMERS_MODELS)
+
+
+hiddenimports += collect_submodules("transformers", filter=_keep_transformers_module)
+hiddenimports += collect_submodules("unscan")
+
+# torchvision: the stable-ABI extension modules (_C_stable, image_stable) are not found by
+# the dynamic-library scan, so add them by hand.
+binaries += collect_dynamic_libs("torchvision")
+_torchvision = importlib.util.find_spec("torchvision")
+if _torchvision is not None and _torchvision.submodule_search_locations:
+    _folder = Path(next(iter(_torchvision.submodule_search_locations)))
+    for _lib in _folder.glob("*_stable.*"):
+        if _lib.suffix in {".pyd", ".so", ".dylib"}:
+            binaries.append((str(_lib), "torchvision"))
+
+# Docling finds its plugins through entry points, and transformers and our own version check
+# read package metadata, so the .dist-info folders must ship.
+for distribution in (
+    "docling",
+    "docling-slim",
+    "docling-core",
+    "docling-ibm-models",
+    "transformers",
+    "unscan",
+):
+    datas += copy_metadata(distribution)
+
+a = Analysis(  # noqa: F821
+    [str(ROOT / "packaging" / "launcher.py")],
+    pathex=[str(SRC)],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)  # noqa: F821
+
+exe = EXE(  # noqa: F821
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name=APP_NAME,
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=str(ASSETS / "icon.ico") if sys.platform == "win32" else None,
+)
+coll = COLLECT(  # noqa: F821
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    name=APP_NAME,
+)
+
+if sys.platform == "darwin":
+    app = BUNDLE(  # noqa: F821
+        coll,
+        name=f"{APP_NAME}.app",
+        icon=str(ASSETS / "icon.icns"),
+        bundle_identifier="io.github.steigner.unscan",
+        version=VERSION,
+        info_plist={
+            "CFBundleName": APP_NAME,
+            "CFBundleDisplayName": APP_NAME,
+            "CFBundleShortVersionString": VERSION,
+            "NSHighResolutionCapable": True,
+        },
+    )
