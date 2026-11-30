@@ -10,6 +10,7 @@ Start here. Every document covers one topic and stays under 150 lines.
 | [rules.md](rules.md) | How we write code and docs (KISS rules) |
 | [build-and-release.md](build-and-release.md) | How Windows and macOS installers are built and published |
 | [website.md](website.md) | The static project website: how it is built, published and optimised for search |
+| [catalog-maintenance.md](catalog-maintenance.md) | The model catalogue: the monthly check, its issues, notes and translations |
 | [roadmap.md](roadmap.md) | Milestones, open questions and the decision log |
 
 ## Status
@@ -28,5 +29,6 @@ Start here. Every document covers one topic and stays under 150 lines.
 - **Hare**: the fast speed. Docling's standard pipeline: layout model, table model, OCR.
 - **Turtle**: the slow speed meant for hard inputs. The GLM-OCR vision-language model through
   Docling, also called the heavy caliber.
-- **Model download**: the main moment the app goes online. The user agrees to each one. The only
-  other one is the opt-in version check.
+- **Model download**: the main moment the app goes online. The user agrees to each one. Other
+  network uses are the opt-in version check, the opt-in latest model list and the Ko-fi pop-up.
+  See [rules.md](rules.md#offline-and-privacy).
