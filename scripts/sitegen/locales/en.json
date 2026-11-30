@@ -201,7 +201,7 @@
     "intro": "Unscan processes your documents on your computer. It uses the internet in four situations.",
     "items": [
       "When you click Download, to fetch a recognition model.",
-      "Only if you switch it on in Settings: when you open Add a model, to load the latest model list from this website. Otherwise the app shows the list that came with it.",
+      "Only if you switch it on in Settings: when you open Add a model, to load the model list from this website. Otherwise the app offers only its two default models.",
       "Only if you switch it on in Settings: a check for a newer version on GitHub. It is off by default.",
       "Only while the Support pop-up is open: the Ko-fi donation form."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "AI Models for Document OCR: Sizes and Licences | Unscan",
     "meta_description": "Every full-page document model of the Docling catalogue with size, licence, speed on a laptop and whether Unscan can run it.",
     "breadcrumb": "Model catalogue",
-    "intro": "Unscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model: the copy that came with it, or the latest one from this website if you switch that on in Settings.",
+    "intro": "Unscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model, once you allow it in Settings to load the list from this website.",
     "warning_title": "A word of caution:",
     "warning": "Even the smallest models need minutes per page on a laptop processor, and in our test one of them stopped on a dense table page. For everyday documents the built-in Fast model is the better choice.",
     "head": [

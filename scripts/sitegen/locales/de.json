@@ -201,7 +201,7 @@
     "intro": "Unscan verarbeitet Dokumente auf Ihrem Computer. Die App greift in vier Fällen auf das Internet zu.",
     "items": [
       "Wenn Sie einem Download des Erkennungsmodells zustimmen.",
-      "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt Unscan die aktuelle Modellliste von dieser Website. Sonst zeigt die App die mitgelieferte Liste an.",
+      "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt Unscan die Modellliste von dieser Website. Sonst bietet die App nur ihre zwei Standardmodelle an.",
       "Wenn Sie in den Einstellungen die automatische Versionsprüfung auf GitHub aktivieren. Sie ist standardmäßig aus.",
       "Solange das Fenster zur Unterstützung des Projekts geöffnet ist, um das Ko-fi-Formular anzuzeigen."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "KI-Modelle für Dokument-OCR: Größen und Lizenzen | Unscan",
     "meta_description": "Alle Modelle für ganze Seiten aus dem Docling-Katalog mit Größe, Lizenz, Tempo auf einem Laptop und Angaben dazu, ob sie in Unscan laufen.",
     "breadcrumb": "Modellkatalog",
-    "intro": "Unscan bringt zwei Modelle mit und funktioniert gut mit dem ersten. Hier finden Sie alle Modelle für ganze Seiten aus dem offiziellen [Docling-Modellkatalog]({catalog}), wenn Sie weitere Modelle ausprobieren möchten. Dieselbe Liste finden Sie in den Einstellungen unter „Modell hinzufügen“. Die App zeigt dort die mitgelieferte Liste an oder, wenn Sie die Option in den Einstellungen aktivieren, die aktuelle Liste von dieser Website.",
+    "intro": "Unscan bringt zwei Modelle mit und funktioniert gut mit dem ersten. Hier finden Sie alle Modelle für ganze Seiten aus dem offiziellen [Docling-Modellkatalog]({catalog}), wenn Sie weitere Modelle ausprobieren möchten. Dieselbe Liste finden Sie in den Einstellungen unter „Modell hinzufügen“, sobald Sie dort das Laden der Liste von dieser Website erlauben.",
     "warning_title": "Hinweis:",
     "warning": "Selbst die kleinsten Modelle brauchen auf einem Laptop-Prozessor mehrere Minuten pro Seite. In unserem Test blieb eines davon bei einer Seite mit einer dicht gefüllten Tabelle hängen. Für alltägliche Dokumente ist das integrierte Modell Schnell die bessere Wahl.",
     "head": [

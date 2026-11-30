@@ -201,7 +201,7 @@
     "intro": "Unscan przetwarza dokumenty na Twoim komputerze. Łączy się z internetem w czterech sytuacjach.",
     "items": [
       "Gdy zezwolisz na pobranie modelu rozpoznawania.",
-      "Tylko jeśli włączysz tę opcję w Ustawieniach: po otwarciu „Dodaj model” aplikacja wczyta najnowszą listę modeli z tej witryny. W przeciwnym razie wyświetli listę dołączoną do aplikacji.",
+      "Tylko jeśli włączysz tę opcję w Ustawieniach: po otwarciu „Dodaj model” aplikacja wczyta listę modeli z tej witryny. W przeciwnym razie aplikacja oferuje tylko dwa domyślne modele.",
       "Gdy w ustawieniach włączysz sprawdzanie nowych wersji na GitHubie. Opcja jest domyślnie wyłączona.",
       "Gdy otwarte jest okno wsparcia projektu, aby pokazać formularz Ko-fi."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "Modele AI do OCR dokumentów: rozmiary i licencje | Unscan",
     "meta_description": "Wszystkie modele całostronicowe z katalogu Docling: rozmiar, licencja, szybkość na laptopie i informacja, czy działają w Unscan.",
     "breadcrumb": "Katalog modeli",
-    "intro": "Unscan zawiera dwa modele i dobrze działa z pierwszym z nich. Jeśli chcesz poeksperymentować, tutaj znajdziesz wszystkie modele całostronicowe z oficjalnego [katalogu modeli Docling]({catalog}). Tę samą listę zobaczysz w Ustawieniach po wybraniu „Dodaj model”. Aplikacja wyświetli dołączoną kopię lub najnowszą listę z tej witryny, jeśli włączysz tę opcję w Ustawieniach.",
+    "intro": "Unscan zawiera dwa modele i dobrze działa z pierwszym z nich. Jeśli chcesz poeksperymentować, tutaj znajdziesz wszystkie modele całostronicowe z oficjalnego [katalogu modeli Docling]({catalog}). Tę samą listę zobaczysz w Ustawieniach po wybraniu „Dodaj model”, gdy zezwolisz w Ustawieniach na wczytywanie listy z tej witryny.",
     "warning_title": "Uwaga:",
     "warning": "Nawet najmniejsze modele potrzebują kilku minut na stronę na procesorze laptopa. W naszym teście jeden z nich zatrzymał się na stronie z gęsto wypełnioną tabelą. Do zwykłych dokumentów lepszym wyborem jest wbudowany model Szybki.",
     "head": [

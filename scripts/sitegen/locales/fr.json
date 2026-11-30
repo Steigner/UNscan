@@ -201,7 +201,7 @@
     "intro": "Unscan traite vos documents sur votre ordinateur. L’application utilise Internet dans quatre situations.",
     "items": [
       "Lorsque vous autorisez le téléchargement d’un modèle de reconnaissance.",
-      "Seulement si vous activez l’option dans les Paramètres : quand vous ouvrez « Ajouter un modèle », l’app charge la liste de modèles la plus récente depuis ce site. Sinon, elle affiche la liste fournie avec l’app.",
+      "Seulement si vous activez l’option dans les Paramètres : quand vous ouvrez « Ajouter un modèle », l’app charge la liste des modèles depuis ce site. Sinon, elle propose uniquement ses deux modèles par défaut.",
       "Lorsque vous activez dans les paramètres la recherche de versions sur GitHub. Cette option est désactivée par défaut.",
       "Tant que la fenêtre de soutien est ouverte, pour afficher le formulaire Ko-fi."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "Modèles d’IA pour l’OCR : tailles et licences | Unscan",
     "meta_description": "Tous les modèles pleine page du catalogue Docling, avec leur taille, leur licence, leur vitesse sur un portable et leur compatibilité avec Unscan.",
     "breadcrumb": "Catalogue de modèles",
-    "intro": "Unscan est fourni avec deux modèles et fonctionne bien avec le premier. Ce catalogue réunit tous les modèles pleine page du [catalogue officiel de Docling]({catalog}) pour les personnes qui souhaitent faire des essais. Vous retrouvez la même liste dans les Paramètres, sous « Ajouter un modèle ». L’app affiche la copie fournie, ou la liste la plus récente de ce site si vous activez l’option dans les Paramètres.",
+    "intro": "Unscan est fourni avec deux modèles et fonctionne bien avec le premier. Ce catalogue réunit tous les modèles pleine page du [catalogue officiel de Docling]({catalog}) pour les personnes qui souhaitent faire des essais. Vous retrouvez la même liste dans les Paramètres, sous « Ajouter un modèle », une fois que vous avez autorisé dans les Paramètres le chargement de la liste depuis ce site.",
     "warning_title": "Attention :",
     "warning": "Même les plus petits modèles prennent plusieurs minutes par page sur le processeur d’un ordinateur portable. Lors de notre essai, l’un d’eux s’est bloqué sur une page avec un tableau très dense. Pour les documents courants, le modèle Rapide intégré est le meilleur choix.",
     "head": [

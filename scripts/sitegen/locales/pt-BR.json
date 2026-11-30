@@ -201,7 +201,7 @@
     "intro": "O Unscan processa documentos no seu computador. O aplicativo usa a internet em quatro situações.",
     "items": [
       "Quando você autoriza o download de um modelo de reconhecimento.",
-      "Só se você ativar a opção nas Configurações: ao abrir “Adicionar modelo”, o aplicativo carrega a lista de modelos mais recente deste site. Caso contrário, ele mostra a lista que veio com o aplicativo.",
+      "Só se você ativar a opção nas Configurações: ao abrir “Adicionar modelo”, o aplicativo carrega a lista de modelos deste site. Caso contrário, o aplicativo oferece apenas seus dois modelos padrão.",
       "Quando você ativa a busca de versões no GitHub em Configurações. Ela vem desativada.",
       "Enquanto a janela de apoio ao projeto estiver aberta, para exibir o formulário do Ko-fi."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "Modelos de IA para OCR: tamanhos e licenças | Unscan",
     "meta_description": "Todos os modelos de página inteira do catálogo do Docling, com tamanho, licença, velocidade em notebook e compatibilidade com o Unscan.",
     "breadcrumb": "Catálogo de modelos",
-    "intro": "O Unscan vem com dois modelos e funciona bem com o primeiro. Este catálogo reúne todos os modelos de página inteira do [catálogo oficial de modelos do Docling]({catalog}) para quem quer experimentar. A mesma lista aparece no aplicativo em Configurações, na opção “Adicionar modelo”. O aplicativo mostra a cópia que veio com ele ou, se você ativar a opção nas Configurações, a lista mais recente deste site.",
+    "intro": "O Unscan vem com dois modelos e funciona bem com o primeiro. Este catálogo reúne todos os modelos de página inteira do [catálogo oficial de modelos do Docling]({catalog}) para quem quer experimentar. A mesma lista aparece no aplicativo em Configurações, na opção “Adicionar modelo”, quando você permite nas Configurações que ela seja carregada deste site.",
     "warning_title": "Atenção:",
     "warning": "Até os modelos menores levam alguns minutos por página no processador de um notebook. No nosso teste, um deles travou em uma página com uma tabela muito carregada. Para documentos do dia a dia, o modelo Rápido integrado é a melhor escolha.",
     "head": [

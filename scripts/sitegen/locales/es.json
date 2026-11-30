@@ -201,7 +201,7 @@
     "intro": "Unscan procesa los documentos en tu equipo. Utiliza Internet en cuatro situaciones.",
     "items": [
       "Cuando autorizas la descarga de un modelo de reconocimiento.",
-      "Solo si activas la opción en Configuración: al abrir «Añadir un modelo», la aplicación carga la lista de modelos más reciente desde este sitio web. Si la opción está desactivada, muestra la lista que incluye la aplicación.",
+      "Solo si activas la opción en Configuración: al abrir «Añadir un modelo», la aplicación carga la lista de modelos desde este sitio web. Si la opción está desactivada, la aplicación solo ofrece sus dos modelos predeterminados.",
       "Cuando activas en Configuración la comprobación de versiones en GitHub. Está desactivada de forma predeterminada.",
       "Mientras está abierta la ventana de apoyo al proyecto, para mostrar el formulario de Ko-fi."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "Modelos de IA para OCR: tamaños y licencias | Unscan",
     "meta_description": "Todos los modelos de página completa del catálogo de Docling, con su tamaño, licencia, velocidad en un portátil y compatibilidad con Unscan.",
     "breadcrumb": "Catálogo de modelos",
-    "intro": "Unscan incluye dos modelos y funciona bien con el primero. Este catálogo reúne todos los modelos de página completa del [catálogo oficial de modelos de Docling]({catalog}) para quienes quieran experimentar. En Configuración, abre «Añadir un modelo» para ver la misma lista. La aplicación muestra la copia incluida o, si activas la opción en Configuración, la lista más reciente de este sitio web.",
+    "intro": "Unscan incluye dos modelos y funciona bien con el primero. Este catálogo reúne todos los modelos de página completa del [catálogo oficial de modelos de Docling]({catalog}) para quienes quieran experimentar. La aplicación muestra la misma lista en Configuración, en «Añadir un modelo», una vez que permitas en Configuración que cargue la lista desde este sitio web.",
     "warning_title": "Aviso:",
     "warning": "Incluso los modelos más pequeños tardan varios minutos por página con el procesador de un portátil. En nuestra prueba, uno se quedó atascado en una página con una tabla muy densa. Para documentos de uso diario, el modelo Rápido integrado es la mejor opción.",
     "head": [

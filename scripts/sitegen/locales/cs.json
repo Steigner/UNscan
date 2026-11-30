@@ -201,7 +201,7 @@
     "intro": "Unscan zpracovává dokumenty ve vašem počítači. Internet používá ve čtyřech situacích.",
     "items": [
       "Když kliknete na Stáhnout, aby si vzal rozpoznávací model.",
-      "Jen když to zapnete v Nastavení: při otevření Přidat model načte aktuální seznam modelů z tohoto webu. Jinak ukáže seznam, který přišel s aplikací.",
+      "Jen když to zapnete v Nastavení: při otevření Přidat model načte seznam modelů z tohoto webu. Jinak aplikace nabízí jen své dva výchozí modely.",
       "Jen když to zapnete v Nastavení: kontrola nové verze na GitHubu. Ve výchozím stavu je vypnutá.",
       "Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi."
     ],
@@ -342,7 +342,7 @@
     "meta_title": "AI modely pro OCR dokumentů: velikosti a licence | Unscan",
     "meta_description": "Všechny celostránkové modely z katalogu Doclingu s velikostí, licencí, rychlostí na notebooku a informací, zda je Unscan umí spustit.",
     "breadcrumb": "Katalog modelů",
-    "intro": "Unscan obsahuje dva modely a s prvním z nich funguje dobře. Tento katalog uvádí všechny celostránkové modely z oficiálního [katalogu modelů Doclingu]({catalog}) pro nadšence, kteří chtějí experimentovat. Aplikace ukazuje stejný seznam v Nastavení, Přidat model: kopii, která s ní přišla, nebo aktuální seznam z tohoto webu, pokud to v Nastavení zapnete.",
+    "intro": "Unscan obsahuje dva modely a s prvním z nich funguje dobře. Tento katalog uvádí všechny celostránkové modely z oficiálního [katalogu modelů Doclingu]({catalog}) pro nadšence, kteří chtějí experimentovat. Aplikace ukazuje stejný seznam v Nastavení, Přidat model, jakmile jí v Nastavení povolíte načítat ho z tohoto webu.",
     "warning_title": "Upozornění:",
     "warning": "I ty nejmenší modely potřebují na procesoru notebooku minuty na stránku a v našem testu se jeden z nich zastavil na hustě zaplněné stránce s tabulkou. Pro běžné dokumenty je lepší volbou vestavěný Rychlý model.",
     "head": [
