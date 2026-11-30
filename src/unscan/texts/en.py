@@ -100,7 +100,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Copy details",
     "error.copied": "The details were copied to the clipboard.",
     "settings.title": "Settings",
-    "settings.save_failed": "Could not save the app language. Try again.",
+    "settings.save_failed": "Could not save the setting. Try again.",
     "settings.close": "Close settings",
     "settings.models": "Models",
     "settings.installed": "Installed · {size}",
@@ -117,6 +117,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update_note": (
         "The app connects to GitHub Releases. Nothing about your documents is sent."
     ),
+    "settings.online_catalog": "Load the latest model list from the website",
+    "settings.online_catalog_note": (
+        "“Add a model…” then reads the list from the project website. When off, it shows the "
+        "list that came with the app."
+    ),
     "settings.add_model": "Add a model…",
     "settings.edit_model": "Edit",
     "catalog.title": "Add a model",
@@ -128,6 +133,9 @@ TEXTS: dict[str, str] = {
     "catalog.failed": "The list of models could not be loaded.",
     "catalog.source_site": "List from the project website",
     "catalog.source_bundled": "Offline copy of the list. The project website could not be reached.",
+    "catalog.source_offline": (
+        "The list that came with the app. Settings can load the latest one from the website."
+    ),
     "catalog.fit_light": "Slow on a laptop: minutes per page",
     "catalog.fit_slow": "Very slow without a graphics card",
     "catalog.fit_heavy": "Needs a powerful graphics card",

@@ -100,18 +100,29 @@ def test_a_foreign_document_is_not_a_catalogue(document: object) -> None:
         parse_catalog(document)
 
 
+def test_offline_catalogue_uses_the_bundled_copy_without_fetching() -> None:
+    """Keep the catalogue offline unless the user opts in."""
+
+    def unexpected_fetch(url: str) -> bytes:
+        pytest.fail(f"Unexpected fetch: {url}")
+
+    bundled = parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8")))
+    assert load_catalog(False, unexpected_fetch) == (bundled, "offline")
+
+
 def test_the_website_list_is_preferred_and_the_bundled_one_is_the_fallback() -> None:
     """Fall back to the shipped copy for every kind of failure."""
     body = json.dumps({"schema": 1, "models": [_entry(id="from_site")]}).encode()
-    assert load_catalog(lambda url: body) == (parse_catalog(json.loads(body)), "site")
+    assert load_catalog(True, lambda url: body) == (parse_catalog(json.loads(body)), "site")
     assert catalog.CATALOG_URL.startswith("https://")
 
     def offline(url: str) -> bytes:
         raise OSError("no network")
 
-    for fetch in (offline, lambda url: b"<html>", lambda url: b'{"schema": 9}'):
-        models, source = load_catalog(fetch)
-        assert source == "bundled" and len(models) >= 20
+    nested = b"[" * 10_000 + b"]" * 10_000
+    bundled = parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8")))
+    for fetch in (offline, lambda url: b"<html>", lambda url: b'{"schema": 9}', lambda url: nested):
+        assert load_catalog(True, fetch) == (bundled, "bundled")
 
 
 def test_a_huge_answer_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:

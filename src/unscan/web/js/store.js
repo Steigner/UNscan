@@ -29,6 +29,7 @@
     error: null, // { key, details }
     toast: null, // { kind, text, action }
     autoUpdate: false,
+    onlineCatalog: false, // Read the project's model list only after the user opts in.
     theme: 'system', // system | light | dark
     dragging: false,
   };

@@ -106,12 +106,13 @@ def clean_label(name: object, icon: object) -> dict[str, str] | None:
 
 @dataclass
 class Settings:
-    """Store the user's model, interface language, output format, update choice and theme."""
+    """Store model, language, output format, theme, update and online catalogue preferences."""
 
     model: str = "hare"
     language: Language = "en"
     output_format: OutputFormat = "docx"
     auto_update: bool = False
+    online_catalog: bool = False
     theme: Theme = "system"
     model_labels: dict[str, dict[str, str]] = field(default_factory=dict)
 
@@ -140,6 +141,7 @@ def load_settings(path: Path | None = None) -> Settings:
     language = data.get("language")
     output_format = data.get("output_format")
     auto_update = data.get("auto_update")
+    online_catalog = data.get("online_catalog")
     theme = data.get("theme")
     labels = data.get("model_labels")
     return Settings(
@@ -151,6 +153,9 @@ def load_settings(path: Path | None = None) -> Settings:
             else defaults.output_format
         ),
         auto_update=auto_update if isinstance(auto_update, bool) else defaults.auto_update,
+        online_catalog=online_catalog
+        if isinstance(online_catalog, bool)
+        else defaults.online_catalog,
         theme=cast(Theme, theme) if theme in THEMES else defaults.theme,
         model_labels=_load_labels(labels),
     )

@@ -19,12 +19,13 @@ from unscan.settings import (
 def test_defaults_when_file_missing(app_home: Path) -> None:
     """Load defaults without creating the default config directory."""
     assert load_settings() == Settings("hare", "en")
+    assert load_settings().online_catalog is False
     assert not app_home.exists()
 
 
 def test_roundtrip(app_home: Path) -> None:
     """Save both preferences to the default path and load them back."""
-    settings = Settings("turtle", "it", "xlsx", True, "dark")
+    settings = Settings("turtle", "it", "xlsx", True, online_catalog=True, theme="dark")
     path = app_home / "config" / "settings.json"
 
     save_settings(settings)
@@ -34,6 +35,7 @@ def test_roundtrip(app_home: Path) -> None:
         "language": "it",
         "output_format": "xlsx",
         "auto_update": True,
+        "online_catalog": True,
         "theme": "dark",
         "model_labels": {},
     }
@@ -80,6 +82,9 @@ def test_invalid_values_fall_back_per_field(tmp_path: Path) -> None:
 
     path.write_text('{"output_format": "pdf", "auto_update": "yes", "theme": 3}', encoding="utf-8")
     assert load_settings(path) == Settings()
+
+    path.write_text('{"online_catalog": "yes"}', encoding="utf-8")
+    assert load_settings(path).online_catalog is False
 
 
 def test_unknown_keys_are_ignored(tmp_path: Path) -> None:

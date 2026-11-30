@@ -118,7 +118,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Copiar detalhes",
     "error.copied": "Detalhes copiados para a área de transferência.",
     "settings.title": "Configurações",
-    "settings.save_failed": "Não foi possível salvar o idioma. Tente novamente.",
+    "settings.save_failed": "Não foi possível salvar a configuração. Tente novamente.",
     "settings.close": "Fechar configurações",
     "settings.models": "Modelos",
     "settings.installed": "Instalado · {size}",
@@ -134,6 +134,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update": "Buscar novas versões automaticamente",
     "settings.auto_update_note": (
         "O aplicativo consulta o GitHub Releases. Seus documentos ficam no computador."
+    ),
+    "settings.online_catalog": "Carregar a lista de modelos mais recente do site",
+    "settings.online_catalog_note": (
+        "“Adicionar modelo…” carrega a lista do site do projeto. Com a opção desativada, "
+        "aparece a lista que veio com o aplicativo."
     ),
     "settings.add_model": "Adicionar modelo…",
     "settings.edit_model": "Editar",
@@ -152,6 +157,10 @@ TEXTS: dict[str, str] = {
     "catalog.source_site": "Lista do site do projeto",
     "catalog.source_bundled": (
         "A cópia local está sendo exibida porque o site do projeto está indisponível."
+    ),
+    "catalog.source_offline": (
+        "Lista que veio com o aplicativo. Em “Configurações”, você pode carregar a lista "
+        "mais recente do site."
     ),
     "catalog.fit_light": "Alguns minutos por página em um notebook",
     "catalog.fit_slow": "Muito lento sem placa de vídeo",

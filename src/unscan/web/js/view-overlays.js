@@ -94,6 +94,12 @@
             h('div', { class: 'rt' }, t('settings.auto_update')),
             h('div', { class: 'meta' }, t('settings.auto_update_note'))),
           toggle('autoupdate', t('settings.auto_update'), S.autoUpdate, OTG.act.toggleAutoUpdate)),
+        h('div', { class: 'row' },
+          h('div', { class: 'grow' },
+            h('div', { class: 'rt' }, t('settings.online_catalog')),
+            h('div', { class: 'meta' }, t('settings.online_catalog_note'))),
+          toggle('onlinecatalog', t('settings.online_catalog'), S.onlineCatalog,
+            OTG.act.toggleOnlineCatalog)),
         h('h3', { class: 'sh spaced' }, t('settings.support')),
         h('div', { class: 'kofi' },
           h('div', { class: 'kofi-note' }, t('settings.support_note')),
@@ -210,8 +216,12 @@
 
   function catalogModal() {
     const catalog = S.catalog;
-    const source = catalog.state === 'ready'
-      ? t(catalog.source === 'site' ? 'catalog.source_site' : 'catalog.source_bundled') : '';
+    const sourceText = {
+      site: 'catalog.source_site',
+      bundled: 'catalog.source_bundled',
+      offline: 'catalog.source_offline',
+    };
+    const source = catalog.state === 'ready' ? t(sourceText[catalog.source]) : '';
     return modalShell(null, t('catalog.title'), 'm-catalog',
       [h('div', { class: 'cat-intro' }, t('catalog.intro')), catalogBody()],
       h('div', { class: 'sf' }, h('span', { class: 'grow' }, source)),

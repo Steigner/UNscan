@@ -55,6 +55,7 @@ def test_bootstrap_has_everything_for_the_first_screen(app_home: Path, window: F
         "model": "hare",
         "output_format": "docx",
         "auto_update": False,
+        "online_catalog": False,
         "theme": "system",
     }
     assert set(boot["models"]) == {"hare", "turtle"}
@@ -74,10 +75,43 @@ def test_language_and_options_are_saved(app_home: Path, language: str, title: st
     assert api.set_option("model", "turtle") == {}
     assert api.set_option("output_format", "md") == {}
     assert api.set_option("auto_update", True) == {}
+    assert api.set_option("online_catalog", True) == {}
     assert api.set_option("theme", "dark") == {}
-    assert load_settings() == Settings("turtle", language, "md", True, "dark")
-    for name, value in (("model", "rocket"), ("output_format", "pdf"), ("theme", "blue")):
+    assert load_settings() == Settings(
+        "turtle", language, "md", True, online_catalog=True, theme="dark"
+    )
+    for name, value in (
+        ("model", "rocket"),
+        ("output_format", "pdf"),
+        ("theme", "blue"),
+        ("online_catalog", 1),
+        ("auto_update", 0),
+    ):
         assert api.set_option(name, value)["error"] == "error.generic"
+
+
+def test_a_setting_that_cannot_be_saved_keeps_its_old_value(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Report the failure and leave the old choice, so the switch and the bridge agree."""
+    api = Api(Settings(online_catalog=True))
+    saved = []
+
+    def save(settings: Settings) -> None:
+        assert api._settings_lock.locked()  # no other bridge thread can save an older copy
+        saved.append(settings.online_catalog)
+
+    monkeypatch.setattr(ui_api, "save_settings", save)
+    assert api.set_option("online_catalog", False) == {}
+    assert saved == [False]
+
+    def broken(settings: Settings) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(ui_api, "save_settings", broken)
+    assert api.set_option("online_catalog", True)["error"] == "settings.save_failed"
+    assert api.set_language("cs")["error"] == "settings.save_failed"
+    assert api._settings.online_catalog is False and api._settings.language == "en"
 
 
 def test_choosing_a_file_describes_it_and_plans_the_output(
@@ -231,9 +265,9 @@ def test_dropped_files_are_accepted_and_pushed_to_the_page(
     assert len(window.scripts) == 2
 
 
-def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> None:
+def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> list[bool]:
     """Make the page's catalogue a short list of plain models that can run everywhere."""
-    from unscan.catalog import parse_catalog
+    from unscan.catalog import CatalogModel, parse_catalog
 
     entries = [
         {
@@ -253,24 +287,33 @@ def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> None:
         }
         for model_id in ids
     ]
-    monkeypatch.setattr(
-        ui_api, "load_catalog", lambda: (parse_catalog({"schema": 1, "models": entries}), "bundled")
-    )
+    calls: list[bool] = []
+
+    def load(online: bool) -> tuple[list[CatalogModel], str]:
+        calls.append(online)
+        return parse_catalog({"schema": 1, "models": entries}), "site" if online else "offline"
+
+    monkeypatch.setattr(ui_api, "load_catalog", load)
     monkeypatch.setattr("unscan.catalog.sys.platform", "win32")
+    return calls
 
 
 def test_the_catalogue_lists_models_and_remembers_what_it_showed(
     app_home: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Describe every model for the page and report where the list came from."""
-    _catalog(monkeypatch, "tiny_ocr", "other_ocr")
+    calls = _catalog(monkeypatch, "tiny_ocr", "other_ocr")
     api = Api(Settings())
     result = api.catalog()
-    assert result["source"] == "bundled"
+    assert result["source"] == "offline"
     assert [row["id"] for row in result["models"]] == ["other_ocr", "tiny_ocr"]
     assert result["models"][0]["available"] is True and result["models"][0]["size_mb"] == 500
 
-    def broken() -> object:
+    assert api.set_option("online_catalog", True) == {}
+    assert api.catalog()["source"] == "site"
+    assert calls == [False, True]
+
+    def broken(online: bool) -> object:
         raise OSError("gone")
 
     monkeypatch.setattr(ui_api, "load_catalog", broken)

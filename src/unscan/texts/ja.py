@@ -114,7 +114,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "詳細をコピー",
     "error.copied": "詳細をクリップボードにコピーしました。",
     "settings.title": "設定",
-    "settings.save_failed": "アプリの言語を保存できませんでした。もう一度お試しください。",
+    "settings.save_failed": "設定を保存できませんでした。もう一度お試しください。",
     "settings.close": "設定を閉じる",
     "settings.models": "モデル",
     "settings.installed": "インストール済み · {size}",
@@ -130,6 +130,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update": "新しいバージョンを自動で確認",
     "settings.auto_update_note": (
         "GitHub Releases で更新を確認します。文書はこのコンピューターに保存されたままです。"
+    ),
+    "settings.online_catalog": "ウェブサイトから最新のモデル一覧を読み込む",
+    "settings.online_catalog_note": (
+        "有効にすると、「モデルを追加…」でプロジェクトサイトの一覧を読み込みます。"
+        "無効の場合は、アプリに付属の一覧を表示します。"
     ),
     "settings.add_model": "モデルを追加…",
     "settings.edit_model": "編集",
@@ -148,6 +153,9 @@ TEXTS: dict[str, str] = {
     "catalog.source_site": "プロジェクトサイトのモデル一覧",
     "catalog.source_bundled": (
         "プロジェクトサイトに接続できなかったため、保存済みの一覧を表示しています。"
+    ),
+    "catalog.source_offline": (
+        "アプリに付属の一覧です。「設定」からウェブサイトの最新の一覧を読み込めます。"
     ),
     "catalog.fit_light": "ノートパソコンでは 1 ページに数分",
     "catalog.fit_slow": "グラフィックカードがない環境では非常に低速",

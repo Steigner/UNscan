@@ -116,7 +116,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Copiar detalles",
     "error.copied": "Detalles copiados al portapapeles.",
     "settings.title": "Configuración",
-    "settings.save_failed": "No se pudo guardar el idioma de la aplicación. Vuelve a intentarlo.",
+    "settings.save_failed": "No se pudo guardar el ajuste. Vuelve a intentarlo.",
     "settings.close": "Cerrar configuración",
     "settings.models": "Modelos",
     "settings.installed": "Instalado · {size}",
@@ -132,6 +132,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update": "Buscar nuevas versiones automáticamente",
     "settings.auto_update_note": (
         "La aplicación consulta GitHub Releases. Tus documentos se quedan en el equipo."
+    ),
+    "settings.online_catalog": "Cargar la lista de modelos más reciente desde el sitio web",
+    "settings.online_catalog_note": (
+        "«Añadir un modelo…» carga la lista del sitio web del proyecto. Si desactivas esta "
+        "opción, se muestra la lista incluida con la aplicación."
     ),
     "settings.add_model": "Añadir un modelo…",
     "settings.edit_model": "Editar",
@@ -149,6 +154,10 @@ TEXTS: dict[str, str] = {
     "catalog.failed": "No se pudo cargar la lista de modelos.",
     "catalog.source_site": "Lista del sitio web del proyecto",
     "catalog.source_bundled": "Se muestra la copia local porque el sitio web no está disponible.",
+    "catalog.source_offline": (
+        "Lista incluida con la aplicación. En «Configuración» puedes cargar la más reciente "
+        "desde el sitio web."
+    ),
     "catalog.fit_light": "Varios minutos por página en un portátil",
     "catalog.fit_slow": "Muy lento sin tarjeta gráfica",
     "catalog.fit_heavy": "Requiere una tarjeta gráfica potente",

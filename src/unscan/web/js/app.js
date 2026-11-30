@@ -143,11 +143,14 @@
     const boot = await window.pywebview.api.bootstrap();
     OTG.i18n.setLanguage(boot.language, boot.texts);
     document.title = boot.app_name;
-    const { model, output_format: format, auto_update: autoUpdate, theme } = boot.settings;
+    const { model, output_format: format, auto_update: autoUpdate,
+      online_catalog: onlineCatalog, theme } = boot.settings;
     set({
       ready: true,
       app: { name: boot.app_name, version: boot.version, paste: boot.paste, modelsPath: boot.models_path, supportEmbed: boot.support_embed },
-      languages: boot.languages, lang: boot.language, folder: boot.folder, defaultFolder: boot.folder, model, format, autoUpdate, theme, models: boot.models, labels: boot.labels, icons: boot.icons,
+      languages: boot.languages, lang: boot.language, folder: boot.folder, defaultFolder: boot.folder,
+      model, format, autoUpdate, onlineCatalog, theme, models: boot.models, labels: boot.labels,
+      icons: boot.icons,
     });
     if (!boot.models.hare.installed) OTG.act.askDownload('hare', false);
     if (autoUpdate) OTG.act.checkUpdate(false);

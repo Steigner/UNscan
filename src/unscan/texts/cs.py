@@ -106,7 +106,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Kopírovat podrobnosti",
     "error.copied": "Podrobnosti byly zkopírovány do schránky.",
     "settings.title": "Nastavení",
-    "settings.save_failed": "Jazyk aplikace se nepodařilo uložit. Zkuste to znovu.",
+    "settings.save_failed": "Nastavení se nepodařilo uložit. Zkuste to znovu.",
     "settings.close": "Zavřít nastavení",
     "settings.models": "Modely",
     "settings.installed": "Nainstalováno · {size}",
@@ -123,6 +123,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update_note": (
         "Aplikace se připojí ke GitHub Releases. Neodesílá se nic o vašich dokumentech."
     ),
+    "settings.online_catalog": "Načítat aktuální seznam modelů z webu",
+    "settings.online_catalog_note": (
+        "„Přidat model…“ pak načte seznam z webu projektu. Když je vypnuto, ukáže seznam, "
+        "který přišel s aplikací."
+    ),
     "settings.add_model": "Přidat model…",
     "settings.edit_model": "Upravit",
     "catalog.title": "Přidat model",
@@ -134,6 +139,9 @@ TEXTS: dict[str, str] = {
     "catalog.failed": "Seznam modelů se nepodařilo načíst.",
     "catalog.source_site": "Seznam z webu projektu",
     "catalog.source_bundled": "Offline kopie seznamu. Web projektu je nedostupný.",
+    "catalog.source_offline": (
+        "Seznam, který přišel s aplikací. Aktuální seznam lze zapnout v Nastavení."
+    ),
     "catalog.fit_light": "Na notebooku pomalý: minuty na stránku",
     "catalog.fit_slow": "Bez grafické karty velmi pomalý",
     "catalog.fit_heavy": "Vyžaduje výkonnou grafickou kartu",

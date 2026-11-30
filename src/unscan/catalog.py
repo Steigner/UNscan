@@ -2,8 +2,9 @@
 
 The catalogue is a JSON file kept on the project website (built by
 ``scripts/build_model_catalog.py`` from the official Docling model catalogue). The app reads
-it only when the user opens "Add a model", and falls back to the copy shipped inside the app
-when the website cannot be reached.
+the website copy only when the user has turned on "Load the latest model list from the website"
+in Settings (off by default) and opens "Add a model". Otherwise, or if the website copy fails,
+the app uses the copy shipped inside the app.
 
 The catalogue is data, never code: it can only name models that Docling in this app already
 knows (by preset id), so a changed or hostile catalogue cannot make the app download or run
@@ -122,24 +123,30 @@ def _fetch(url: str) -> bytes:
     return body
 
 
-def load_catalog(fetch: Callable[[str], bytes] = _fetch) -> tuple[list[CatalogModel], str]:
-    """Read the catalogue from the website, or from the copy inside the app.
+def load_catalog(
+    online: bool, fetch: Callable[[str], bytes] = _fetch
+) -> tuple[list[CatalogModel], str]:
+    """Read the bundled catalogue, optionally trying the website first.
 
     Args:
+        online: Whether to try the project website first.
         fetch: Function returning the body of a URL; replaced in tests.
 
     Returns:
-        The models and where they came from: ``site`` or ``bundled``.
+        The models and their source: ``site`` if fetched, ``bundled`` on fallback,
+        or ``offline`` when the website was skipped.
 
     Raises:
-        OSError: The bundled copy cannot be read as well.
+        OSError: The bundled copy cannot be read.
         ValueError: The bundled copy is not a catalogue.
     """
-    try:
-        return parse_catalog(json.loads(fetch(CATALOG_URL))), "site"
-    except (OSError, ValueError, RecursionError):
-        pass
-    return parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8"))), "bundled"
+    if online:
+        try:
+            return parse_catalog(json.loads(fetch(CATALOG_URL))), "site"
+        except (OSError, ValueError, RecursionError):
+            pass
+    models = parse_catalog(json.loads(BUNDLED_CATALOG.read_text(encoding="utf-8")))
+    return models, "bundled" if online else "offline"
 
 
 def usable_engines(model: CatalogModel) -> list[str]:

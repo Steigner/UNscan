@@ -10,9 +10,9 @@ from __future__ import annotations
 import json
 import logging
 import sys
+import threading
 import webbrowser
 from collections.abc import Callable
-from dataclasses import replace
 from pathlib import Path
 from typing import cast
 
@@ -80,6 +80,7 @@ class Api:
         self._folder: Path | None = None  # set when the user picks a folder
         self._bound = False
         self._catalog: dict[str, CatalogModel] = {}  # what the last "Add a model" list showed
+        self._settings_lock = threading.Lock()
 
     # ----- start-up and settings -------------------------------------------------------------
 
@@ -100,6 +101,7 @@ class Api:
                 "model": _usable_model(settings.model) or "hare",
                 "output_format": settings.output_format,
                 "auto_update": settings.auto_update,
+                "online_catalog": settings.online_catalog,
                 "theme": settings.theme,
             },
             "labels": settings.model_labels,
@@ -113,29 +115,24 @@ class Api:
         """Switch the interface language and remember it."""
         if code not in LANGUAGE_CODES:
             return _error("error.generic", f"unknown language {code!r}")
-        language = cast(Language, code)
-        try:
-            save_settings(replace(self._settings, language=language))
-        except OSError as exc:
-            return _error("settings.save_failed", str(exc))
-        self._settings.language = language
-        return {"texts": texts_for(code)}
+        failed = self._save("language", cast(Language, code))
+        return failed or {"texts": texts_for(code)}
 
     def set_option(self, name: str, value: object) -> dict[str, object]:
-        """Remember the model, output format, update choice or theme."""
+        """Remember the model, output format, update choice, online catalogue choice or theme."""
         allowed: dict[str, tuple[object, ...]] = {
             "output_format": OUTPUT_FORMATS,
             "auto_update": (True, False),
+            "online_catalog": (True, False),
             "theme": THEMES,
         }
         known = (
             _usable_model(value) is not None if name == "model" else value in allowed.get(name, ())
         )
-        if not known:
+        # 1 == True in Python, so the switches must be checked for real booleans.
+        if not known or (name in ("auto_update", "online_catalog") and not isinstance(value, bool)):
             return _error("error.generic", f"bad option {name}={value!r}")
-        setattr(self._settings, name, value)
-        save_settings(self._settings)
-        return {}
+        return self._save(name, value) or {}
 
     def notice(self) -> str:
         """Return the text of the third-party licence notice."""
@@ -275,11 +272,11 @@ class Api:
     def catalog(self) -> dict[str, object]:
         """List the extra models the user may add, with what each one needs on this computer.
 
-        The list comes from the project website, or from the copy inside the app when the
-        website cannot be reached (``source`` says which).
+        The ``source`` is ``site`` for the website copy, ``bundled`` when the website
+        copy fails, or ``offline`` when the user has disabled the online list.
         """
         try:
-            models, source = load_catalog()
+            models, source = load_catalog(self._settings.online_catalog)
         except (OSError, ValueError):
             LOG.exception("Could not read the model catalogue")
             return _error("catalog.failed")
@@ -350,6 +347,22 @@ class Api:
         self._models.stop()
 
     # ----- internals -------------------------------------------------------------------------
+
+    def _save(self, name: str, value: object) -> dict[str, object] | None:
+        """Change one setting and save all of them; on failure keep the old value.
+
+        pywebview runs bridge calls on several threads, so one lock keeps a slower save from
+        writing an older copy over a newer choice (such as switching the online list off).
+        """
+        with self._settings_lock:
+            previous = getattr(self._settings, name)
+            setattr(self._settings, name, value)
+            try:
+                save_settings(self._settings)
+            except OSError as exc:
+                setattr(self._settings, name, previous)
+                return _error("settings.save_failed", str(exc))
+        return None
 
     def _prepare_extra(self, model: str) -> dict[str, object] | None:
         """Store the description of an extra model before its download; return an error or None."""

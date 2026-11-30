@@ -120,7 +120,7 @@ TEXTS: dict[str, str] = {
     "error.copied": "Die Details wurden in die Zwischenablage kopiert.",
     "settings.title": "Einstellungen",
     "settings.save_failed": (
-        "Die App-Sprache konnte nicht gespeichert werden. Versuchen Sie es erneut."
+        "Die Einstellung konnte nicht gespeichert werden. Versuchen Sie es erneut."
     ),
     "settings.close": "Einstellungen schließen",
     "settings.models": "Modelle",
@@ -138,6 +138,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update_note": (
         "Die App verbindet sich mit GitHub Releases. Über Ihre Dokumente wird nichts gesendet."
     ),
+    "settings.online_catalog": "Aktuelle Modellliste von der Website laden",
+    "settings.online_catalog_note": (
+        "„Modell hinzufügen…“ lädt die Liste dann von der Projektwebsite. Ist die Option aus, "
+        "wird die mitgelieferte Liste angezeigt."
+    ),
     "settings.add_model": "Modell hinzufügen…",
     "settings.edit_model": "Bearbeiten",
     "catalog.title": "Modell hinzufügen",
@@ -149,6 +154,10 @@ TEXTS: dict[str, str] = {
     "catalog.failed": "Die Modellliste konnte nicht geladen werden.",
     "catalog.source_site": "Liste von der Projektwebsite",
     "catalog.source_bundled": "Offline-Kopie der Liste. Die Projektwebsite ist nicht erreichbar.",
+    "catalog.source_offline": (
+        "Mitgelieferte Liste. Unter „Einstellungen“ können Sie die aktuelle Liste von der "
+        "Website laden."
+    ),
     "catalog.fit_light": "Auf dem Laptop langsam: Minuten pro Seite",
     "catalog.fit_slow": "Ohne Grafikkarte sehr langsam",
     "catalog.fit_heavy": "Braucht eine leistungsstarke Grafikkarte",

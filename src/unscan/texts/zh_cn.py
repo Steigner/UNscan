@@ -93,7 +93,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "复制详细信息",
     "error.copied": "详细信息已复制到剪贴板。",
     "settings.title": "设置",
-    "settings.save_failed": "无法保存应用语言。请重试。",
+    "settings.save_failed": "无法保存设置。请重试。",
     "settings.close": "关闭设置",
     "settings.models": "模型",
     "settings.installed": "已安装 · {size}",
@@ -108,6 +108,10 @@ TEXTS: dict[str, str] = {
     "settings.updates": "更新",
     "settings.auto_update": "自动检查新版本",
     "settings.auto_update_note": "应用会查询 GitHub Releases。你的文档会保留在本机。",
+    "settings.online_catalog": "从网站加载最新的模型列表",
+    "settings.online_catalog_note": (
+        "开启后，“添加模型…”会从项目网站加载列表。关闭后，将显示应用自带的列表。"
+    ),
     "settings.add_model": "添加模型…",
     "settings.edit_model": "编辑",
     "settings.support": "支持项目",
@@ -123,6 +127,7 @@ TEXTS: dict[str, str] = {
     "catalog.failed": "无法加载模型列表。",
     "catalog.source_site": "来自项目网站的模型列表",
     "catalog.source_bundled": "项目网站无法访问，正在显示本地列表。",
+    "catalog.source_offline": "当前显示应用自带的列表。可在“设置”中启用从网站加载最新列表。",
     "catalog.fit_light": "笔记本电脑上每页需几分钟",
     "catalog.fit_slow": "没有显卡时速度很慢",
     "catalog.fit_heavy": "需要高性能显卡",

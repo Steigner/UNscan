@@ -119,7 +119,7 @@ TEXTS: dict[str, str] = {
     "error.copy_details": "Copier les détails",
     "error.copied": "Les détails ont été copiés dans le presse-papiers.",
     "settings.title": "Paramètres",
-    "settings.save_failed": "Impossible d’enregistrer la langue de l’application. Réessayez.",
+    "settings.save_failed": "Impossible d’enregistrer le réglage. Réessayez.",
     "settings.close": "Fermer les paramètres",
     "settings.models": "Modèles",
     "settings.installed": "Installé · {size}",
@@ -136,6 +136,11 @@ TEXTS: dict[str, str] = {
     "settings.auto_update_note": (
         "L’application se connecte à GitHub Releases. Rien sur vos documents n’est envoyé."
     ),
+    "settings.online_catalog": "Charger la liste de modèles la plus récente depuis le site web",
+    "settings.online_catalog_note": (
+        "« Ajouter un modèle… » charge alors la liste depuis le site du projet. Si l’option "
+        "est désactivée, la liste fournie avec l’application s’affiche."
+    ),
     "settings.add_model": "Ajouter un modèle…",
     "settings.edit_model": "Modifier",
     "catalog.title": "Ajouter un modèle",
@@ -147,6 +152,10 @@ TEXTS: dict[str, str] = {
     "catalog.failed": "La liste des modèles n’a pas pu être chargée.",
     "catalog.source_site": "Liste du site du projet",
     "catalog.source_bundled": "Copie hors ligne de la liste. Le site du projet est inaccessible.",
+    "catalog.source_offline": (
+        "Liste fournie avec l’application. Les « Paramètres » permettent de charger la liste "
+        "la plus récente depuis le site du projet."
+    ),
     "catalog.fit_light": "Lent sur un portable : des minutes par page",
     "catalog.fit_slow": "Très lent sans carte graphique",
     "catalog.fit_heavy": "Demande une carte graphique puissante",

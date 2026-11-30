@@ -50,9 +50,6 @@ def mock_data(
     from unscan.source_info import describe_source
     from unscan.texts import LANGUAGES, texts_for
 
-    def offline(url: str) -> bytes:
-        raise OSError("the snapshot never uses the network")
-
     if document is None:
         document = DoclingDocument(name="Sample")
         document.add_title("Tab. 1.5 Počet a podíl osob ve věku 15–64 let")
@@ -70,7 +67,7 @@ def mock_data(
         "html": document_html(document),
         "markdown": document_markdown(document),
         "text": document_text(document),
-        "catalog": listing(load_catalog(offline)[0], set()),
+        "catalog": listing(load_catalog(False)[0], set()),
         "icons": list(ICONS),
     }
 

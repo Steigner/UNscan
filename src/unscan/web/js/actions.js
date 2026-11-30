@@ -147,6 +147,13 @@
     if (value) checkUpdate(true);
   }
 
+  async function toggleOnlineCatalog() {
+    const value = !S.onlineCatalog;
+    // The next "Add a model…" reads the list again from the chosen source.
+    set({ onlineCatalog: value, catalog: { state: 'idle', source: '', models: [] } });
+    await api().set_option('online_catalog', value);
+  }
+
   async function checkUpdate(announceLatest) {
     const result = await api().check_update();
     if (result.state === 'available') {
@@ -421,7 +428,8 @@
 
   window.OTG.act = {
     toggleMenu, closeOverlay, openSettings, openSupport, showLicenses, setLanguage, setModel, setFormat,
-    formatKeys, tabKeys, themeKeys, setTheme, setTab, toggleAutoUpdate, checkUpdate, openLink, onFileChosen, chooseFile,
+    formatKeys, tabKeys, themeKeys, setTheme, setTab, toggleAutoUpdate, toggleOnlineCatalog,
+    checkUpdate, openLink, onFileChosen, chooseFile,
     pasteImage, removeFile, chooseFolder, convert, cancelConvert, newDocument, openFile,
     showInFolder, saveAs, copyText, copyDetails, askDownload, askDelete, startDownload,
     cancelDownload, deleteModel, dismissToast, toast, loadCatalog, openCatalog, addCatalogModel, openEdit,
