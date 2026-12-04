@@ -73,6 +73,7 @@ def test_language_and_options_are_saved(app_home: Path, language: str, title: st
     assert api.set_language(language)["texts"]["main.title"] == title
     assert api.set_language("xx")["error"] == "error.generic"
     assert api.set_option("model", "turtle") == {}
+    assert api.set_option("output_format", "preview") == {}
     assert api.set_option("output_format", "md") == {}
     assert api.set_option("auto_update", True) == {}
     assert api.set_option("online_catalog", True) == {}
@@ -123,6 +124,7 @@ def test_choosing_a_file_describes_it_and_plans_the_output(
     result = Api(Settings()).choose_file()
     assert result["file"]["name"] == "Scan 1.png" and result["file"]["width"] == 40
     assert result["folder"] == str(png.parent) and result["name"] == "Scan 1 (2).docx"
+    assert result["stem"] == "Scan 1" and result["renamed"] is True
 
 
 def test_cancelled_dialog_changes_nothing(app_home: Path, window: FakeWindow) -> None:
@@ -178,9 +180,48 @@ def test_changing_the_folder_and_format_updates_the_plan(
     api.choose_file()
     target = tmp_path / "elsewhere"
     window.dialog_answer = [str(target)]
-    assert api.choose_folder() == {"folder": str(target), "name": "Scan 1.docx"}
-    assert api.plan("xlsx") == {"folder": str(target), "name": "Scan 1.xlsx"}
+    assert api.choose_folder() == {
+        "folder": str(target),
+        "stem": "Scan 1",
+        "name": "Scan 1.docx",
+        "renamed": False,
+    }
+    assert api.plan("xlsx")["name"] == "Scan 1.xlsx"
+    assert api.plan("xlsx")["folder"] == str(target)
     assert api.plan("pdf")["error"] == "error.generic"
+
+
+def test_the_user_can_name_the_output_file(app_home: Path, window: FakeWindow, png: Path) -> None:
+    """Use the typed name, keep its dots, drop a typed extension and never overwrite a file."""
+    api = Api(Settings())
+    window.dialog_answer = [str(png)]
+    api.choose_file()
+    assert api.plan("docx", "Invoice 12.5")["name"] == "Invoice 12.5.docx"
+    assert api.plan("docx", "Report.DOCX")["stem"] == "Report"
+    assert api.plan("md", "Report.docx")["name"] == "Report.docx.md"  # not the md extension
+    assert api.plan("txt", "a/b:c")["stem"] == "a b c"
+    assert api.plan("docx", "   ")["name"] == "Scan 1.docx"  # an empty name means the default
+    (png.parent / "Report.docx").touch()
+    assert api.plan("docx", "Report") == {
+        "folder": str(png.parent),
+        "stem": "Report",
+        "name": "Report (2).docx",
+        "renamed": True,
+    }
+
+
+def test_the_preview_plans_no_file(app_home: Path, window: FakeWindow, png: Path) -> None:
+    """Nothing is saved for the preview, so there is no file name to plan."""
+    api = Api(Settings())
+    window.dialog_answer = [str(png)]
+    api.choose_file()
+    assert api.plan("preview", "x") == {
+        "folder": str(png.parent),
+        "stem": "x",
+        "name": "",
+        "renamed": False,
+    }
+    assert api.save_as("preview")["error"] == "error.generic"  # it is not a file format
 
 
 def test_start_convert_checks_before_it_starts(
@@ -204,6 +245,8 @@ def test_start_convert_checks_before_it_starts(
         png.parent,
         "Scan 1",
     )
+    assert api.start_convert("turtle", "preview", "My text") == {}
+    assert (started[1].output_format, started[1].stem) == ("preview", "My text")
 
 
 def test_models_cannot_be_deleted_while_converting(

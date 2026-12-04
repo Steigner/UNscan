@@ -27,14 +27,18 @@ from .export_files import documents_folder, open_file, safe_stem, show_in_folder
 from .extra_models import read_snapshot, write_snapshot
 from .model_manager import ModelBusyError, ModelManager
 from .models import models_ready
+from .notice import load_notice
 from .settings import (
     ICONS,
     LANGUAGE_CODES,
     LANGUAGES,
+    OUTPUT_CHOICES,
     OUTPUT_FORMATS,
+    PREVIEW_ONLY,
     SPEEDS,
     THEMES,
     Language,
+    OutputChoice,
     OutputFormat,
     Settings,
     app_dirs,
@@ -64,7 +68,13 @@ def _usable_model(value: object) -> str | None:
 
 
 def _format(value: object) -> OutputFormat | None:
+    """Return a file format; "preview" is not one, nothing can be saved in it."""
     return cast(OutputFormat, value) if value in OUTPUT_FORMATS else None
+
+
+def _choice(value: object) -> OutputChoice | None:
+    """Return what the user may ask for: a file format or the preview only."""
+    return cast(OutputChoice, value) if value in OUTPUT_CHOICES else None
 
 
 class Api:
@@ -121,7 +131,7 @@ class Api:
     def set_option(self, name: str, value: object) -> dict[str, object]:
         """Remember the model, output format, update choice, online catalogue choice or theme."""
         allowed: dict[str, tuple[object, ...]] = {
-            "output_format": OUTPUT_FORMATS,
+            "output_format": OUTPUT_CHOICES,
             "auto_update": (True, False),
             "online_catalog": (True, False),
             "theme": THEMES,
@@ -134,13 +144,13 @@ class Api:
             return _error("error.generic", f"bad option {name}={value!r}")
         return self._save(name, value) or {}
 
-    def notice(self) -> str:
-        """Return the text of the third-party licence notice."""
-        path = Path(__file__).with_name("assets") / "NOTICE.md"
+    def notice(self) -> dict[str, object]:
+        """Return the third-party licence notice as chapters, one per licence."""
         try:
-            return path.read_text(encoding="utf-8")
-        except OSError:
-            return ""
+            return load_notice()
+        except (OSError, ValueError):
+            LOG.exception("Could not read the licence notice")
+            return {"intro": "", "chapters": []}
 
     def open_link(self, name: str) -> None:
         """Open a known web page in the user's browser."""
@@ -189,32 +199,57 @@ class Api:
         self._source = self._info = None
         return {}
 
-    def choose_folder(self) -> dict[str, object]:
-        """Let the user pick where the result is saved."""
+    def choose_folder(self, name: str = "") -> dict[str, object]:
+        """Let the user pick where the result is saved; ``name`` is the file name typed so far."""
         chosen = self._window().create_file_dialog(
             webview.FileDialog.FOLDER, directory=str(self._output_folder())
         )
         if not chosen:
             return {"cancelled": True}
         self._folder = Path(chosen[0])
-        return self.plan(self._settings.output_format)
+        return self.plan(self._settings.output_format, name)
 
-    def plan(self, output_format: str) -> dict[str, object]:
-        """Return the folder and the file name the result would get."""
-        fmt = _format(output_format)
-        if fmt is None:
+    def plan(self, output_format: str, name: str = "") -> dict[str, object]:
+        """Return the folder and the file name the result would get.
+
+        Args:
+            output_format: A file format, or "preview" (then no file is planned).
+            name: The file name the user typed, without the extension; empty for the default.
+
+        Returns:
+            ``folder``, ``stem`` (the name after removing characters a file name cannot hold),
+            ``name`` (the free file name with its extension, empty for the preview) and
+            ``renamed`` (that file exists already, so ``name`` has a number added).
+        """
+        choice = _choice(output_format)
+        if choice is None:
             return _error("error.generic", output_format)
         folder = self._output_folder()
-        return {"folder": str(folder), "name": unique_path(folder, self._stem(), fmt).name}
+        stem = self._stem(name, choice)
+        if choice == PREVIEW_ONLY:
+            return {"folder": str(folder), "stem": stem, "name": "", "renamed": False}
+        file_name = unique_path(folder, stem, choice).name
+        return {
+            "folder": str(folder),
+            "stem": stem,
+            "name": file_name,
+            "renamed": file_name != f"{stem}.{choice}",
+        }
 
     # ----- converting and saving -------------------------------------------------------------
 
-    def start_convert(self, model: str, output_format: str) -> dict[str, object]:
-        """Start converting the chosen file with the given model and format."""
+    def start_convert(self, model: str, output_format: str, name: str = "") -> dict[str, object]:
+        """Start converting the chosen file with the given model and output.
+
+        Args:
+            model: A built-in or installed model.
+            output_format: A file format, or "preview" to save nothing.
+            name: The file name the user typed, without the extension; empty for the default.
+        """
         if self._source is None:
             return _error("error.unreadable")
-        usable, fmt = _usable_model(model), _format(output_format)
-        if usable is None or fmt is None:
+        usable, choice = _usable_model(model), _choice(output_format)
+        if usable is None or choice is None:
             return _error("error.generic", f"{model}/{output_format}")
         model = usable
         if not models_ready(model):
@@ -223,9 +258,9 @@ class Api:
             source=self._source,
             model=model,
             language=self._settings.language,
-            output_format=fmt,
+            output_format=choice,
             folder=self._output_folder(),
-            stem=self._stem(),
+            stem=self._stem(name, choice),
         )
         try:
             self._workflow.start(job)
@@ -257,7 +292,7 @@ class Api:
             return _error("error.cell_too_long", str(exc))
         except (OSError, LookupError) as exc:
             return _error("error.save_failed", str(exc))
-        return {"name": path.name, "folder": str(path.parent)}
+        return {"name": path.name, "path": str(path)}
 
     def open_saved(self) -> dict[str, object]:
         """Open the saved file in its default program."""
@@ -391,11 +426,22 @@ class Api:
             return self._source.parent
         return documents_folder()
 
-    def _stem(self) -> str:
+    def _default_stem(self) -> str:
+        """The name of the chosen file, or the name given to a pasted image."""
         fallback = t("file.pasted_name", self._settings.language)
         if isinstance(self._source, Path):
             return safe_stem(self._source.name, fallback)
         return safe_stem(fallback, "document")
+
+    def _stem(self, typed: str, choice: OutputChoice) -> str:
+        """Return the file name for the result: what the user typed, or the default.
+
+        A trailing extension the user typed is dropped when it is the one the file will get.
+        """
+        text = typed.strip()
+        if choice != PREVIEW_ONLY and text.lower().endswith(f".{choice}"):
+            text = text[: -len(choice) - 1]
+        return safe_stem(text, self._default_stem(), drop_extension=False)
 
     def _accept(self, source: Path | Image.Image) -> dict[str, object]:
         if self._workflow.status().get("phase") == "converting":

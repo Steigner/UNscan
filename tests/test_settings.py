@@ -83,6 +83,9 @@ def test_invalid_values_fall_back_per_field(tmp_path: Path) -> None:
     path.write_text('{"output_format": "pdf", "auto_update": "yes", "theme": 3}', encoding="utf-8")
     assert load_settings(path) == Settings()
 
+    path.write_text('{"output_format": "preview"}', encoding="utf-8")
+    assert load_settings(path).output_format == "preview"
+
     path.write_text('{"online_catalog": "yes"}', encoding="utf-8")
     assert load_settings(path).online_catalog is False
 

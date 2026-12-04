@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Literal
 from PIL import Image
 
 from .export_files import export_document
-from .settings import Language, OutputFormat
+from .settings import PREVIEW_ONLY, Language, OutputChoice, OutputFormat
 
 if TYPE_CHECKING:
     from docling_core.types.doc import DoclingDocument
@@ -39,7 +39,7 @@ class Job:
     source: Path | Image.Image
     model: str
     language: Language
-    output_format: OutputFormat
+    output_format: OutputChoice  # "preview" shows the result and saves no file
     folder: Path
     stem: str
     cancel: threading.Event = field(default_factory=threading.Event)
@@ -51,7 +51,6 @@ class Job:
     saved: Path | None = None
     problem: tuple[str, str] | None = None  # (text key, details) of the conversion or save error
     html: str = ""
-    markdown: str = ""
     text: str = ""
 
     def fail(self, key: str, details: str) -> None:
@@ -80,10 +79,9 @@ class Job:
         problem = {"key": self.problem[0], "details": self.problem[1]} if self.problem else None
         return {
             "seconds": self.seconds,
-            "saved": {"name": saved.name, "folder": str(saved.parent)} if saved else None,
+            "saved": str(saved) if saved else None,  # the full path, as one text
             "save_error": problem,
             "html": self.html,
-            "markdown": self.markdown,
             "text": self.text,
             "has_tables": bool(self.document and self.document.tables),
         }
@@ -190,21 +188,16 @@ class Workflow:
 
     @staticmethod
     def _finish(job: Job, document: DoclingDocument) -> None:
-        """Store the result, auto-save it and flip the job to done."""
-        from .export_other import (
-            NoTablesError,
-            document_html,
-            document_markdown,
-            document_text,
-        )
+        """Store the result, auto-save it (not for the preview) and finish the job."""
+        from .export_other import NoTablesError, document_html, document_text
 
         job.document = document
-        job.markdown = document_markdown(document)
         job.html = document_html(document)
         job.text = document_text(document)
         job.seconds = time.monotonic() - job.started
         try:
-            job.saved = export_document(document, job.folder, job.stem, job.output_format)
+            if job.output_format != PREVIEW_ONLY:
+                job.saved = export_document(document, job.folder, job.stem, job.output_format)
         except NoTablesError:
             job.problem = ("result.no_tables", "")
         except ValueError as exc:  # a table cell exceeds Excel's limit

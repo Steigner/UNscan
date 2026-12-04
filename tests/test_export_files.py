@@ -5,10 +5,12 @@ from pathlib import Path
 import pytest
 from docling_core.types.doc import DoclingDocument
 
+from unscan import export_files
 from unscan.export_files import (
     export_document,
     open_file,
     safe_stem,
+    show_in_folder,
     unique_path,
 )
 from unscan.export_other import NoTablesError
@@ -61,6 +63,28 @@ def test_export_failure_leaves_no_file(tmp_path: Path, fmt: str) -> None:
     with pytest.raises(NoTablesError):
         export_document(empty, tmp_path, "empty", fmt)  # type: ignore[arg-type]
     assert list(tmp_path.iterdir()) == []
+
+
+def test_safe_stem_keeps_the_dots_of_a_typed_name() -> None:
+    """A name typed as a stem is not a file name: "12.5" is not an extension."""
+    assert safe_stem("Invoice 12.5", "x", drop_extension=False) == "Invoice 12.5"
+    assert safe_stem("Invoice 12.5", "x") == "Invoice 12"
+
+
+def test_show_in_folder_quotes_the_whole_path_on_windows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Explorer only opens the right folder when the path has its own quotes.
+
+    As a list item, a name such as "scan (4).txt" produced one quoted "/select,C:\\..." argument,
+    which Explorer ignored (it opened the Documents folder).
+    """
+    started: list[object] = []
+    monkeypatch.setattr(export_files.sys, "platform", "win32")
+    monkeypatch.setattr(export_files.subprocess, "Popen", lambda command: started.append(command))
+    path = tmp_path / "data" / "a8dc-954x772 (4).txt"
+    show_in_folder(path)
+    assert started == [f'explorer /select,"{path}"']
 
 
 def test_open_file_reports_a_missing_file(tmp_path: Path) -> None:

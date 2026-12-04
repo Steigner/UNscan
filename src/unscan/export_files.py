@@ -34,18 +34,21 @@ def documents_folder() -> Path:
     return Path.home() / "Documents"
 
 
-def safe_stem(name: str, fallback: str) -> str:
+def safe_stem(name: str, fallback: str, *, drop_extension: bool = True) -> str:
     """Turn a file name into a stem that every file system accepts.
 
     Args:
         name: Original file name or title; the extension is dropped.
         fallback: Stem to use when nothing usable is left.
+        drop_extension: Keep this False for a name the user typed as a stem, where a dot is part
+            of the name ("Invoice 12.5").
 
     Returns:
         A stem without reserved characters, trailing dots or spaces.
     """
     # splitext, not Path.stem: a name may hold "/" or "\\" and must not be read as a folder path
-    stem = _INVALID_NAME_CHARS.sub(" ", os.path.splitext(name)[0]).strip(" .")
+    text = os.path.splitext(name)[0] if drop_extension else name
+    stem = _INVALID_NAME_CHARS.sub(" ", text).strip(" .")
     return " ".join(stem.split())[:_MAX_STEM].strip(" .") or fallback
 
 

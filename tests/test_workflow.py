@@ -56,12 +56,27 @@ def test_a_conversion_finishes_saves_and_previews(
     workflow = Workflow()
     workflow.start(_job(tmp_path))
     status = _wait_for(workflow, ("done",))
-    assert status["saved"] == {"name": "in.docx", "folder": str(tmp_path / "out")}
+    assert status["saved"] == str(tmp_path / "out" / "in.docx")  # one text: folder and name
     assert status["save_error"] is None and status["has_tables"] is True
-    assert "<table" in status["html"] and "Příliš" in status["markdown"]
+    assert "<table" in status["html"] and "markdown" not in status
     assert "Příliš" in status["text"] and status["seconds"] >= 0
     assert (tmp_path / "out" / "in.docx").is_file()
     assert workflow.saved_path() == tmp_path / "out" / "in.docx"
+
+
+def test_the_preview_only_saves_no_file_but_can_be_saved_later(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sample_document: DoclingDocument
+) -> None:
+    """Show the result without writing anything, and keep the document for "Also save as"."""
+    _patch_convert(monkeypatch, lambda *a, **k: sample_document)
+    workflow = Workflow()
+    workflow.start(_job(tmp_path, "preview"))
+    status = _wait_for(workflow, ("done",))
+    assert status["saved"] is None and status["save_error"] is None
+    assert "Příliš" in status["text"] and "<table" in status["html"]
+    assert not (tmp_path / "out").exists() and workflow.saved_path() is None
+    path = workflow.save_as("docx")
+    assert path == tmp_path / "out" / "in.docx" and path.is_file()
 
 
 def test_progress_is_reported_while_converting(

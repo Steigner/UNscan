@@ -7,13 +7,15 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from typing import Literal, cast
+from typing import Final, Literal, cast
 
 from . import APP_NAME
 
 Speed = Literal["hare", "turtle"]
 Language = Literal["en", "cs", "de", "es", "fr", "it", "pl", "pt-BR", "zh-CN", "ja"]
 OutputFormat = Literal["docx", "xlsx", "odt", "ods", "txt", "md"]
+# What the user asks for: one of the file formats, or only a preview that saves nothing.
+OutputChoice = Literal["docx", "xlsx", "odt", "ods", "txt", "md", "preview"]
 Theme = Literal["system", "light", "dark"]
 SPEEDS: tuple[Speed, ...] = ("hare", "turtle")
 # The app and website show the same names in the same order.
@@ -31,6 +33,8 @@ LANGUAGES: dict[Language, str] = {
 }
 LANGUAGE_CODES = tuple(LANGUAGES)
 OUTPUT_FORMATS: tuple[OutputFormat, ...] = ("docx", "xlsx", "odt", "ods", "txt", "md")
+PREVIEW_ONLY: Final = "preview"
+OUTPUT_CHOICES: tuple[OutputChoice, ...] = (*OUTPUT_FORMATS, PREVIEW_ONLY)
 THEMES: tuple[Theme, ...] = ("system", "light", "dark")
 # Any model: one of the two built-in speeds, or the id of a model added from the catalogue.
 MODEL_ID = re.compile(r"[a-z][a-z0-9_]{0,39}")
@@ -110,7 +114,7 @@ class Settings:
 
     model: str = "hare"
     language: Language = "en"
-    output_format: OutputFormat = "docx"
+    output_format: OutputChoice = "docx"
     auto_update: bool = False
     online_catalog: bool = False
     theme: Theme = "system"
@@ -148,8 +152,8 @@ def load_settings(path: Path | None = None) -> Settings:
         model=model if is_model_id(model) else defaults.model,
         language=cast(Language, language) if language in LANGUAGE_CODES else defaults.language,
         output_format=(
-            cast(OutputFormat, output_format)
-            if output_format in OUTPUT_FORMATS
+            cast(OutputChoice, output_format)
+            if output_format in OUTPUT_CHOICES
             else defaults.output_format
         ),
         auto_update=auto_update if isinstance(auto_update, bool) else defaults.auto_update,
