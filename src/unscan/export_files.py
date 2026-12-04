@@ -134,7 +134,10 @@ def show_in_folder(path: Path) -> None:
         OSError: The file manager cannot be started.
     """
     if sys.platform == "win32":
-        subprocess.Popen(["explorer", f"/select,{path}"])
+        # One command-line string with the path in quotes. As list items, a name with spaces or
+        # brackets became "/select,C:\...\name (4).txt" in one pair of quotes, and Explorer then
+        # ignored it and opened the Documents folder. A file name cannot contain a quote.
+        subprocess.Popen(f'explorer /select,"{path}"')
     elif sys.platform == "darwin":
         subprocess.Popen(["open", "-R", str(path)])
     else:
