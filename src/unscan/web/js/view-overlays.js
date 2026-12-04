@@ -170,11 +170,44 @@
       true);
   }
 
+  // ----- the licences: one chapter per licence, with what belongs to it ---------------------------
+
+  const sourceOf = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+  function licenceComponent(component) {
+    return h('div', { class: 'comp', lang: 'en' },
+      h('div', null, h('b', null, component.name), component.role && ` – ${component.role}`),
+      h('div', { class: 'meta' }, sourceOf(component.url)),
+      component.details.map((detail) => h('div', { class: 'meta' }, detail)));
+  }
+
+  function licenceChapter(chapter, number, unfolded, showText) {
+    const names = chapter.components.map((component) => component.name).join(' · ');
+    const textButton = h('button', {
+      type: 'button', class: 'btn ghost sm', 'data-f': 'chap-text-' + number, 'aria-expanded': String(showText),
+      onclick: () => OTG.act.toggleChapterText(number),
+    }, h('span', null, t('licenses.full_text')), icon('chev'));
+    // The notice is written in English, whatever the language of the window.
+    return h('section', { class: 'chap' + (unfolded ? ' open' : '') },
+      h('button', {
+        type: 'button', class: 'disc', 'data-f': 'chap-' + number, 'aria-expanded': String(unfolded),
+        'aria-controls': 'chap-body-' + number, onclick: () => OTG.act.toggleChapter(number),
+      }, h('span', { class: 'grow', lang: 'en' }, h('span', { class: 'chap-title' }, chapter.title),
+        h('span', { class: 'chap-names' }, names)), icon('chev', 20)),
+      unfolded && h('div', { class: 'chap-body', id: 'chap-body-' + number },
+        chapter.components.map(licenceComponent),
+        chapter.text && [textButton, showText && h('pre', { class: 'md wrap lic-text', lang: 'en' }, chapter.text)]));
+  }
+
   function licensesModal() {
-    return modalShell(null, t('licenses.title'), 'm-title4',
-      h('div', { class: 'mb scroll', tabindex: '0' }, h('pre', { class: 'md wrap' }, S.modal.text || '')),
+    const { notice, open, full } = S.modal;
+    const body = h('div', { class: 'mb scroll lic-list', tabindex: '0' },
+      notice.intro && h('p', { class: 'lic-intro', lang: 'en' }, notice.intro),
+      notice.chapters.map((chapter, number) =>
+        licenceChapter(chapter, number, open.includes(number), full.includes(number))));
+    return modalShell(null, t('licenses.title'), 'm-title4', body,
       h('div', { class: 'mf' }, actionButton(t('dialog.close'), 'primary', OTG.act.closeOverlay, null, 'modal-no')),
-      true);
+      true, 'licenses');
   }
 
   // ----- the catalogue of extra models -------------------------------------------------------

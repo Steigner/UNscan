@@ -6,7 +6,7 @@ from string import Formatter
 
 import pytest
 
-from unscan.settings import OUTPUT_FORMATS
+from unscan.settings import OUTPUT_CHOICES
 from unscan.texts import LANGUAGES, TEXTS, t, texts_for
 
 WEB_JS = Path(__file__).resolve().parents[1] / "src" / "unscan" / "web" / "js"
@@ -79,7 +79,7 @@ def _keys_used_by_the_page() -> set[str]:
     keys |= set(re.findall(r'"((?:error|result|busy|models)\.\w+)"', python))
     for speed in ("hare", "turtle"):
         keys |= {f"model.{speed}.name", f"model.{speed}.desc"}
-    for fmt in OUTPUT_FORMATS:
+    for fmt in OUTPUT_CHOICES:
         keys |= {f"format.{fmt}", f"format.help.{fmt}", f"format.convert.{fmt}"}
     return keys
 
@@ -112,8 +112,8 @@ def test_translations_differ_from_english(language: str) -> None:
 
 
 def test_the_page_offers_the_formats_python_can_write() -> None:
-    """The list in store.js and settings.OUTPUT_FORMATS must not drift apart."""
+    """The list in store.js and settings.OUTPUT_CHOICES must not drift apart."""
     store = (WEB_JS / "store.js").read_text(encoding="utf-8")
     match = re.search(r"const formats = \[([^\]]*)\]", store)
     assert match is not None
-    assert tuple(re.findall(r"'(\w+)'", match[1])) == OUTPUT_FORMATS
+    assert tuple(re.findall(r"'(\w+)'", match[1])) == OUTPUT_CHOICES

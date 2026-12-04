@@ -14,7 +14,9 @@
     format: 'docx',
     folder: '',
     defaultFolder: '',
-    outName: '',
+    outStem: '', // the file name as the user typed it, without the extension
+    outName: '', // the free file name Python planned, with the extension
+    outRenamed: false, // that file name exists already, so Python added a number
     models: { hare: { installed: false, size_mb: 0 }, turtle: { installed: false, size_mb: 0 } },
     labels: {}, // the user's name and picture per model: { id: { name, icon } }
     icons: [], // the pictures the user may choose from
@@ -22,10 +24,11 @@
     menu: null, // lang | model | export
     panel: null, // settings
     modal: null, // { type: confirm | downloading | delete | licenses | support | catalog | edit, ... }
+    // licenses: { notice, open: [chapter numbers that are unfolded], full: [chapters showing their text] }
     busy: { elapsed: 0, stage: 'loading_models', page: null, total: null },
     result: null,
     paper: null, // the sanitised preview element, created once per result
-    tab: 'doc',
+    previewOpen: false, // the document preview is folded away until the user opens it
     error: null, // { key, details }
     toast: null, // { kind, text, action }
     autoUpdate: false,
@@ -34,8 +37,9 @@
     dragging: false,
   };
 
-  // Every output format, in the order of the form; the same list as settings.OUTPUT_FORMATS.
-  const formats = ['docx', 'xlsx', 'odt', 'ods', 'txt', 'md'];
+  // Every output choice, in the order of the form; the same list as settings.OUTPUT_CHOICES.
+  // The last one, "preview", saves no file.
+  const formats = ['docx', 'xlsx', 'odt', 'ods', 'txt', 'md', 'preview'];
 
   let scheduled = false;
   let renderer = null;

@@ -37,6 +37,7 @@ TEXTS: dict[str, str] = {
     "format.ods": "ODS",
     "format.txt": "Tekst",
     "format.md": "Markdown",
+    "format.preview": "Podgląd",
     "format.help.docx": (
         "Nagłówki, akapity, listy i tabele są zapisywane jako edytowalne elementy Worda."
     ),
@@ -51,15 +52,20 @@ TEXTS: dict[str, str] = {
     ),
     "format.help.txt": "Zwykły tekst bez formatowania.",
     "format.help.md": "Tekst z zachowaną strukturą nagłówków, list i tabel.",
+    "format.help.preview": (
+        "Nic nie jest zapisywane. Wynik zobaczysz tutaj i możesz go potem zapisać."
+    ),
     "format.convert.docx": "Konwertuj do Worda",
     "format.convert.xlsx": "Konwertuj do Excela",
     "format.convert.odt": "Konwertuj do ODT",
     "format.convert.ods": "Konwertuj do ODS",
     "format.convert.txt": "Konwertuj na tekst",
     "format.convert.md": "Konwertuj do Markdown",
+    "format.convert.preview": "Pokaż podgląd",
     "out.label": "Zapisz w",
     "out.change": "Zmień…",
-    "out.file": "Plik: {name}",
+    "out.name": "Nazwa pliku",
+    "out.renamed": "Ta nazwa jest już zajęta. Plik zostanie zapisany jako {name}.",
     "footer.need_file": "Wybierz plik, aby zacząć.",
     "footer.local": "Konwersja odbywa się na tym komputerze.",
     "convert.retry": "Spróbuj ponownie",
@@ -72,12 +78,10 @@ TEXTS: dict[str, str] = {
     "busy.aria": "Konwersja dokumentu",
     "busy.refused": "Poczekaj na zakończenie bieżącej konwersji.",
     "done.title": "Gotowe w {seconds} s",
-    "done.saved": "Zapisano {name} w folderze {folder}",
+    "done.saved": "Zapisano jako {path}",
     "done.not_saved": "Dokument został odczytany i czeka na zapisanie.",
     "done.show_in_folder": "Pokaż w folderze",
-    "done.tabs": "Podgląd wyniku",
-    "done.tab_doc": "Dokument",
-    "done.tab_md": "Markdown",
+    "done.preview": "Podgląd dokumentu",
     "done.copy": "Kopiuj tekst",
     "done.copied": "Skopiowano tekst do schowka.",
     "done.new": "Nowy dokument",
@@ -201,5 +205,6 @@ TEXTS: dict[str, str] = {
         "Nie udało się sprawdzić dostępności aktualizacji. Sprawdź połączenie z internetem."
     ),
     "licenses.title": "Licencje modeli i bibliotek",
+    "licenses.full_text": "Pełny tekst licencji",
     "dialog.close": "Zamknij",
 }

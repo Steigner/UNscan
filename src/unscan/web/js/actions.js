@@ -93,9 +93,19 @@
   }
 
   async function showLicenses() {
-    const text = await api().notice();
-    set({ panel: null, modal: { type: 'licenses', text } });
+    const notice = await api().notice();
+    set({ panel: null, modal: { type: 'licenses', notice, open: [], full: [] } });
   }
+
+  /** Add or remove a chapter number in one of the two lists of the licence dialog. */
+  function toggleListed(list, number) {
+    const modal = S.modal;
+    const now = modal[list].includes(number) ? modal[list].filter((n) => n !== number) : [...modal[list], number];
+    set({ modal: { ...modal, [list]: now } });
+  }
+
+  const toggleChapter = (number) => toggleListed('open', number);
+  const toggleChapterText = (number) => toggleListed('full', number);
 
   async function setLanguage(code) {
     if (savingLanguage) return;
@@ -123,13 +133,6 @@
     OTG.restoreFocus('model');
   }
 
-  async function setFormat(id) {
-    set({ format: id });
-    api().set_option('output_format', id);
-    const plan = await api().plan(id);
-    if (!plan.error) set({ folder: plan.folder, outName: plan.name });
-  }
-
   function cycle(event, ids, current, choose, prefix) {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!step) return;
@@ -139,8 +142,7 @@
     OTG.restoreFocus(prefix + next);
   }
 
-  const formatKeys = (event) => cycle(event, OTG.formats, S.format, setFormat, 'fmt-');
-  const tabKeys = (event) => cycle(event, ['doc', 'md'], S.tab, setTab, 'tab-');
+  const formatKeys = (event) => cycle(event, OTG.formats, S.format, (id) => OTG.act.setFormat(id), 'fmt-');
   const themeKeys = (event) => cycle(event, THEMES, S.theme, setTheme, 'theme-');
 
   function setTheme(id) {
@@ -148,8 +150,8 @@
     api().set_option('theme', id);
   }
 
-  function setTab(id) {
-    set({ tab: id });
+  function togglePreview() {
+    set({ previewOpen: !S.previewOpen });
   }
 
   async function toggleAutoUpdate() {
@@ -202,8 +204,8 @@
     const thumb = file.thumbnail ? h('img', { src: file.thumbnail, alt: t('file.preview_alt') }) : null;
     convertToken++;
     set({
-      file, thumb, folder: result.folder, outName: result.name, step: 'ready',
-      result: null, paper: null, error: null, menu: null,
+      file, thumb, folder: result.folder, outStem: result.stem, outName: result.name,
+      outRenamed: result.renamed, step: 'ready', result: null, paper: null, error: null, menu: null,
     });
   }
 
@@ -222,16 +224,16 @@
     convertToken++;
     set({
       file: null, thumb: null, step: 'empty', result: null, paper: null, error: null, menu: null,
-      folder: S.defaultFolder, outName: '',
+      folder: S.defaultFolder, outStem: '', outName: '', outRenamed: false,
     });
     OTG.restoreFocus('drop');
   }
 
   async function chooseFolder() {
-    const result = await api().choose_folder();
+    const result = await api().choose_folder(S.outStem);
     if (result.cancelled) return;
     if (result.error) return problem(result);
-    set({ folder: result.folder, outName: result.name });
+    set({ folder: result.folder, outName: result.name, outRenamed: result.renamed });
   }
 
   // ----- converting ----------------------------------------------------------------------------
@@ -239,7 +241,7 @@
   async function convert() {
     if (S.step === 'empty' || S.step === 'converting') return;
     if (!S.models[S.model].installed) return askDownload(S.model, true);
-    const result = await api().start_convert(S.model, S.format);
+    const result = await api().start_convert(S.model, S.format, S.outStem);
     if (result.error) return problem(result);
     set({
       step: 'converting', error: null, menu: null,
@@ -284,7 +286,11 @@
       const text = cell.textContent.trim();
       if (text && /^[-−+]?[\d\s .,]+%?$/.test(text)) cell.classList.add('n');
     }
-    set({ result: { ...status, format: S.format }, paper, tab: 'doc', step: 'done', menu: null });
+    // The preview stays folded, unless it is all the user asked for: then nothing else shows the result.
+    set({
+      result: { ...status, format: S.format }, paper, previewOpen: S.format === 'preview',
+      step: 'done', menu: null,
+    });
     OTG.restoreFocus('primary');
   }
 
@@ -315,12 +321,12 @@
     set({ menu: null });
     const result = await api().save_as(id);
     if (result.error) return problem(result);
-    set({ result: { ...S.result, saved: { name: result.name, folder: result.folder }, save_error: null } });
+    set({ result: { ...S.result, saved: result.path, save_error: null } });
     toast('ok', t('done.saved_as', { name: result.name }));
   }
 
   async function copyText() {
-    if (await copy(S.result.text || S.result.markdown)) toast('ok', t('done.copied'));
+    if (await copy(S.result.text)) toast('ok', t('done.copied'));
   }
 
   async function copyDetails() {
@@ -475,8 +481,8 @@
   }
 
   window.OTG.act = {
-    toggleMenu, closeOverlay, openSettings, openSupport, showLicenses, setLanguage, setModel, setFormat,
-    formatKeys, tabKeys, themeKeys, setTheme, setTab, toggleAutoUpdate, toggleOnlineCatalog,
+    toggleMenu, closeOverlay, openSettings, openSupport, showLicenses, toggleChapter, toggleChapterText,
+    setLanguage, setModel, formatKeys, themeKeys, setTheme, togglePreview, toggleAutoUpdate, toggleOnlineCatalog,
     checkUpdate, openLink, onFileChosen, chooseFile,
     pasteImage, removeFile, chooseFolder, convert, cancelConvert, newDocument, openFile,
     showInFolder, saveAs, copyText, copyDetails, askDownload, askDelete, startDownload,

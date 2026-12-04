@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { h, icon, rich, state: S } = window.OTG;
+  const { h, icon, state: S } = window.OTG;
   const t = (key, values) => OTG.i18n.t(key, values);
 
   function header() {
@@ -109,10 +109,33 @@
         h('output', { class: 'fld', id: 'out-dir', title: S.folder },
           icon('folder'), h('span', { class: 'ell' }, S.folder)),
         h('button', { type: 'button', class: 'btn tertiary md', 'data-f': 'folder', onclick: OTG.act.chooseFolder },
-          t('out.change'))),
-      S.outName && h('div', { class: 'help' }, rich(t('out.file', { name: '{name}' }), {
-        name: h('b', { class: 'nowrap', title: S.outName }, S.outName),
-      })));
+          t('out.change'))));
+  }
+
+  /** The file name the user may change; the extension follows the chosen format. */
+  function nameField() {
+    const hasFile = S.step !== 'empty';
+    return h('div', null,
+      h('label', { class: 'lbl', for: 'out-name' }, t('out.name')),
+      h('div', { class: 'namebox' + (hasFile ? '' : ' off') },
+        h('input', {
+          type: 'text', id: 'out-name', 'data-f': 'out-name', value: S.outStem, disabled: !hasFile,
+          autocomplete: 'off', spellcheck: 'false', maxlength: '120',
+          oninput: (event) => OTG.act.typeName(event.target.value),
+          onchange: OTG.act.commitName,
+          onkeydown: (event) => { if (event.key === 'Enter') event.target.blur(); },
+        }),
+        h('span', { class: 'sfx' }, '.' + S.format)),
+      h('div', { class: 'help', id: 'out-hint', hidden: !(hasFile && S.outRenamed) },
+        t('out.renamed', { name: S.outName })));
+  }
+
+  /** Update the "name is taken" line in place: a redraw would take the focus from the field. */
+  function showNameHint() {
+    const hint = document.getElementById('out-hint');
+    if (!hint) return;
+    hint.hidden = !S.outRenamed;
+    hint.textContent = t('out.renamed', { name: S.outName });
   }
 
   function errorNote() {
@@ -136,7 +159,9 @@
           step(1, t('step.file'), 'h-file'), hasFile ? fileTile() : dropZone()),
         h('section', { class: 'col', 'aria-labelledby': 'h-out' },
           step(2, t('step.output'), 'h-out'),
-          h('div', { class: 'tile form' }, modelField(), formatSwitcher(), folderField()))));
+          // Nothing is saved for the preview, so there is no folder and no file name to ask for.
+          h('div', { class: 'tile form' }, modelField(), formatSwitcher(),
+            S.format !== 'preview' && [folderField(), nameField()]))));
   }
 
   function formFooter() {
@@ -154,5 +179,5 @@
     ];
   }
 
-  window.OTG.views = Object.assign(window.OTG.views || {}, { header, formView, formFooter });
+  window.OTG.views = Object.assign(window.OTG.views || {}, { header, formView, formFooter, showNameHint });
 })();

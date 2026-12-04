@@ -42,7 +42,11 @@
       const menu = document.querySelector('.menu, .hmenu');
       target = menu && (menu.querySelector('.sel') || menu.querySelector('.mi'));
     }
-    if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+    if (target && target !== document.activeElement) {
+      target.focus({ preventScroll: true });
+      // A field drawn again keeps what the user typed; the cursor goes to the end of it.
+      if (target.tagName === 'INPUT' && target.type === 'text') target.setSelectionRange(target.value.length, target.value.length);
+    }
   }
 
   function render() {
@@ -52,6 +56,7 @@
     const restoreMain = keepScroll('.main');
     const restorePreview = keepScroll('.pv');
     const restoreCatalog = keepScroll('.cat-list');
+    const restoreLicences = keepScroll('.lic-list');
     const [content, footer] = mainContent();
     document.body.dataset.step = S.step;
     fill($('hdr'), OTG.views.header());
@@ -64,6 +69,7 @@
     restoreMain();
     restorePreview();
     restoreCatalog();
+    restoreLicences();
     // The settings panel stays under the name dialog; only the top layer takes the keyboard.
     const panel = document.querySelector('.panel');
     if (panel) panel.toggleAttribute('inert', Boolean(S.modal));
@@ -76,6 +82,8 @@
 
   function onKeyDown(event) {
     const mod = event.ctrlKey || event.metaKey;
+    // In a text field, Ctrl+V pastes text and Ctrl+O is not ours either.
+    const typing = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement;
     // A reload would drop the page state while Python still holds the file and the job.
     if (event.key === 'F5' || (mod && event.key.toLowerCase() === 'r')) {
       event.preventDefault();
@@ -86,10 +94,10 @@
         OTG.act.closeOverlay();
         if (trigger) OTG.restoreFocus(trigger);
       }
-    } else if (mod && event.key.toLowerCase() === 'v' && !S.modal && !S.panel) {
+    } else if (mod && !typing && event.key.toLowerCase() === 'v' && !S.modal && !S.panel) {
       event.preventDefault();
       OTG.act.pasteImage();
-    } else if (mod && event.key.toLowerCase() === 'o' && !S.modal && !S.panel) {
+    } else if (mod && !typing && event.key.toLowerCase() === 'o' && !S.modal && !S.panel) {
       event.preventDefault();
       OTG.act.chooseFile();
     } else if (S.menu && ['ArrowDown', 'ArrowUp'].includes(event.key)) {

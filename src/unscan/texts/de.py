@@ -37,6 +37,7 @@ TEXTS: dict[str, str] = {
     "format.ods": "ODS",
     "format.txt": "Text",
     "format.md": "Markdown",
+    "format.preview": "Vorschau",
     "format.help.docx": (
         "Überschriften, Absätze, Listen und Tabellen werden echte Word-Elemente, keine Textfelder."
     ),
@@ -53,15 +54,20 @@ TEXTS: dict[str, str] = {
     ),
     "format.help.txt": "Reiner Text ohne Formatierung.",
     "format.help.md": "Text mit erhaltener Gliederung: Überschriften, Listen und Tabellen.",
+    "format.help.preview": (
+        "Es wird nichts gespeichert. Sie sehen das Ergebnis hier und können es danach speichern."
+    ),
     "format.convert.docx": "In Word umwandeln",
     "format.convert.xlsx": "In Excel umwandeln",
     "format.convert.odt": "In ODT umwandeln",
     "format.convert.ods": "In ODS umwandeln",
     "format.convert.txt": "In Text umwandeln",
     "format.convert.md": "In Markdown umwandeln",
+    "format.convert.preview": "Vorschau anzeigen",
     "out.label": "Speichern in",
     "out.change": "Ändern…",
-    "out.file": "Datei: {name}",
+    "out.name": "Dateiname",
+    "out.renamed": "Dieser Name ist schon vergeben. Gespeichert wird als {name}.",
     "footer.need_file": "Wählen Sie zuerst eine Datei aus.",
     "footer.local": "Die Verarbeitung erfolgt nur auf diesem Computer.",
     "convert.retry": "Erneut versuchen",
@@ -74,12 +80,10 @@ TEXTS: dict[str, str] = {
     "busy.aria": "Dokumentumwandlung",
     "busy.refused": "Bitte warten Sie, bis das aktuelle Dokument verarbeitet ist.",
     "done.title": "Fertig in {seconds} s",
-    "done.saved": "Gespeichert als {name} in {folder}",
+    "done.saved": "Gespeichert als {path}",
     "done.not_saved": "Das Dokument wurde gelesen, ist aber noch nicht gespeichert.",
     "done.show_in_folder": "Im Ordner anzeigen",
-    "done.tabs": "Ergebnisvorschau",
-    "done.tab_doc": "Dokumentvorschau",
-    "done.tab_md": "Markdown",
+    "done.preview": "Dokumentvorschau",
     "done.copy": "Text kopieren",
     "done.copied": "Der Text wurde in die Zwischenablage kopiert.",
     "done.new": "Neues Dokument",
@@ -217,5 +221,6 @@ TEXTS: dict[str, str] = {
         "Neue Versionen konnten nicht geprüft werden. Prüfen Sie Ihre Internetverbindung."
     ),
     "licenses.title": "Lizenzen der Modelle und Bibliotheken",
+    "licenses.full_text": "Vollständiger Lizenztext",
     "dialog.close": "Schließen",
 }

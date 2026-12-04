@@ -37,52 +37,55 @@
 
   function doneNote() {
     const result = S.result;
+    const seconds = t('done.title', { seconds: OTG.i18n.seconds(result.seconds) });
     if (!result.saved) {
+      // Asking for the preview only is not a problem: nothing was meant to be saved.
+      const wanted = S.result.format === 'preview' && !result.save_error;
       const key = result.save_error ? result.save_error.key : 'done.not_saved';
-      return h('div', { class: 'note warn', role: 'status' },
-        icon('warn', 20),
-        h('div', { class: 'nb' }, h('div', { class: 'nt' }, t('done.title', { seconds: OTG.i18n.seconds(result.seconds) })),
-          h('div', null, t(key))));
+      return h('div', { class: 'note ' + (wanted ? 'ok' : 'warn'), role: 'status' },
+        icon(wanted ? 'checkf' : 'warn', 20),
+        h('div', { class: 'nb' }, h('div', { class: 'nt' }, seconds), h('div', null, t(key))));
     }
+    // The whole path as one text, so it can be read and copied in one piece.
     return h('div', { class: 'note ok', role: 'status' },
       icon('checkf', 20),
       h('div', { class: 'nb' },
-        h('div', { class: 'nt' }, t('done.title', { seconds: OTG.i18n.seconds(result.seconds) })),
-        h('div', null, rich(t('done.saved', { name: '{name}', folder: '{folder}' }), {
-          name: h('b', null, result.saved.name), folder: result.saved.folder,
+        h('div', { class: 'nt' }, seconds),
+        h('div', null, rich(t('done.saved', { path: '{path}' }), {
+          path: h('b', { class: 'path' }, result.saved),
         }))),
       h('button', { type: 'button', class: 'btn ghost md', onclick: OTG.act.showInFolder },
         t('done.show_in_folder')));
   }
 
-  function tab(id, label) {
-    const selected = S.tab === id;
-    return h('button', {
-      type: 'button', role: 'tab', class: 'tab', 'aria-selected': String(selected),
-      'data-f': 'tab-' + id, tabindex: selected ? '0' : '-1', onclick: () => OTG.act.setTab(id),
-    }, label);
-  }
-
   function preview() {
-    if (S.tab === 'md') return h('pre', { class: 'md' }, S.result.markdown || t('done.empty'));
     if (!S.paper || !S.paper.childNodes.length) return h('div', { class: 'paper' }, h('p', null, t('done.empty')));
     return S.paper;
   }
 
+  /** The document preview is folded away; a click on its title unfolds it. */
+  function previewBox() {
+    const open = S.previewOpen;
+    return h('div', { class: 'pvt' + (open ? ' open' : '') },
+      h('div', { class: 'pvh' },
+        h('button', {
+          type: 'button', class: 'disc', 'data-f': 'preview', 'aria-expanded': String(open),
+          'aria-controls': 'pv-body', onclick: OTG.act.togglePreview,
+        }, h('span', { class: 'grow' }, t('done.preview')), icon('chev', 20)),
+        h('button', { type: 'button', class: 'btn ghost md', 'data-f': 'copy', onclick: OTG.act.copyText },
+          icon('copy'), t('done.copy'))),
+      open && h('div', { class: 'pv', id: 'pv-body', tabindex: '0', role: 'region', 'aria-label': t('done.preview') },
+        preview()));
+  }
+
   function doneView() {
-    return h('div', { class: 'shell grow' },
-      doneNote(),
-      h('div', { class: 'pvt' },
-        h('div', { class: 'tabs', role: 'tablist', 'aria-label': t('done.tabs'), onkeydown: OTG.act.tabKeys },
-          tab('doc', t('done.tab_doc')), tab('md', t('done.tab_md')),
-          h('span', { class: 'grow' }),
-          h('button', { type: 'button', class: 'btn ghost md', 'data-f': 'copy', onclick: OTG.act.copyText },
-            icon('copy'), t('done.copy'))),
-        h('div', { class: 'pv', tabindex: '0', role: 'tabpanel' }, preview())));
+    return h('div', { class: 'shell grow' }, doneNote(), previewBox());
   }
 
   function exportMenu() {
-    const items = OTG.formats.filter((id) => id !== S.result.format);
+    // The file was written in the chosen format already; without a file, Word is the main button.
+    const skip = [S.result.format, S.result.saved ? null : 'docx'];
+    const items = OTG.formats.filter((id) => id !== 'preview' && !skip.includes(id));
     return h('div', { class: 'menu up', role: 'menu', 'aria-label': t('done.more_formats') },
       items.map((id) => h('button', {
         type: 'button', role: 'menuitem', class: 'mi', onclick: () => OTG.act.saveAs(id),

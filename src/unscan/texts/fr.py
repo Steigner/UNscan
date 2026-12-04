@@ -39,6 +39,7 @@ TEXTS: dict[str, str] = {
     "format.ods": "ODS",
     "format.txt": "Texte",
     "format.md": "Markdown",
+    "format.preview": "Aperçu",
     "format.help.docx": (
         "Titres, paragraphes, listes et tableaux deviennent de vrais éléments Word, "
         "pas des zones de texte."
@@ -56,15 +57,20 @@ TEXTS: dict[str, str] = {
     ),
     "format.help.txt": "Texte brut sans mise en forme.",
     "format.help.md": "Texte qui garde sa structure : titres, listes et tableaux.",
+    "format.help.preview": (
+        "Rien n’est enregistré. Vous voyez le résultat ici et pouvez l’enregistrer ensuite."
+    ),
     "format.convert.docx": "Convertir en Word",
     "format.convert.xlsx": "Convertir en Excel",
     "format.convert.odt": "Convertir en ODT",
     "format.convert.ods": "Convertir en ODS",
     "format.convert.txt": "Convertir en texte",
     "format.convert.md": "Convertir en Markdown",
+    "format.convert.preview": "Afficher l’aperçu",
     "out.label": "Enregistrer dans",
     "out.change": "Modifier…",
-    "out.file": "Fichier : {name}",
+    "out.name": "Nom du fichier",
+    "out.renamed": "Ce nom existe déjà. Le fichier sera enregistré sous {name}.",
     "footer.need_file": "Choisissez d’abord un fichier.",
     "footer.local": "Le traitement se fait uniquement sur cet ordinateur.",
     "convert.retry": "Réessayer",
@@ -77,12 +83,10 @@ TEXTS: dict[str, str] = {
     "busy.aria": "Conversion du document",
     "busy.refused": "Veuillez patienter jusqu’à la fin du traitement du document en cours.",
     "done.title": "Terminé en {seconds} s",
-    "done.saved": "Enregistré sous {name} dans {folder}",
+    "done.saved": "Enregistré sous {path}",
     "done.not_saved": "Le document a été lu mais n’est pas encore enregistré.",
     "done.show_in_folder": "Afficher dans le dossier",
-    "done.tabs": "Aperçu du résultat",
-    "done.tab_doc": "Aperçu du document",
-    "done.tab_md": "Markdown",
+    "done.preview": "Aperçu du document",
     "done.copy": "Copier le texte",
     "done.copied": "Le texte a été copié dans le presse-papiers.",
     "done.new": "Nouveau document",
@@ -216,5 +220,6 @@ TEXTS: dict[str, str] = {
         "Impossible de rechercher une nouvelle version. Vérifiez votre connexion Internet."
     ),
     "licenses.title": "Licences des modèles et des bibliothèques",
+    "licenses.full_text": "Texte complet de la licence",
     "dialog.close": "Fermer",
 }
