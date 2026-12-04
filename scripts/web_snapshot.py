@@ -45,7 +45,8 @@ def mock_data(
 
     from tests.conftest import _sample_table
     from unscan.catalog import listing, parse_catalog
-    from unscan.export_other import document_html, document_markdown, document_text
+    from unscan.export_other import document_html, document_text
+    from unscan.notice import load_notice
     from unscan.settings import ICONS
     from unscan.source_info import describe_source
     from unscan.texts import LANGUAGES, texts_for
@@ -64,10 +65,10 @@ def mock_data(
         "texts": {code: texts_for(code) for code in LANGUAGES},
         "file": info.as_dict() if info else None,
         "folder": r"C:\Users\Jana\Documents",
-        "name": "Tab. 1.5 Počet a podíl osob ve věku 15–64 let.docx",
+        "stem": "Tab. 1.5 Počet a podíl osob ve věku 15–64 let",
         "html": document_html(document),
-        "markdown": document_markdown(document),
         "text": document_text(document),
+        "notice": load_notice(),
         "catalog": listing(models, set(), language),
         "icons": list(ICONS),
     }
