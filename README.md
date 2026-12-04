@@ -12,8 +12,9 @@ built on [Docling](https://github.com/docling-project/docling).
 1. Drop a file onto the window, click "Choose file", or paste a screenshot with Ctrl+V
    (Cmd+V on macOS).
 2. Pick the output: Word (`.docx`), Excel (`.xlsx`, tables), OpenDocument text (`.odt`) or
-   spreadsheet (`.ods`, tables) for LibreOffice, plain text (`.txt`) or Markdown (`.md`), and
-   press "Convert". The result is saved next to the file and shown as a preview.
+   spreadsheet (`.ods`, tables) for LibreOffice, plain text (`.txt`) or Markdown (`.md`), or
+   just a preview that saves nothing. Name the file if you like, and press "Convert". The result
+   is saved next to the file, and a preview of it can be opened.
 
 - **Inputs:** PNG, JPG/JPEG, GIF, WEBP and PDF (digital or scanned).
 - **Word output:** no text boxes and no absolute positioning. Headings, lists and tables are

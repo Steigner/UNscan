@@ -24,7 +24,7 @@ web page (file dialog, drop, Ctrl+V, model and format choice)
    ▼                           │
 ui_api.py ──► workflow.py ──► convert.py ──► DoclingDocument ──┬──► export_docx.py ──► .docx
  (the bridge)  (one job)       (Docling)                       └──► export_other.py ──► .xlsx / .txt / .md
-                                                                    (+ HTML and Markdown preview)
+                                                                    (+ HTML and text preview)
 ```
 
 `settings.py` provides the settings, `texts/` the UI texts and `models.py` the models.
@@ -46,6 +46,7 @@ All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for 
 | `extra_models.py` | Extra models from the catalogue: description file, download (child), delete |
 | `source_info.py` | Name, size, pixel size and a thumbnail of the chosen file (first page for a PDF) |
 | `export_files.py` | Safe, non-overwriting file names; write a format; open or show a file |
+| `notice.py` | Read `assets/NOTICE.md` (licences, one chapter per licence) into data for the licence dialog |
 | `updates.py` | Opt-in look for a newer GitHub release (off by default) |
 | `texts/` | One module per interface language and the `t()` lookup |
 | `convert.py`, `pipelines.py` | Public conversion API; the cached Docling converters (hare, turtle, extra full-page model) |
@@ -61,7 +62,7 @@ without a window. The web files live in `web/`:
 web/index.html          the page: a CSP without inline code, the icon sprite, the script list
 web/css/                fonts, tokens (Carbon Gray 10 / Gray 100), base, components, layout
 web/js/                 dom, i18n, store, model-info, view-form, view-result, view-overlays,
-                        view-support, actions, app
+                        view-support, actions, actions-output, app
 web/fonts/, web/img/    IBM Plex (SIL OFL), the hare, turtle and coffee pictures, icon.svg
                         (the favicon, drawn by scripts/icon_art.py)
 ```
@@ -69,16 +70,22 @@ web/fonts/, web/img/    IBM Plex (SIL OFL), the hare, turtle and coffee pictures
 ## Main window
 
 1. A header shows only the language menu and Settings (no logo, no name). "Support me" lives in Settings. Below, step 1 is the file
-   (a large drop area, or the chosen file with a preview) and step 2 the output: model, format and
-   folder. The big button at the bottom says what happens, for example "Convert to Word".
+   (a large drop area, or the chosen file with a preview) and step 2 the output: model, format,
+   folder and file name. The format list ends with "Preview": nothing is saved then, and the folder
+   and name fields are hidden. The user may type their own file name (the extension follows the
+   format; an existing file is never overwritten, the page says which name it will get). The big
+   button at the bottom says what happens, for example "Convert to Word".
 2. The user drops a file, uses "Choose file" or presses Ctrl+V (Cmd+V). Python reads the dropped
    path itself (pywebview DOM events), so the page never receives file contents.
 3. "Convert" runs the job in the background. The page polls `poll()`: stage, page and elapsed time.
    "Cancel" returns to step 1 and 2 at once and stops the work at the next safe point. A new job
    waits for that stop.
 4. When it finishes, the result is saved as `<input name>.<format>` next to the input (the
-   Documents folder for pasted images; never overwriting: `name (2).docx`). The page shows a
-   document preview (Docling HTML) and the Markdown. "Also save as…" writes other formats.
+   Documents folder for pasted images; never overwriting: `name (2).docx`), unless the user typed
+   a name or chose "Preview". The page shows the full path of the saved file as one text, "Show in
+   folder" and a document preview (Docling HTML) that stays folded until it is clicked open (it is
+   open from the start after "Preview", which is then the whole result). "Also save as…" writes
+   other formats.
 5. A missing model opens the download dialog first. When it finishes, the conversion starts.
 6. On error: a short human message, a "Copy details" button, full details in the log file.
 

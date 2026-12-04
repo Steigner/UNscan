@@ -30,11 +30,12 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
   Ctrl+V (Cmd+V on macOS), files dropped onto the window or picked with "Choose file".
 - **Outputs:** Word `.docx` (the main output), Excel `.xlsx` (tables), OpenDocument text `.odt`
   and spreadsheet `.ods` (tables; LibreOffice, Google Docs and Sheets), plain text `.txt` and
-  Markdown `.md`. The Markdown is also shown as a preview inside the app.
-- **Conversion:** the user chooses a file, a model and an output format, then presses one
-  button ("Convert to Word"). Fast (hare, Docling's standard pipeline) is the default; Thorough
-  (turtle, experimental) is a slow option. The result is saved automatically and shown in a
-  preview; "Also save as…" writes the other formats.
+  Markdown `.md`. A last choice, "Preview", saves nothing and only shows the result.
+- **Conversion:** the user chooses a file, a model, an output format and, if they like, their own
+  file name, then presses one button ("Convert to Word"). Fast (hare, Docling's standard
+  pipeline) is the default; Thorough (turtle, experimental) is a slow option. The result is
+  saved automatically (its full path is shown, with "Show in folder"); a document preview can be
+  unfolded; "Also save as…" writes the other formats.
 - **App language:** 10 interface languages match the website. The header picker remembers the
   selection. English is the fallback when the system locale is unavailable.
 - **Models:** on first start, the app asks before downloading the Fast model (562 MB). If the
