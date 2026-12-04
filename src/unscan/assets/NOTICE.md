@@ -1,32 +1,25 @@
 # Third-party material
 
-## Typeface
+Unscan is released under the MIT licence. It is built on the projects below, grouped by
+licence. Read each project's own page for the exact terms of the version we use.
 
-The web interface bundles IBM Plex Sans and IBM Plex Mono (`web/fonts/`), copyright IBM Corp.,
-under the SIL Open Font License 1.1. The licence text is `web/fonts/OFL.txt`.
+## MIT
 
-## Libraries and models
+- [Docling](https://github.com/docling-project/docling): Reads documents and builds their structure.
+- [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR): The Thorough model (optional download).
+- [python-docx](https://github.com/python-openxml/python-docx): Writes Word files.
+- [openpyxl](https://openpyxl.readthedocs.io/): Writes Excel files.
 
-Unscan is built on these projects. Read their pages for the licence terms of each version:
-[Docling](https://github.com/docling-project/docling) (MIT),
-[GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) (MIT),
-[RapidOCR](https://github.com/RapidAI/RapidOCR) (Apache-2.0),
-[pywebview](https://pywebview.flowrl.com/) (BSD-3-Clause),
-[python-docx](https://github.com/python-openxml/python-docx) (MIT),
-[openpyxl](https://openpyxl.readthedocs.io/) (MIT),
-[Pillow](https://python-pillow.org/) and [PyTorch](https://pytorch.org/).
+## Apache-2.0
 
-## Artwork
-
-The hare, turtle, and coffee illustrations (`web/img/`) come from [Noto Emoji](https://github.com/googlefonts/noto-emoji).
-The original artwork is distributed under the Apache License, Version 2.0 (Apache-2.0).
-The images were converted to RGBA and resized from 512 px to 128 px.
-
-- `hare.png` comes from [Noto Emoji Rabbit (U+1F407)](https://raw.githubusercontent.com/googlefonts/noto-emoji/de7f127a26f7044e5647490af9e3b187d9532703/png/512/emoji_u1f407.png).
-- `turtle.png` comes from [Noto Emoji Turtle (U+1F422)](https://raw.githubusercontent.com/googlefonts/noto-emoji/de7f127a26f7044e5647490af9e3b187d9532703/png/512/emoji_u1f422.png).
-- `coffee.png` comes from [Noto Emoji Hot Beverage (U+2615)](https://raw.githubusercontent.com/googlefonts/noto-emoji/de7f127a26f7044e5647490af9e3b187d9532703/png/512/emoji_u2615.png).
-
-## Apache License 2.0
+- [RapidOCR](https://github.com/RapidAI/RapidOCR): Text recognition of the Fast model (PaddleOCR models).
+- [Docling Heron](https://huggingface.co/docling-project/docling-layout-heron): Finds headings, paragraphs, lists, tables and pictures.
+- [IBM Carbon](https://carbondesignsystem.com/): Design system and icons.
+- [Noto Emoji](https://github.com/googlefonts/noto-emoji): The hare, turtle and coffee pictures.
+  The images were converted to RGBA and resized from 512 px to 128 px.
+  - `hare.png` comes from [Noto Emoji Rabbit (U+1F407)](https://raw.githubusercontent.com/googlefonts/noto-emoji/de7f127a26f7044e5647490af9e3b187d9532703/png/512/emoji_u1f407.png)
+  - `turtle.png` comes from [Noto Emoji Turtle (U+1F422)](https://raw.githubusercontent.com/googlefonts/noto-emoji/de7f127a26f7044e5647490af9e3b187d9532703/png/512/emoji_u1f422.png)
+  - `coffee.png` comes from [Noto Emoji Hot Beverage (U+2615)](https://raw.githubusercontent.com/googlefonts/noto-emoji/de7f127a26f7044e5647490af9e3b187d9532703/png/512/emoji_u2615.png)
 
 ```text
                                  Apache License
@@ -232,21 +225,30 @@ The images were converted to RGBA and resized from 512 px to 128 px.
    limitations under the License.
 ```
 
-## Fraunces title font
+## BSD-3-Clause
 
-OTG Kavarna Display is a modified static instance of Fraunces by the Fraunces Project Authors.
-It is distributed under the SIL Open Font License, Version 1.1. The Google Fonts source is pinned
-to commit `06bfe0d62a98375cb09c942fa18e68bd32cff057` with axes `wght=900 SOFT=75 WONK=1 opsz=30`.
-[Source font](https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf)
+- [pywebview](https://pywebview.flowrl.com/): Shows the app window.
+- [PyTorch](https://pytorch.org/): Runs the layout and table models.
+  Some parts of PyTorch come under other licences, among them Apache-2.0, MIT and Zlib.
 
-The upstream licence is included below and alongside the font in [fonts/OFL.txt](fonts/OFL.txt).
+## MIT-CMU
+
+- [Pillow](https://python-pillow.org/): Reads and writes images.
+
+## CDLA-Permissive-2.0
+
+- [TableFormer](https://huggingface.co/docling-project/docling-models): Rebuilds rows, columns and merged cells of tables.
+
+## SIL Open Font License 1.1
+
+- [IBM Plex](https://github.com/IBM/plex): The typeface of the app (Sans and Mono), copyright IBM Corp.
 
 ```text
-Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -335,5 +337,8 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
 ```
+
+## GPL-2.0 with the bootloader exception
+
+- [PyInstaller](https://pyinstaller.org/): Packages the desktop app.
