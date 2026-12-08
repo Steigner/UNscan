@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,6 +25,7 @@ _GLM_MLX_REPO = "mlx-community/GLM-OCR-bf16"
 _HARE_MODEL_DIRS = (_SHARED_LAYOUT_DIR, "docling-project--docling-models", "RapidOcr")
 _TABLEFORMER_DIR = "docling-project--docling-models/model_artifacts/tableformer"
 _PROGRESS_INTERVAL = 1.0
+_RELEASE_SECONDS = 5.0
 
 
 @dataclass(frozen=True)
@@ -299,9 +301,27 @@ class DownloadJob:
         if exit_code != 0 or not status.done:
             error = status.error or f"Download exited with code {exit_code}."
             status = DownloadStatus(status.progress, False, error)
-        self._status_dir.cleanup()
+        self._remove_status_dir()
         self._final = status
         return status
+
+    def _remove_status_dir(self) -> None:
+        """Delete the status folder once no process holds its file any more.
+
+        The child keeps status.txt open until it ends. On Windows the python.exe of a virtual
+        environment is a launcher: the interpreter it started ends a moment after the launcher
+        was stopped, so the first attempt can meet the still open file. The installed app has no
+        launcher. Should the file stay locked, a few bytes stay in the temporary folder.
+        """
+        deadline = time.monotonic() + _RELEASE_SECONDS
+        while True:
+            try:
+                self._status_dir.cleanup()
+                return
+            except PermissionError:
+                if time.monotonic() >= deadline:
+                    return
+                time.sleep(0.05)
 
     def cancel(self) -> None:
         """Stop a running download, release its status files and report a cancellation error.
@@ -324,7 +344,7 @@ class DownloadJob:
         except subprocess.TimeoutExpired:
             self._process.kill()
             self._process.wait()
-        self._status_dir.cleanup()
+        self._remove_status_dir()
         self._final = DownloadStatus(progress, False, "Download cancelled.")
 
 

@@ -326,6 +326,38 @@ def test_cancel_stops_the_child_even_when_poll_fails(monkeypatch: pytest.MonkeyP
         child.wait()
 
 
+@pytest.mark.parametrize(("locked_attempts", "removed"), [(2, True), (1000, False)])
+def test_cancel_waits_for_the_status_file_to_be_released(
+    monkeypatch: pytest.MonkeyPatch, locked_attempts: int, removed: bool
+) -> None:
+    """Retry the status folder while a launcher's interpreter still holds the file, then give up."""
+    monkeypatch.setattr(models, "_RELEASE_SECONDS", 0.3)
+    status_dir = TemporaryDirectory(prefix="unscan-download-")
+    real_cleanup = status_dir.cleanup
+    attempts: list[int] = []
+
+    def cleanup() -> None:
+        attempts.append(1)
+        if len(attempts) <= locked_attempts:
+            raise PermissionError("status.txt is used by another process")
+        real_cleanup()
+
+    monkeypatch.setattr(status_dir, "cleanup", cleanup)
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    job = models.DownloadJob(child, status_dir)
+    try:
+        job.cancel()
+
+        assert job.poll() == DownloadStatus(None, False, "Download cancelled.")
+        assert Path(status_dir.name).exists() is not removed
+        if removed:
+            assert len(attempts) == locked_attempts + 1
+    finally:
+        child.kill()
+        child.wait()
+        real_cleanup()
+
+
 def test_download_reports_the_growing_folder_size(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
