@@ -87,7 +87,26 @@ def test_show_in_folder_quotes_the_whole_path_on_windows(
     assert started == [f'explorer /select,"{path}"']
 
 
-def test_open_file_reports_a_missing_file(tmp_path: Path) -> None:
-    """Let the caller show a message when the system cannot open the file."""
+@pytest.mark.parametrize("platform", ["win32", "darwin", "linux"])
+def test_open_file_reports_a_missing_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, platform: str
+) -> None:
+    """Let the caller show a message on every system, without starting any program."""
+    monkeypatch.setattr(export_files.sys, "platform", platform)
+    monkeypatch.setattr(export_files.subprocess, "Popen", lambda command: pytest.fail("started"))
     with pytest.raises(OSError):
         open_file(tmp_path / "missing.docx")
+
+
+@pytest.mark.parametrize(("platform", "program"), [("darwin", "open"), ("linux", "xdg-open")])
+def test_open_file_starts_the_system_opener(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, platform: str, program: str
+) -> None:
+    """Hand an existing file to the system's own opener on macOS and Linux."""
+    started: list[list[str]] = []
+    monkeypatch.setattr(export_files.sys, "platform", platform)
+    monkeypatch.setattr(export_files.subprocess, "Popen", lambda command: started.append(command))
+    path = tmp_path / "result.docx"
+    path.write_bytes(b"x")
+    open_file(path)
+    assert started == [[program, str(path)]]

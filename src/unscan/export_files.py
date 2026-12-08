@@ -122,8 +122,11 @@ def open_file(path: Path) -> None:
     """Open a file with the program the operating system associates with it.
 
     Raises:
-        OSError: The file cannot be opened.
+        OSError: The file is gone or cannot be opened.
     """
+    if not path.is_file():
+        # Windows would say so, but open and xdg-open fail later, where the user sees nothing.
+        raise FileNotFoundError(f"no file at {path}")
     if sys.platform == "win32":
         os.startfile(path)
     else:
