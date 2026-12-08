@@ -2,7 +2,7 @@
 """PyInstaller recipe for Unscan (one-folder, windowed).
 
 Run from the repository root:  uv run pyinstaller packaging/app.spec --noconfirm
-Windows produces dist/Unscan/Unscan.exe, macOS dist/Unscan.app.
+Windows produces dist/Unscan/Unscan.exe, macOS dist/Unscan.app, Linux dist/Unscan/Unscan.
 See docs/build-and-release.md ("Lessons from the prototype") for why each block exists.
 """
 
@@ -35,6 +35,7 @@ datas = [
 ]
 binaries = []
 hiddenimports = []
+excludes = []
 
 
 def add_all(package: str) -> None:
@@ -50,11 +51,40 @@ def add_all(package: str) -> None:
 for name in ("docling", "docling_core", "docling_ibm_models", "docling_parse", "rapidocr"):
     add_all(name)
 # pywebview picks its window backend at run time: WebView2 through pythonnet on Windows, WKWebView
-# through PyObjC on macOS. Take the Windows runtime pieces and all of pywebview with its scripts.
+# through PyObjC on macOS, Qt WebEngine through qtpy and PySide6 on Linux. Take the Windows
+# runtime pieces and all of pywebview with its scripts.
 add_all("webview")
 if sys.platform == "win32":
     for name in ("clr_loader", "pythonnet"):
         add_all(name)
+if sys.platform.startswith("linux"):
+    # Qt is LGPL-3.0, which asks for its text and the GPL-3.0 text next to the program; the
+    # PySide6 wheels do not include them.
+    datas.append((str(ROOT / "packaging" / "licenses"), "licenses"))
+    # Only the Qt modules pywebview's Qt window imports through qtpy. PyInstaller's PySide6 hooks
+    # then bring Qt WebEngine with its helper process, resources and translations. All of qtpy
+    # would pull in every Qt module (3D, Quick, SQL drivers) and double the size.
+    for _module in (
+        "QtCore",
+        "QtGui",
+        "QtWidgets",
+        "QtNetwork",
+        "QtWebChannel",
+        "QtWebEngineCore",
+        "QtWebEngineWidgets",
+    ):
+        hiddenimports += [f"qtpy.{_module}", f"PySide6.{_module}"]
+    # Qt WebEngine links to the QtQuick and QtQml libraries, so the hooks would add those modules
+    # with every QML plugin (3D, multimedia, virtual keyboard). A Widgets window needs only the
+    # libraries, which come along as WebEngine's dependencies. qtpy tries DataVisualization only
+    # in an optional import.
+    excludes += [
+        "PySide6.QtQml",
+        "PySide6.QtQuick",
+        "PySide6.QtQuickWidgets",
+        "PySide6.QtDataVisualization",
+        "qtpy.QtDataVisualization",
+    ]
 if sys.platform == "darwin":  # GLM-OCR runs through MLX on Apple Silicon
     for name in ("mlx", "mlx_vlm"):
         if importlib.util.find_spec(name) is not None:
@@ -111,11 +141,13 @@ a = Analysis(  # noqa: F821
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=excludes,
     noarchive=False,
     optimize=0,
 )
 pyz = PYZ(a.pure)  # noqa: F821
+
+
 
 exe = EXE(  # noqa: F821
     pyz,

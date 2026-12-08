@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Unscan
+GenericName=Scan to Word converter
+Comment=Turn scans, PDFs and screenshots into editable Word, Excel and text files, offline
+Exec=Unscan
+Icon=unscan
+Terminal=false
+Categories=Office;Graphics;OCR;
+Keywords=OCR;scan;PDF;Word;Excel;screenshot;
