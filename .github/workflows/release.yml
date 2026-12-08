@@ -1,8 +1,12 @@
 name: Release
 
+# A tag v* builds all three installers and creates a draft GitHub Release with them, their
+# SHA-256 sums and a build provenance attestation. "Run workflow" (manual) only builds the
+# installers and keeps them as workflow artifacts, to try the packaging without a release.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,19 +15,27 @@ jobs:
   build:
     name: Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        include:
+          - os: windows-latest
+            asset: dist/installer/Unscan-Setup.exe
+          - os: macos-latest # Apple Silicon
+            asset: dist/Unscan.dmg
+          # The oldest Ubuntu runner: the AppImage runs on systems with this glibc (2.35) or newer.
+          - os: ubuntu-22.04
+            asset: dist/Unscan-x86_64.AppImage
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.14"
       - run: uv sync --frozen
 
       - name: Check that the tag matches the version in pyproject.toml
+        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         run: |
           version=$(uv run python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
@@ -31,6 +43,17 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match pyproject.toml version $version"
             exit 1
           fi
+
+      # PyInstaller copies the libraries it finds into the app, so users don't need them. These
+      # are the ones the Qt window and Qt WebEngine link to that a plain Ubuntu lacks; many
+      # desktops miss libxcb-cursor0 too.
+      - name: Install the libraries Qt needs (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
+            libxcb-shape0 libxcb-util1 libxcb-xkb1 libxkbcommon-x11-0 libxkbfile1 libnss3 libasound2
 
       - name: Build the app with PyInstaller
         run: uv run pyinstaller packaging/app.spec --noconfirm
@@ -41,8 +64,11 @@ jobs:
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
-          $version = $env:GITHUB_REF_NAME.TrimStart('v')
-          & $iscc "/DAppVersion=$version" packaging\windows.iss
+          $version = uv run python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          $numeric = [regex]::Match($version, '^\d+\.\d+\.\d+').Value
+          & $iscc "/DAppVersion=$version" "/DAppNumericVersion=$numeric" `
+            "/DAppURL=${{ github.server_url }}/${{ github.repository }}" packaging\windows.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build the macOS disk image
         if: runner.os == 'macOS'
@@ -52,37 +78,54 @@ jobs:
           ln -s /Applications dist/dmg-content/Applications
           hdiutil create -volname "Unscan" -srcfolder dist/dmg-content -ov -format UDZO dist/Unscan.dmg
 
-      - uses: actions/upload-artifact@v7
-        if: runner.os == 'Windows'
+      - name: Build the Linux AppImage
+        if: runner.os == 'Linux'
+        run: bash packaging/appimage.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: installer-windows
-          path: dist/installer/Unscan-Setup.exe
+          name: installer-${{ runner.os }}
+          path: ${{ matrix.asset }}
           if-no-files-found: error
-      - uses: actions/upload-artifact@v7
-        if: runner.os == 'macOS'
-        with:
-          name: installer-macos
-          path: dist/Unscan.dmg
-          if-no-files-found: error
+          compression-level: 0 # already compressed
 
   publish:
     name: Publish the GitHub Release
     needs: build
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # create the release
+      id-token: write # sign the attestation
+      attestations: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: release
           merge-multiple: true
-      - uses: softprops/action-gh-release@v3
+
+      - name: Write the SHA-256 sums
+        working-directory: release
+        run: sha256sum Unscan-Setup.exe Unscan.dmg Unscan-x86_64.AppImage | tee SHA256SUMS.txt
+
+      # Lets anyone check that a file was built by this workflow from this commit:
+      #   gh attestation verify Unscan-Setup.exe --repo <owner>/<repository>
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            release/Unscan-Setup.exe
+            release/Unscan.dmg
+            release/Unscan-x86_64.AppImage
+
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             release/Unscan-Setup.exe
             release/Unscan.dmg
+            release/Unscan-x86_64.AppImage
+            release/SHA256SUMS.txt
           fail_on_unmatched_files: true
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
-          # Publish by hand after trying both installers on real machines.
+          # Publish by hand after trying the installers on real machines.
           draft: true
