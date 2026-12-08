@@ -117,9 +117,9 @@ most 100 rem wide. The first window is 70 % × 80 % of the screen, between 1000 
 
 ## Word and Excel export
 
-Styles come from one built-in template, `assets/template.docx`. Never use text boxes or absolute
-positioning (a product anti-goal). Headings, lists, tables and pictures become the matching Word
-elements (details in `export_docx.py`). Excel gets one sheet per table ("Table 1", …) with typed
+Styles come from one built-in template, `assets/template.docx` (`scripts/make_template.py` writes
+it). Never use text boxes or absolute positioning (a product anti-goal). Headings, lists, tables
+and pictures become the matching Word elements (details in `export_docx.py`). Excel gets one sheet per table ("Table 1", …) with typed
 cells (numbers, unambiguous dates; leading zeros stay text); a document without tables says so.
 
 OpenDocument (`.odt`, `.ods`) is the same result for LibreOffice, written with the standard
