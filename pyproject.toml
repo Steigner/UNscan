@@ -6,9 +6,13 @@ dependencies = [
     "docling[rapidocr,vlm]>=2.151.1",
     "python-docx>=1.1.2",
     "openpyxl>=3.1.5",
-    "torch; sys_platform == 'win32'",
-    "torchvision; sys_platform == 'win32'",
+    "torch; sys_platform != 'darwin'",
+    "torchvision; sys_platform != 'darwin'",
     "pywebview>=6.2.1",
+    # Linux: pywebview's Qt window. PyInstaller bundles Qt WebEngine whole; GTK would need the
+    # system's WebKitGTK.
+    "pyside6-webengine>=6.12.1; sys_platform == 'linux'",
+    "qtpy>=2.4.3; sys_platform == 'linux'",
 ]
 
 [project.scripts]
@@ -22,8 +26,9 @@ requires = ["uv_build>=0.12.14,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-torch = { index = "pytorch-cpu", marker = "sys_platform == 'win32'" }
-torchvision = { index = "pytorch-cpu", marker = "sys_platform == 'win32'" }
+# The CPU builds: on Linux, PyPI's default build brings several GB of CUDA libraries.
+torch = { index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }
+torchvision = { index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
