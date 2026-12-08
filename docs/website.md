@@ -41,10 +41,10 @@ After rebuilding `models.json`, run `uv run python scripts/build_site.py` to reg
 
 ## Look at it locally
 
-`uv run python scripts/serve_site.py` serves `site/` at `http://localhost:8000/` and opens the
-browser. Do not open the folder as `file:///.../site/`: a file address has no "index.html by
-default", so the browser lists the folder, and every link of the site (`./#features`, `cs/`,
-`models/`) is a folder address. On GitHub Pages they all work.
+`uv run python -m http.server 8000 --bind 127.0.0.1 --directory site` serves `site/` at
+`http://localhost:8000/`. Do not open the folder as `file:///.../site/`: a file address has no
+"index.html by default", so the browser lists the folder, and every link of the site
+(`./#features`, `cs/`, `models/`) is a folder address. On GitHub Pages they all work.
 
 ## The domain and the name
 
