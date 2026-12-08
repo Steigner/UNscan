@@ -15,6 +15,7 @@ languages.
 | `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` | `scripts/build_site.py` | Support files |
 | `css/`, `js/`, `fonts/` | by hand | IBM Carbon look, IBM Plex (OFL), a small script |
 | `img/`, `favicon.*` | `scripts/make_site_images.py` | Scans, app screenshots, social cards |
+| `img/smartscreen-*.webp` | by hand | The owner's SmartScreen screenshots, cropped to the dialog, with what to click marked in yellow (section `#safe`) |
 | `models.json` | `scripts/build_model_catalog.py` | The single catalogue endpoint for all languages |
 | `google67cd278223bc06fd.html` | Google Search Console | Proves ownership of the site. Never delete it: Google checks it again. |
 

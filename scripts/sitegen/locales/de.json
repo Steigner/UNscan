@@ -207,6 +207,28 @@
     ],
     "outro": "Ihre Dokumente bleiben auf Ihrem Computer. Temporäre Dateien werden nach jeder Umwandlung gelöscht. Unscan sendet weder Telemetrie noch Absturzberichte. Lesen Sie die [Lizenzen und Danksagungen](@licences) oder den [Quellcode]({repo})."
   },
+  "safe": {
+    "title": "Eine Warnung beim ersten Öffnen? Das ist normal",
+    "intro": "Unscan ist kostenlos, und ein Zertifikat zum Signieren von Code kostet jedes Jahr Geld. Deshalb sind die Installationsdateien noch nicht signiert, und Windows und macOS melden beim ersten Öffnen einen unbekannten Herausgeber. Die Warnung betrifft den unbekannten Herausgeber, nicht einen Virus in der Datei, und Sie bestätigen sie nur einmal.",
+    "windows_steps": [
+      "Klicken Sie unter der Meldung auf **Weitere Informationen** (im englischen Windows **More info**).",
+      "Prüfen Sie, dass Unscan-Setup.exe angezeigt wird, und klicken Sie auf **Trotzdem ausführen** (**Run anyway**)."
+    ],
+    "windows_alt": [
+      "Englische Windows-SmartScreen-Meldung „Windows protected your PC“ mit markiertem Link More info",
+      "SmartScreen-Meldung nach More info: App Unscan-Setup.exe, unbekannter Herausgeber, mit markierter Schaltfläche Run anyway"
+    ],
+    "macos_steps": [
+      "Öffnen Sie Unscan. Wenn macOS meldet, dass es die App nicht überprüfen kann, schließen Sie die Meldung.",
+      "Öffnen Sie **Systemeinstellungen → Datenschutz & Sicherheit**, scrollen Sie nach unten, klicken Sie bei Unscan auf **Dennoch öffnen** und bestätigen Sie mit Ihrem Passwort."
+    ],
+    "linux_steps": [
+      "Machen Sie die Datei ausführbar: Erlauben Sie in ihren **Eigenschaften**, sie als Programm auszuführen, oder führen Sie im Terminal `chmod +x Unscan-x86_64.AppImage` aus.",
+      "Starten Sie sie per Doppelklick. Linux zeigt keine Warnung."
+    ],
+    "linux_download": "Für Linux herunterladen (AppImage)",
+    "check": "GitHub Actions baut jede Installationsdatei aus dem [öffentlichen Quellcode]({repo}). Auf der [Release-Seite]({repo}/releases/latest) steht die SHA-256-Prüfsumme jeder Datei, damit Sie prüfen können, dass Ihr Download unverändert ist."
+  },
   "cta": {
     "title": "Machen Sie Ihren nächsten Scan bearbeitbar",
     "text": "Kostenlos und quelloffen für Windows und Macs mit Apple-Chip.",
@@ -216,7 +238,7 @@
       "Etwa 2 GB freier Speicherplatz. Schnell benötigt etwa 1,4 GB Arbeitsspeicher.",
       "Internetverbindung für den einmaligen Download des Erkennungsmodells"
     ],
-    "warning": "Frühe Versionen sind noch nicht signiert. Windows SmartScreen oder macOS können eine Bestätigung der Installation verlangen. [Weitere Informationen](#faq)",
+    "warning": "Frühe Versionen sind noch nicht signiert. Windows SmartScreen oder macOS können eine Bestätigung der Installation verlangen. [Weitere Informationen](#safe)",
     "support": "Wenn Unscan Ihnen hilft, können Sie die Entwicklung mit einem Kaffee unterstützen.",
     "support_button": "Einen Kaffee spendieren",
     "all_downloads": "Alle Versionen auf GitHub"

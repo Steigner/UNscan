@@ -7,6 +7,7 @@ from urllib.parse import quote
 from . import seo
 from .config import (
     LATEST_URL,
+    LINUX_FILE,
     MACOS_FILE,
     REPO_URL,
     SITE_URL,
@@ -21,6 +22,8 @@ from .markup import icon, inline, plain
 from .texts import Texts
 
 DIRECT = LATEST_URL + "/download/"
+# The SmartScreen screenshots (the owner's, with what to click marked): file name, width, height.
+SMARTSCREEN = (("smartscreen-more-info", 664, 607), ("smartscreen-run-anyway", 664, 607))
 
 
 def download_buttons(texts: Texts, where: str) -> str:
@@ -195,6 +198,35 @@ def faq(page: Page, texts: Texts) -> str:
     )
 
 
+def _steps(page: Page, texts: Texts, key: str) -> str:
+    """Return numbered steps without titles."""
+    items = "".join(f"<li><p>{inline(step, page)}</p></li>" for step in texts.raw(key))
+    return f'<ol class="steps">{items}</ol>'
+
+
+def safe(page: Page, texts: Texts) -> str:
+    """Return the warnings an unsigned app meets on first start, and what to click."""
+    shots = "".join(
+        f'<figure class="shot"><img src="{asset_url(page, f"img/{name}.webp")}" '
+        f'width="{width}" height="{height}" loading="lazy" alt="{plain(alt)}"></figure>'
+        for (name, width, height), alt in zip(
+            SMARTSCREEN, texts.raw("safe.windows_alt"), strict=True
+        )
+    )
+    return (
+        '<section class="band" id="safe" aria-labelledby="safe-title"><div class="wrap">'
+        f'<h2 id="safe-title">{texts("safe.title")}</h2>'
+        f'<p class="intro">{inline(texts("safe.intro"), page)}</p><div class="safe">'
+        f'<div class="safe-windows"><h3>Windows</h3>{_steps(page, texts, "safe.windows_steps")}'
+        f'<div class="safe-shots">{shots}</div></div>'
+        f"<div><h3>macOS</h3>{_steps(page, texts, 'safe.macos_steps')}</div>"
+        f"<div><h3>Linux</h3>{_steps(page, texts, 'safe.linux_steps')}"
+        f'<a class="textlink" href="{DIRECT}{LINUX_FILE}">{texts("safe.linux_download")}'
+        f"{icon('download', 16)}</a></div></div>"
+        f'<p class="small">{inline(texts("safe.check"), page)}</p></div></section>'
+    )
+
+
 def final_call(page: Page, texts: Texts) -> str:
     """Return the dark closing section with the download buttons."""
     needs = "".join(
@@ -223,7 +255,7 @@ def render(page: Page, texts: Texts) -> str:
     image = f"img/social-{page.lang}.png"
     body = "".join(
         section(page, texts)
-        for section in (hero, why, features, how, use_cases, models, privacy, faq, final_call)
+        for section in (hero, why, features, how, use_cases, models, privacy, faq, safe, final_call)
     )
     ld = seo.graph(
         seo.website(page, texts),

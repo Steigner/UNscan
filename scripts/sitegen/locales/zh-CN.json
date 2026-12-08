@@ -207,6 +207,28 @@
     ],
     "outro": "文档始终保留在本机。转换完成后会删除临时文件。应用不收集使用数据或崩溃报告。可查看[许可证和致谢](@licences)或阅读[源代码]({repo})。"
   },
+  "safe": {
+    "title": "首次打开时出现警告？这是正常的",
+    "intro": "Unscan 是免费的，而代码签名证书每年都要付费，所以安装程序暂时没有签名。因此，第一次打开应用时，Windows 和 macOS 会提示无法识别发布者。这是关于发布者未知的提醒，并不是在文件中发现了病毒，而且你只需确认一次。",
+    "windows_steps": [
+      "点击消息下方的 **更多信息**（英文版 Windows 中为 **More info**）。",
+      "确认显示的是 Unscan-Setup.exe，然后点击 **仍要运行**（**Run anyway**）。"
+    ],
+    "windows_alt": [
+      "英文版 Windows SmartScreen 提示“Windows protected your PC”，已标出 More info 链接",
+      "点击 More info 后的 SmartScreen 提示：应用 Unscan-Setup.exe，发布者未知，已标出 Run anyway 按钮"
+    ],
+    "macos_steps": [
+      "打开 Unscan。当 macOS 提示无法验证该应用时，关闭提示。",
+      "打开 **系统设置 → 隐私与安全性**，向下滚动，点击 Unscan 旁边的 **仍要打开**，然后输入密码确认。"
+    ],
+    "linux_steps": [
+      "让文件可执行：在文件的 **属性** 中允许将其作为程序运行，或在终端中运行 `chmod +x Unscan-x86_64.AppImage`。",
+      "双击即可启动。Linux 不会显示警告。"
+    ],
+    "linux_download": "下载 Linux 版（AppImage）",
+    "check": "每个安装程序都由 GitHub Actions 根据[公开源代码]({repo})构建。[发布页面]({repo}/releases/latest)列出了每个文件的 SHA-256 校验和，你可以用它确认下载的文件未被改动。"
+  },
   "cta": {
     "title": "让下一份扫描件可以编辑",
     "text": "适用于 Windows 和搭载 Apple 芯片的 Mac，免费开源。",
@@ -216,7 +238,7 @@
       "约 2 GB 可用磁盘空间。快速模型转换时需要约 1.4 GB 内存。",
       "首次下载识别模型时需要联网"
     ],
-    "warning": "早期版本尚未签名。Windows SmartScreen 或 macOS 可能会在安装前要求确认。[了解详情](#faq)",
+    "warning": "早期版本尚未签名。Windows SmartScreen 或 macOS 可能会在安装前要求确认。[了解详情](#safe)",
     "support": "如果 Unscan 对你有帮助，可以请开发者喝杯咖啡。",
     "support_button": "请开发者喝咖啡",
     "all_downloads": "在 GitHub 查看所有版本"

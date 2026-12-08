@@ -207,6 +207,28 @@
     ],
     "outro": "Vaše dokumenty neopustí počítač, dočasné soubory se po každém převodu smažou a neexistuje žádná telemetrie ani hlášení pádů. Viz [licence a poděkování](@licences) nebo [zdrojový kód]({repo})."
   },
+  "safe": {
+    "title": "Varování při prvním otevření? To je v pořádku",
+    "intro": "Unscan je zdarma a certifikát pro podepisování kódu stojí každý rok peníze, proto instalátory zatím nejsou podepsané. Windows a macOS proto při prvním otevření hlásí, že vydavatele neznají. Je to upozornění na neznámého vydavatele, ne na virus nalezený v souboru, a potvrzujete ho jen jednou.",
+    "windows_steps": [
+      "Pod zprávou klikněte na **Další informace** (v anglických Windows **More info**).",
+      "Zkontrolujte, že je uvedený soubor Unscan-Setup.exe, a klikněte na **Přesto spustit** (**Run anyway**)."
+    ],
+    "windows_alt": [
+      "Anglické hlášení Windows SmartScreen „Windows protected your PC“ s označeným odkazem More info",
+      "Hlášení SmartScreen po kliknutí na More info: aplikace Unscan-Setup.exe, neznámý vydavatel, s označeným tlačítkem Run anyway"
+    ],
+    "macos_steps": [
+      "Otevřete Unscan. Když macOS ohlásí, že aplikaci nemůže ověřit, zprávu zavřete.",
+      "Otevřete **Nastavení systému → Soukromí a zabezpečení**, sjeďte dolů, u aplikace Unscan klikněte na **Přesto otevřít** a potvrďte heslem."
+    ],
+    "linux_steps": [
+      "Povolte spouštění souboru: v jeho **Vlastnostech** zapněte spouštění jako programu, nebo v terminálu spusťte `chmod +x Unscan-x86_64.AppImage`.",
+      "Spusťte ho dvojklikem. Linux žádné varování nezobrazí."
+    ],
+    "linux_download": "Stáhnout pro Linux (AppImage)",
+    "check": "Každý instalátor sestavuje GitHub Actions z [veřejného zdrojového kódu]({repo}). Na [stránce vydání]({repo}/releases/latest) je kontrolní součet SHA-256 každého souboru, takže si můžete ověřit, že stažený soubor nikdo nezměnil."
+  },
   "cta": {
     "title": "Ať je váš další sken upravitelný",
     "text": "Bezplatná aplikace s otevřeným kódem pro Windows a Macy s čipem Apple.",
@@ -216,7 +238,7 @@
       "Asi 2 GB volného místa na disku. Model Fast potřebuje při převodu asi 1,4 GB paměti",
       "Internet jednou, ke stažení rozpoznávacího modelu"
     ],
-    "warning": "První verze nejsou podepsané certifikátem, takže vás Windows SmartScreen nebo macOS mohou požádat o potvrzení instalace. [Proč?](#faq)",
+    "warning": "První verze nejsou podepsané certifikátem, takže vás Windows SmartScreen nebo macOS mohou požádat o potvrzení instalace. [Proč?](#safe)",
     "support": "Líbí se vám? Autorovi můžete koupit kávu. Je to zcela dobrovolné.",
     "support_button": "Koupit kávu",
     "all_downloads": "Všechny verze na GitHubu"

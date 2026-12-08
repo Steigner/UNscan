@@ -207,6 +207,28 @@
     ],
     "outro": "Dokumenty pozostają na Twoim komputerze. Pliki tymczasowe są usuwane po konwersji. Aplikacja działa bez telemetrii i raportów o awariach. Zobacz [licencje i podziękowania](@licences) lub [kod źródłowy]({repo})."
   },
+  "safe": {
+    "title": "Ostrzeżenie przy pierwszym otwarciu? To normalne",
+    "intro": "Unscan jest bezpłatny, a certyfikat do podpisywania kodu kosztuje co roku, dlatego instalatory nie są jeszcze podpisane. Z tego powodu Windows i macOS przy pierwszym otwarciu informują, że nie znają wydawcy. To ostrzeżenie o nieznanym wydawcy, a nie o wirusie znalezionym w pliku, i potwierdzasz je tylko raz.",
+    "windows_steps": [
+      "Kliknij **Więcej informacji** pod komunikatem (w angielskim Windows **More info**).",
+      "Sprawdź, czy widnieje tam Unscan-Setup.exe, i kliknij **Uruchom mimo to** (**Run anyway**)."
+    ],
+    "windows_alt": [
+      "Angielski komunikat Windows SmartScreen „Windows protected your PC” z zaznaczonym linkiem More info",
+      "Komunikat SmartScreen po kliknięciu More info: aplikacja Unscan-Setup.exe, nieznany wydawca, z zaznaczonym przyciskiem Run anyway"
+    ],
+    "macos_steps": [
+      "Otwórz Unscan. Gdy macOS poinformuje, że nie może zweryfikować aplikacji, zamknij komunikat.",
+      "Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół, kliknij **Otwórz mimo to** przy Unscan i potwierdź hasłem."
+    ],
+    "linux_steps": [
+      "Nadaj plikowi prawo wykonywania: w jego **Właściwościach** zezwól na uruchamianie go jako programu albo wpisz w terminalu `chmod +x Unscan-x86_64.AppImage`.",
+      "Uruchom go dwuklikiem. Linux nie wyświetla ostrzeżenia."
+    ],
+    "linux_download": "Pobierz dla Linuksa (AppImage)",
+    "check": "Każdy instalator jest budowany przez GitHub Actions z [publicznego kodu źródłowego]({repo}). Na [stronie wydania]({repo}/releases/latest) jest suma kontrolna SHA-256 każdego pliku, więc możesz sprawdzić, czy pobrany plik nie został zmieniony."
+  },
   "cta": {
     "title": "Zamień kolejny skan na edytowalny plik",
     "text": "Bezpłatna aplikacja o otwartym kodzie dla Windows i Maców z układem Apple.",
@@ -216,7 +238,7 @@
       "Około 2 GB wolnego miejsca. Model Szybki potrzebuje około 1,4 GB pamięci.",
       "Internet do jednorazowego pobrania modelu"
     ],
-    "warning": "Pierwsze wersje nie mają jeszcze podpisu cyfrowego. Windows SmartScreen lub macOS mogą poprosić o potwierdzenie instalacji. [Dowiedz się więcej](#faq)",
+    "warning": "Pierwsze wersje nie mają jeszcze podpisu cyfrowego. Windows SmartScreen lub macOS mogą poprosić o potwierdzenie instalacji. [Dowiedz się więcej](#safe)",
     "support": "Jeśli Unscan Ci pomaga, możesz wesprzeć rozwój, stawiając kawę.",
     "support_button": "Postaw kawę",
     "all_downloads": "Wszystkie wersje na GitHubie"

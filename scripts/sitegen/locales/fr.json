@@ -207,6 +207,28 @@
     ],
     "outro": "Vos documents restent sur votre ordinateur. Les fichiers temporaires sont supprimés après chaque conversion. Unscan fonctionne sans télémétrie ni rapport de plantage. Consultez les [licences et crédits](@licences) ou le [code source]({repo})."
   },
+  "safe": {
+    "title": "Un avertissement à la première ouverture ? C’est normal",
+    "intro": "Unscan est gratuit, et un certificat de signature de code coûte de l’argent chaque année : les installateurs ne sont donc pas encore signés. C’est pourquoi Windows et macOS indiquent qu’ils ne connaissent pas l’éditeur la première fois que vous ouvrez l’application. L’avertissement concerne un éditeur inconnu, pas un virus trouvé dans le fichier, et vous ne le confirmez qu’une fois.",
+    "windows_steps": [
+      "Cliquez sur **Informations complémentaires** sous le message (**More info** dans Windows en anglais).",
+      "Vérifiez qu’Unscan-Setup.exe est indiqué, puis cliquez sur **Exécuter quand même** (**Run anyway**)."
+    ],
+    "windows_alt": [
+      "Message Windows SmartScreen en anglais « Windows protected your PC », avec le lien More info encadré",
+      "Message SmartScreen après More info : application Unscan-Setup.exe, éditeur inconnu, avec le bouton Run anyway encadré"
+    ],
+    "macos_steps": [
+      "Ouvrez Unscan. Quand macOS indique qu’il ne peut pas vérifier l’app, fermez le message.",
+      "Ouvrez **Réglages Système → Confidentialité et sécurité**, faites défiler vers le bas, cliquez sur **Ouvrir quand même** à côté d’Unscan et confirmez avec votre mot de passe."
+    ],
+    "linux_steps": [
+      "Rendez le fichier exécutable : dans ses **Propriétés**, autorisez son exécution comme programme, ou lancez `chmod +x Unscan-x86_64.AppImage` dans un terminal.",
+      "Ouvrez-le d’un double-clic. Linux n’affiche aucun avertissement."
+    ],
+    "linux_download": "Télécharger pour Linux (AppImage)",
+    "check": "GitHub Actions compile chaque installateur à partir du [code source public]({repo}). La [page de la version]({repo}/releases/latest) indique la somme de contrôle SHA-256 de chaque fichier, pour vérifier que votre téléchargement n’a pas été modifié."
+  },
   "cta": {
     "title": "Convertissez votre prochain scan en fichier modifiable",
     "text": "Gratuit et open source pour Windows et les Mac à puce Apple.",
@@ -216,7 +238,7 @@
       "Environ 2 Go d’espace libre. Le modèle Rapide utilise environ 1,4 Go de mémoire.",
       "Une connexion Internet pour le premier téléchargement du modèle"
     ],
-    "warning": "Les premières versions ne sont pas encore signées. Windows SmartScreen ou macOS peuvent vous demander de confirmer l’installation. [En savoir plus](#faq)",
+    "warning": "Les premières versions ne sont pas encore signées. Windows SmartScreen ou macOS peuvent vous demander de confirmer l’installation. [En savoir plus](#safe)",
     "support": "Si Unscan vous est utile, vous pouvez soutenir son développement en offrant un café.",
     "support_button": "Offrir un café",
     "all_downloads": "Toutes les versions sur GitHub"

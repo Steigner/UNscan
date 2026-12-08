@@ -207,6 +207,28 @@
     ],
     "outro": "I documenti rimangono sul tuo computer. I file temporanei vengono eliminati dopo la conversione. L’app funziona senza telemetria o rapporti sugli arresti anomali. Consulta [licenze e crediti](@licences) oppure il [codice sorgente]({repo})."
   },
+  "safe": {
+    "title": "Un avviso alla prima apertura? È normale",
+    "intro": "Unscan è gratuito e un certificato per firmare il codice ha un costo ogni anno, quindi i pacchetti di installazione non sono ancora firmati. Per questo Windows e macOS dicono di non conoscere l’autore la prima volta che apri l’app. L’avviso riguarda un autore sconosciuto, non un virus trovato nel file, e lo confermi una sola volta.",
+    "windows_steps": [
+      "Fai clic su **Ulteriori informazioni** sotto il messaggio (**More info** in Windows in inglese).",
+      "Controlla che compaia Unscan-Setup.exe e fai clic su **Esegui comunque** (**Run anyway**)."
+    ],
+    "windows_alt": [
+      "Messaggio di Windows SmartScreen in inglese «Windows protected your PC», con il link More info evidenziato",
+      "Messaggio di SmartScreen dopo More info: app Unscan-Setup.exe, autore sconosciuto, con il pulsante Run anyway evidenziato"
+    ],
+    "macos_steps": [
+      "Apri Unscan. Quando macOS dice che non può verificare l’app, chiudi il messaggio.",
+      "Apri **Impostazioni di Sistema → Privacy e Sicurezza**, scorri verso il basso, fai clic su **Apri comunque** accanto a Unscan e conferma con la password."
+    ],
+    "linux_steps": [
+      "Rendi eseguibile il file: nelle sue **Proprietà** consenti di eseguirlo come programma, oppure esegui `chmod +x Unscan-x86_64.AppImage` in un terminale.",
+      "Aprilo con un doppio clic. Linux non mostra alcun avviso."
+    ],
+    "linux_download": "Scarica per Linux (AppImage)",
+    "check": "GitHub Actions crea ogni pacchetto di installazione dal [codice sorgente pubblico]({repo}). La [pagina della versione]({repo}/releases/latest) riporta il checksum SHA-256 di ogni file, così puoi verificare che il download non sia stato modificato."
+  },
   "cta": {
     "title": "Rendi modificabile la tua prossima scansione",
     "text": "Gratis e open source per Windows e Mac con chip Apple.",
@@ -216,7 +238,7 @@
       "Circa 2 GB di spazio libero. Il modello Rapido usa circa 1,4 GB di memoria.",
       "Connessione Internet per il primo download del modello"
     ],
-    "warning": "Le prime versioni non hanno ancora una firma digitale. Windows SmartScreen o macOS potrebbero chiederti di confermare l’installazione. [Altre informazioni](#faq)",
+    "warning": "Le prime versioni non hanno ancora una firma digitale. Windows SmartScreen o macOS potrebbero chiederti di confermare l’installazione. [Altre informazioni](#safe)",
     "support": "Se Unscan ti è utile, puoi sostenere lo sviluppo offrendo un caffè.",
     "support_button": "Offri un caffè",
     "all_downloads": "Tutte le versioni su GitHub"

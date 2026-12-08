@@ -207,6 +207,28 @@
     ],
     "outro": "Your documents never leave your computer, temporary files are deleted after each conversion and there is no telemetry or crash reporting. See [licences and credits](@licences) or read the [source code]({repo})."
   },
+  "safe": {
+    "title": "A warning when you first open it? That is expected",
+    "intro": "Unscan is free, and a code-signing certificate costs money every year, so the installers are not signed yet. That is why Windows and macOS say they do not know the publisher the first time you open the app. The warning is about an unknown publisher, not about a virus found in the file, and you confirm it only once.",
+    "windows_steps": [
+      "Click **More info** below the message.",
+      "Check that it says Unscan-Setup.exe, then click **Run anyway**."
+    ],
+    "windows_alt": [
+      "The Windows SmartScreen message “Windows protected your PC”, with the More info link marked",
+      "The SmartScreen message after More info: app Unscan-Setup.exe, unknown publisher, with the Run anyway button marked"
+    ],
+    "macos_steps": [
+      "Open Unscan. When macOS says it cannot verify the app, close the message.",
+      "Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to Unscan and confirm with your password."
+    ],
+    "linux_steps": [
+      "Make the file executable: in its **Properties**, allow running it as a program, or run `chmod +x Unscan-x86_64.AppImage` in a terminal.",
+      "Double-click it. Linux shows no warning."
+    ],
+    "linux_download": "Download for Linux (AppImage)",
+    "check": "GitHub Actions builds every installer from the [public source code]({repo}). The [release page]({repo}/releases/latest) lists the SHA-256 checksum of each file, so you can check that your download is unchanged."
+  },
   "cta": {
     "title": "Make your next scan editable",
     "text": "Free and open source for Windows and Macs with Apple silicon.",
@@ -216,7 +238,7 @@
       "About 2 GB of free disk space. The Fast model needs about 1.4 GB of memory",
       "Internet once, to download the recognition model"
     ],
-    "warning": "Early builds are not code-signed, so Windows SmartScreen or macOS may ask you to confirm the installation. [Why?](#faq)",
+    "warning": "Early builds are not code-signed, so Windows SmartScreen or macOS may ask you to confirm the installation. [Why?](#safe)",
     "support": "Like it? You can buy the author a coffee. It is entirely optional.",
     "support_button": "Buy me a coffee",
     "all_downloads": "All versions on GitHub"
