@@ -1,7 +1,7 @@
 # Unscan
 
 Turn a screenshot, web clipping, scan, photo or PDF into a Word document you can actually edit.
-A small, free, open-source desktop app for Windows and macOS. It runs fully offline.
+A small, free, open-source desktop app for Windows, macOS and Linux. It runs fully offline.
 
 Free converters often give you Word files full of text boxes, broken tables and wrong
 diacritics. Unscan builds real Word headings, paragraphs, lists and tables instead. It is
@@ -52,12 +52,15 @@ Download the latest installer from the GitHub Releases page of this repository:
 - **Windows 10/11 (64-bit):** `Unscan-Setup.exe`. It installs for your user only, so no
   administrator rights are needed.
 - **macOS on Apple Silicon (M1 and newer):** `Unscan.dmg`. Drag the app to Applications.
+- **Linux (x86_64, glibc 2.35 or newer, for example Ubuntu 22.04):** `Unscan-x86_64.AppImage`.
+  Make it executable (`chmod +x Unscan-x86_64.AppImage`) and run it.
 
 Early builds are not code-signed. Windows SmartScreen may warn you ("More info", then "Run
 anyway"), and macOS may ask you to allow the app in System Settings, Privacy & Security.
 Uninstalling keeps downloaded models. Settings deletes the Fast models. To remove all
 downloaded models, including Turtle models, remove the `Unscan` folder in
-`%LOCALAPPDATA%` (Windows) or `~/Library/Application Support` (macOS).
+`%LOCALAPPDATA%` (Windows), `~/Library/Application Support` (macOS) or `~/.local/share/unscan`
+(Linux).
 
 ## For developers
 
@@ -83,7 +86,8 @@ uv run ruff format --check && uv run ruff check
 uv run python scripts/check_sizes.py   # file size limits
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same checks on every push and pull request.
+CI (`.github/workflows/ci.yml`) runs the same checks on Windows, macOS and Linux on every push and
+pull request.
 
 ### Build the installer locally
 
@@ -91,7 +95,8 @@ CI (`.github/workflows/ci.yml`) runs the same checks on every push and pull requ
 uv run pyinstaller packaging/app.spec --noconfirm
 ```
 
-This writes `dist/Unscan/` (Windows) or `dist/Unscan.app` (macOS). On Windows,
+This writes `dist/Unscan/` (Windows, Linux) or `dist/Unscan.app` (macOS). On Linux,
+`bash packaging/appimage.sh` then makes `dist/Unscan-x86_64.AppImage`. On Windows,
 [Inno Setup](https://jrsoftware.org/isinfo.php) then turns the folder into an installer:
 `iscc /DAppVersion=0.1.0 packaging\windows.iss`. PyInstaller cannot build for another system,
 so each system builds its own installer.
@@ -101,8 +106,9 @@ so each system builds its own installer.
 1. Set `version` in `pyproject.toml`. It is the only place with the version number.
 2. Commit, then `git tag v0.1.0` and `git push origin v0.1.0`. The tag must equal the
    `pyproject.toml` version with a `v` in front, otherwise the workflow stops.
-3. The release workflow builds the Windows installer and the macOS disk image and attaches
-   both to a new **draft** GitHub Release. Try them on real machines, then publish the draft.
+3. The release workflow builds the Windows installer, the macOS disk image and the Linux
+   AppImage and attaches them, with their SHA-256 sums, to a new **draft** GitHub Release. Try them
+   on real machines, then publish the draft. Details: [docs/build-and-release.md](docs/build-and-release.md).
 
 ### Build the website
 

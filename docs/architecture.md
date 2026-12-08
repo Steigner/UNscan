@@ -6,9 +6,9 @@
 |---|---|---|
 | Language | Python 3.13 | Docling is a Python library |
 | Reading documents | Docling (`docling-slim` + only the extras we use) | Layout, tables, OCR and GLM-OCR in one library |
-| UI | pywebview + plain HTML, CSS and JavaScript in the IBM Carbon style | The system web view draws it (WebView2 on Windows, WKWebView on macOS), so it scales to any screen |
+| UI | pywebview + plain HTML, CSS and JavaScript in the IBM Carbon style | The system web view draws it (WebView2 on Windows, WKWebView on macOS; bundled Qt WebEngine on Linux), so it scales to any screen |
 | Word / Excel | `python-docx` / `openpyxl` | Small, well known, full control over styles |
-| Packaging | PyInstaller + Inno Setup (Windows) / DMG (macOS) | See [build-and-release.md](build-and-release.md) |
+| Packaging | PyInstaller + Inno Setup (Windows) / DMG (macOS) / AppImage (Linux) | See [build-and-release.md](build-and-release.md) |
 
 Tauri was considered and dropped: it adds Rust next to Python. The web UI has no framework, no bundler
 and no network access of its own: the page, its scripts, styles and fonts are plain files in
@@ -135,11 +135,11 @@ Checked against the OASIS ODF 1.2 schema and opened in Word and Excel (see the r
 
 ## Files on disk
 
-| What | Windows | macOS |
-|---|---|---|
-| Settings | `%APPDATA%\<App>\settings.json` | `~/Library/Application Support/<App>/settings.json` |
-| Models | `%LOCALAPPDATA%\<App>\models\` | `~/Library/Application Support/<App>/models/` |
-| Extra models | in `models/`: `<id>.json` (description), `<id>.ready` (marker: the folder name), the files in `<repo>/` | same |
-| Logs | `%LOCALAPPDATA%\<App>\logs\` | `~/Library/Logs/<App>/` |
+| What | Windows | macOS | Linux |
+|---|---|---|---|
+| Settings | `%APPDATA%\<App>\settings.json` | `~/Library/Application Support/<App>/settings.json` | `~/.local/share/unscan/config/settings.json` |
+| Models | `%LOCALAPPDATA%\<App>\models\` | `~/Library/Application Support/<App>/models/` | `~/.local/share/unscan/models/` |
+| Extra models | in `models/`: `<id>.json` (description), `<id>.ready` (marker: the folder name), the files in `<repo>/` | same | same |
+| Logs | `%LOCALAPPDATA%\<App>\logs\` | `~/Library/Logs/<App>/` | `~/.local/share/unscan/logs/` |
 
 A missing or broken settings file falls back to defaults. The app never crashes because of it.

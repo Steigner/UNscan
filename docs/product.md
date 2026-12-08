@@ -2,7 +2,7 @@
 
 ## In one sentence
 
-A tiny, free, open-source desktop app for Windows and macOS that turns a screenshot, web
+A tiny, free, open-source desktop app for Windows, macOS and Linux that turns a screenshot, web
 clipping, scan, photo or PDF into a Word document you can actually work with. It runs fully
 offline and is built on Docling.
 
@@ -20,7 +20,7 @@ offline and is built on Docling.
   Office workers with scans too. They are not technical and won't read a manual.
 - Inputs are often Czech, so diacritics must be right. English, German, French and Italian
   matter too.
-- Mostly Windows, some macOS.
+- Mostly Windows, some macOS and Linux.
 
 It is not for OCR specialists, bulk or automated processing, or developers who need an API.
 
@@ -73,7 +73,7 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
 - An editor inside the app. Users fix the result in Word or Excel.
 - Batch or folder processing.
 - Cloud OCR, user accounts, telemetry, automatic installation of updates.
-- GPU acceleration on Windows, Intel Macs, Linux, mobile.
+- GPU acceleration, Intel Macs, Linux on ARM, mobile.
 
 ## Anti-goals (a failure even if it "works")
 

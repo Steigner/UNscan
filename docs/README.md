@@ -8,7 +8,7 @@ Start here. Every document covers one topic and stays under 150 lines.
 | [architecture.md](architecture.md) | How the app is put together: modules, data flow, exports |
 | [ocr-and-models.md](ocr-and-models.md) | The OCR pipelines (Fast and Thorough), model download and offline mode |
 | [rules.md](rules.md) | How we write code and docs (KISS rules) |
-| [build-and-release.md](build-and-release.md) | How Windows and macOS installers are built and published |
+| [build-and-release.md](build-and-release.md) | How the Windows, macOS and Linux installers are built and published |
 | [website.md](website.md) | The static project website: how it is built, published and optimised for search |
 | [catalog-maintenance.md](catalog-maintenance.md) | The model catalogue: the monthly check, its issues, notes and translations |
 | [roadmap.md](roadmap.md) | Milestones, open questions and the decision log |

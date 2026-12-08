@@ -6,27 +6,37 @@
 - macOS on Apple Silicon (M1 and newer). Intel Macs are out: current PyTorch versions no longer
   support them. Revisit only if the build without PyTorch works
   ([ocr-and-models.md](ocr-and-models.md#which-parts-of-docling-we-install)).
+- Linux on x86_64 with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 and later), as an
+  AppImage. The window is Qt WebEngine (PySide6), bundled whole, so no system web view is needed.
 
 ## How Python becomes an installer
 
 Python is not compiled. PyInstaller copies our code, the Python interpreter and all libraries
 into one folder and adds a small launcher, so users don't need Python.
 
-1. **PyInstaller** (one-folder mode) builds `dist/<App>/` with `<App>.exe` on Windows, or
-   `dist/<App>.app` on macOS. The recipe is `packaging/app.spec`; its entry script is the tiny
-   `packaging/launcher.py`, because the package's `__main__.py` uses relative imports. The local build
-   takes about 7 minutes and the folder is about 1.1 GB.
+1. **PyInstaller** (one-folder mode) builds `dist/<App>/` with `<App>.exe` on Windows or `<App>`
+   on Linux, or `dist/<App>.app` on macOS. The recipe is `packaging/app.spec`; its entry script is
+   the tiny `packaging/launcher.py`, because the package's `__main__.py` uses relative imports. The
+   local build takes about 7 minutes and the folder is about 1.1 GB. On Windows the `.exe` gets its
+   name, publisher and version in the file properties (SignPath requires them).
 2. **Windows:** Inno Setup (`packaging/windows.iss`) turns the folder into `<App>-Setup.exe`.
    It installs per user into `%LOCALAPPDATA%\Programs\<App>` without admin rights, adds a Start
    menu entry and an uninstaller, and speaks Czech and English.
 3. **macOS:** `hdiutil` packs the `.app` into `<App>.dmg`. Users drag the app to Applications.
-4. **Models are not in the installer.** They are downloaded on first run. The catalogue lives on
+4. **Linux:** `bash packaging/appimage.sh` packs the folder into `<App>-x86_64.AppImage` with
+   appimagetool. The script downloads appimagetool and the AppImage runtime once into
+   `build/appimage/` and checks them against pinned SHA-256 sums. Users make the file executable
+   and run it. The PyTorch build is the small CPU one on Linux too (PyPI's default brings CUDA).
+   PyInstaller copies every library it finds into the folder, except glibc and the graphics
+   drivers. The release workflow therefore first installs the X11, NSS and ALSA libraries that Qt
+   links to, so the AppImage carries them and runs on desktops without them.
+5. **Models are not in the installer.** They are downloaded on first run. The catalogue lives on
    the project website. Before a release, run `uv run python scripts/build_model_catalog.py --check`.
    If there are differences, rebuild the catalogue with
    `uv run python scripts/build_model_catalog.py` and regenerate the site with
    `uv run python scripts/build_site.py`, and commit. See [catalog-maintenance.md](catalog-maintenance.md).
-5. **Icon:** `assets/icon.ico` (Windows), `assets/icon.icns` (macOS) and `web/img/icon.svg`
-   (favicon), all drawn from one list of shapes in `scripts/icon_art.py`. Run
+6. **Icon:** `assets/icon.ico` (Windows), `assets/icon.icns` (macOS), `assets/icon.png` (Linux)
+   and `web/img/icon.svg` (favicon), all drawn from one list of shapes in `scripts/icon_art.py`. Run
    `uv run python scripts/make_icons.py --icon-only` after changing it.
 
 Use one-folder mode, not one-file: a single exe unpacks about 1 GB on every start, and antivirus
@@ -52,17 +62,23 @@ Windows 11 on 2026-11-27: the window opens, the page, fonts and the Python bridg
 
 ## GitHub Actions
 
-Free for public repositories, including the macOS machines.
+Free for public repositories, including the macOS machines. In a private repository the minutes
+are limited and macOS minutes count ten times, so make the repository public before the first tag.
+Every action is pinned to a commit SHA, with its version in a comment.
 
-- `.github/workflows/ci.yml` runs on every push and pull request on a Windows machine:
+- `.github/workflows/ci.yml` runs on every push and pull request on Windows, macOS and Ubuntu:
   `uv lock --check`, `uv sync --frozen`, `ruff format --check`, `ruff check`, the size-limit check
   and the fast tests.
 - `.github/workflows/release.yml` runs when a tag `v*` is pushed:
-  1. two jobs run in parallel, on `windows-latest` and `macos-latest`;
-  2. each runs `uv sync --frozen` and PyInstaller, then Inno Setup or `hdiutil`;
+  1. three jobs run in parallel, on `windows-latest`, `macos-latest` and `ubuntu-22.04` (the oldest
+     runner, so the AppImage works with older glibc versions);
+  2. each runs `uv sync --frozen` and PyInstaller, then Inno Setup, `hdiutil` or `appimage.sh`;
   3. each uploads its installer as a workflow artifact;
-  4. a final job downloads both and creates a **draft** GitHub Release with `<App>-Setup.exe` and
-     `<App>.dmg`. A maintainer publishes it by hand after trying both installers.
+  4. a final job downloads the three, writes `SHA256SUMS.txt`, creates a build provenance
+     attestation and a **draft** GitHub Release with `<App>-Setup.exe`, `<App>.dmg`,
+     `<App>-x86_64.AppImage` and the sums. A maintainer publishes it after trying the installers.
+- "Run workflow" on the release workflow (manual start) builds the three installers without a
+  release. They stay as workflow artifacts for 90 days: a way to try the packaging.
 
 PyInstaller cannot build for another system, so each system builds its own installer.
 
@@ -71,7 +87,16 @@ PyInstaller cannot build for another system, so each system builds its own insta
 1. Update `version` in `pyproject.toml`. It is the only place with the version number; the About
    dialog and the installer read it from there.
 2. Commit, then run `git tag v0.1.0` and `git push origin v0.1.0`.
-3. Wait for the release workflow, then try both installers on real machines.
+3. Wait for the release workflow, then try the installers on real machines.
+
+## Checking a download
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS.txt               # the file is not damaged
+gh attestation verify Unscan-Setup.exe --repo <owner>/<repository>  # built here, from this commit
+```
+
+Attestations of public repositories are free; a private repository needs GitHub Enterprise Cloud.
 
 ## Code signing (later, milestone M3)
 

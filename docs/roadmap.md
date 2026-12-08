@@ -15,6 +15,7 @@ Still open for M1:
 - The Windows build tested end to end from the installer on a clean machine: first download, convert, save.
 - The macOS build is produced by GitHub Actions but stays untested until someone tries it on an Apple Silicon
   Mac.
+- The Linux AppImage tried on a real desktop (Ubuntu, Fedora), not only in WSL.
 
 Done when every sample converts in the built app, the UI looks polished in all 10 languages and in light and
 dark mode, and all checks in [rules.md](rules.md) pass.
@@ -69,3 +70,4 @@ dark mode, and all checks in [rules.md](rules.md) pass.
 | 2026-11-29 | Two more outputs: OpenDocument text `.odt` and spreadsheet `.ods`, hand-written (stdlib zip and XML, no new dependency) so LibreOffice users and Google Drive get native files. A direct Google Docs or Sheets export was rejected: it needs a Google account, OAuth and an upload, which breaks "offline, no account". Checked against the OASIS ODF 1.2 RelaxNG schema and opened in Word and Excel; not yet opened in LibreOffice itself. |
 | 2026-11-29 | The app is called Unscan (was the working name OCR-TextGrab, which clashed with Text Grab). The GitHub repository and its Pages address keep the old slug until the repository is renamed. |
 | 2026-11-30 | The monthly catalogue check opens an issue for maintainers to decide what to change. Updates are manual. The app has no copy of the list. "Add a model…" appears only when the user turns on the off-by-default switch. Opening it loads the list from the project website. Model notes and website catalogue pages are available in all 10 languages with machine translations. |
+| 2026-12-04 | Linux joins as a third system: an x86_64 AppImage built on Ubuntu 22.04 (glibc 2.35 or newer). The window is pywebview's Qt backend with PySide6 (LGPL-3.0), bundled whole; GTK was rejected because PyInstaller cannot bundle WebKitGTK reliably. PyTorch is the CPU build on Linux as on Windows. CI runs on Windows, macOS and Ubuntu; releases add SHA-256 sums and a build provenance attestation, and every action is pinned to a commit SHA. |
