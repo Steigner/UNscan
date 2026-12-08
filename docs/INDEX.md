@@ -15,12 +15,8 @@ Start here. Every document covers one topic and stays under 150 lines.
 
 ## Status
 
-- Phase: building v1 (2026-11-22).
+- Phase: first public release, version 0.1.0 (2026-12-08).
 - Name: **Unscan** (see [product.md](product.md#name-and-icon)). `<App>` in these docs stands for it.
-- Sample inputs for testing live in `data/`.
-- An earlier prototype (CustomTkinter + Docling + PyInstaller) is kept in a git stash named
-  `pre-brainstorm: puvodni OCR-TextGrab kod + data (2026-11-22)`. Use it only as a reference.
-  Find it with `git stash list`, then read a file with `git show 'stash@{N}^3:<path>'`.
 
 ## Terms
 

@@ -74,7 +74,7 @@ uv run python -m unscan    # start the app
 The same executable also runs without a window:
 
 ```bash
-uv run python -m unscan --convert data/Screenshot_22-11-2026_1843.jpeg result.docx --speed hare --language cs
+uv run python -m unscan --convert scan.png result.docx --speed hare --language cs
 uv run python -m unscan --download hare --status-file status.txt
 ```
 
@@ -123,7 +123,7 @@ Details, the domain switch and the search-engine checklist are in [docs/website.
 
 ### Documentation
 
-All design documents are in [docs/](docs/README.md): [product](docs/product.md),
+All design documents are in [docs/](docs/INDEX.md): [product](docs/product.md),
 [architecture](docs/architecture.md), [OCR and models](docs/ocr-and-models.md),
 [coding rules](docs/rules.md), [build and release](docs/build-and-release.md), the
 [website](docs/website.md) and the [roadmap](docs/roadmap.md).
