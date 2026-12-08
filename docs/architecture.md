@@ -48,6 +48,7 @@ All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for 
 | `export_files.py` | Safe, non-overwriting file names; write a format; open or show a file |
 | `notice.py` | Read `assets/NOTICE.md` (licences, one chapter per licence) into data for the licence dialog |
 | `updates.py` | Opt-in look for a newer GitHub release (off by default) |
+| `tls.py` | The certificates the update check and the model list trust: the system's and certifi's |
 | `texts/` | One module per interface language and the `t()` lookup |
 | `convert.py`, `pipelines.py` | Public conversion API; the cached Docling converters (hare, turtle, extra full-page model) |
 | `pipeline_stages.py` | Stage cancellation and scan detection shared by the converters |

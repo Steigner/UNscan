@@ -13,6 +13,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.request import Request, urlopen
 
+from .tls import tls_context
+
 RELEASES_API = "https://api.github.com/repos/Steigner/UNscan/releases/latest"
 RELEASES_PAGE = "https://github.com/Steigner/UNscan/releases/latest"
 _TIMEOUT_SECONDS = 8
@@ -34,7 +36,7 @@ def parse_version(text: str) -> tuple[int, ...]:
 
 def _fetch(url: str) -> bytes:
     request = Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "app"})
-    with urlopen(request, timeout=_TIMEOUT_SECONDS) as response:  # noqa: S310 - fixed https URL
+    with urlopen(request, timeout=_TIMEOUT_SECONDS, context=tls_context()) as response:  # noqa: S310
         return response.read()
 
 

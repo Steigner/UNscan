@@ -2365,6 +2365,7 @@ name = "unscan"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "docling", extra = ["rapidocr", "vlm"] },
     { name = "openpyxl" },
     { name = "pyside6-webengine", marker = "sys_platform == 'linux'" },
@@ -2384,6 +2385,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", specifier = ">=2026.11.20" },
     { name = "docling", extras = ["rapidocr", "vlm"], specifier = ">=2.151.1" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pyside6-webengine", marker = "sys_platform == 'linux'", specifier = ">=6.12.1" },

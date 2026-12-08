@@ -22,6 +22,7 @@ from importlib.util import find_spec
 from urllib.request import Request, urlopen
 
 from .settings import LANGUAGE_CODES, SPEEDS, is_model_id
+from .tls import tls_context
 
 CATALOG_URL = "https://steigner.github.io/UNscan/models.json"
 _MAX_BYTES = 2_000_000
@@ -135,7 +136,7 @@ def parse_catalog(data: object) -> list[CatalogModel]:
 def _fetch(url: str) -> bytes:
     request = Request(url, headers={"Accept": "application/json", "User-Agent": "app"})
     try:
-        with urlopen(request, timeout=_TIMEOUT_SECONDS) as response:  # noqa: S310 - fixed https URL
+        with urlopen(request, timeout=_TIMEOUT_SECONDS, context=tls_context()) as response:  # noqa: S310
             body = response.read(_MAX_BYTES + 1)
     except HTTPException as error:  # for example a connection that broke off mid-answer
         raise OSError(f"broken answer from {url}") from error
