@@ -79,7 +79,7 @@ A module docstring says in 1–3 lines what the module is for and what it must n
 ## Tests
 
 - `pytest`. Tests live in `tests/`, one test file per module.
-- Fast tests need no models, finish in under 30 seconds and run on every push.
+- Fast tests need no models, finish in under 30 seconds and run on every push that changes code.
 - Exporters are tested with small `DoclingDocument`s built inside the test.
 - One slow end-to-end test (marked `slow`) converts a sample image with real models. Run it
   before every release.

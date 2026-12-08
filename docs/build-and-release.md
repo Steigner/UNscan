@@ -66,9 +66,15 @@ Free for public repositories, including the macOS machines. In a private reposit
 are limited and macOS minutes count ten times, so make the repository public before the first tag.
 Every action is pinned to a commit SHA, with its version in a comment.
 
-- `.github/workflows/ci.yml` runs on every push and pull request on Windows, macOS and Ubuntu:
-  `uv lock --check`, `uv sync --frozen`, `ruff format --check`, `ruff check`, the size-limit check
-  and the fast tests.
+- Pushes to `main` and pull requests start only the workflows whose files changed (`paths`), and
+  a newer push cancels the older run of the same branch:
+  - `.github/workflows/tests.yml`: the fast tests on Windows, macOS and Ubuntu, when `src/`,
+    `tests/`, `scripts/`, `site/` or the dependencies changed. Documentation alone skips it.
+  - `.github/workflows/checks.yml`: `uv lock --check`, `ruff format --check`, `ruff check` and the
+    size-limit check, once on Ubuntu with only the development tools, when a `.py`, `.js`,
+    `.css` or `.md` file or the dependencies changed.
+  - `.github/workflows/pages.yml`: the website, when `site/` changed.
+  - Changes to `packaging/` start nothing: try them with "Run workflow" on the release workflow.
 - `.github/workflows/release.yml` runs when a tag `v*` is pushed:
   1. three jobs run in parallel, on `windows-latest`, `macos-latest` and `ubuntu-22.04` (the oldest
      runner, so the AppImage works with older glibc versions);

@@ -1,0 +1,50 @@
+name: Checks
+
+# The lock file, formatting, lint and the file size limits. They give the same answer on every
+# system, so they run once, on Linux, with only the development tools installed (no PyTorch or
+# Docling), and only when a file they look at changed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.py"
+      - "**.js"
+      - "**.css"
+      - "**.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/checks.yml"
+  pull_request:
+    paths:
+      - "**.py"
+      - "**.js"
+      - "**.css"
+      - "**.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request makes the older run pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.14"
+      - run: uv lock --check
+      - run: uv sync --frozen --only-group dev
+      - run: uv run --no-sync ruff format --check
+      - run: uv run --no-sync ruff check
+      - run: uv run --no-sync python scripts/check_sizes.py

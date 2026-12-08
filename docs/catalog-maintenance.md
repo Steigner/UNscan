@@ -34,7 +34,7 @@ If a user tries to download a model that their version of Docling does not know,
 hand, open Actions, select "Model catalogue check" and click "Run workflow". GitHub disables
 scheduled workflows after 60 days without repository activity, so the check is monthly.
 
-It uses `windows-latest` like `ci.yml`, with the small CPU-only PyTorch build from the lockfile.
+It uses `windows-latest` like `tests.yml`, with the small CPU-only PyTorch build from the lockfile.
 It runs `uv sync --frozen`, then `uv run python scripts/build_model_catalog.py --check --report catalog-report.md`.
 The workflow has `contents: read` and `issues: write` permissions.
 

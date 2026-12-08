@@ -86,8 +86,8 @@ uv run ruff format --check && uv run ruff check
 uv run python scripts/check_sizes.py   # file size limits
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same checks on Windows, macOS and Linux on every push and
-pull request.
+On pushes to `main` and on pull requests, GitHub runs the tests on Windows, macOS and Linux
+(`tests.yml`) and the other checks once (`checks.yml`), each only when a file it looks at changed.
 
 ### Build the installer locally
 

@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   check:
-    # Windows like ci.yml: there the locked PyTorch is the small CPU-only build.
+    # Windows like tests.yml: there the locked PyTorch is the small CPU-only build.
     runs-on: windows-latest
     timeout-minutes: 45
     env:
