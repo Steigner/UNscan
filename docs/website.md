@@ -52,10 +52,10 @@ default", so the browser lists the folder, and every link of the site (`./#featu
 its own domain: set `SITE_URL`, add a `site/CNAME` file with the domain, run the build and set the
 domain in the repository's Pages settings. The old `github.io` address then redirects to it, so the
 app's `models.json` address keeps working. The app name (`APP_NAME`, a test compares it with the
-app) and the repository (`REPO`) are there too. The app is called Unscan, but the repository is
-still `Steigner/OCR-TextGrab`, so `SITE_URL`, `REPO`, the update check (`updates.py`) and the model
-catalogue address (`catalog.py`) keep the old slug. After renaming the repository on GitHub, change
-those four places and the `Pages` address (GitHub redirects the repository, but not a Pages site).
+app) and the repository (`REPO`) are there too. The repository is `Steigner/UNscan` (renamed from
+`OCR-TextGrab` on 2026-12-08, before the first release). Another rename would mean changing
+`SITE_URL`, `REPO`, the update check (`updates.py`) and the model catalogue address (`catalog.py`),
+and released apps would lose the catalogue: GitHub redirects the repository, but not a Pages site.
 
 Optional tokens for Google Search Console and Bing (`SEARCH_CONSOLE_TOKEN`, `BING_TOKEN`) add the
 verification meta tags.

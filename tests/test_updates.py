@@ -49,7 +49,7 @@ def test_only_the_github_api_is_asked() -> None:
         return _release("v0.1.0")
 
     check_for_update("0.1.0", fetch)
-    assert seen == ["https://api.github.com/repos/Steigner/OCR-TextGrab/releases/latest"]
+    assert seen == ["https://api.github.com/repos/Steigner/UNscan/releases/latest"]
 
 
 @pytest.mark.parametrize("code", [403, 404, 500])

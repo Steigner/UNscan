@@ -106,7 +106,7 @@ not our advantage. The advantage must be the quality of the output, simplicity a
 - The app is called **Unscan** (chosen 2026-11-29): it turns a scan back into something you can edit.
   It replaced the working name "OCR-TextGrab", which clashed with "Text Grab", an existing
   open-source OCR app for Windows (PowerToys Text Extractor is based on it). The GitHub repository
-  and its Pages address still use the old slug `OCR-TextGrab` until the repository is renamed (see
+  is `Steigner/UNscan` (renamed from `OCR-TextGrab` on 2026-12-08, see
   [website.md](website.md#the-domain-and-the-name)).
 - The icon is our own simple drawing in the IBM Carbon look: scan-frame corners around a letter T.
   It must not copy the Docling logo or mascot, so nobody mistakes the app for an official Docling

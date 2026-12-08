@@ -17,8 +17,8 @@
 
 ## Links
 
-- [Home](https://steigner.github.io/OCR-TextGrab/): what it does, how it works and the FAQ
-- [Download](https://github.com/Steigner/OCR-TextGrab/releases/latest): the latest release on GitHub
-- [Source code](https://github.com/Steigner/OCR-TextGrab): MIT licence
-- [Model catalogue](https://steigner.github.io/OCR-TextGrab/models/): optional extra models with size and licence
-- [Licences and credits](https://steigner.github.io/OCR-TextGrab/licences/): every component and its licence
+- [Home](https://steigner.github.io/UNscan/): what it does, how it works and the FAQ
+- [Download](https://github.com/Steigner/UNscan/releases/latest): the latest release on GitHub
+- [Source code](https://github.com/Steigner/UNscan): MIT licence
+- [Model catalogue](https://steigner.github.io/UNscan/models/): optional extra models with size and licence
+- [Licences and credits](https://steigner.github.io/UNscan/licences/): every component and its licence

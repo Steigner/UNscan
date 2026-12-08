@@ -19,8 +19,8 @@ SITE_DIR = ROOT / "site"
 # Must equal unscan.APP_NAME (a test checks it).
 APP_NAME = "Unscan"
 # The address the site is published at, with a trailing slash. A custom domain replaces it.
-SITE_URL = "https://steigner.github.io/OCR-TextGrab/"
-REPO = "Steigner/OCR-TextGrab"
+SITE_URL = "https://steigner.github.io/UNscan/"
+REPO = "Steigner/UNscan"
 REPO_URL = f"https://github.com/{REPO}"
 RELEASES_URL = f"{REPO_URL}/releases"
 LATEST_URL = f"{RELEASES_URL}/latest"

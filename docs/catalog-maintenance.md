@@ -109,11 +109,12 @@ The translations were machine-made on 2026-11-30. Native speakers can improve th
 
 ## The address is a contract
 
-`CATALOG_URL` in `src/unscan/catalog.py` is `https://steigner.github.io/OCR-TextGrab/models.json`.
+`CATALOG_URL` in `src/unscan/catalog.py` is `https://steigner.github.io/UNscan/models.json`.
 Released apps keep asking that address. GitHub Pages does not redirect it after a repository
 rename. If the old address stops answering, released apps lose access to the list because they
 ship no copy. With a custom domain, the `github.io` address redirects and continues to work.
-Decide the final address before the first public release.
+The repository got its final name, `UNscan`, before the first public release; don't rename it
+again.
 
 ## Before a release
 

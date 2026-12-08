@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://steigner.github.io/OCR-TextGrab/sitemap.xml
+Sitemap: https://steigner.github.io/UNscan/sitemap.xml

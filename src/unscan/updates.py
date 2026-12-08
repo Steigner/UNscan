@@ -13,8 +13,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.request import Request, urlopen
 
-RELEASES_API = "https://api.github.com/repos/Steigner/OCR-TextGrab/releases/latest"
-RELEASES_PAGE = "https://github.com/Steigner/OCR-TextGrab/releases/latest"
+RELEASES_API = "https://api.github.com/repos/Steigner/UNscan/releases/latest"
+RELEASES_PAGE = "https://github.com/Steigner/UNscan/releases/latest"
 _TIMEOUT_SECONDS = 8
 
 

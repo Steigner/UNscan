@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 
 from .settings import LANGUAGE_CODES, SPEEDS, is_model_id
 
-CATALOG_URL = "https://steigner.github.io/OCR-TextGrab/models.json"
+CATALOG_URL = "https://steigner.github.io/UNscan/models.json"
 _MAX_BYTES = 2_000_000
 _TIMEOUT_SECONDS = 8
 _FITS = ("light", "slow", "heavy")
