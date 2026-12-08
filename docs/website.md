@@ -16,6 +16,7 @@ languages.
 | `css/`, `js/`, `fonts/` | by hand | IBM Carbon look, IBM Plex (OFL), a small script |
 | `img/`, `favicon.*` | `scripts/make_site_images.py` | Scans, app screenshots, social cards |
 | `models.json` | `scripts/build_model_catalog.py` | The single catalogue endpoint for all languages |
+| `google67cd278223bc06fd.html` | Google Search Console | Proves ownership of the site. Never delete it: Google checks it again. |
 
 English lives at the root. Other home pages use lowercase locale directories, for example `es/`,
 `pt-br/` and `zh-cn/`. The app and website use the same language names and order from
