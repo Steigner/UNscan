@@ -171,6 +171,19 @@ def test_clipboard_without_usable_content(
     assert Api(Settings()).paste_image()["error"] == key
 
 
+@pytest.mark.parametrize("problem", [OSError("busy"), NotImplementedError("wl-paste or xclip")])
+def test_an_unreadable_clipboard_counts_as_empty(
+    app_home: Path, window: FakeWindow, monkeypatch: pytest.MonkeyPatch, problem: Exception
+) -> None:
+    """Linux without wl-paste or xclip cannot read the clipboard; say it is empty, do not fail."""
+
+    def grab() -> None:
+        raise problem
+
+    monkeypatch.setattr(ui_api.ImageGrab, "grabclipboard", grab)
+    assert Api(Settings()).paste_image()["error"] == "error.clipboard_empty"
+
+
 def test_changing_the_folder_and_format_updates_the_plan(
     app_home: Path, window: FakeWindow, png: Path, tmp_path: Path
 ) -> None:

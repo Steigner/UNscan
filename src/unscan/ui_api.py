@@ -183,7 +183,7 @@ class Api:
         """Accept an image or a file copied to the clipboard."""
         try:
             clipboard = ImageGrab.grabclipboard()
-        except OSError:
+        except (OSError, NotImplementedError):  # Linux needs wl-paste or xclip installed
             clipboard = None
         if isinstance(clipboard, Image.Image):
             return self._accept(clipboard)
