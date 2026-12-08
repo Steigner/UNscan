@@ -98,6 +98,10 @@ def _setup_logging() -> tuple[logging.Handler, Path]:
 def run_app() -> None:
     """Set up rotating file logs, open the window and run until it closes."""
     handler, _ = _setup_logging()
+    if sys.platform.startswith("linux"):
+        # The Qt window ships inside the app; GTK would need the system's WebKitGTK. Set before
+        # webview.screens, which already picks the window backend.
+        os.environ.setdefault("PYWEBVIEW_GUI", "qt")
     try:
         config_exists = (app_dirs().config / "settings.json").is_file()
         settings = load_settings()
@@ -121,10 +125,13 @@ def run_app() -> None:
             text_select=True,
         )
         window.events.closing += api.shutdown
-        icon = Path(__file__).with_name("assets") / "icon.ico"
+        # macOS takes the icon from the app bundle.
+        icon = Path(__file__).with_name("assets") / (
+            "icon.ico" if sys.platform == "win32" else "icon.png"
+        )
         webview.start(
             debug=bool(os.environ.get("UNSCAN_DEBUG")),
-            icon=str(icon) if sys.platform == "win32" else None,
+            icon=str(icon) if sys.platform != "darwin" else None,
         )
     finally:
         LOG.removeHandler(handler)
