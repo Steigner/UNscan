@@ -9,6 +9,7 @@ licence. Read each project's own page for the exact terms of the version we use.
 - [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR): The Thorough model (optional download).
 - [python-docx](https://github.com/python-openxml/python-docx): Writes Word files.
 - [openpyxl](https://openpyxl.readthedocs.io/): Writes Excel files.
+- [QtPy](https://github.com/spyder-ide/qtpy): Connects pywebview to Qt (Linux only).
 
 ## Apache-2.0
 
@@ -338,6 +339,13 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
+
+## LGPL-3.0
+
+- [Qt for Python (PySide6)](https://doc.qt.io/qtforpython-6/): Shows the app window on Linux (Qt WebEngine, which is built on Chromium).
+  The Qt libraries are separate files in the app folder, so you can replace them with your own build.
+  Source code: https://code.qt.io/ (Qt) and https://code.qt.io/cgit/pyside/pyside-setup.git/ (PySide6).
+  The Linux app includes the LGPL-3.0 and GPL-3.0 texts in its folder _internal/licenses.
 
 ## GPL-2.0 with the bootloader exception
 

@@ -74,6 +74,7 @@ def test_the_shipped_notice_is_grouped_by_licence() -> None:
         "MIT-CMU",
         "CDLA-Permissive-2.0",
         "SIL Open Font License 1.1",
+        "LGPL-3.0",
         "GPL-2.0 with the bootloader exception",
     ]
     assert data["intro"].startswith("Unscan is released under the MIT licence")
