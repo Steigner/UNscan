@@ -7,6 +7,7 @@ See docs/build-and-release.md ("Lessons from the prototype") for why each block 
 """
 
 import importlib.util
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -148,6 +149,43 @@ a = Analysis(  # noqa: F821
 pyz = PYZ(a.pure)  # noqa: F821
 
 
+def windows_version_info():
+    """Name, publisher and version in the Windows file properties.
+
+    Code signing (SignPath) requires them, and antivirus heuristics trust a file more with them.
+    """
+    from PyInstaller.utils.win32.versioninfo import (
+        FixedFileInfo,
+        StringFileInfo,
+        StringStruct,
+        StringTable,
+        VarFileInfo,
+        VarStruct,
+        VSVersionInfo,
+    )
+
+    # "0.2.0b1" -> (0, 2, 0, 0): Windows takes four numbers, the pre-release mark stays in the text.
+    numbers = tuple(int(part) for part in re.match(r"\d+\.\d+\.\d+", VERSION)[0].split(".")) + (0,)
+    texts = {
+        "CompanyName": "Unscan contributors",
+        "FileDescription": APP_NAME,
+        "FileVersion": VERSION,
+        "InternalName": APP_NAME,
+        "LegalCopyright": "MIT License, Unscan contributors",
+        "OriginalFilename": f"{APP_NAME}.exe",
+        "ProductName": APP_NAME,
+        "ProductVersion": VERSION,
+    }
+    return VSVersionInfo(
+        ffi=FixedFileInfo(filevers=numbers, prodvers=numbers),
+        kids=[
+            StringFileInfo(
+                [StringTable("040904B0", [StringStruct(k, v) for k, v in texts.items()])]
+            ),
+            VarFileInfo([VarStruct("Translation", [0x0409, 1200])]),  # US English, Unicode
+        ],
+    )
+
 
 exe = EXE(  # noqa: F821
     pyz,
@@ -166,6 +204,7 @@ exe = EXE(  # noqa: F821
     codesign_identity=None,
     entitlements_file=None,
     icon=str(ASSETS / "icon.ico") if sys.platform == "win32" else None,
+    version=windows_version_info() if sys.platform == "win32" else None,
 )
 coll = COLLECT(  # noqa: F821
     exe,

@@ -1,9 +1,13 @@
 ; Inno Setup script for Unscan. Build after PyInstaller, from the repository root:
 ;   iscc /DAppVersion=0.1.0 packaging\windows.iss
-; The result is dist\installer\Unscan-Setup.exe.
+; The result is dist\installer\Unscan-Setup.exe. The release workflow also passes
+; /DAppNumericVersion (0.2.0 for 0.2.0b1) and /DAppURL (the repository's web address).
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
+#endif
+#ifndef AppNumericVersion
+  #define AppNumericVersion "0.0.0"
 #endif
 #define AppName "Unscan"
 #define AppExe "Unscan.exe"
@@ -13,6 +17,17 @@ AppId={{6D0B8E52-3A47-4C1E-9F6B-2E8A71C4D035}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=Unscan contributors
+#ifdef AppURL
+AppPublisherURL={#AppURL}
+AppSupportURL={#AppURL}/issues
+AppUpdatesURL={#AppURL}/releases
+#endif
+; Name and version in the file properties of the installer.
+VersionInfoVersion={#AppNumericVersion}
+VersionInfoProductName={#AppName}
+VersionInfoProductTextVersion={#AppVersion}
+VersionInfoDescription={#AppName} Setup
+VersionInfoCompany=Unscan contributors
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
