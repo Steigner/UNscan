@@ -301,3 +301,15 @@ def test_the_hare_pipeline_reads_text_with_the_engine_it_was_built_for(tmp_path:
         assert kind("") == "rapidocr"
     finally:
         pipelines._cached_hare.cache_clear()
+
+
+def test_thorough_keeps_glm_ocr_formulas_as_their_text() -> None:
+    """Docling leaves a formula's text empty and puts the region's reading into ``orig``."""
+    from docling_core.types.doc import DoclingDocument
+
+    document = DoclingDocument(name="x")
+    document.add_text(label=DocItemLabel.FORMULA, text="", orig="E = mc^2")
+    document.add_text(label=DocItemLabel.FORMULA, text="", orig="")
+    document.add_text(label=DocItemLabel.TEXT, text="", orig="kept as is")
+    turtle_regions.keep_formula_text(document)
+    assert [item.text for item in document.texts] == ["E = mc^2", "", ""]

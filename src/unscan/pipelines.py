@@ -18,7 +18,7 @@ from .ocr_engines import ocr_options as engine_ocr_options
 from .pipeline_stages import cancel_scope as cancel_scope
 from .pipeline_stages import guard_stages, guarded, is_scanned_page
 from .settings import Language
-from .turtle_regions import turtle_assembly
+from .turtle_regions import keep_formula_text, turtle_assembly
 
 if TYPE_CHECKING:
     from docling.datamodel.accelerator_options import AcceleratorOptions
@@ -236,6 +236,11 @@ def _cached_turtle(root: Path) -> DocumentConverter:
             )
             self.assemble_model = turtle_assembly(self.assemble_model, stage)
             guard_stages(self)
+
+        def _assemble_document(self, conv_res: ConversionResult) -> ConversionResult:
+            conv_res = super()._assemble_document(conv_res)
+            keep_formula_text(conv_res.document)
+            return conv_res
 
     disable_progress_bar()
     threads = turtle_thread_count(os.cpu_count())

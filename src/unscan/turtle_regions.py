@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from docling.datamodel.base_models import Cluster, Page, Table
     from docling.datamodel.document import ConversionResult
     from docling.models.stages.vlm_convert.vlm_convert_model import VlmConvertModel
+    from docling_core.types.doc import DoclingDocument
 
 
 def turtle_image_scale(width: float, height: float) -> float:
@@ -239,3 +240,17 @@ def turtle_assembly(
                 yield assembled
 
     return recognize
+
+
+def keep_formula_text(document: DoclingDocument) -> None:
+    """Keep GLM-OCR's reading of each formula as the formula's text.
+
+    Docling builds a formula with empty text and the page's own text as ``orig``, waiting for a
+    formula reader to fill in the text. Here GLM-OCR already read the region, so ``orig`` holds
+    its LaTeX.
+    """
+    from docling_core.types.doc import DocItemLabel
+
+    for item in document.texts:
+        if item.label == DocItemLabel.FORMULA and not item.text and item.orig:
+            item.text = item.orig
