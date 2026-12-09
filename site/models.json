@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-30",
+  "generated": "2026-12-09",
   "source": "https://docling-project.github.io/docling/usage/model_catalog/",
   "docling_version": "2.151.1",
   "stages": [
@@ -1128,7 +1128,27 @@
       "name": "EasyOCR",
       "backend": "PyTorch",
       "languages_text": "80+ languages",
-      "note": "GPU-accelerated, good for Asian languages"
+      "note": "An older text reader that handles one script at a time. In our tests it was about twice as slow as Fast, dropped dashes in Czech text and left some table cells empty. Offered for comparison.",
+      "params": "",
+      "output": "Text",
+      "license": "apache-2.0",
+      "fit": "quick",
+      "in_docling": true,
+      "ocr": "easyocr",
+      "size_mb": {
+        "easyocr": 153
+      },
+      "notes": {
+        "cs": "Starší čtečka textu, která zvládá vždy jen jedno písmo. V našich testech byla zhruba dvakrát pomalejší než Fast, v českém textu vynechávala pomlčky a některé buňky tabulek nechala prázdné. Nabízíme ji pro srovnání.",
+        "de": "Ein älterer Texterkenner, der jeweils nur eine Schrift verarbeitet. In unseren Tests war er etwa doppelt so langsam wie Fast, ließ in tschechischem Text Gedankenstriche aus und ließ einige Tabellenzellen leer. Er ist zum Vergleichen gedacht.",
+        "es": "Un lector de texto más antiguo que solo trabaja con una escritura a la vez. En nuestras pruebas fue unas dos veces más lento que Fast, omitió guiones en texto en checo y dejó vacías algunas celdas de tablas. Se ofrece para comparar.",
+        "fr": "Un ancien lecteur de texte qui ne traite qu’une écriture à la fois. Lors de nos tests, il était environ deux fois plus lent que Fast, perdait des tirets dans le texte tchèque et laissait certaines cellules de tableau vides. Il est proposé à titre de comparaison.",
+        "it": "Un lettore di testo più datato, che gestisce una sola scrittura alla volta. Nei nostri test è stato circa due volte più lento di Fast, ha perso dei trattini nel testo ceco e ha lasciato vuote alcune celle di tabella. È offerto per fare confronti.",
+        "pl": "Starszy czytnik tekstu, który obsługuje naraz tylko jedno pismo. W naszych testach był około dwa razy wolniejszy niż Fast, w czeskim tekście gubił myślniki, a niektóre komórki tabel zostawiał puste. Oferujemy go do porównań.",
+        "pt-BR": "Um leitor de texto mais antigo, que trabalha com uma escrita por vez. Nos nossos testes, ele foi cerca de duas vezes mais lento que o Fast, perdeu travessões em texto em tcheco e deixou algumas células de tabela em branco. Está disponível para comparação.",
+        "zh-CN": "较早期的文字识别器，一次只能处理一种文字。在我们的测试中，它比 Fast 慢约一倍，在捷克语文本中漏掉了破折号，还有些表格单元格是空的。提供它是为了便于对比。",
+        "ja": "古いタイプの文字認識で、一度に 1 つの文字体系しか扱えません。私たちのテストでは Fast より約 2 倍遅く、チェコ語の文章でダッシュが抜け、表のセルが空になる箇所もありました。比較用に用意しています。"
+      }
     },
     {
       "id": "ocr_rapidocr",
@@ -1165,6 +1185,35 @@
       "backend": "Automatic",
       "languages_text": "Varies",
       "note": "Automatically selects best available engine"
+    },
+    {
+      "id": "ocr_rapidocr_medium",
+      "kind": "ocr_engine",
+      "stage": "ocr",
+      "name": "RapidOCR (medium)",
+      "backend": "ONNX",
+      "languages_text": "Same ten languages as the Fast model",
+      "note": "The larger version of the text reader inside Fast. In our Czech test it read about as well as Fast, only a little slower, with no clear gain. It reads the same ten languages.",
+      "params": "",
+      "output": "Text",
+      "license": "apache-2.0",
+      "fit": "quick",
+      "in_docling": true,
+      "ocr": "rapidocr_medium",
+      "size_mb": {
+        "rapidocr_medium": 139
+      },
+      "notes": {
+        "cs": "Větší verze čtečky textu, kterou používá model Fast. V našem testu češtiny četla zhruba stejně dobře jako Fast, jen o něco pomaleji, bez zřetelného zlepšení. Čte stejných deset jazyků.",
+        "de": "Die größere Version des Texterkenners im Modell Fast. In unserem Test mit tschechischen Texten las sie ungefähr so gut wie Fast, nur etwas langsamer, ohne klaren Vorteil. Sie liest dieselben zehn Sprachen.",
+        "es": "La versión más grande del lector de texto que usa el modelo Fast. En nuestra prueba con checo leyó casi igual de bien que Fast, solo un poco más lento y sin una mejora clara. Lee los mismos diez idiomas.",
+        "fr": "La version plus grande du lecteur de texte utilisé par le modèle Fast. Lors de notre test en tchèque, elle a lu à peu près aussi bien que Fast, un peu plus lentement, sans gain net. Elle lit les mêmes dix langues.",
+        "it": "La versione più grande del lettore di testo usato dal modello Fast. Nel nostro test in ceco ha letto più o meno come Fast, solo un po’ più lentamente e senza un vantaggio chiaro. Legge le stesse dieci lingue.",
+        "pl": "Większa wersja czytnika tekstu używanego w modelu Fast. W naszym teście z językiem czeskim czytała mniej więcej tak samo dobrze jak Fast, tylko nieco wolniej, bez wyraźnej poprawy. Czyta te same dziesięć języków.",
+        "pt-BR": "A versão maior do leitor de texto usado pelo modelo Fast. No nosso teste em tcheco, ela leu quase tão bem quanto o Fast, só um pouco mais devagar, sem ganho claro. Lê os mesmos dez idiomas.",
+        "zh-CN": "这是 Fast 模型所用文字识别器的较大版本。在我们的捷克语测试中，它的识别效果与 Fast 相近，速度略慢，没有明显提升。它支持同样的十种语言。",
+        "ja": "Fast モデルが使っている文字認識の大きい版です。チェコ語のテストでは Fast とほぼ同じ精度で、少し遅く、はっきりした改善はありませんでした。対応する 10 言語は Fast と同じです。"
+      }
     },
     {
       "id": "layout_docling_layout_heron",

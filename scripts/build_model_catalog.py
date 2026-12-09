@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import catalog_diff  # noqa: E402
+import catalog_ocr  # noqa: E402
 
 PAGE_URL = "https://docling-project.github.io/docling/usage/model_catalog/"
 HF_API = "https://huggingface.co/api/models/"
@@ -424,13 +425,15 @@ def build(html: str, notes: dict) -> tuple[dict, list[str]]:
     components, stages = parse_components(tables)
     warnings: list[str] = []
     models = [enrich(model, notes, warnings) for model in parse_full_page(tables)]
+    engines = parse_ocr_engines(tables)
+    engines = catalog_ocr.describe_engines(engines, notes, localized_notes, warnings)
     catalogue = {
         "schema": 1,
         "generated": date.today().isoformat(),
         "source": PAGE_URL,
         "docling_version": version("docling"),
         "stages": stages,
-        "models": [*models, *parse_ocr_engines(tables), *components],
+        "models": [*models, *engines, *components],
     }
     return catalogue, warnings
 

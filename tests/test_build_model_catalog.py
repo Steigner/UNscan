@@ -6,6 +6,7 @@ import json
 import pytest
 
 from scripts import build_model_catalog as build
+from scripts import catalog_ocr
 from unscan.settings import LANGUAGE_CODES
 
 PAGE = """
@@ -170,3 +171,28 @@ def test_committed_model_notes_use_known_languages_and_non_empty_text() -> None:
         assert all(isinstance(text, str) and text.strip() for text in translations.values()), (
             model_id
         )
+
+
+def test_the_ocr_engines_the_app_can_run_are_completed() -> None:
+    """Keep what the page said, add what the app needs, and append the larger RapidOCR."""
+    engines = build.parse_ocr_engines(build.parse_tables(PAGE))
+    notes = {"ocr_easyocr": {"note": "Older."}, "ocr_rapidocr_medium": {"note": "Larger."}}
+    warnings: list[str] = []
+    described = catalog_ocr.describe_engines(
+        engines, notes, lambda model_id, entry, found: {"cs": "x"}, warnings
+    )
+    by_id = {entry["id"]: entry for entry in described}
+    assert list(by_id) == ["ocr_easyocr", "ocr_rapidocr_medium"]
+    easy = by_id["ocr_easyocr"]
+    assert (easy["ocr"], easy["size_mb"], easy["fit"]) == ("easyocr", {"easyocr": 153}, "quick")
+    assert (easy["note"], easy["backend"], easy["notes"]) == ("Older.", "PyTorch", {"cs": "x"})
+    assert by_id["ocr_rapidocr_medium"]["ocr"] == "rapidocr_medium"
+    assert warnings == []
+
+
+def test_a_missing_engine_row_or_note_is_a_warning() -> None:
+    warnings: list[str] = []
+    described = catalog_ocr.describe_engines([], {}, lambda *args: {}, warnings)
+    assert [entry["id"] for entry in described] == ["ocr_rapidocr_medium"]
+    assert any("no longer lists EasyOCR" in warning for warning in warnings)
+    assert any("ocr_rapidocr_medium: no entry" in warning for warning in warnings)
