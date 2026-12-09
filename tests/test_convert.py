@@ -316,6 +316,7 @@ def test_an_ocr_engine_reads_text_in_the_chosen_language(
 ) -> None:
     """Hand the language and the engine to the hare's pipeline, not to the page reader."""
     _extra_model(app_dirs().models, "ocr_easyocr", engine="easyocr")
+    (app_dirs().models / "hare.ready").write_text("", encoding="utf-8")
     png_file = tmp_path / "in.png"
     Image.new("RGB", (20, 10), "white").save(png_file)
     seen: list[tuple[str, str]] = []
@@ -333,3 +334,16 @@ def test_an_ocr_engine_reads_text_in_the_chosen_language(
     )
     convert_module.convert(png_file, "ocr_easyocr", "cs")
     assert seen == [("cs", "easyocr")]
+
+
+def test_an_ocr_engine_without_the_fast_model_asks_for_it(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Say that Fast is needed instead of failing inside Docling without Heron."""
+    _extra_model(app_dirs().models, "ocr_easyocr", engine="easyocr")
+    monkeypatch.setattr(
+        convert_module, "ocr_engine_converter", lambda *args: pytest.fail("must not load")
+    )
+    with pytest.raises(convert_module.ConversionError) as caught:
+        convert_module.convert(tmp_path / "in.png", "ocr_easyocr", "cs")
+    assert caught.value.text_key == "error.needs_fast"

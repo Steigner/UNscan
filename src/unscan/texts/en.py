@@ -91,6 +91,9 @@ TEXTS: dict[str, str] = {
     "error.unreadable": "Could not read this file. Try opening it or choose another image or PDF.",
     "error.clipboard_empty": "The clipboard has no image. Copy a screenshot first.",
     "error.models_missing": "The models for this mode are not downloaded yet.",
+    "error.needs_fast": (
+        "This text reader works together with the Fast model. Download Fast in Settings first."
+    ),
     "error.generic": "The conversion failed. You can copy the details and report the problem.",
     "error.save_failed": "The file could not be saved. Is it open in another program?",
     "error.cell_too_long": (
@@ -142,6 +145,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Needs its own server program",
     "catalog.reason_own_code": "Runs its own code, which is not allowed",
     "catalog.reason_apple_only": "Only for Apple Silicon Macs",
+    "catalog.reason_needs_fast": "Needs the Fast model downloaded first",
     "catalog.installed": "Installed",
     "catalog.license": "Licence: {license}",
     "edit.title": "Name and picture",
@@ -179,6 +183,9 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "Delete the “{name}” model?",
     "models.delete_body": (
         "The model is removed from this computer. You can download it again later."
+    ),
+    "models.delete_fast_note": (
+        "These models also use it and will not work until you download it again: {names}."
     ),
     "models.deleted": "The model was deleted.",
     "models.busy": "The model cannot be changed right now. Wait for the conversion or download.",

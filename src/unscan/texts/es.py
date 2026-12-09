@@ -102,6 +102,10 @@ TEXTS: dict[str, str] = {
         "El portapapeles no contiene una imagen. Copia primero una captura de pantalla."
     ),
     "error.models_missing": "Descarga los modelos necesarios antes de convertir.",
+    "error.needs_fast": (
+        "Este lector de texto funciona junto con el modelo Rápido. Primero descarga Rápido en "
+        "Configuración."
+    ),
     "error.generic": (
         "No se pudo completar la conversión. Puedes copiar los detalles para informar del problema."
     ),
@@ -166,6 +170,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Requiere un servidor propio",
     "catalog.reason_own_code": "Ejecuta código propio y está bloqueado",
     "catalog.reason_apple_only": "Solo para Mac con chip de Apple",
+    "catalog.reason_needs_fast": "Requiere descargar antes el modelo Rápido",
     "catalog.installed": "Instalado",
     "catalog.license": "Licencia: {license}",
     "edit.title": "Nombre e imagen",
@@ -201,6 +206,9 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "¿Eliminar el modelo «{name}»?",
     "models.delete_body": (
         "El modelo se eliminará de este equipo. Puedes volver a descargarlo cuando lo necesites."
+    ),
+    "models.delete_fast_note": (
+        "Estos modelos también lo usan y no funcionarán hasta que vuelvas a descargarlo: {names}."
     ),
     "models.deleted": "Se eliminó el modelo.",
     "models.busy": "Espera a que termine la conversión o la descarga para cambiar el modelo.",

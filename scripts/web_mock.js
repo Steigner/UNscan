@@ -17,6 +17,13 @@
       note: 'Tiny page reader from IBM that writes Docling\'s own format.', license: 'apache-2.0', fit: 'light',
     };
   }
+  // 'reader' adds an installed classic text reader, which works only together with Fast.
+  if (flags.has('reader')) {
+    models.ocr_rapidocr_medium = {
+      installed: true, builtin: false, size_mb: 139, name: 'RapidOCR (medium)', engine: 'rapidocr_medium',
+      needs_fast: true, note: 'The larger version of the text reader inside Fast.', license: 'apache-2.0', fit: 'quick',
+    };
+  }
   // The plan the real bridge returns: the cleaned name, the free file name and whether it was numbered.
   const plan = (fmt, name) => {
     const stem = (name || '').trim() || D.stem;
@@ -60,7 +67,8 @@
       set_option: async (name, value) => { if (name === 'output_format') format = value; return {}; },
       // 'unreachable' imitates a failed request for the website's model list.
       catalog: async () => flags.has('unreachable') ? { error: 'catalog.failed' } : ({
-        models: D.catalog.map((m) => ({ ...m, installed: Boolean(models[m.id]) })),
+        models: (flags.has('nohare') ? D.catalog_without_fast : D.catalog)
+          .map((m) => ({ ...m, installed: Boolean(models[m.id]) })),
       }),
       set_model_label: async (id, name, icon) => { if (name || icon) labels[id] = { name, icon }; else delete labels[id]; return { labels }; },
       notice: async () => D.notice,

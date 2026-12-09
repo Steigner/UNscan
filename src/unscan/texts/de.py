@@ -106,6 +106,10 @@ TEXTS: dict[str, str] = {
         "In der Zwischenablage ist kein Bild. Kopieren Sie zuerst einen Screenshot."
     ),
     "error.models_missing": "Die Modelle für diesen Modus sind noch nicht geladen.",
+    "error.needs_fast": (
+        "Diese Texterkennung arbeitet mit dem Modell Schnell zusammen. Laden Sie zuerst Schnell in "
+        "den Einstellungen herunter."
+    ),
     "error.generic": (
         "Die Umwandlung ist fehlgeschlagen. Sie können die Details kopieren und das Problem melden."
     ),
@@ -168,6 +172,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Braucht ein eigenes Serverprogramm",
     "catalog.reason_own_code": "Führt eigenen Code aus, was nicht erlaubt ist",
     "catalog.reason_apple_only": "Nur für Macs mit Apple-Chip",
+    "catalog.reason_needs_fast": "Braucht zuerst das Modell Schnell",
     "catalog.installed": "Installiert",
     "catalog.license": "Lizenz: {license}",
     "edit.title": "Name und Bild",
@@ -211,6 +216,10 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "Modell „{name}“ löschen?",
     "models.delete_body": (
         "Das Modell wird von diesem Computer entfernt. Sie können es später erneut laden."
+    ),
+    "models.delete_fast_note": (
+        "Auch diese Modelle nutzen es und funktionieren erst wieder, wenn Sie es erneut laden: "
+        "{names}."
     ),
     "models.deleted": "Das Modell wurde gelöscht.",
     "models.busy": (

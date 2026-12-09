@@ -2,10 +2,11 @@
 
 An extra model leaves two files in the model folder: ``<id>.json`` (what the Settings list shows,
 written before the download starts) and ``<id>.ready`` (written by the download child after the
-last file arrived; it holds the name of the folder with the files). The model id is a Docling
-full-page preset id, and the repository to fetch is looked up in Docling itself, never taken
-from the catalogue. This module must not import any user-interface library; Docling is imported
-only inside the functions that need it.
+last file arrived; it holds the name of the folder with the files). The model is a Docling
+full-page preset, whose repository is looked up in Docling itself and never taken from the
+catalogue, or one of the app's classic OCR engines. An OCR engine only replaces the text reader
+of the Fast model, so it works only while Fast is installed. This module must not import any
+user-interface library; Docling is imported only inside the functions that need it.
 """
 
 from __future__ import annotations
@@ -88,6 +89,16 @@ def read_snapshot(model_id: str, root: Path) -> dict[str, object] | None:
     for key in _TEXT_FIELDS:
         checked[key] = _store_text(data.get(key), 400)
     return checked
+
+
+def uses_fast(model_id: str, root: Path) -> bool:
+    """Tell whether an extra model is a classic OCR engine, which reads with Fast's other models.
+
+    Such an engine brings only its text reader. The page layout (Heron) and the tables
+    (TableFormer) come from the Fast model's folders, so it cannot convert without Fast.
+    """
+    entry = read_snapshot(model_id, root)
+    return entry is not None and is_ocr_engine(entry["engine"])
 
 
 def folder_of(model_id: str, root: Path) -> str | None:

@@ -69,7 +69,9 @@ def mock_data(
         "html": document_html(document),
         "text": document_text(document),
         "notice": load_notice(),
-        "catalog": listing(models, set(), language),
+        # The mock has Fast installed unless #nohare; the text readers are offered only with it.
+        "catalog": listing(models, {"hare"}, language),
+        "catalog_without_fast": listing(models, set(), language),
         "icons": list(ICONS),
     }
 

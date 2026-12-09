@@ -99,6 +99,10 @@ TEXTS: dict[str, str] = {
     ),
     "error.clipboard_empty": "Negli appunti non c’è nessuna immagine. Copi prima uno screenshot.",
     "error.models_missing": "I modelli per questa modalità non sono ancora stati scaricati.",
+    "error.needs_fast": (
+        "Questo lettore di testo funziona insieme al modello Rapido. Scarichi prima Rapido nelle "
+        "Impostazioni."
+    ),
     "error.generic": (
         "La conversione non è riuscita. Può copiare i dettagli e segnalare il problema."
     ),
@@ -156,6 +160,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Richiede un proprio programma server",
     "catalog.reason_own_code": "Esegue codice proprio, cosa non consentita",
     "catalog.reason_apple_only": "Solo per Mac con chip Apple",
+    "catalog.reason_needs_fast": "Richiede prima il modello Rapido",
     "catalog.installed": "Installato",
     "catalog.license": "Licenza: {license}",
     "edit.title": "Nome e immagine",
@@ -193,6 +198,10 @@ TEXTS: dict[str, str] = {
     "models.done": "Il modello è pronto.",
     "models.delete_title": "Eliminare il modello «{name}»?",
     "models.delete_body": "Il modello verrà rimosso da questo computer. Potrà scaricarlo di nuovo.",
+    "models.delete_fast_note": (
+        "Anche questi modelli lo usano e non funzioneranno finché non lo scaricherà di nuovo: "
+        "{names}."
+    ),
     "models.deleted": "Il modello è stato eliminato.",
     "models.busy": (
         "Ora non è possibile modificare il modello. Attenda la fine della conversione "

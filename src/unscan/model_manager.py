@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from .extra_models import installed_extras
 from .models import delete_models, download_size_mb, models_ready, start_download
+from .ocr_engines import is_ocr_engine
 from .settings import SPEEDS, app_dirs
 
 if TYPE_CHECKING:
@@ -38,7 +39,8 @@ class ModelManager:
         """Describe every usable model: the built-in ones, then the downloaded extra ones.
 
         Built-in models are listed even when missing, with the size of their download. An extra
-        model is listed only when it is installed, with what its description announced.
+        model is listed only when it is installed, with what its description announced;
+        ``needs_fast`` marks a classic OCR engine, which stops working when Fast is deleted.
         """
         models: dict[str, dict[str, object]] = {
             speed: {
@@ -49,7 +51,12 @@ class ModelManager:
             for speed in SPEEDS
         }
         for entry in installed_extras(app_dirs().models):
-            models[str(entry["id"])] = {**entry, "installed": True, "builtin": False}
+            models[str(entry["id"])] = {
+                **entry,
+                "installed": True,
+                "builtin": False,
+                "needs_fast": is_ocr_engine(entry["engine"]),
+            }
         return models
 
     def start(self, model: str) -> None:

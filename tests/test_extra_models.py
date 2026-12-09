@@ -245,3 +245,12 @@ def test_deleting_an_ocr_engine_leaves_the_fast_models_files(tmp_path: Path) -> 
     delete_extra("ocr_rapidocr_medium", tmp_path)
     assert (tmp_path / "RapidOcr" / "PP-OCRv6_det_small.onnx").is_file()
     assert not (tmp_path / "RapidOcr-medium").exists()
+
+
+def test_only_an_ocr_engine_uses_the_fast_model(tmp_path: Path) -> None:
+    """A text reader keeps Fast's layout and table models; a page model brings its own."""
+    write_snapshot(_model("ocr_easyocr", "EasyOCR"), "easyocr", 153, tmp_path)
+    write_snapshot(_model(), "transformers", 500, tmp_path)
+    assert extra_models.uses_fast("ocr_easyocr", tmp_path) is True
+    assert extra_models.uses_fast("granite_docling", tmp_path) is False
+    assert extra_models.uses_fast("missing", tmp_path) is False

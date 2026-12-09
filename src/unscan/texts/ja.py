@@ -104,6 +104,10 @@ TEXTS: dict[str, str] = {
         "クリップボードに画像がありません。先にスクリーンショットをコピーしてください。"
     ),
     "error.models_missing": "変換に必要なモデルをダウンロードしてください。",
+    "error.needs_fast": (
+        "この文字認識は「高速」モデルと組み合わせて動作します。"
+        "先に設定で「高速」をダウンロードしてください。"
+    ),
     "error.generic": "変換を完了できませんでした。詳細をコピーして問題を報告できます。",
     "error.save_failed": (
         "ファイルを保存できませんでした。ほかのアプリで開いている場合は閉じてから再試行してく"
@@ -163,6 +167,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "専用のサーバーが必要",
     "catalog.reason_own_code": "独自のコードを実行するため無効",
     "catalog.reason_apple_only": "Apple シリコン搭載の Mac のみ",
+    "catalog.reason_needs_fast": "先に「高速」モデルのダウンロードが必要",
     "catalog.installed": "インストール済み",
     "catalog.license": "ライセンス：{license}",
     "edit.title": "名前とアイコン",
@@ -198,6 +203,9 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "モデル「{name}」を削除しますか？",
     "models.delete_body": (
         "モデルはこのコンピューターから削除されます。必要なときに再ダウンロードできます。"
+    ),
+    "models.delete_fast_note": (
+        "次のモデルもこのモデルを使うため、再ダウンロードするまで使えません：{names}"
     ),
     "models.deleted": "モデルを削除しました。",
     "models.busy": "変換やダウンロードが終わってからモデルを変更してください。",

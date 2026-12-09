@@ -99,6 +99,10 @@ TEXTS: dict[str, str] = {
     ),
     "error.clipboard_empty": "Ve schránce není obrázek. Nejprve zkopírujte snímek obrazovky.",
     "error.models_missing": "Modely pro tento režim ještě nejsou stažené.",
+    "error.needs_fast": (
+        "Tato čtečka textu pracuje spolu s modelem Rychlý. Nejdřív si v Nastavení stáhněte model "
+        "Rychlý."
+    ),
     "error.generic": "Převod se nezdařil. Můžete zkopírovat podrobnosti a nahlásit problém.",
     "error.save_failed": "Soubor se nepodařilo uložit. Není otevřený v jiném programu?",
     "error.cell_too_long": (
@@ -152,6 +156,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Vyžaduje vlastní serverový program",
     "catalog.reason_own_code": "Spouští vlastní kód, což není povoleno",
     "catalog.reason_apple_only": "Jen pro Mac s čipem Apple",
+    "catalog.reason_needs_fast": "Nejdřív je potřeba stáhnout model Rychlý",
     "catalog.installed": "Nainstalováno",
     "catalog.license": "Licence: {license}",
     "edit.title": "Název a obrázek",
@@ -189,6 +194,9 @@ TEXTS: dict[str, str] = {
     "models.done": "Model je připravený.",
     "models.delete_title": "Smazat model „{name}“?",
     "models.delete_body": "Model se odstraní z tohoto počítače. Později ho můžete stáhnout znovu.",
+    "models.delete_fast_note": (
+        "Používají ho i tyto modely a do opětovného stažení nebudou fungovat: {names}."
+    ),
     "models.deleted": "Model byl smazán.",
     "models.busy": "Model teď nejde změnit. Počkejte na dokončení převodu nebo stahování.",
     "update.available": "Je dostupná nová verze {version}.",

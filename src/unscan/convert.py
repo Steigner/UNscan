@@ -212,7 +212,8 @@ def convert(
         The structured document with repeated page furniture removed.
 
     Raises:
-        ConversionError: Models are missing, the input is invalid, or conversion fails.
+        ConversionError: Models are missing (for a classic OCR engine also the Fast model), the
+            input is invalid, or conversion fails.
         ConversionCancelled: ``cancel`` was set before the conversion finished.
     """
     if cancel is not None and cancel.is_set():
@@ -224,6 +225,9 @@ def convert(
     if model not in SPEEDS and extra is None:
         raise ConversionError("error.models_missing", str(root))
     engine = str(extra["engine"]) if extra else ""
+    if is_ocr_engine(engine) and not models_ready("hare", root):
+        # The engine reads text only; the layout and table models are Fast's.
+        raise ConversionError("error.needs_fast", str(root))
 
     enable_offline_mode()
     with TemporaryDirectory() as directory:

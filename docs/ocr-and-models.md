@@ -110,7 +110,12 @@ classic text readers that replace RapidOCR small in the Fast pipeline (see below
 - **Classic text readers** (`ocr_engines.py`): the extra model keeps Heron and TableFormer and swaps
   only the text reader, in `pipelines.ocr_engine_converter` (the Fast pipeline with other options).
   It reads the language chosen in the header. Each reader keeps its files in a folder of its own, so
-  deleting one never harms the Fast model. Two are offered, measured 2026-12-09 with the 10 languages:
+  deleting one never harms the Fast model. The other way round it does: Heron and TableFormer live in
+  Fast's folders, so a reader needs Fast. Add a model shows it as unavailable until Fast is installed
+  (`needs_fast`), a conversion without Fast stops with `error.needs_fast` (also in `convert()`, so
+  the command line gets it), and the delete dialog for Fast names the readers that stop working.
+  EasyOCR's home (`EASYOCR_MODULE_PATH`) is set to `EasyOcr/`, so nothing is written to `~/.EasyOCR`.
+  Two are offered, measured 2026-12-09 with the 10 languages:
   - **RapidOCR (medium)**: PP-OCRv6 medium, 139 MB in `RapidOcr-medium/`, the three files pinned by path.
     On our Czech screenshot it read like Fast (one letter worse), slightly slower.
   - **EasyOCR**: 153 MB in `EasyOcr/` (detector plus recognisers for Latin, English, Chinese and

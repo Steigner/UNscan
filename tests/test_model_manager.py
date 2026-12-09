@@ -1,10 +1,13 @@
 """Test the download and delete guard with a fake download child."""
 
+import json
+
 import pytest
 
 from unscan import model_manager
 from unscan.model_manager import ModelBusyError, ModelManager
 from unscan.models import DownloadStatus
+from unscan.settings import app_dirs
 
 
 class FakeJob:
@@ -86,3 +89,17 @@ def test_delete_calls_the_model_store(monkeypatch: pytest.MonkeyPatch) -> None:
     manager.delete("turtle")
     manager.delete("hare")
     assert deleted == ["turtle", "hare"]
+
+
+def test_overview_marks_the_text_readers_that_need_fast(app_home: object) -> None:
+    """The delete dialog of Fast names them."""
+    root = app_dirs().models
+    root.mkdir(parents=True)
+    for model_id, engine in (("ocr_easyocr", "easyocr"), ("tiny_ocr", "transformers")):
+        description = {"id": model_id, "engine": engine, "size_mb": 5, "name": model_id}
+        (root / f"{model_id}.json").write_text(json.dumps(description), encoding="utf-8")
+        (root / f"{model_id}.ready").write_text(model_id, encoding="utf-8")
+    overview = ModelManager().overview()
+    assert overview["ocr_easyocr"]["needs_fast"] is True
+    assert overview["tiny_ocr"]["needs_fast"] is False
+    assert "needs_fast" not in overview["hare"]

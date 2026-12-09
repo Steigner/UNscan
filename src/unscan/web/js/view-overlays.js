@@ -14,6 +14,7 @@
   const REASON = {
     newer_app: 'catalog.reason_newer_app', server: 'catalog.reason_server',
     own_code: 'catalog.reason_own_code', apple_only: 'catalog.reason_apple_only',
+    needs_fast: 'catalog.reason_needs_fast',
   };
 
   function languageMenu() {
@@ -162,8 +163,12 @@
 
   function deleteModal(modal) {
     const name = info().name(modal.model);
+    // The classic OCR engines read with Fast's layout and table models.
+    const users = modal.model !== 'hare' ? [] : Object.keys(S.models)
+      .filter((id) => S.models[id].needs_fast).map((id) => info().name(id));
     return modalShell(null, t('models.delete_title', { name }), 'm-title3',
-      h('div', { class: 'mb' }, t('models.delete_body')),
+      h('div', { class: 'mb' }, h('p', {}, t('models.delete_body')),
+        users.length ? h('p', {}, t('models.delete_fast_note', { names: users.join(', ') })) : null),
       h('div', { class: 'mf' },
         actionButton(t('models.cancel'), 'secondary', OTG.act.closeOverlay, null, 'modal-no'),
         actionButton(t('settings.delete'), 'danger', () => OTG.act.deleteModel(modal.model), 'trash', 'modal-yes')),

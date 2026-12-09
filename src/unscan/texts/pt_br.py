@@ -103,6 +103,10 @@ TEXTS: dict[str, str] = {
         "A área de transferência não contém imagens. Copie uma captura de tela primeiro."
     ),
     "error.models_missing": "Baixe os modelos necessários antes de converter.",
+    "error.needs_fast": (
+        "Este leitor de texto funciona junto com o modelo Rápido. Primeiro baixe o Rápido em "
+        "Configurações."
+    ),
     "error.generic": (
         "Não foi possível concluir a conversão. Você pode copiar os detalhes para relatar o "
         "problema."
@@ -168,6 +172,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Requer um servidor próprio",
     "catalog.reason_own_code": "Executa código próprio e está bloqueado",
     "catalog.reason_apple_only": "Somente para Mac com chip da Apple",
+    "catalog.reason_needs_fast": "Requer baixar antes o modelo Rápido",
     "catalog.installed": "Instalado",
     "catalog.license": "Licença: {license}",
     "edit.title": "Nome e imagem",
@@ -201,6 +206,9 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "Excluir o modelo “{name}”?",
     "models.delete_body": (
         "O modelo será removido deste computador. Você pode baixá-lo novamente quando precisar."
+    ),
+    "models.delete_fast_note": (
+        "Estes modelos também o usam e não vão funcionar até você baixá-lo novamente: {names}."
     ),
     "models.deleted": "O modelo foi excluído.",
     "models.busy": "Aguarde a conclusão da conversão ou do download para trocar de modelo.",

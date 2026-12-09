@@ -99,6 +99,10 @@ TEXTS: dict[str, str] = {
     ),
     "error.clipboard_empty": "W schowku nie ma obrazu. Najpierw skopiuj zrzut ekranu.",
     "error.models_missing": "Przed konwersją pobierz potrzebne modele.",
+    "error.needs_fast": (
+        "Ten czytnik tekstu działa razem z modelem Szybki. Najpierw pobierz model Szybki w "
+        "Ustawieniach."
+    ),
     "error.generic": (
         "Nie udało się ukończyć konwersji. Możesz skopiować szczegóły i zgłosić problem."
     ),
@@ -162,6 +166,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Wymaga osobnego serwera",
     "catalog.reason_own_code": "Uruchamia własny kod i jest zablokowany",
     "catalog.reason_apple_only": "Tylko na Maki z układem Apple",
+    "catalog.reason_needs_fast": "Wymaga wcześniejszego pobrania modelu Szybki",
     "catalog.installed": "Zainstalowany",
     "catalog.license": "Licencja: {license}",
     "edit.title": "Nazwa i obrazek",
@@ -197,6 +202,10 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "Usunąć model „{name}”?",
     "models.delete_body": (
         "Model zostanie usunięty z komputera. Możesz pobrać go ponownie w dowolnym momencie."
+    ),
+    "models.delete_fast_note": (
+        "Te modele też z niego korzystają i nie będą działać, dopóki nie pobierzesz go ponownie: "
+        "{names}."
     ),
     "models.deleted": "Model został usunięty.",
     "models.busy": "Poczekaj na zakończenie konwersji lub pobierania, aby zmienić model.",

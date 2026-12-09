@@ -325,6 +325,22 @@ def test_quick_text_readers_are_listed_before_the_page_models(windows: None) -> 
     models = parse_catalog(
         {"schema": 1, "models": [_entry(id="c_light", name="C", fit="light"), _ocr_entry()]}
     )
-    rows = listing(models, set())
+    rows = listing(models, {"hare"})
     assert [row["id"] for row in rows] == ["ocr_easyocr", "c_light"]
     assert rows[0]["fit"] == "quick" and rows[0]["available"] is True
+
+
+def test_an_ocr_engine_waits_for_the_fast_model(windows: None) -> None:
+    """It reads with Fast's layout and table models; a full-page model needs nothing else."""
+    models = parse_catalog(
+        {"schema": 1, "models": [_entry(id="c_light", name="C", fit="light"), _ocr_entry()]}
+    )
+    engine = models[1]
+    assert availability(engine, fast_ready=False) == (None, "needs_fast")
+    rows = {row["id"]: row for row in listing(models, set())}
+    assert (rows["ocr_easyocr"]["available"], rows["ocr_easyocr"]["reason"]) == (
+        False,
+        "needs_fast",
+    )
+    assert rows["ocr_easyocr"]["size_mb"] == 153
+    assert rows["c_light"]["available"] is True

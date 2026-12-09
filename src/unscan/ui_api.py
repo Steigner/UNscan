@@ -24,7 +24,7 @@ from . import APP_NAME, SUPPORT_EMBED_URL, SUPPORT_URL, __version__
 from .catalog import CatalogModel, availability, listing, load_catalog, size_for
 from .convert import SUPPORTED_SUFFIXES
 from .export_files import documents_folder, open_file, safe_stem, show_in_folder, unique_path
-from .extra_models import read_snapshot, write_snapshot
+from .extra_models import read_snapshot, uses_fast, write_snapshot
 from .model_manager import ModelBusyError, ModelManager
 from .models import models_ready
 from .notice import load_notice
@@ -254,6 +254,8 @@ class Api:
         model = usable
         if not models_ready(model):
             return _error("error.models_missing")
+        if uses_fast(model, app_dirs().models) and not models_ready("hare"):
+            return _error("error.needs_fast")
         job = Job(
             source=self._source,
             model=model,
@@ -405,8 +407,10 @@ class Api:
         entry = self._catalog.get(model)
         if entry is None:
             return _error("error.generic", f"{model} is not in the list that was shown")
-        engine, reason = availability(entry)
+        engine, reason = availability(entry, fast_ready=models_ready("hare"))
         if engine is None:
+            if reason == "needs_fast":
+                return _error("error.needs_fast")
             return _error("error.generic", f"{model} cannot run here: {reason}")
         try:
             write_snapshot(entry, engine, size_for(entry, engine), app_dirs().models)

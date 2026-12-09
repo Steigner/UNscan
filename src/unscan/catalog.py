@@ -208,17 +208,23 @@ def usable_engines(model: CatalogModel) -> list[str]:
     return engines
 
 
-def availability(model: CatalogModel) -> tuple[str | None, str | None]:
+def availability(model: CatalogModel, fast_ready: bool = True) -> tuple[str | None, str | None]:
     """Choose how a model would run here, or say why it cannot.
+
+    Args:
+        model: The catalogue entry.
+        fast_ready: Whether the Fast model is installed. A classic OCR engine only replaces
+            Fast's text reader and keeps its layout and table models, so it needs Fast.
 
     Returns:
         The engine to use (for a classic OCR engine its own key), or a reason key (``newer_app``,
-        ``server``, ``apple_only``, ``own_code``) that the page turns into a sentence.
+        ``needs_fast``, ``server``, ``apple_only``, ``own_code``) that the page turns into a
+        sentence.
     """
     if not model.in_docling:
         return None, "newer_app"
     if model.ocr:
-        return model.ocr, None
+        return (model.ocr, None) if fast_ready else (None, "needs_fast")
     engines = usable_engines(model)
     if engines:
         return engines[0], None
@@ -252,7 +258,8 @@ def listing(
 
     Args:
         models: The catalogue models.
-        installed: Ids of the models that are already downloaded.
+        installed: Ids of the models that are already downloaded, including ``hare`` (Fast)
+            when it is.
         language: Interface language to use for model notes when available.
 
     Returns:
@@ -261,7 +268,7 @@ def listing(
     """
     rows = []
     for model in models:
-        engine, reason = availability(model)
+        engine, reason = availability(model, fast_ready="hare" in installed)
         note, note_lang = note_for(model, language)
         rows.append(
             {

@@ -107,6 +107,10 @@ TEXTS: dict[str, str] = {
         "Le presse-papiers ne contient pas d’image. Copiez d’abord une capture d’écran."
     ),
     "error.models_missing": "Les modèles de ce mode n’ont pas encore été téléchargés.",
+    "error.needs_fast": (
+        "Ce lecteur de texte fonctionne avec le modèle Rapide. Téléchargez d’abord Rapide dans les "
+        "Paramètres."
+    ),
     "error.generic": (
         "La conversion a échoué. Vous pouvez copier les détails et signaler le problème."
     ),
@@ -166,6 +170,7 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Demande son propre programme serveur",
     "catalog.reason_own_code": "Exécute son propre code, ce qui n’est pas autorisé",
     "catalog.reason_apple_only": "Réservé aux Mac à puce Apple",
+    "catalog.reason_needs_fast": "Demande d’abord le modèle Rapide",
     "catalog.installed": "Installé",
     "catalog.license": "Licence : {license}",
     "edit.title": "Nom et image",
@@ -208,6 +213,10 @@ TEXTS: dict[str, str] = {
     "models.delete_title": "Supprimer le modèle « {name} » ?",
     "models.delete_body": (
         "Le modèle sera retiré de cet ordinateur. Vous pourrez le télécharger de nouveau."
+    ),
+    "models.delete_fast_note": (
+        "Ces modèles l’utilisent aussi et ne fonctionneront plus tant que vous ne l’aurez pas "
+        "téléchargé de nouveau : {names}."
     ),
     "models.deleted": "Le modèle a été supprimé.",
     "models.busy": (
