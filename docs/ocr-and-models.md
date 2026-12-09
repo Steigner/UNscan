@@ -22,7 +22,8 @@ hard inputs (phone photos, poor scans, formulas, handwriting) is not proven yet;
 3. **RapidOCR** (PP-OCRv6 small, multilingual, ONNX) reads text where the page has no text layer.
 
 - RapidOCR beat EasyOCR on the Czech samples: the same diacritics, 2–4× faster, better punctuation and table
-  cells. EasyOCR was removed from the dependencies.
+  cells. EasyOCR left the dependencies on 2026-11-22 and came back on 2026-12-09 only as an extra model
+  (see below).
 - OCR runs at a 1.5× render scale. The bundled checkpoints recognise Czech, English, French,
   German, Italian, Japanese, Polish, Portuguese, Simplified Chinese and Spanish.
 - Digital PDFs keep their exact text. A page where one image covers at least 90 % is OCR'd in full, replacing
@@ -45,8 +46,9 @@ hard inputs (phone photos, poor scans, formulas, handwriting) is not proven yet;
 
 ## What we install from Docling
 
-`docling[rapidocr,vlm]`: the `docling-slim` standard extras (PyTorch, layout and table models), RapidOCR with
-ONNX Runtime and inline VLM support (transformers; MLX on Apple Silicon). PyTorch is the CPU-only build on
+`docling[rapidocr,vlm,easyocr]`: the `docling-slim` standard extras (PyTorch, layout and table models),
+RapidOCR with ONNX Runtime, inline VLM support (transformers; MLX on Apple Silicon) and EasyOCR (with
+scikit-image and python-bidi, which is LGPL-3.0; see the notice). PyTorch is the CPU-only build on
 Windows. docling-core has no Word export, so the app writes Word itself (`export_docx.py`).
 
 ## Model downloads
@@ -75,13 +77,15 @@ Windows. docling-core has no Word export, so the app writes Word itself (`export
 Settings can show "Add a model…" for enthusiasts. The fast and thorough models are enough for
 most documents. The extra ones are the full-page models of Docling's official
 [model catalogue](https://docling-project.github.io/docling/usage/model_catalog/) (Granite-Docling,
-SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and more).
+SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and more) and two
+classic text readers that replace RapidOCR small in the Fast pipeline (see below).
 
 - **The catalogue** is `site/models.json`, built by `scripts/build_model_catalog.py` and published
   with the project website (GitHub Pages). The script reads the official page, adds repositories
   and revisions from the installed Docling, download size and licence from the Hugging Face API,
   and our notes from `scripts/model_notes.json`. It also lists OCR engines and building blocks
-  (layout, tables, ...) for the website. The app only offers full-page models.
+  (layout, tables, ...) for the website. The app offers the full-page models and the OCR engines
+  that carry an `ocr` key it knows (`scripts/catalog_ocr.py` adds them).
   Turn on "Load the latest model list from the website" under Updates in Settings to show
   "Add a model…". Each time it opens, the app reads the list from the website. If that fails,
   it shows an error with "Try again". With the switch off, the app offers only its two default
@@ -103,6 +107,15 @@ SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and 
   converters first, so only one model is in memory.
 - **Names and pictures:** any model (also the two built-in ones) can be renamed and given one of 24
   emoji (`settings.ICONS`); they are stored as `model_labels` in `settings.json`.
-- **Not done yet:** EasyOCR, Tesseract, macOS Vision and Surya OCR as OCR engines of the classic
-  pipeline. They are in the catalogue file for the website, but the app cannot run them (EasyOCR
-  would add the `easyocr` package; Tesseract needs a separate installation).
+- **Classic text readers** (`ocr_engines.py`): the extra model keeps Heron and TableFormer and swaps
+  only the text reader, in `pipelines.ocr_engine_converter` (the Fast pipeline with other options).
+  It reads the language chosen in the header. Each reader keeps its files in a folder of its own, so
+  deleting one never harms the Fast model. Two are offered, measured 2026-12-09 with the 10 languages:
+  - **RapidOCR (medium)**: PP-OCRv6 medium, 139 MB in `RapidOcr-medium/`, the three files pinned by path.
+    On our Czech screenshot it read like Fast (one letter worse), slightly slower.
+  - **EasyOCR**: 153 MB in `EasyOcr/` (detector plus recognisers for Latin, English, Chinese and
+    Japanese). About twice as slow as Fast; it dropped dashes and table cells. One script per run.
+  Both are offered although they are not better, because they cost one package and no setup; the
+  catalogue notes say so. Not offered: Tesseract (needs a separate installation and Docling has no
+  downloader for it), macOS Vision (untested: there was no Mac), Surya (a GPL plugin), Nemotron
+  OCR (Linux with CUDA 13) and KServe (needs a server).

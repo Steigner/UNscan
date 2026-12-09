@@ -10,7 +10,7 @@ Docling's catalogue page -+
 Installed Docling --------+
 Hugging Face API ---------+--> scripts/build_model_catalog.py
 scripts/model_notes.json -+        |
-                                   v
+scripts/catalog_ocr.py ---+        v
                             site/models.json
 ```
 
@@ -94,6 +94,9 @@ uv run pytest
   points to a usable download before updating the catalogue.
 
 ## Notes and translations
+
+`scripts/catalog_ocr.py` holds the facts about the two OCR engines the app can run (key, measured
+download size, licence); re-measure the size when Docling changes their files.
 
 In `scripts/model_notes.json`, give each entry a `note` of one or two short English sentences.
 Put the other 9 languages in `notes` using `cs`, `de`, `es`, `fr`, `it`, `pl`, `pt-BR`,
