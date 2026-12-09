@@ -15,6 +15,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .extra_models import delete_extra, download_extra, expected_bytes, read_snapshot
+from .fast_options import ADDON_SIZES_MB, ADDONS, addon_of, delete_addon, download_addon
 from .settings import SPEEDS, Speed, app_dirs, is_model_id
 
 FAST_OCR_LANGUAGE = "cs"
@@ -41,7 +42,8 @@ def models_ready(model: str, root: Path | None = None) -> bool:
     """Check for the marker written after all files of a model are stored.
 
     Args:
-        model: A built-in speed (``hare``, ``turtle``) or the id of an extra model.
+        model: A built-in speed (``hare``, ``turtle``), the id of an extra model, or the download
+            name of an option of the Fast model (``fast_<add-on>``).
         root: Model directory, defaulting to the app's model folder.
 
     Returns:
@@ -60,12 +62,15 @@ def download_size_mb(model: str, root: Path | None = None) -> int:
         model: Pipeline whose first-time download is sized. The hare (the default, downloaded
             first) includes the shared layout model; the turtle size is what it adds on top,
             so a turtle downloaded alone needs about 172 MB more. An extra model announced its
-            size when the user chose it.
+            size when the user chose it. An option of the Fast model has a fixed size.
         root: Model directory, defaulting to the app's model folder.
 
     Returns:
         The size of the artifacts the pipeline reads, in decimal megabytes.
     """
+    addon = addon_of(model)
+    if addon:
+        return ADDON_SIZES_MB[addon]
     if model not in SPEEDS:
         entry = read_snapshot(model, app_dirs().models if root is None else root)
         return int(entry["size_mb"]) if entry else 0  # type: ignore[call-overload]
@@ -190,11 +195,14 @@ def _report_growth(
 
 
 def _download(model: str, root: Path) -> str:
-    """Fetch the files of a model; return the text for its readiness marker."""
+    """Fetch the files of a model or an option; return the text for its readiness marker."""
+    addon = addon_of(model)
     if model == "hare":
         _download_hare(root)
     elif model == "turtle":
         _download_turtle(root)
+    elif addon:
+        download_addon(addon, root)
     else:
         return download_extra(model, root)
     return ""
@@ -204,7 +212,8 @@ def run_download(speed: str, root: Path, report: Callable[[float | None], None])
     """Download models in the online child and mark the model ready on success.
 
     Args:
-        speed: A built-in speed or the id of an extra model whose description is stored.
+        speed: A built-in speed, the id of an extra model whose description is stored, or the
+            download name of an option of the Fast model.
         root: Directory for all models and readiness markers.
         report: Callback receiving a fraction or None for an unknown total.
 
@@ -218,9 +227,8 @@ def run_download(speed: str, root: Path, report: Callable[[float | None], None])
         report(None)
         os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
         root.mkdir(parents=True, exist_ok=True)
-        expected = (
-            download_size_mb(speed) * 1_000_000 if speed in SPEEDS else expected_bytes(speed, root)
-        )
+        builtin = speed in SPEEDS or addon_of(speed) is not None
+        expected = download_size_mb(speed) * 1_000_000 if builtin else expected_bytes(speed, root)
         lock, stop = threading.Lock(), threading.Event()
 
         def locked_report(progress: float | None) -> None:
@@ -381,13 +389,22 @@ def start_download(speed: str) -> DownloadJob:
 def delete_models(speed: str, root: Path | None = None) -> None:
     """Clear a model's readiness marker and remove its model directories.
 
-    The shared layout model stays while the other speed is ready. Missing files are ignored.
+    The shared layout model stays while the other speed is ready. The options of the Fast model
+    go with it, because they only run inside its pipeline. Missing files are ignored.
 
     Args:
-        speed: Model to remove: a built-in speed or the id of an extra model.
+        speed: Model to remove: a built-in speed, the id of an extra model, or the download name
+            of an option of the Fast model.
         root: Model directory, defaulting to the app's model folder.
     """
     model_root = app_dirs().models if root is None else root
+    addon = addon_of(speed)
+    if addon:
+        delete_addon(addon, model_root)
+        return
+    if speed == "hare":
+        for name in ADDONS:
+            delete_addon(name, model_root)
     if speed not in SPEEDS:
         if is_model_id(speed):
             delete_extra(speed, model_root)

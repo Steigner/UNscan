@@ -1,7 +1,5 @@
 """Test the download and delete guard with a fake download child."""
 
-import json
-
 import pytest
 
 from unscan import model_manager
@@ -91,15 +89,14 @@ def test_delete_calls_the_model_store(monkeypatch: pytest.MonkeyPatch) -> None:
     assert deleted == ["turtle", "hare"]
 
 
-def test_overview_marks_the_text_readers_that_need_fast(app_home: object) -> None:
-    """The delete dialog of Fast names them."""
+def test_the_options_of_the_fast_model_say_what_is_downloaded(
+    app_home: object, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root = app_dirs().models
     root.mkdir(parents=True)
-    for model_id, engine in (("ocr_easyocr", "easyocr"), ("tiny_ocr", "transformers")):
-        description = {"id": model_id, "engine": engine, "size_mb": 5, "name": model_id}
-        (root / f"{model_id}.json").write_text(json.dumps(description), encoding="utf-8")
-        (root / f"{model_id}.ready").write_text(model_id, encoding="utf-8")
-    overview = ModelManager().overview()
-    assert overview["ocr_easyocr"]["needs_fast"] is True
-    assert overview["tiny_ocr"]["needs_fast"] is False
-    assert "needs_fast" not in overview["hare"]
+    (root / "fast_easyocr.ready").touch()
+    monkeypatch.setattr(model_manager, "reader_available", lambda reader: reader != "macos_vision")
+    state = ModelManager.fast_addons()
+    assert state["addons"]["easyocr"] == {"installed": True, "size_mb": 153}
+    assert state["addons"]["codeformula"] == {"installed": False, "size_mb": 640}
+    assert state["readers"] == ["rapidocr_small", "rapidocr_medium", "easyocr"]

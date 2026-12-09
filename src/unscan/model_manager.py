@@ -10,8 +10,8 @@ import threading
 from typing import TYPE_CHECKING
 
 from .extra_models import installed_extras
+from .fast_options import ADDON_SIZES_MB, READERS, addon_ready, reader_available
 from .models import delete_models, download_size_mb, models_ready, start_download
-from .ocr_engines import is_ocr_engine
 from .settings import SPEEDS, app_dirs
 
 if TYPE_CHECKING:
@@ -39,8 +39,7 @@ class ModelManager:
         """Describe every usable model: the built-in ones, then the downloaded extra ones.
 
         Built-in models are listed even when missing, with the size of their download. An extra
-        model is listed only when it is installed, with what its description announced;
-        ``needs_fast`` marks a classic OCR engine, which stops working when Fast is deleted.
+        model is listed only when it is installed, with what its description announced.
         """
         models: dict[str, dict[str, object]] = {
             speed: {
@@ -51,13 +50,23 @@ class ModelManager:
             for speed in SPEEDS
         }
         for entry in installed_extras(app_dirs().models):
-            models[str(entry["id"])] = {
-                **entry,
-                "installed": True,
-                "builtin": False,
-                "needs_fast": is_ocr_engine(entry["engine"]),
-            }
+            models[str(entry["id"])] = {**entry, "installed": True, "builtin": False}
         return models
+
+    @staticmethod
+    def fast_addons() -> dict[str, object]:
+        """Describe the options of the Fast model this computer can use.
+
+        Returns:
+            ``addons``: each add-on with ``installed`` and its download ``size_mb``; ``readers``:
+            the text readers that can run here (macOS Vision only on a Mac).
+        """
+        root = app_dirs().models
+        addons = {
+            addon: {"installed": addon_ready(addon, root), "size_mb": size}
+            for addon, size in ADDON_SIZES_MB.items()
+        }
+        return {"addons": addons, "readers": [r for r in READERS if reader_available(r)]}
 
     def start(self, model: str) -> None:
         """Begin downloading a model in a child process.

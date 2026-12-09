@@ -199,6 +199,34 @@ def test_delete_turtle_retains_layout_until_both_speeds_are_deleted(tmp_path: Pa
     assert not layout.exists()
 
 
+def test_an_option_of_the_fast_model_downloads_sizes_and_deletes_on_its_own(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fetched: list[str] = []
+    monkeypatch.setattr(models, "download_addon", lambda addon, root: fetched.append(addon))
+    assert models.download_size_mb("fast_codeformula") == 640
+    models.run_download("fast_codeformula", tmp_path, lambda progress: None)
+    assert fetched == ["codeformula"] and models_ready("fast_codeformula", tmp_path)
+    (tmp_path / "hare.ready").touch()
+    delete_models("fast_codeformula", tmp_path)
+    assert not models_ready("fast_codeformula", tmp_path) and models_ready("hare", tmp_path)
+
+
+def test_deleting_fast_deletes_its_options(tmp_path: Path) -> None:
+    """They run only inside Fast's pipeline, so they would only take up space."""
+    (tmp_path / "hare.ready").touch()
+    for addon, folder in (
+        ("easyocr", "EasyOcr"),
+        ("codeformula", "docling-project--CodeFormulaV2"),
+    ):
+        (tmp_path / folder).mkdir()
+        (tmp_path / f"fast_{addon}.ready").touch()
+    delete_models("hare", tmp_path)
+    assert not (tmp_path / "EasyOcr").exists()
+    assert not (tmp_path / "docling-project--CodeFormulaV2").exists()
+    assert not list(tmp_path.glob("fast_*.ready"))
+
+
 def test_enable_offline_mode_sets_env(monkeypatch: pytest.MonkeyPatch) -> None:
     for key in OFFLINE:
         monkeypatch.delenv(key, raising=False)
