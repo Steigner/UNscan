@@ -2,11 +2,10 @@
 
 An extra model leaves two files in the model folder: ``<id>.json`` (what the Settings list shows,
 written before the download starts) and ``<id>.ready`` (written by the download child after the
-last file arrived; it holds the name of the folder with the files). The model is a Docling
-full-page preset, whose repository is looked up in Docling itself and never taken from the
-catalogue, or one of the app's classic OCR engines. An OCR engine only replaces the text reader
-of the Fast model, so it works only while Fast is installed. This module must not import any
-user-interface library; Docling is imported only inside the functions that need it.
+last file arrived; it holds the name of the folder with the files). The model id is a Docling
+full-page preset id, and the repository to fetch is looked up in Docling itself, never taken
+from the catalogue. This module must not import any user-interface library; Docling is imported
+only inside the functions that need it.
 """
 
 from __future__ import annotations
@@ -18,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .catalog import ENGINES, CatalogModel, clean_notes
-from .ocr_engines import OCR_ENGINES, download_ocr_engine, is_ocr_engine
+from .fast_options import is_reserved
 from .settings import SPEEDS, is_model_id
 
 _FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,150}")
@@ -39,7 +38,7 @@ def write_snapshot(model: CatalogModel, engine: str, size_mb: int, root: Path) -
 
     Args:
         model: The catalogue entry the user chose.
-        engine: ``mlx`` or ``transformers``, or the key of a classic OCR engine.
+        engine: ``mlx`` or ``transformers``.
         size_mb: Download size in MB for that engine.
         root: The model folder.
     """
@@ -67,7 +66,7 @@ def read_snapshot(model_id: str, root: Path) -> dict[str, object] | None:
         The description with every field cut to a sane length, or None when it is missing or
         damaged.
     """
-    if not is_model_id(model_id) or model_id in SPEEDS:
+    if not is_model_id(model_id) or model_id in SPEEDS or is_reserved(model_id):
         return None
     try:
         data = json.loads(snapshot_path(model_id, root).read_text(encoding="utf-8"))
@@ -76,7 +75,7 @@ def read_snapshot(model_id: str, root: Path) -> dict[str, object] | None:
     if (
         not isinstance(data, dict)
         or data.get("id") != model_id
-        or data.get("engine") not in (*ENGINES, *OCR_ENGINES)
+        or data.get("engine") not in ENGINES
     ):
         return None
     size = data.get("size_mb")
@@ -89,16 +88,6 @@ def read_snapshot(model_id: str, root: Path) -> dict[str, object] | None:
     for key in _TEXT_FIELDS:
         checked[key] = _store_text(data.get(key), 400)
     return checked
-
-
-def uses_fast(model_id: str, root: Path) -> bool:
-    """Tell whether an extra model is a classic OCR engine, which reads with Fast's other models.
-
-    Such an engine brings only its text reader. The page layout (Heron) and the tables
-    (TableFormer) come from the Fast model's folders, so it cannot convert without Fast.
-    """
-    entry = read_snapshot(model_id, root)
-    return entry is not None and is_ocr_engine(entry["engine"])
 
 
 def folder_of(model_id: str, root: Path) -> str | None:
@@ -125,8 +114,7 @@ def download_extra(model_id: str, root: Path) -> str:
     """Fetch the files of an extra model with Docling's downloader (runs in the online child).
 
     Args:
-        model_id: The Docling full-page preset id, or the id of a classic OCR engine; its
-            description must already be stored.
+        model_id: The Docling full-page preset id; its description must already be stored.
         root: The model folder.
 
     Returns:
@@ -136,20 +124,13 @@ def download_extra(model_id: str, root: Path) -> str:
         RuntimeError: The model is unknown to this app version, cannot run here, or the
             download left no model files.
     """
-    entry = read_snapshot(model_id, root)
-    if entry is None:
-        raise RuntimeError(f"No stored description for {model_id}")
-    if is_ocr_engine(entry["engine"]):
-        return download_ocr_engine(str(entry["engine"]), root)
-    return _download_page_model(model_id, entry, root)
-
-
-def _download_page_model(model_id: str, entry: dict[str, object], root: Path) -> str:
-    """Fetch the repository of a full-page model for the engine chosen when it was added."""
     from docling.datamodel.pipeline_options import VlmConvertOptions
     from docling.datamodel.vlm_engine_options import VlmEngineType
     from docling.models.utils.hf_model_download import download_hf_model
 
+    entry = read_snapshot(model_id, root)
+    if entry is None:
+        raise RuntimeError(f"No stored description for {model_id}")
     try:
         spec = VlmConvertOptions.from_preset(model_id).model_spec
     except Exception as exc:  # noqa: BLE001 - an unknown preset means an older Docling

@@ -67,8 +67,7 @@ A module docstring says in 1–3 lines what the module is for and what it must n
   and opens "Add a model…" (one request for `models.json` on the project website); and the Ko-fi
   iframe of the "Support me" pop-up, which exists only while the user has that pop-up open.
 - The model catalogue is data, never code. It can only name Docling presets that the installed
-  Docling already knows, or one of the classic OCR engines the app itself defines
-  (`ocr_engines.OCR_ENGINES`); the repository, revision and engine are looked up in Docling itself
+  Docling already knows; the repository, revision and engine are looked up in Docling itself
   (`extra_models.py`), never taken from the catalogue. A model that needs `trust_remote_code`
   (its own code) is not offered and is refused again at download time.
 - The CSP allows frames from `https://ko-fi.com` and nothing else (`frame-src`; a test checks

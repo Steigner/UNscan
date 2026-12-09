@@ -18,7 +18,6 @@ from unscan.catalog import (
     parse_catalog,
     size_for,
 )
-from unscan.ocr_engines import OCR_ENGINES
 
 SITE_COPY = Path(__file__).resolve().parents[1] / "site" / "models.json"
 
@@ -278,69 +277,3 @@ def test_the_listing_puts_usable_light_models_first(windows: None) -> None:
     assert [row["id"] for row in rows] == ["c_light", "d_slow", "b_heavy", "a_server"]
     assert rows[1]["installed"] is True and rows[0]["installed"] is False
     assert rows[3]["available"] is False and rows[3]["reason"] == "server"
-
-
-def _ocr_entry(**changes: object) -> dict:
-    entry = {
-        "id": "ocr_easyocr",
-        "kind": "ocr_engine",
-        "name": "EasyOCR",
-        "ocr": "easyocr",
-        "output": "Text",
-        "license": "apache-2.0",
-        "fit": "quick",
-        "in_docling": True,
-        "size_mb": {"easyocr": 153},
-        "note": "An older text reader.",
-    }
-    entry.update(changes)
-    return entry
-
-
-def test_a_classic_ocr_engine_the_app_knows_is_offered() -> None:
-    """Read it like any model, run it by its own key and size it by that key."""
-    (model,) = parse_catalog({"schema": 1, "models": [_ocr_entry()]})
-    assert (model.ocr, model.fit, model.size_mb) == ("easyocr", "quick", {"easyocr": 153})
-    assert availability(model) == ("easyocr", None)
-    assert size_for(model, "easyocr") == 153
-
-
-@pytest.mark.parametrize("ocr", ["tesseract", "", None, 7, "../evil"])
-def test_an_ocr_engine_the_app_does_not_know_is_skipped(ocr: object) -> None:
-    """The catalogue names engines; it never adds one."""
-    assert parse_catalog({"schema": 1, "models": [_ocr_entry(ocr=ocr)]}) == []
-
-
-def test_an_ocr_engine_of_a_newer_catalogue_asks_for_a_newer_app() -> None:
-    (model,) = parse_catalog({"schema": 1, "models": [_ocr_entry(in_docling=False)]})
-    assert availability(model) == (None, "newer_app")
-
-
-def test_the_site_catalogue_offers_every_engine_the_app_can_run() -> None:
-    document = json.loads(SITE_COPY.read_text(encoding="utf-8"))
-    assert {model.ocr for model in parse_catalog(document) if model.ocr} == set(OCR_ENGINES)
-
-
-def test_quick_text_readers_are_listed_before_the_page_models(windows: None) -> None:
-    models = parse_catalog(
-        {"schema": 1, "models": [_entry(id="c_light", name="C", fit="light"), _ocr_entry()]}
-    )
-    rows = listing(models, {"hare"})
-    assert [row["id"] for row in rows] == ["ocr_easyocr", "c_light"]
-    assert rows[0]["fit"] == "quick" and rows[0]["available"] is True
-
-
-def test_an_ocr_engine_waits_for_the_fast_model(windows: None) -> None:
-    """It reads with Fast's layout and table models; a full-page model needs nothing else."""
-    models = parse_catalog(
-        {"schema": 1, "models": [_entry(id="c_light", name="C", fit="light"), _ocr_entry()]}
-    )
-    engine = models[1]
-    assert availability(engine, fast_ready=False) == (None, "needs_fast")
-    rows = {row["id"]: row for row in listing(models, set())}
-    assert (rows["ocr_easyocr"]["available"], rows["ocr_easyocr"]["reason"]) == (
-        False,
-        "needs_fast",
-    )
-    assert rows["ocr_easyocr"]["size_mb"] == 153
-    assert rows["c_light"]["available"] is True

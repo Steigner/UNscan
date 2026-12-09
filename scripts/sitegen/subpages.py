@@ -86,8 +86,6 @@ def runs_in_app(model: CatalogModel) -> str:
     """Say whether the app can run a model, in a way that does not depend on the computer."""
     if not model.in_docling:
         return "newer"
-    if model.ocr:
-        return "yes"
     if model.api_only or not model.repos:
         return "api"
     if "transformers" in model.repos and not model.remote_code.get("transformers", False):

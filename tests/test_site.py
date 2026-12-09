@@ -289,17 +289,3 @@ def test_the_site_makes_no_claims_we_cannot_back() -> None:
     for page in PAGES:
         text = page.file.read_text(encoding="utf-8")
         assert "aggregateRating" not in text and '"Review"' not in text
-
-
-def test_a_text_reader_runs_in_the_app() -> None:
-    """It needs neither a repository nor a server, so the page must not say it needs one."""
-    entry = {
-        "kind": "ocr_engine",
-        "id": "ocr_easyocr",
-        "name": "EasyOCR",
-        "ocr": "easyocr",
-        "in_docling": True,
-        "fit": "quick",
-    }
-    (model,) = parse_catalog({"schema": 1, "models": [entry]})
-    assert runs_in_app(model) == "yes"
