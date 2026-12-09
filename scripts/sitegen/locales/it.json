@@ -341,6 +341,7 @@
       "unscan": "L’applicazione desktop",
       "docling": "Legge i documenti e ricostruisce la loro struttura",
       "rapidocr": "Riconosce il testo con PaddleOCR per il modello Rapido",
+      "easyocr": "Lettore di testo più datato, disponibile come download facoltativo",
       "pytorch": "Esegue i modelli per la struttura della pagina e le tabelle",
       "pywebview": "Mostra la finestra dell’app",
       "python_docx": "Scrive i file Word",
@@ -366,7 +367,7 @@
     "breadcrumb": "Catalogo dei modelli",
     "intro": "UNscan include due modelli e funziona bene con il primo. Questo catalogo raccoglie tutti i modelli a pagina intera del [catalogo ufficiale dei modelli di Docling]({catalog}) per chi vuole sperimentare. L’app mostra lo stesso elenco nelle Impostazioni, alla voce «Aggiungi un modello», una volta che le consenti nelle Impostazioni di caricarlo da questo sito web.",
     "warning_title": "Attenzione:",
-    "warning": "Anche i modelli più piccoli richiedono diversi minuti a pagina sul processore di un portatile. Nella nostra prova, uno si è bloccato su una pagina con una tabella molto fitta. Per i documenti di tutti i giorni, il modello Rapido integrato è la scelta migliore.",
+    "warning": "Anche i modelli più piccoli richiedono diversi minuti a pagina sul processore di un portatile. Nella nostra prova, uno si è bloccato su una pagina con una tabella molto fitta. Fanno eccezione i due lettori di testo veloci, RapidOCR (medium) ed EasyOCR: richiedono pochi secondi, ma nei nostri test nessuno dei due ha letto meglio del modello Rapido. Per i documenti di tutti i giorni, il modello Rapido integrato è la scelta migliore.",
     "head": [
       "Modello",
       "Dimensioni",
@@ -376,6 +377,7 @@
       "Descrizione"
     ],
     "fit": {
+      "quick": "Secondi a pagina",
       "light": "Minuti a pagina",
       "slow": "Molto lento",
       "heavy": "Richiede un computer potente"

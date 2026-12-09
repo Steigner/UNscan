@@ -14,6 +14,7 @@ licence. Read each project's own page for the exact terms of the version we use.
 ## Apache-2.0
 
 - [RapidOCR](https://github.com/RapidAI/RapidOCR): Text recognition of the Fast model (PaddleOCR models).
+- [EasyOCR](https://github.com/JaidedAI/EasyOCR): Older text reader (optional download).
 - [Docling Heron](https://huggingface.co/docling-project/docling-layout-heron): Finds headings, paragraphs, lists, tables and pictures.
 - [IBM Carbon](https://carbondesignsystem.com/): Design system and icons.
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji): The hare, turtle and coffee pictures.
@@ -346,6 +347,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   The Qt libraries are separate files in the app folder, so you can replace them with your own build.
   Source code: https://code.qt.io/ (Qt) and https://code.qt.io/cgit/pyside/pyside-setup.git/ (PySide6).
   The Linux app includes the LGPL-3.0 and GPL-3.0 texts in its folder _internal/licenses.
+- [python-bidi](https://github.com/MeirKriheli/python-bidi): Orders right-to-left text for EasyOCR (optional download).
+  It is a separate file in the app folder, so you can replace it with your own build.
+  Source code: https://github.com/MeirKriheli/python-bidi.
+  The app includes the LGPL-3.0 and GPL-3.0 texts in its licenses folder.
 
 ## GPL-2.0 with the bootloader exception
 

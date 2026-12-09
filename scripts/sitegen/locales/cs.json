@@ -341,6 +341,7 @@
       "unscan": "Samotná aplikace",
       "docling": "Čte dokumenty a skládá jejich strukturu",
       "rapidocr": "Rozpoznává text v Rychlém modelu pomocí PaddleOCR",
+      "easyocr": "Starší čtečka textu, kterou si můžete stáhnout",
       "pytorch": "Spouští modely rozvržení a tabulek",
       "pywebview": "Zobrazuje okno aplikace",
       "python_docx": "Zapisuje soubory Wordu",
@@ -366,7 +367,7 @@
     "breadcrumb": "Katalog modelů",
     "intro": "UNscan obsahuje dva modely a s prvním z nich funguje dobře. Tento katalog uvádí všechny celostránkové modely z oficiálního [katalogu modelů Doclingu]({catalog}) pro nadšence, kteří chtějí experimentovat. Aplikace ukazuje stejný seznam v Nastavení, Přidat model, jakmile jí v Nastavení povolíte načítat ho z tohoto webu.",
     "warning_title": "Upozornění:",
-    "warning": "I ty nejmenší modely potřebují na procesoru notebooku minuty na stránku a v našem testu se jeden z nich zastavil na hustě zaplněné stránce s tabulkou. Pro běžné dokumenty je lepší volbou vestavěný Rychlý model.",
+    "warning": "I ty nejmenší modely potřebují na procesoru notebooku minuty na stránku a v našem testu se jeden z nich zastavil na hustě zaplněné stránce s tabulkou. Výjimkou jsou dvě rychlé čtečky textu, RapidOCR (medium) a EasyOCR: zvládnou stránku za vteřiny, ale v našich testech ani jedna nečetla lépe než Rychlý model. Pro běžné dokumenty je lepší volbou vestavěný Rychlý model.",
     "head": [
       "Model",
       "Velikost",
@@ -376,6 +377,7 @@
       "Co to je"
     ],
     "fit": {
+      "quick": "Vteřiny na stránku",
       "light": "Minuty na stránku",
       "slow": "Velmi pomalý",
       "heavy": "Vyžaduje výkonný počítač"

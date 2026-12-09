@@ -137,6 +137,8 @@ UNscan is released under the [MIT licence](LICENSE). It stands on the work of ot
 - [pywebview](https://pywebview.flowrl.com/) (BSD-3-Clause), which shows the window.
 - [RapidOCR](https://github.com/RapidAI/RapidOCR) and the PaddleOCR models it runs
   (Apache-2.0), the text recognition behind 🐇 Fast.
+- [EasyOCR](https://github.com/JaidedAI/EasyOCR) (Apache-2.0), an older text reader you can add
+  as an extra model.
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache-2.0), the hare, turtle and coffee
   pictures. See [NOTICE.md](src/unscan/assets/NOTICE.md) for the full licence text.
 - [IBM Plex](https://github.com/IBM/plex) (SIL OFL 1.1), the bundled typeface. The licence is in

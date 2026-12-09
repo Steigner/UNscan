@@ -7,6 +7,7 @@ COMPONENTS = (
         ("unscan", "UNscan", REPO_URL, "MIT"),
         ("docling", "Docling", "https://github.com/docling-project/docling", "MIT"),
         ("rapidocr", "RapidOCR", "https://github.com/RapidAI/RapidOCR", "Apache-2.0"),
+        ("easyocr", "EasyOCR", "https://github.com/JaidedAI/EasyOCR", "Apache-2.0"),
         ("pytorch", "PyTorch", "https://pytorch.org/", ""),
         ("pywebview", "pywebview", "https://pywebview.flowrl.com/", "BSD-3-Clause"),
         ("python_docx", "python-docx", "https://github.com/python-openxml/python-docx", "MIT"),
