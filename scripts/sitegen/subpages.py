@@ -19,7 +19,7 @@ def _crumbs(page: Page, texts: Texts, label: str) -> str:
     """Return the breadcrumb trail of a sub page."""
     return (
         f'<nav class="crumbs" aria-label="{plain(texts("nav.breadcrumb"))}"><ol>'
-        f'<li><a href="{page_link(page, "home")}">Unscan</a></li>'
+        f'<li><a href="{page_link(page, "home")}">UNscan</a></li>'
         f'<li aria-current="page">{html.escape(label)}</li></ol></nav>'
     )
 

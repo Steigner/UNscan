@@ -1,6 +1,6 @@
 # Third-party material
 
-Unscan is released under the MIT licence. It is built on the projects below, grouped by
+UNscan is released under the MIT licence. It is built on the projects below, grouped by
 licence. Read each project's own page for the exact terms of the version we use.
 
 ## MIT

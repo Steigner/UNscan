@@ -45,7 +45,7 @@
   window.pywebview = {
     api: {
       bootstrap: async () => ({
-        app_name: 'Unscan', version: '0.1.0', platform: 'win32', paste: 'Ctrl+V',
+        app_name: 'UNscan', version: '0.1.0', platform: 'win32', paste: 'Ctrl+V',
         support_embed: 'https://ko-fi.com/steigner/?hidefeed=true&widget=true&embed=true&preview=true',
         language: D.language, languages: D.languages, texts: D.texts[D.language],
         settings: {
@@ -54,7 +54,7 @@
           auto_update: false, online_catalog: flags.has('online'),
           theme: flags.has('theme-dark') ? 'dark' : flags.has('theme-light') ? 'light' : 'system',
         },
-        labels, icons: D.icons, models, models_path: 'C:\\Users\\Jana\\AppData\\Local\\Unscan\\models',
+        labels, icons: D.icons, models, models_path: 'C:\\Users\\Jana\\AppData\\Local\\UNscan\\models',
       }),
       set_language: async (code) => { D.language = code; return { texts: D.texts[code] }; },
       set_option: async (name, value) => { if (name === 'output_format') format = value; return {}; },

@@ -2,9 +2,9 @@
   "locale": "ja_JP",
   "skip": "本文へ移動",
   "meta": {
-    "title": "スキャンを Word・Excel に変換する無料 OCR | Unscan",
+    "title": "スキャンを Word・Excel に変換する無料 OCR | UNscan",
     "description": "スキャン、スクリーンショット、PDF を編集できる Word・Excel ファイルに変換。Windows と Mac 向けの無料オープンソース OCR。モデルの取得後はオフラインで使えます。",
-    "image_alt": "Unscan でスキャンしたページを編集可能な Word 文書や Excel シートに変換できます。",
+    "image_alt": "UNscan でスキャンしたページを編集可能な Word 文書や Excel シートに変換できます。",
     "tagline": "Windows と macOS で使える、無料のオフライン Word・Excel 変換ツール",
     "card_title": "スキャンを Word・Excel に",
     "card_tag": "無料、オフライン · Windows と macOS"
@@ -34,9 +34,9 @@
     ],
     "version": "バージョン {v}",
     "downloads": "ダウンロード {n} 回",
-    "mobile": "Windows PC または Apple シリコン搭載の Mac で Unscan をダウンロードしてください。",
+    "mobile": "Windows PC または Apple シリコン搭載の Mac で UNscan をダウンロードしてください。",
     "mobile_link": "リンクをメールで送る",
-    "mobile_subject": "Unscan、スキャンを Word・Excel に変換する無料ツール"
+    "mobile_subject": "UNscan、スキャンを Word・Excel に変換する無料ツール"
   },
   "demo": {
     "label": "スキャンしたページと変換後の Word 文書の例",
@@ -73,7 +73,7 @@
     ]
   },
   "features": {
-    "title": "Unscan でできること",
+    "title": "UNscan でできること",
     "items": [
       {
         "icon": "document",
@@ -108,7 +108,7 @@
       {
         "icon": "code",
         "title": "オープンソース",
-        "text": "MIT ライセンスのもとでコードを確認、ビルド、変更できます。Unscan は [Docling](https://github.com/docling-project/docling) を使用しています。"
+        "text": "MIT ライセンスのもとでコードを確認、ビルド、変更できます。UNscan は [Docling](https://github.com/docling-project/docling) を使用しています。"
       },
       {
         "icon": "chip",
@@ -138,8 +138,8 @@
     "shots": "アプリ画面",
     "shot_ready": "ファイル選択後",
     "shot_done": "変換結果",
-    "alt_ready": "スキャンしたページを選択し、出力形式を Word にした Unscan の画面。",
-    "alt_done": "見出し、段落、リスト、表を含む変換結果を表示した Unscan の画面。"
+    "alt_ready": "スキャンしたページを選択し、出力形式を Word にした UNscan の画面。",
+    "alt_done": "見出し、段落、リスト、表を含む変換結果を表示した UNscan の画面。"
   },
   "use": {
     "title": "活用例",
@@ -198,7 +198,7 @@
   },
   "privacy": {
     "title": "プライバシーとインターネット接続",
-    "intro": "Unscan は文書をお使いのコンピューターで処理します。インターネット接続を使う場面は次の 4 つです。",
+    "intro": "UNscan は文書をお使いのコンピューターで処理します。インターネット接続を使う場面は次の 4 つです。",
     "items": [
       "認識モデルのダウンロードを許可したとき。",
       "設定で有効にした場合のみ、「モデルを追加」を開くと、このウェブサイトからモデル一覧を読み込みます。それ以外の場合、アプリが提供するのは既定の2つのモデルだけです。",
@@ -209,21 +209,21 @@
   },
   "safe": {
     "title": "初めて開くときに警告が出ますか？ それは想定どおりです",
-    "intro": "Unscan は無料ですが、コード署名の証明書には毎年費用がかかるため、インストーラーにはまだ署名がありません。そのため、初めてアプリを開くときに Windows や macOS が発行元を確認できないと表示します。これは発行元が不明だという警告で、ファイルからウイルスが見つかったという意味ではありません。確認は最初の一度だけです。",
+    "intro": "UNscan は無料ですが、コード署名の証明書には毎年費用がかかるため、インストーラーにはまだ署名がありません。そのため、初めてアプリを開くときに Windows や macOS が発行元を確認できないと表示します。これは発行元が不明だという警告で、ファイルからウイルスが見つかったという意味ではありません。確認は最初の一度だけです。",
     "windows_steps": [
       "メッセージの下にある **詳細情報**（英語版 Windows では **More info**）をクリックします。",
-      "Unscan-Setup.exe と表示されていることを確認し、**実行**（**Run anyway**）をクリックします。"
+      "UNscan-Setup.exe と表示されていることを確認し、**実行**（**Run anyway**）をクリックします。"
     ],
     "windows_alt": [
       "英語版 Windows SmartScreen のメッセージ「Windows protected your PC」。More info のリンクに印が付いています",
-      "More info を押した後の SmartScreen のメッセージ。アプリは Unscan-Setup.exe、発行元は不明。Run anyway ボタンに印が付いています"
+      "More info を押した後の SmartScreen のメッセージ。アプリは UNscan-Setup.exe、発行元は不明。Run anyway ボタンに印が付いています"
     ],
     "macos_steps": [
-      "Unscan を開きます。macOS がアプリを検証できないと表示したら、メッセージを閉じます。",
-      "**システム設定 → プライバシーとセキュリティ** を開き、下にスクロールして Unscan の横にある **このまま開く** をクリックし、パスワードで確認します。"
+      "UNscan を開きます。macOS がアプリを検証できないと表示したら、メッセージを閉じます。",
+      "**システム設定 → プライバシーとセキュリティ** を開き、下にスクロールして UNscan の横にある **このまま開く** をクリックし、パスワードで確認します。"
     ],
     "linux_steps": [
-      "ファイルを実行可能にします。ファイルの **プロパティ** でプログラムとしての実行を許可するか、ターミナルで `chmod +x Unscan-x86_64.AppImage` を実行します。",
+      "ファイルを実行可能にします。ファイルの **プロパティ** でプログラムとしての実行を許可するか、ターミナルで `chmod +x UNscan-x86_64.AppImage` を実行します。",
       "ダブルクリックで起動します。Linux では警告は表示されません。"
     ],
     "linux_download": "Linux 版をダウンロード（AppImage）",
@@ -239,7 +239,7 @@
       "認識モデルを最初にダウンロードするためのインターネット接続"
     ],
     "warning": "初期バージョンにはコード署名がありません。Windows SmartScreen や macOS でインストールの確認が表示される場合があります。[詳しく見る](#safe)",
-    "support": "Unscan が役に立ったら、コーヒーを贈って開発を支援できます。",
+    "support": "UNscan が役に立ったら、コーヒーを贈って開発を支援できます。",
     "support_button": "コーヒーを贈る",
     "all_downloads": "GitHub ですべてのバージョンを見る"
   },
@@ -253,13 +253,13 @@
     "models": "モデル一覧",
     "home": "ホーム",
     "no_tracking": "このサイトは Cookie やアクセス解析を使用しません。",
-    "disclaimer": "Unscan は独立したオープンソースプロジェクトです。IBM、Docling、Microsoft、Google、The Document Foundation、Apple との提携はありません。Word と Excel は Microsoft の商標です。Google ドキュメントとスプレッドシートは Google LLC の商標、LibreOffice は The Document Foundation の商標です。サイトのデザインは IBM Carbon に基づいています。"
+    "disclaimer": "UNscan は独立したオープンソースプロジェクトです。IBM、Docling、Microsoft、Google、The Document Foundation、Apple との提携はありません。Word と Excel は Microsoft の商標です。Google ドキュメントとスプレッドシートは Google LLC の商標、LibreOffice は The Document Foundation の商標です。サイトのデザインは IBM Carbon に基づいています。"
   },
   "faq": {
     "title": "よくある質問",
     "items": [
       {
-        "q": "Unscan は無料ですか？",
+        "q": "UNscan は無料ですか？",
         "a": "はい。MIT ライセンスのオープンソースです。アカウント登録は不要で、広告、透かし、ページ数の制限はありません。Ko-fi での支援は任意です。"
       },
       {
@@ -280,7 +280,7 @@
       },
       {
         "q": "Google ドキュメントやスプレッドシートで使えますか？",
-        "a": "はい。出力した DOCX、XLSX、ODT、ODS を Google ドライブにアップロードして開いてください。Unscan はまずファイルをお使いのコンピューターに保存します。"
+        "a": "はい。出力した DOCX、XLSX、ODT、ODS を Google ドライブにアップロードして開いてください。UNscan はまずファイルをお使いのコンピューターに保存します。"
       },
       {
         "q": "LibreOffice で使えますか？",
@@ -288,7 +288,7 @@
       },
       {
         "q": "Windows、macOS、Office に付属する OCR とどう違いますか？",
-        "a": "Unscan は文字を抽出するとともに文書構造を再現します。見出し、リスト、表は Word で編集できます。"
+        "a": "UNscan は文字を抽出するとともに文書構造を再現します。見出し、リスト、表は Word で編集できます。"
       },
       {
         "q": "どの言語の文字を認識できますか？",
@@ -311,8 +311,8 @@
         "a": "設定で GitHub の新しいバージョンを確認する機能をオンにできます。更新が見つかると、手動でインストールするためのリンクが表示されます。"
       },
       {
-        "q": "Unscan は Docling や IBM の製品ですか？",
-        "a": "Unscan は独立したプロジェクトです。Docling ライブラリを使用し、画面は IBM Carbon のデザインシステムを参考にしています。"
+        "q": "UNscan は Docling や IBM の製品ですか？",
+        "a": "UNscan は独立したプロジェクトです。Docling ライブラリを使用し、画面は IBM Carbon のデザインシステムを参考にしています。"
       },
       {
         "q": "不具合や機能の要望はどこで伝えられますか？",
@@ -322,10 +322,10 @@
   },
   "licences": {
     "title": "ライセンスとクレジット",
-    "meta_title": "ライセンスとクレジット | Unscan",
-    "meta_description": "Unscan は MIT ライセンスで公開されています。このページでは、使用するライブラリ、認識モデル、デザイン素材の役割やライセンス、提供元を確認できます。",
+    "meta_title": "ライセンスとクレジット | UNscan",
+    "meta_description": "UNscan は MIT ライセンスで公開されています。このページでは、使用するライブラリ、認識モデル、デザイン素材の役割やライセンス、提供元を確認できます。",
     "breadcrumb": "ライセンスとクレジット",
-    "intro": "Unscan は [MIT ライセンス]({repo}/blob/main/LICENSE)で公開されています。ここでは使用しているコンポーネントの役割とライセンスを紹介します。使用バージョンの正確な条件は各プロジェクトをご確認ください。",
+    "intro": "UNscan は [MIT ライセンス]({repo}/blob/main/LICENSE)で公開されています。ここでは使用しているコンポーネントの役割とライセンスを紹介します。使用バージョンの正確な条件は各プロジェクトをご確認ください。",
     "head": [
       "コンポーネント",
       "用途",
@@ -361,10 +361,10 @@
   },
   "catalog": {
     "title": "モデル一覧",
-    "meta_title": "文書OCR向けAIモデルのサイズとライセンス | Unscan",
-    "meta_description": "Doclingのカタログにある、ページ全体を読み取るすべてのモデルを掲載しています。サイズ、ライセンス、ノートPCでの処理速度、Unscanで実行できるかどうかを確認できます。",
+    "meta_title": "文書OCR向けAIモデルのサイズとライセンス | UNscan",
+    "meta_description": "Doclingのカタログにある、ページ全体を読み取るすべてのモデルを掲載しています。サイズ、ライセンス、ノートPCでの処理速度、UNscanで実行できるかどうかを確認できます。",
     "breadcrumb": "モデル一覧",
-    "intro": "Unscanには2つのモデルが付属しており、1つ目のモデルで十分に使えます。ほかのモデルも試したい方のために、[Doclingの公式モデル一覧]({catalog})からページ全体を読み取るモデルをすべて掲載しています。設定でこのウェブサイトから一覧を読み込むことを許可すると、アプリの設定にある「モデルを追加」で同じ一覧を確認できます。",
+    "intro": "UNscanには2つのモデルが付属しており、1つ目のモデルで十分に使えます。ほかのモデルも試したい方のために、[Doclingの公式モデル一覧]({catalog})からページ全体を読み取るモデルをすべて掲載しています。設定でこのウェブサイトから一覧を読み込むことを許可すると、アプリの設定にある「モデルを追加」で同じ一覧を確認できます。",
     "warning_title": "ご注意：",
     "warning": "最も小さいモデルでも、ノートPCのプロセッサーでは1ページに数分かかります。テストでは、細かい表を含むページで処理が止まったモデルもありました。普段の文書には、内蔵の高速モデルが適しています。",
     "head": [

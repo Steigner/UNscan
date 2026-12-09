@@ -84,4 +84,4 @@ def test_noto_images_carry_change_notice() -> None:
             text = illustration.text
         assert f"/emoji_u{codepoint}.png" in text["Source"]
         assert "Apache-2.0" in text["License"]
-        assert "Modified by Unscan" in text["Comment"]
+        assert "Modified by UNscan" in text["Comment"]

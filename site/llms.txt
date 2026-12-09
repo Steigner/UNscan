@@ -1,4 +1,4 @@
-# Unscan
+# UNscan
 
 > Convert scans, screenshots and PDFs to editable Word and Excel files. Free, open-source OCR for Windows and macOS. Convert offline after setup.
 

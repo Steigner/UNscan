@@ -2,9 +2,9 @@
   "locale": "en_US",
   "skip": "Skip to content",
   "meta": {
-    "title": "Free Scan to Word and Excel Converter | Unscan",
+    "title": "Free Scan to Word and Excel Converter | UNscan",
     "description": "Convert scans, screenshots and PDFs to editable Word and Excel files. Free, open-source OCR for Windows and macOS. Convert offline after setup.",
-    "image_alt": "Unscan turns a scanned page into an editable Word document or Excel sheet.",
+    "image_alt": "UNscan turns a scanned page into an editable Word document or Excel sheet.",
     "tagline": "Free, offline scan to Word and Excel converter for Windows and macOS",
     "card_title": "Scan to Word and Excel",
     "card_tag": "Free and offline · Windows and macOS"
@@ -34,9 +34,9 @@
     ],
     "version": "Version {v}",
     "downloads": "Downloaded {n} times",
-    "mobile": "Download Unscan on your Windows computer or Mac with Apple silicon.",
+    "mobile": "Download UNscan on your Windows computer or Mac with Apple silicon.",
     "mobile_link": "Email yourself the link",
-    "mobile_subject": "Unscan: free scan to Word and Excel converter"
+    "mobile_subject": "UNscan: free scan to Word and Excel converter"
   },
   "demo": {
     "label": "Example: a scanned page and the Word document made from it",
@@ -52,7 +52,7 @@
   },
   "why": {
     "title": "A converted file only helps if you can edit it",
-    "intro": "Plenty of free converters give you a file that looks right and fights back the moment you change a word. Unscan is built around the part that comes after the conversion: working with the result.",
+    "intro": "Plenty of free converters give you a file that looks right and fights back the moment you change a word. UNscan is built around the part that comes after the conversion: working with the result.",
     "items": [
       {
         "title": "Text boxes break editing",
@@ -64,7 +64,7 @@
       },
       {
         "title": "Your files go to someone else's server",
-        "text": "Online converters need your document uploaded. Unscan never does that. After a one-time download of its models it works without internet."
+        "text": "Online converters need your document uploaded. UNscan never does that. After a one-time download of its models it works without internet."
       },
       {
         "title": "Accents and characters get lost",
@@ -98,7 +98,7 @@
       {
         "icon": "translate",
         "title": "Interface in 10 languages",
-        "text": "Use Unscan in English, Czech, French, German, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Italian or Polish."
+        "text": "Use UNscan in English, Czech, French, German, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Italian or Polish."
       },
       {
         "icon": "flash",
@@ -138,8 +138,8 @@
     "shots": "The app window",
     "shot_ready": "File chosen",
     "shot_done": "Result",
-    "alt_ready": "Unscan with a scanned page chosen and the Word output selected.",
-    "alt_done": "Unscan showing the converted page: heading, text, list and table."
+    "alt_ready": "UNscan with a scanned page chosen and the Word output selected.",
+    "alt_done": "UNscan showing the converted page: heading, text, list and table."
   },
   "use": {
     "title": "What people use it for",
@@ -198,7 +198,7 @@
   },
   "privacy": {
     "title": "Privacy and internet access",
-    "intro": "Unscan processes your documents on your computer. It uses the internet in four situations.",
+    "intro": "UNscan processes your documents on your computer. It uses the internet in four situations.",
     "items": [
       "When you click Download, to fetch a recognition model.",
       "Only if you switch it on in Settings: when you open Add a model, to load the model list from this website. Otherwise the app offers only its two default models.",
@@ -209,21 +209,21 @@
   },
   "safe": {
     "title": "A warning when you first open it? That is expected",
-    "intro": "Unscan is free, and a code-signing certificate costs money every year, so the installers are not signed yet. That is why Windows and macOS say they do not know the publisher the first time you open the app. The warning is about an unknown publisher, not about a virus found in the file, and you confirm it only once.",
+    "intro": "UNscan is free, and a code-signing certificate costs money every year, so the installers are not signed yet. That is why Windows and macOS say they do not know the publisher the first time you open the app. The warning is about an unknown publisher, not about a virus found in the file, and you confirm it only once.",
     "windows_steps": [
       "Click **More info** below the message.",
-      "Check that it says Unscan-Setup.exe, then click **Run anyway**."
+      "Check that it says UNscan-Setup.exe, then click **Run anyway**."
     ],
     "windows_alt": [
       "The Windows SmartScreen message “Windows protected your PC”, with the More info link marked",
-      "The SmartScreen message after More info: app Unscan-Setup.exe, unknown publisher, with the Run anyway button marked"
+      "The SmartScreen message after More info: app UNscan-Setup.exe, unknown publisher, with the Run anyway button marked"
     ],
     "macos_steps": [
-      "Open Unscan. When macOS says it cannot verify the app, close the message.",
-      "Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to Unscan and confirm with your password."
+      "Open UNscan. When macOS says it cannot verify the app, close the message.",
+      "Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to UNscan and confirm with your password."
     ],
     "linux_steps": [
-      "Make the file executable: in its **Properties**, allow running it as a program, or run `chmod +x Unscan-x86_64.AppImage` in a terminal.",
+      "Make the file executable: in its **Properties**, allow running it as a program, or run `chmod +x UNscan-x86_64.AppImage` in a terminal.",
       "Double-click it. Linux shows no warning."
     ],
     "linux_download": "Download for Linux (AppImage)",
@@ -253,13 +253,13 @@
     "models": "Model catalogue",
     "home": "Home",
     "no_tracking": "This website sets no cookies and has no analytics.",
-    "disclaimer": "Unscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system."
+    "disclaimer": "UNscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system."
   },
   "faq": {
     "title": "Questions people ask",
     "items": [
       {
-        "q": "Is Unscan really free?",
+        "q": "Is UNscan really free?",
         "a": "Yes. It is open source under the MIT licence, with no ads, no watermark, no sign-up and no page limit. If it saves you time you can buy the author a coffee on Ko-fi, but nothing in the app depends on it."
       },
       {
@@ -280,7 +280,7 @@
       },
       {
         "q": "Does it work with Google Docs and Google Sheets?",
-        "a": "Through the files, yes. Unscan saves standard Word (.docx), Excel (.xlsx) and OpenDocument (.odt, .ods) files, and Google Docs and Google Sheets open them: upload the file to Google Drive and open it there. The app has no direct export to Google's own formats, because that would need a Google account and an upload from the app, and your documents stay on your computer."
+        "a": "Through the files, yes. UNscan saves standard Word (.docx), Excel (.xlsx) and OpenDocument (.odt, .ods) files, and Google Docs and Google Sheets open them: upload the file to Google Drive and open it there. The app has no direct export to Google's own formats, because that would need a Google account and an upload from the app, and your documents stay on your computer."
       },
       {
         "q": "Can I use it with LibreOffice?",
@@ -288,10 +288,10 @@
       },
       {
         "q": "How is it different from the OCR built into Windows, macOS or Office?",
-        "a": "Built-in tools are handy for copying a few lines of text. Unscan keeps the structure, so headings, lists and tables arrive in Word as real headings, lists and tables."
+        "a": "Built-in tools are handy for copying a few lines of text. UNscan keeps the structure, so headings, lists and tables arrive in Word as real headings, lists and tables."
       },
       {
-        "q": "Which languages can Unscan recognise?",
+        "q": "Which languages can UNscan recognise?",
         "a": "The built-in Fast model reads Czech, English, French, German, Italian, Polish, Portuguese, Spanish, Japanese and Simplified Chinese."
       },
       {
@@ -322,10 +322,10 @@
   },
   "licences": {
     "title": "Licences and credits",
-    "meta_title": "Licences and credits | Unscan",
-    "meta_description": "Unscan is MIT-licensed and built on open-source libraries and models. See every component, what it does and which licence it uses.",
+    "meta_title": "Licences and credits | UNscan",
+    "meta_description": "UNscan is MIT-licensed and built on open-source libraries and models. See every component, what it does and which licence it uses.",
     "breadcrumb": "Licences and credits",
-    "intro": "Unscan is released under the [MIT licence]({repo}/blob/main/LICENSE). It stands on the work of others. This page lists the main parts, what each does here and the licence it is published under. Read each project's own page for the exact terms of the version we use.",
+    "intro": "UNscan is released under the [MIT licence]({repo}/blob/main/LICENSE). It stands on the work of others. This page lists the main parts, what each does here and the licence it is published under. Read each project's own page for the exact terms of the version we use.",
     "head": [
       "Component",
       "What it does here",
@@ -361,10 +361,10 @@
   },
   "catalog": {
     "title": "Model catalogue",
-    "meta_title": "AI Models for Document OCR: Sizes and Licences | Unscan",
-    "meta_description": "Every full-page document model of the Docling catalogue with size, licence, speed on a laptop and whether Unscan can run it.",
+    "meta_title": "AI Models for Document OCR: Sizes and Licences | UNscan",
+    "meta_description": "Every full-page document model of the Docling catalogue with size, licence, speed on a laptop and whether UNscan can run it.",
     "breadcrumb": "Model catalogue",
-    "intro": "Unscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model, once you allow it in Settings to load the list from this website.",
+    "intro": "UNscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model, once you allow it in Settings to load the list from this website.",
     "warning_title": "A word of caution:",
     "warning": "Even the smallest models need minutes per page on a laptop processor, and in our test one of them stopped on a dense table page. For everyday documents the built-in Fast model is the better choice.",
     "head": [
@@ -391,7 +391,7 @@
   },
   "notfound": {
     "title": "Page not found",
-    "text": "This page does not exist. Go to the home page to download Unscan.",
+    "text": "This page does not exist. Go to the home page to download UNscan.",
     "home": "Go to the home page"
   }
 }

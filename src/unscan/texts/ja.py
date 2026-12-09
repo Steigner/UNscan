@@ -140,7 +140,7 @@ TEXTS: dict[str, str] = {
     "settings.add_model": "モデルを追加…",
     "settings.edit_model": "編集",
     "settings.support": "プロジェクトを支援",
-    "settings.support_note": "Unscan が役に立ったら、開発者にコーヒーを贈って開発を支援できます。",
+    "settings.support_note": "UNscan が役に立ったら、開発者にコーヒーを贈って開発を支援できます。",
     "settings.support_button": "プロジェクトを支援",
     "settings.version": "バージョン {version} · MIT ライセンス",
     "settings.licenses": "モデルとライブラリのライセンス",

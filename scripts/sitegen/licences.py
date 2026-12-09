@@ -4,7 +4,7 @@ from .config import REPO_URL
 
 COMPONENTS = (
     (
-        ("unscan", "Unscan", REPO_URL, "MIT"),
+        ("unscan", "UNscan", REPO_URL, "MIT"),
         ("docling", "Docling", "https://github.com/docling-project/docling", "MIT"),
         ("rapidocr", "RapidOCR", "https://github.com/RapidAI/RapidOCR", "Apache-2.0"),
         ("pytorch", "PyTorch", "https://pytorch.org/", ""),

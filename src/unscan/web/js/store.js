@@ -4,7 +4,7 @@
 
   const state = {
     ready: false,
-    app: { name: 'Unscan', version: '', paste: 'Ctrl+V', modelsPath: '', supportEmbed: '' },
+    app: { name: 'UNscan', version: '', paste: 'Ctrl+V', modelsPath: '', supportEmbed: '' },
     languages: {},
     lang: 'en',
     step: 'empty', // empty | ready | converting | done | error

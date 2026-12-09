@@ -80,7 +80,7 @@ def _change_notice(codepoint: str) -> PngInfo:
     info = PngInfo()
     info.add_text("Source", f"Noto Emoji, {NOTO_PNGS}/emoji_u{codepoint}.png")
     info.add_text("License", "Apache-2.0; see NOTICE.md next to this file")
-    info.add_text("Comment", "Modified by Unscan: converted to RGBA, resized to 128 px.")
+    info.add_text("Comment", "Modified by UNscan: converted to RGBA, resized to 128 px.")
     return info
 
 

@@ -2,9 +2,9 @@
   "locale": "cs_CZ",
   "skip": "Přeskočit na obsah",
   "meta": {
-    "title": "Převod skenů a PDF do Wordu a Excelu zdarma | Unscan",
-    "description": "Převeďte skeny, snímky obrazovky a PDF na upravitelné soubory pro Word a Excel. Unscan je zdarma, pracuje offline a funguje ve Windows i na Macu.",
-    "image_alt": "Unscan převádí naskenovanou stránku na upravitelný dokument Wordu nebo tabulku Excelu.",
+    "title": "Převod skenů a PDF do Wordu a Excelu zdarma | UNscan",
+    "description": "Převeďte skeny, snímky obrazovky a PDF na upravitelné soubory pro Word a Excel. UNscan je zdarma, pracuje offline a funguje ve Windows i na Macu.",
+    "image_alt": "UNscan převádí naskenovanou stránku na upravitelný dokument Wordu nebo tabulku Excelu.",
     "tagline": "Bezplatný offline převod skenů do Wordu a Excelu pro Windows a macOS",
     "card_title": "Ze skenu do Wordu a Excelu",
     "card_tag": "Zdarma a offline · Windows a macOS"
@@ -34,9 +34,9 @@
     ],
     "version": "Verze {v}",
     "downloads": "Staženo {n}×",
-    "mobile": "Unscan stáhnete do počítače s Windows nebo do Macu s čipem Apple.",
+    "mobile": "UNscan stáhnete do počítače s Windows nebo do Macu s čipem Apple.",
     "mobile_link": "Pošlete si odkaz e-mailem",
-    "mobile_subject": "Unscan: bezplatný převod skenů do Wordu a Excelu"
+    "mobile_subject": "UNscan: bezplatný převod skenů do Wordu a Excelu"
   },
   "demo": {
     "label": "Ukázka: naskenovaná stránka a dokument Wordu, který z ní vznikne",
@@ -52,7 +52,7 @@
   },
   "why": {
     "title": "Převedený soubor má smysl, jen když se dá upravit",
-    "intro": "Spousta bezplatných převodníků vám dá soubor, který vypadá správně a brání se, jakmile změníte slovo. Unscan je postavený na tom, co přichází po převodu: na práci s výsledkem.",
+    "intro": "Spousta bezplatných převodníků vám dá soubor, který vypadá správně a brání se, jakmile změníte slovo. UNscan je postavený na tom, co přichází po převodu: na práci s výsledkem.",
     "items": [
       {
         "title": "Textová pole kazí úpravy",
@@ -64,7 +64,7 @@
       },
       {
         "title": "Vaše soubory putují na cizí server",
-        "text": "Online převodníky potřebují dokument nahrát. Unscan to nedělá nikdy. Po jednorázovém stažení modelů funguje bez internetu."
+        "text": "Online převodníky potřebují dokument nahrát. UNscan to nedělá nikdy. Po jednorázovém stažení modelů funguje bez internetu."
       },
       {
         "title": "Ztrácí se diakritika",
@@ -98,7 +98,7 @@
       {
         "icon": "translate",
         "title": "Rozhraní v 10 jazycích",
-        "text": "Unscan můžete používat česky, anglicky, francouzsky, německy, španělsky, v brazilské portugalštině, ve zjednodušené čínštině, japonsky, italsky nebo polsky."
+        "text": "UNscan můžete používat česky, anglicky, francouzsky, německy, španělsky, v brazilské portugalštině, ve zjednodušené čínštině, japonsky, italsky nebo polsky."
       },
       {
         "icon": "flash",
@@ -138,8 +138,8 @@
     "shots": "Okno aplikace",
     "shot_ready": "Soubor vybrán",
     "shot_done": "Výsledek",
-    "alt_ready": "Unscan s vybranou naskenovanou stránkou a výstupem Word.",
-    "alt_done": "Unscan ukazuje převedenou stránku: nadpis, text, seznam a tabulku."
+    "alt_ready": "UNscan s vybranou naskenovanou stránkou a výstupem Word.",
+    "alt_done": "UNscan ukazuje převedenou stránku: nadpis, text, seznam a tabulku."
   },
   "use": {
     "title": "K čemu to lidé používají",
@@ -198,7 +198,7 @@
   },
   "privacy": {
     "title": "Soukromí a přístup k internetu",
-    "intro": "Unscan zpracovává dokumenty ve vašem počítači. Internet používá ve čtyřech situacích.",
+    "intro": "UNscan zpracovává dokumenty ve vašem počítači. Internet používá ve čtyřech situacích.",
     "items": [
       "Když kliknete na Stáhnout, aby si vzal rozpoznávací model.",
       "Jen když to zapnete v Nastavení: při otevření Přidat model načte seznam modelů z tohoto webu. Jinak aplikace nabízí jen své dva výchozí modely.",
@@ -209,21 +209,21 @@
   },
   "safe": {
     "title": "Varování při prvním otevření? To je v pořádku",
-    "intro": "Unscan je zdarma a certifikát pro podepisování kódu stojí každý rok peníze, proto instalátory zatím nejsou podepsané. Windows a macOS proto při prvním otevření hlásí, že vydavatele neznají. Je to upozornění na neznámého vydavatele, ne na virus nalezený v souboru, a potvrzujete ho jen jednou.",
+    "intro": "UNscan je zdarma a certifikát pro podepisování kódu stojí každý rok peníze, proto instalátory zatím nejsou podepsané. Windows a macOS proto při prvním otevření hlásí, že vydavatele neznají. Je to upozornění na neznámého vydavatele, ne na virus nalezený v souboru, a potvrzujete ho jen jednou.",
     "windows_steps": [
       "Pod zprávou klikněte na **Další informace** (v anglických Windows **More info**).",
-      "Zkontrolujte, že je uvedený soubor Unscan-Setup.exe, a klikněte na **Přesto spustit** (**Run anyway**)."
+      "Zkontrolujte, že je uvedený soubor UNscan-Setup.exe, a klikněte na **Přesto spustit** (**Run anyway**)."
     ],
     "windows_alt": [
       "Anglické hlášení Windows SmartScreen „Windows protected your PC“ s označeným odkazem More info",
-      "Hlášení SmartScreen po kliknutí na More info: aplikace Unscan-Setup.exe, neznámý vydavatel, s označeným tlačítkem Run anyway"
+      "Hlášení SmartScreen po kliknutí na More info: aplikace UNscan-Setup.exe, neznámý vydavatel, s označeným tlačítkem Run anyway"
     ],
     "macos_steps": [
-      "Otevřete Unscan. Když macOS ohlásí, že aplikaci nemůže ověřit, zprávu zavřete.",
-      "Otevřete **Nastavení systému → Soukromí a zabezpečení**, sjeďte dolů, u aplikace Unscan klikněte na **Přesto otevřít** a potvrďte heslem."
+      "Otevřete UNscan. Když macOS ohlásí, že aplikaci nemůže ověřit, zprávu zavřete.",
+      "Otevřete **Nastavení systému → Soukromí a zabezpečení**, sjeďte dolů, u aplikace UNscan klikněte na **Přesto otevřít** a potvrďte heslem."
     ],
     "linux_steps": [
-      "Povolte spouštění souboru: v jeho **Vlastnostech** zapněte spouštění jako programu, nebo v terminálu spusťte `chmod +x Unscan-x86_64.AppImage`.",
+      "Povolte spouštění souboru: v jeho **Vlastnostech** zapněte spouštění jako programu, nebo v terminálu spusťte `chmod +x UNscan-x86_64.AppImage`.",
       "Spusťte ho dvojklikem. Linux žádné varování nezobrazí."
     ],
     "linux_download": "Stáhnout pro Linux (AppImage)",
@@ -253,13 +253,13 @@
     "models": "Katalog modelů",
     "home": "Úvod",
     "no_tracking": "Tento web nenastavuje cookies a nemá žádnou analytiku.",
-    "disclaimer": "Unscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon."
+    "disclaimer": "UNscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon."
   },
   "faq": {
     "title": "Na co se lidé ptají",
     "items": [
       {
-        "q": "Je Unscan opravdu zdarma?",
+        "q": "Je UNscan opravdu zdarma?",
         "a": "Ano. Je to open source s licencí MIT, bez reklam, bez vodoznaku, bez registrace a bez limitu stran. Pokud vám ušetří čas, můžete autorovi koupit kávu na Ko-fi, ale nic v aplikaci na tom nezávisí."
       },
       {
@@ -280,7 +280,7 @@
       },
       {
         "q": "Funguje to s Dokumenty a Tabulkami Google?",
-        "a": "Přes soubory ano. Unscan ukládá běžné soubory Wordu (.docx), Excelu (.xlsx) a OpenDocument (.odt, .ods) a Dokumenty i Tabulky Google je otevřou: nahrajte soubor na Disk Google a otevřete ho tam. Přímý export do vlastních formátů Googlu aplikace nemá, protože by potřeboval účet Google a nahrávání z aplikace, a vaše dokumenty zůstávají v počítači."
+        "a": "Přes soubory ano. UNscan ukládá běžné soubory Wordu (.docx), Excelu (.xlsx) a OpenDocument (.odt, .ods) a Dokumenty i Tabulky Google je otevřou: nahrajte soubor na Disk Google a otevřete ho tam. Přímý export do vlastních formátů Googlu aplikace nemá, protože by potřeboval účet Google a nahrávání z aplikace, a vaše dokumenty zůstávají v počítači."
       },
       {
         "q": "Dá se to používat s LibreOffice?",
@@ -288,10 +288,10 @@
       },
       {
         "q": "Čím se liší od OCR zabudovaného ve Windows, macOS nebo Office?",
-        "a": "Vestavěné nástroje se hodí ke zkopírování pár řádků textu. Unscan zachová strukturu, takže nadpisy, seznamy a tabulky přijdou do Wordu jako skutečné nadpisy, seznamy a tabulky."
+        "a": "Vestavěné nástroje se hodí ke zkopírování pár řádků textu. UNscan zachová strukturu, takže nadpisy, seznamy a tabulky přijdou do Wordu jako skutečné nadpisy, seznamy a tabulky."
       },
       {
-        "q": "Ve kterých jazycích Unscan rozpoznává text?",
+        "q": "Ve kterých jazycích UNscan rozpoznává text?",
         "a": "Vestavěný Rychlý model čte text v češtině, angličtině, francouzštině, němčině, italštině, polštině, portugalštině, španělštině, japonštině a zjednodušené čínštině."
       },
       {
@@ -322,10 +322,10 @@
   },
   "licences": {
     "title": "Licence a poděkování",
-    "meta_title": "Licence a poděkování | Unscan",
-    "meta_description": "Unscan je pod licencí MIT a staví na open source knihovnách a modelech. Podívejte se na každou součást, co dělá a pod jakou licencí je vydaná.",
+    "meta_title": "Licence a poděkování | UNscan",
+    "meta_description": "UNscan je pod licencí MIT a staví na open source knihovnách a modelech. Podívejte se na každou součást, co dělá a pod jakou licencí je vydaná.",
     "breadcrumb": "Licence a poděkování",
-    "intro": "Unscan je vydaný pod [licencí MIT]({repo}/blob/main/LICENSE). Stojí na práci jiných. Tahle stránka vypisuje hlavní součásti, co která dělá a pod jakou licencí je zveřejněná. Přesné podmínky používané verze najdete na stránce každého projektu.",
+    "intro": "UNscan je vydaný pod [licencí MIT]({repo}/blob/main/LICENSE). Stojí na práci jiných. Tahle stránka vypisuje hlavní součásti, co která dělá a pod jakou licencí je zveřejněná. Přesné podmínky používané verze najdete na stránce každého projektu.",
     "head": [
       "Součást",
       "Co tu dělá",
@@ -361,10 +361,10 @@
   },
   "catalog": {
     "title": "Katalog modelů",
-    "meta_title": "AI modely pro OCR dokumentů: velikosti a licence | Unscan",
-    "meta_description": "Všechny celostránkové modely z katalogu Doclingu s velikostí, licencí, rychlostí na notebooku a informací, zda je Unscan umí spustit.",
+    "meta_title": "AI modely pro OCR dokumentů: velikosti a licence | UNscan",
+    "meta_description": "Všechny celostránkové modely z katalogu Doclingu s velikostí, licencí, rychlostí na notebooku a informací, zda je UNscan umí spustit.",
     "breadcrumb": "Katalog modelů",
-    "intro": "Unscan obsahuje dva modely a s prvním z nich funguje dobře. Tento katalog uvádí všechny celostránkové modely z oficiálního [katalogu modelů Doclingu]({catalog}) pro nadšence, kteří chtějí experimentovat. Aplikace ukazuje stejný seznam v Nastavení, Přidat model, jakmile jí v Nastavení povolíte načítat ho z tohoto webu.",
+    "intro": "UNscan obsahuje dva modely a s prvním z nich funguje dobře. Tento katalog uvádí všechny celostránkové modely z oficiálního [katalogu modelů Doclingu]({catalog}) pro nadšence, kteří chtějí experimentovat. Aplikace ukazuje stejný seznam v Nastavení, Přidat model, jakmile jí v Nastavení povolíte načítat ho z tohoto webu.",
     "warning_title": "Upozornění:",
     "warning": "I ty nejmenší modely potřebují na procesoru notebooku minuty na stránku a v našem testu se jeden z nich zastavil na hustě zaplněné stránce s tabulkou. Pro běžné dokumenty je lepší volbou vestavěný Rychlý model.",
     "head": [

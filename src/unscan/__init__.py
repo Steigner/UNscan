@@ -2,7 +2,7 @@
 
 from importlib.metadata import PackageNotFoundError, version
 
-APP_NAME: str = "Unscan"
+APP_NAME: str = "UNscan"
 SUPPORT_URL: str = "https://ko-fi.com/A0N42B6J2P"
 # The Ko-fi page as an embeddable widget, shown in a pop-up only after the user asks for it.
 SUPPORT_EMBED_URL: str = (

@@ -190,7 +190,7 @@ TEXTS: dict[str, str] = {
     "models.label": "Modell „{name}“",
     "models.confirm_title": "Erkennungsmodell herunterladen",
     "models.body": (
-        "Unscan muss einmalig etwa {size} herunterladen. Das Modell wird in {path} gespeichert. "
+        "UNscan muss einmalig etwa {size} herunterladen. Das Modell wird in {path} gespeichert. "
         "Danach können Sie Dateien offline auf diesem Computer umwandeln."
     ),
     "models.download": "Herunterladen",

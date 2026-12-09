@@ -157,7 +157,7 @@ def social_card(language: str, title: str, tag: str, shot: Path) -> None:
         ".tag{position:absolute;left:72px;bottom:64px;font-size:26px;font-weight:600}"
         ".shot{position:absolute;left:640px;top:170px;width:800px;border:0;"
         "box-shadow:0 12px 40px rgba(0,0,0,.35)}</style>"
-        f'<div class="brand">{icon}<span>Unscan</span></div>'
+        f'<div class="brand">{icon}<span>UNscan</span></div>'
         f'<h1>{html.escape(title)}</h1><div class="tag">{html.escape(tag)}</div>'
         f'<img class="shot" src="{shot.as_uri()}">'
     )

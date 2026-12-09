@@ -145,7 +145,7 @@ TEXTS: dict[str, str] = {
     "settings.add_model": "Adicionar modelo…",
     "settings.edit_model": "Editar",
     "settings.support": "Apoiar o projeto",
-    "settings.support_note": "Você pode apoiar o desenvolvimento do Unscan com um café.",
+    "settings.support_note": "Você pode apoiar o desenvolvimento do UNscan com um café.",
     "settings.support_button": "Apoiar o projeto",
     "settings.version": "Versão {version} · Licença MIT",
     "settings.licenses": "Licenças de modelos e bibliotecas",
@@ -183,7 +183,7 @@ TEXTS: dict[str, str] = {
     "models.label": "Modelo “{name}”",
     "models.confirm_title": "Baixar um modelo de reconhecimento",
     "models.body": (
-        "O Unscan precisa baixar cerca de {size} uma única vez. O modelo será salvo em "
+        "O UNscan precisa baixar cerca de {size} uma única vez. O modelo será salvo em "
         "{path}. Depois, você poderá converter arquivos offline neste computador."
     ),
     "models.download": "Baixar",

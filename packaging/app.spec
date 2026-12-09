@@ -1,8 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller recipe for Unscan (one-folder, windowed).
+"""PyInstaller recipe for UNscan (one-folder, windowed).
 
 Run from the repository root:  uv run pyinstaller packaging/app.spec --noconfirm
-Windows produces dist/Unscan/Unscan.exe, macOS dist/Unscan.app, Linux dist/Unscan/Unscan.
+Windows produces dist/UNscan/UNscan.exe, macOS dist/UNscan.app, Linux dist/UNscan/UNscan.
 See docs/build-and-release.md ("Lessons from the prototype") for why each block exists.
 """
 
@@ -24,7 +24,7 @@ ROOT = Path(SPECPATH).parent  # noqa: F821 - SPECPATH is injected by PyInstaller
 SRC = ROOT / "src"
 ASSETS = SRC / "unscan" / "assets"
 WEB = SRC / "unscan" / "web"
-APP_NAME = "Unscan"
+APP_NAME = "UNscan"
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
     "version"
 ]
@@ -167,11 +167,11 @@ def windows_version_info():
     # "0.2.0b1" -> (0, 2, 0, 0): Windows takes four numbers, the pre-release mark stays in the text.
     numbers = tuple(int(part) for part in re.match(r"\d+\.\d+\.\d+", VERSION)[0].split(".")) + (0,)
     texts = {
-        "CompanyName": "Unscan contributors",
+        "CompanyName": "UNscan contributors",
         "FileDescription": APP_NAME,
         "FileVersion": VERSION,
         "InternalName": APP_NAME,
-        "LegalCopyright": "MIT License, Unscan contributors",
+        "LegalCopyright": "MIT License, UNscan contributors",
         "OriginalFilename": f"{APP_NAME}.exe",
         "ProductName": APP_NAME,
         "ProductVersion": VERSION,

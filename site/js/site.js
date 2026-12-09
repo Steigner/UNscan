@@ -1,4 +1,4 @@
-/* Unscan website. Small progressive enhancements; the page works without this file.
+/* UNscan website. Small progressive enhancements; the page works without this file.
  *   1. puts the visitor's system first in the download buttons,
  *   2. shows the version and the download count (from the public GitHub API),
  *   3. replays the hero demo and switches the app screenshots,

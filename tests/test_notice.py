@@ -77,7 +77,7 @@ def test_the_shipped_notice_is_grouped_by_licence() -> None:
         "LGPL-3.0",
         "GPL-2.0 with the bootloader exception",
     ]
-    assert data["intro"].startswith("Unscan is released under the MIT licence")
+    assert data["intro"].startswith("UNscan is released under the MIT licence")
     assert chapters["Apache-2.0"]["text"].lstrip().startswith("Apache License")
     assert chapters["MIT"]["text"] == "" and chapters["MIT-CMU"]["text"] == ""
     for chapter in chapters.values():

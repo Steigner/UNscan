@@ -17,16 +17,16 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE_DIR = ROOT / "site"
 
 # Must equal unscan.APP_NAME (a test checks it).
-APP_NAME = "Unscan"
+APP_NAME = "UNscan"
 # The address the site is published at, with a trailing slash. A custom domain replaces it.
 SITE_URL = "https://steigner.github.io/UNscan/"
 REPO = "Steigner/UNscan"
 REPO_URL = f"https://github.com/{REPO}"
 RELEASES_URL = f"{REPO_URL}/releases"
 LATEST_URL = f"{RELEASES_URL}/latest"
-WINDOWS_FILE = "Unscan-Setup.exe"
-MACOS_FILE = "Unscan.dmg"
-LINUX_FILE = "Unscan-x86_64.AppImage"
+WINDOWS_FILE = "UNscan-Setup.exe"
+MACOS_FILE = "UNscan.dmg"
+LINUX_FILE = "UNscan-x86_64.AppImage"
 SUPPORT_URL = "https://ko-fi.com/A0N42B6J2P"
 CATALOG_URL = "https://docling-project.github.io/docling/usage/model_catalog/"
 LINK_MIT = f"{REPO_URL}/blob/main/LICENSE"
@@ -108,7 +108,7 @@ def asset_url(page: Page, path: str) -> str:
 
 
 def base_path() -> str:
-    """Return the folder the site is served from, such as ``/Unscan/``."""
+    """Return the folder the site is served from, such as ``/UNscan/``."""
     return urlparse(SITE_URL).path
 
 

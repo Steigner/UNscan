@@ -2,9 +2,9 @@
   "locale": "pl_PL",
   "skip": "Przejdź do treści",
   "meta": {
-    "title": "Darmowa konwersja skanów do Worda i Excela | Unscan",
+    "title": "Darmowa konwersja skanów do Worda i Excela | UNscan",
     "description": "Zamień skany, zrzuty ekranu i PDF-y na edytowalne pliki Worda i Excela. Darmowy OCR o otwartym kodzie dla Windows i macOS. Działa offline.",
-    "image_alt": "Unscan zamienia zeskanowaną stronę na edytowalny dokument Worda lub arkusz Excela.",
+    "image_alt": "UNscan zamienia zeskanowaną stronę na edytowalny dokument Worda lub arkusz Excela.",
     "tagline": "Darmowy konwerter skanów do Worda i Excela działający offline na Windows i macOS",
     "card_title": "Ze skanu do Worda i Excela",
     "card_tag": "Za darmo i offline · Windows i macOS"
@@ -34,9 +34,9 @@
     ],
     "version": "Wersja {v}",
     "downloads": "Liczba pobrań: {n}",
-    "mobile": "Pobierz Unscan na komputer z Windows lub Maca z układem Apple.",
+    "mobile": "Pobierz UNscan na komputer z Windows lub Maca z układem Apple.",
     "mobile_link": "Wyślij sobie link e-mailem",
-    "mobile_subject": "Unscan, darmowa konwersja skanów do Worda i Excela"
+    "mobile_subject": "UNscan, darmowa konwersja skanów do Worda i Excela"
   },
   "demo": {
     "label": "Przykład zeskanowanej strony i utworzonego z niej dokumentu Worda",
@@ -52,7 +52,7 @@
   },
   "why": {
     "title": "Pracuj dalej z przekonwertowanym dokumentem",
-    "intro": "Unscan odtwarza strukturę strony, aby tekst i tabele od razu nadawały się do edycji.",
+    "intro": "UNscan odtwarza strukturę strony, aby tekst i tabele od razu nadawały się do edycji.",
     "items": [
       {
         "title": "Edytowalne akapity",
@@ -64,7 +64,7 @@
       },
       {
         "title": "Pliki na własnym komputerze",
-        "text": "Po jednorazowym pobraniu modelu Unscan przetwarza pliki na Twoim komputerze, również bez internetu."
+        "text": "Po jednorazowym pobraniu modelu UNscan przetwarza pliki na Twoim komputerze, również bez internetu."
       },
       {
         "title": "Polskie znaki i inne alfabety",
@@ -73,7 +73,7 @@
     ]
   },
   "features": {
-    "title": "Funkcje Unscan",
+    "title": "Funkcje UNscan",
     "items": [
       {
         "icon": "document",
@@ -108,7 +108,7 @@
       {
         "icon": "code",
         "title": "Otwarty kod",
-        "text": "Możesz przejrzeć, skompilować i zmieniać kod na licencji MIT. Unscan korzysta z biblioteki [Docling](https://github.com/docling-project/docling)."
+        "text": "Możesz przejrzeć, skompilować i zmieniać kod na licencji MIT. UNscan korzysta z biblioteki [Docling](https://github.com/docling-project/docling)."
       },
       {
         "icon": "chip",
@@ -130,16 +130,16 @@
       },
       {
         "title": "Otwórz wynik",
-        "text": "Unscan zapisuje wynik obok pliku źródłowego i pokazuje podgląd. Otwórz plik w Wordzie, Excelu lub LibreOffice. W przypadku Dokumentów lub Arkuszy Google prześlij go na Dysk Google."
+        "text": "UNscan zapisuje wynik obok pliku źródłowego i pokazuje podgląd. Otwórz plik w Wordzie, Excelu lub LibreOffice. W przypadku Dokumentów lub Arkuszy Google prześlij go na Dysk Google."
       }
     ],
     "note_title": "Przy pierwszym uruchomieniu",
-    "note": "Unscan poprosi o zgodę na pobranie modelu Szybki (562 MB). Potem możesz konwertować pliki offline.",
+    "note": "UNscan poprosi o zgodę na pobranie modelu Szybki (562 MB). Potem możesz konwertować pliki offline.",
     "shots": "Okno aplikacji",
     "shot_ready": "Wybrany plik",
     "shot_done": "Wynik",
-    "alt_ready": "Unscan z wybraną zeskanowaną stroną i formatem Word.",
-    "alt_done": "Unscan pokazuje wynik konwersji z nagłówkiem, akapitem, listą i tabelą."
+    "alt_ready": "UNscan z wybraną zeskanowaną stroną i formatem Word.",
+    "alt_done": "UNscan pokazuje wynik konwersji z nagłówkiem, akapitem, listą i tabelą."
   },
   "use": {
     "title": "Przykłady zastosowań",
@@ -198,7 +198,7 @@
   },
   "privacy": {
     "title": "Prywatność i dostęp do internetu",
-    "intro": "Unscan przetwarza dokumenty na Twoim komputerze. Łączy się z internetem w czterech sytuacjach.",
+    "intro": "UNscan przetwarza dokumenty na Twoim komputerze. Łączy się z internetem w czterech sytuacjach.",
     "items": [
       "Gdy zezwolisz na pobranie modelu rozpoznawania.",
       "Tylko jeśli włączysz tę opcję w Ustawieniach: po otwarciu „Dodaj model” aplikacja wczyta listę modeli z tej witryny. W przeciwnym razie aplikacja oferuje tylko dwa domyślne modele.",
@@ -209,21 +209,21 @@
   },
   "safe": {
     "title": "Ostrzeżenie przy pierwszym otwarciu? To normalne",
-    "intro": "Unscan jest bezpłatny, a certyfikat do podpisywania kodu kosztuje co roku, dlatego instalatory nie są jeszcze podpisane. Z tego powodu Windows i macOS przy pierwszym otwarciu informują, że nie znają wydawcy. To ostrzeżenie o nieznanym wydawcy, a nie o wirusie znalezionym w pliku, i potwierdzasz je tylko raz.",
+    "intro": "UNscan jest bezpłatny, a certyfikat do podpisywania kodu kosztuje co roku, dlatego instalatory nie są jeszcze podpisane. Z tego powodu Windows i macOS przy pierwszym otwarciu informują, że nie znają wydawcy. To ostrzeżenie o nieznanym wydawcy, a nie o wirusie znalezionym w pliku, i potwierdzasz je tylko raz.",
     "windows_steps": [
       "Kliknij **Więcej informacji** pod komunikatem (w angielskim Windows **More info**).",
-      "Sprawdź, czy widnieje tam Unscan-Setup.exe, i kliknij **Uruchom mimo to** (**Run anyway**)."
+      "Sprawdź, czy widnieje tam UNscan-Setup.exe, i kliknij **Uruchom mimo to** (**Run anyway**)."
     ],
     "windows_alt": [
       "Angielski komunikat Windows SmartScreen „Windows protected your PC” z zaznaczonym linkiem More info",
-      "Komunikat SmartScreen po kliknięciu More info: aplikacja Unscan-Setup.exe, nieznany wydawca, z zaznaczonym przyciskiem Run anyway"
+      "Komunikat SmartScreen po kliknięciu More info: aplikacja UNscan-Setup.exe, nieznany wydawca, z zaznaczonym przyciskiem Run anyway"
     ],
     "macos_steps": [
-      "Otwórz Unscan. Gdy macOS poinformuje, że nie może zweryfikować aplikacji, zamknij komunikat.",
-      "Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół, kliknij **Otwórz mimo to** przy Unscan i potwierdź hasłem."
+      "Otwórz UNscan. Gdy macOS poinformuje, że nie może zweryfikować aplikacji, zamknij komunikat.",
+      "Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół, kliknij **Otwórz mimo to** przy UNscan i potwierdź hasłem."
     ],
     "linux_steps": [
-      "Nadaj plikowi prawo wykonywania: w jego **Właściwościach** zezwól na uruchamianie go jako programu albo wpisz w terminalu `chmod +x Unscan-x86_64.AppImage`.",
+      "Nadaj plikowi prawo wykonywania: w jego **Właściwościach** zezwól na uruchamianie go jako programu albo wpisz w terminalu `chmod +x UNscan-x86_64.AppImage`.",
       "Uruchom go dwuklikiem. Linux nie wyświetla ostrzeżenia."
     ],
     "linux_download": "Pobierz dla Linuksa (AppImage)",
@@ -239,7 +239,7 @@
       "Internet do jednorazowego pobrania modelu"
     ],
     "warning": "Pierwsze wersje nie mają jeszcze podpisu cyfrowego. Windows SmartScreen lub macOS mogą poprosić o potwierdzenie instalacji. [Dowiedz się więcej](#safe)",
-    "support": "Jeśli Unscan Ci pomaga, możesz wesprzeć rozwój, stawiając kawę.",
+    "support": "Jeśli UNscan Ci pomaga, możesz wesprzeć rozwój, stawiając kawę.",
     "support_button": "Postaw kawę",
     "all_downloads": "Wszystkie wersje na GitHubie"
   },
@@ -253,13 +253,13 @@
     "models": "Katalog modeli",
     "home": "Strona główna",
     "no_tracking": "Ta witryna działa bez plików cookie i analityki.",
-    "disclaimer": "Unscan to niezależny projekt open source, bez powiązań z IBM, Docling, Microsoft, Google, The Document Foundation ani Apple. Word i Excel są znakami towarowymi Microsoft. Dokumenty i Arkusze Google są znakami Google LLC. LibreOffice to znak The Document Foundation. Witryna korzysta z reguł projektowych IBM Carbon."
+    "disclaimer": "UNscan to niezależny projekt open source, bez powiązań z IBM, Docling, Microsoft, Google, The Document Foundation ani Apple. Word i Excel są znakami towarowymi Microsoft. Dokumenty i Arkusze Google są znakami Google LLC. LibreOffice to znak The Document Foundation. Witryna korzysta z reguł projektowych IBM Carbon."
   },
   "faq": {
     "title": "Najczęstsze pytania",
     "items": [
       {
-        "q": "Czy Unscan jest darmowy?",
+        "q": "Czy UNscan jest darmowy?",
         "a": "Tak. To projekt o otwartym kodzie na licencji MIT. Aplikacja działa bez konta, reklam, znaku wodnego i limitu stron. Wsparcie przez Ko-fi jest dobrowolne."
       },
       {
@@ -267,12 +267,12 @@
         "a": "Rozpoznawanie działa na Twoim komputerze. Po pobraniu modelu możesz konwertować offline. Zobacz [kiedy aplikacja korzysta z internetu](#privacy)."
       },
       {
-        "q": "Na jakich komputerach działa Unscan?",
+        "q": "Na jakich komputerach działa UNscan?",
         "a": "Na Windows 10 i 11 (64 bity) oraz Macach z układem Apple (M1 lub nowszym)."
       },
       {
         "q": "Czy zamienię zeskanowany PDF na edytowalny plik Worda?",
-        "a": "Tak. Unscan rozpoznaje tekst na zeskanowanych stronach i zachowuje tekst cyfrowych PDF-ów."
+        "a": "Tak. UNscan rozpoznaje tekst na zeskanowanych stronach i zachowuje tekst cyfrowych PDF-ów."
       },
       {
         "q": "Czy zapiszę tabelę z obrazu jako plik Excela?",
@@ -280,7 +280,7 @@
       },
       {
         "q": "Czy otworzę wynik w Dokumentach lub Arkuszach Google?",
-        "a": "Tak. Prześlij plik DOCX, XLSX, ODT lub ODS na Dysk Google i otwórz go tam. Unscan najpierw zapisuje wynik lokalnie."
+        "a": "Tak. Prześlij plik DOCX, XLSX, ODT lub ODS na Dysk Google i otwórz go tam. UNscan najpierw zapisuje wynik lokalnie."
       },
       {
         "q": "Czy mogę używać LibreOffice?",
@@ -288,10 +288,10 @@
       },
       {
         "q": "Czym się to różni od OCR w Windows, macOS lub Office?",
-        "a": "Unscan wydobywa tekst i odtwarza strukturę strony. Nagłówki, listy i tabele możesz edytować bezpośrednio w Wordzie."
+        "a": "UNscan wydobywa tekst i odtwarza strukturę strony. Nagłówki, listy i tabele możesz edytować bezpośrednio w Wordzie."
       },
       {
-        "q": "Jakie języki rozpoznaje Unscan?",
+        "q": "Jakie języki rozpoznaje UNscan?",
         "a": "Wbudowany model Szybki rozpoznaje polski, czeski, angielski, francuski, niemiecki, włoski, portugalski, hiszpański, japoński i chiński uproszczony."
       },
       {
@@ -307,12 +307,12 @@
         "a": "Zainstalowana aplikacja zajmuje około 1,1 GB, ponieważ zawiera lokalny silnik rozpoznawania. Model 562 MB pobierasz osobno po wyrażeniu zgody."
       },
       {
-        "q": "Czy Unscan aktualizuje się sam?",
+        "q": "Czy UNscan aktualizuje się sam?",
         "a": "W ustawieniach możesz włączyć sprawdzanie wersji na GitHubie. Gdy ukaże się aktualizacja, aplikacja pokaże link do ręcznej instalacji."
       },
       {
-        "q": "Czy Unscan należy do Docling lub IBM?",
-        "a": "Unscan to niezależny projekt korzystający z biblioteki Docling i interfejsu wzorowanego na IBM Carbon."
+        "q": "Czy UNscan należy do Docling lub IBM?",
+        "a": "UNscan to niezależny projekt korzystający z biblioteki Docling i interfejsu wzorowanego na IBM Carbon."
       },
       {
         "q": "Gdzie mogę zgłosić błąd lub zaproponować funkcję?",
@@ -322,10 +322,10 @@
   },
   "licences": {
     "title": "Licencje i podziękowania",
-    "meta_title": "Licencje i podziękowania | Unscan",
-    "meta_description": "Unscan działa na licencji MIT. Poznaj użyte biblioteki, modele i zasoby projektu oraz ich licencje.",
+    "meta_title": "Licencje i podziękowania | UNscan",
+    "meta_description": "UNscan działa na licencji MIT. Poznaj użyte biblioteki, modele i zasoby projektu oraz ich licencje.",
     "breadcrumb": "Licencje i podziękowania",
-    "intro": "Unscan jest dostępny na [licencji MIT]({repo}/blob/main/LICENSE). Tutaj znajdziesz zastosowane komponenty i ich licencje. Dokładne warunki użytej wersji są na stronie danego projektu.",
+    "intro": "UNscan jest dostępny na [licencji MIT]({repo}/blob/main/LICENSE). Tutaj znajdziesz zastosowane komponenty i ich licencje. Dokładne warunki użytej wersji są na stronie danego projektu.",
     "head": [
       "Komponent",
       "Zastosowanie",
@@ -361,10 +361,10 @@
   },
   "catalog": {
     "title": "Katalog modeli",
-    "meta_title": "Modele AI do OCR dokumentów: rozmiary i licencje | Unscan",
-    "meta_description": "Wszystkie modele całostronicowe z katalogu Docling: rozmiar, licencja, szybkość na laptopie i informacja, czy działają w Unscan.",
+    "meta_title": "Modele AI do OCR dokumentów: rozmiary i licencje | UNscan",
+    "meta_description": "Wszystkie modele całostronicowe z katalogu Docling: rozmiar, licencja, szybkość na laptopie i informacja, czy działają w UNscan.",
     "breadcrumb": "Katalog modeli",
-    "intro": "Unscan zawiera dwa modele i dobrze działa z pierwszym z nich. Jeśli chcesz poeksperymentować, tutaj znajdziesz wszystkie modele całostronicowe z oficjalnego [katalogu modeli Docling]({catalog}). Tę samą listę zobaczysz w Ustawieniach po wybraniu „Dodaj model”, gdy zezwolisz w Ustawieniach na wczytywanie listy z tej witryny.",
+    "intro": "UNscan zawiera dwa modele i dobrze działa z pierwszym z nich. Jeśli chcesz poeksperymentować, tutaj znajdziesz wszystkie modele całostronicowe z oficjalnego [katalogu modeli Docling]({catalog}). Tę samą listę zobaczysz w Ustawieniach po wybraniu „Dodaj model”, gdy zezwolisz w Ustawieniach na wczytywanie listy z tej witryny.",
     "warning_title": "Uwaga:",
     "warning": "Nawet najmniejsze modele potrzebują kilku minut na stronę na procesorze laptopa. W naszym teście jeden z nich zatrzymał się na stronie z gęsto wypełnioną tabelą. Do zwykłych dokumentów lepszym wyborem jest wbudowany model Szybki.",
     "head": [

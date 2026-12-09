@@ -21,12 +21,12 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            asset: dist/installer/Unscan-Setup.exe
+            asset: dist/installer/UNscan-Setup.exe
           - os: macos-latest # Apple Silicon
-            asset: dist/Unscan.dmg
+            asset: dist/UNscan.dmg
           # The oldest Ubuntu runner: the AppImage runs on systems with this glibc (2.35) or newer.
           - os: ubuntu-22.04
-            asset: dist/Unscan-x86_64.AppImage
+            asset: dist/UNscan-x86_64.AppImage
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -74,9 +74,9 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           mkdir -p dist/dmg-content
-          ditto dist/Unscan.app dist/dmg-content/Unscan.app
+          ditto dist/UNscan.app dist/dmg-content/UNscan.app
           ln -s /Applications dist/dmg-content/Applications
-          hdiutil create -volname "Unscan" -srcfolder dist/dmg-content -ov -format UDZO dist/Unscan.dmg
+          hdiutil create -volname "UNscan" -srcfolder dist/dmg-content -ov -format UDZO dist/UNscan.dmg
 
       - name: Build the Linux AppImage
         if: runner.os == 'Linux'
@@ -106,23 +106,23 @@ jobs:
 
       - name: Write the SHA-256 sums
         working-directory: release
-        run: sha256sum Unscan-Setup.exe Unscan.dmg Unscan-x86_64.AppImage | tee SHA256SUMS.txt
+        run: sha256sum UNscan-Setup.exe UNscan.dmg UNscan-x86_64.AppImage | tee SHA256SUMS.txt
 
       # Lets anyone check that a file was built by this workflow from this commit:
-      #   gh attestation verify Unscan-Setup.exe --repo <owner>/<repository>
+      #   gh attestation verify UNscan-Setup.exe --repo <owner>/<repository>
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            release/Unscan-Setup.exe
-            release/Unscan.dmg
-            release/Unscan-x86_64.AppImage
+            release/UNscan-Setup.exe
+            release/UNscan.dmg
+            release/UNscan-x86_64.AppImage
 
       - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
-            release/Unscan-Setup.exe
-            release/Unscan.dmg
-            release/Unscan-x86_64.AppImage
+            release/UNscan-Setup.exe
+            release/UNscan.dmg
+            release/UNscan-x86_64.AppImage
             release/SHA256SUMS.txt
           fail_on_unmatched_files: true
           generate_release_notes: true

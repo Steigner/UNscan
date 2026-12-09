@@ -118,7 +118,7 @@ TEXTS: dict[str, str] = {
     "settings.add_model": "添加模型…",
     "settings.edit_model": "编辑",
     "settings.support": "支持项目",
-    "settings.support_note": "如果觉得 Unscan 好用，可以请开发者喝杯咖啡。",
+    "settings.support_note": "如果觉得 UNscan 好用，可以请开发者喝杯咖啡。",
     "settings.support_button": "支持项目",
     "settings.version": "版本 {version} · MIT 许可证",
     "settings.licenses": "模型和软件库的许可证",
@@ -148,7 +148,7 @@ TEXTS: dict[str, str] = {
     "models.label": "“{name}”模型",
     "models.confirm_title": "下载识别模型",
     "models.body": (
-        "Unscan 需要一次性下载约 {size}。模型会存到 {path}。下载后即可在此电脑上离线转换文件。"
+        "UNscan 需要一次性下载约 {size}。模型会存到 {path}。下载后即可在此电脑上离线转换文件。"
     ),
     "models.download": "下载",
     "models.not_now": "稍后",

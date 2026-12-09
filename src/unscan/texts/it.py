@@ -177,7 +177,7 @@ TEXTS: dict[str, str] = {
     "models.label": "Modello «{name}»",
     "models.confirm_title": "Scarica un modello di riconoscimento",
     "models.body": (
-        "Unscan deve scaricare circa {size} una sola volta. Il modello viene salvato in {path}. "
+        "UNscan deve scaricare circa {size} una sola volta. Il modello viene salvato in {path}. "
         "Da quel momento potrà convertire i file offline su questo computer."
     ),
     "models.download": "Scarica",

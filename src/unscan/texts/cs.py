@@ -172,7 +172,7 @@ TEXTS: dict[str, str] = {
     "models.label": "Model „{name}“",
     "models.confirm_title": "Stáhnout model pro rozpoznávání",
     "models.body": (
-        "Unscan potřebuje jednorázově stáhnout asi {size}. Model se uloží do {path}. Pak můžete "
+        "UNscan potřebuje jednorázově stáhnout asi {size}. Model se uloží do {path}. Pak můžete "
         "převádět soubory offline ve svém počítači."
     ),
     "models.download": "Stáhnout",

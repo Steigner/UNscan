@@ -2,9 +2,9 @@
   "locale": "de_DE",
   "skip": "Zum Inhalt springen",
   "meta": {
-    "title": "Scans kostenlos in Word und Excel umwandeln | Unscan",
+    "title": "Scans kostenlos in Word und Excel umwandeln | UNscan",
     "description": "Wandeln Sie Scans, Screenshots und PDFs in bearbeitbare Word- und Excel-Dateien um. Kostenlose Offline-Texterkennung für Windows und macOS.",
-    "image_alt": "Unscan wandelt eine gescannte Seite in ein bearbeitbares Word-Dokument oder eine Excel-Tabelle um.",
+    "image_alt": "UNscan wandelt eine gescannte Seite in ein bearbeitbares Word-Dokument oder eine Excel-Tabelle um.",
     "tagline": "Kostenlose Offline-Texterkennung für Word und Excel unter Windows und macOS",
     "card_title": "Scans in Word und Excel umwandeln",
     "card_tag": "Kostenlos und offline · Windows und macOS"
@@ -34,9 +34,9 @@
     ],
     "version": "Version {v}",
     "downloads": "{n} Downloads",
-    "mobile": "Laden Sie Unscan auf Ihren Windows-PC oder Ihren Mac mit Apple-Chip herunter.",
+    "mobile": "Laden Sie UNscan auf Ihren Windows-PC oder Ihren Mac mit Apple-Chip herunter.",
     "mobile_link": "Link per E-Mail senden",
-    "mobile_subject": "Unscan: Scans kostenlos in Word und Excel umwandeln"
+    "mobile_subject": "UNscan: Scans kostenlos in Word und Excel umwandeln"
   },
   "demo": {
     "label": "Beispiel für einen Scan und das daraus erstellte Word-Dokument",
@@ -52,7 +52,7 @@
   },
   "why": {
     "title": "Bearbeiten Sie das Dokument nach dem Umwandeln",
-    "intro": "Unscan übernimmt die Struktur der Seite, damit Sie mit Text und Tabellen direkt weiterarbeiten können.",
+    "intro": "UNscan übernimmt die Struktur der Seite, damit Sie mit Text und Tabellen direkt weiterarbeiten können.",
     "items": [
       {
         "title": "Text in Absätzen bearbeiten",
@@ -64,7 +64,7 @@
       },
       {
         "title": "Dokumente lokal behalten",
-        "text": "Nach dem einmaligen Modelldownload verarbeitet Unscan Ihre Dateien direkt auf Ihrem Computer."
+        "text": "Nach dem einmaligen Modelldownload verarbeitet UNscan Ihre Dateien direkt auf Ihrem Computer."
       },
       {
         "title": "Akzente und Sonderzeichen lesen",
@@ -83,7 +83,7 @@
       {
         "icon": "locked",
         "title": "Dokumente bleiben privat",
-        "text": "Die Verarbeitung läuft auf Ihrem Computer. Unscan braucht kein Benutzerkonto und enthält weder Telemetrie noch Werbung."
+        "text": "Die Verarbeitung läuft auf Ihrem Computer. UNscan braucht kein Benutzerkonto und enthält weder Telemetrie noch Werbung."
       },
       {
         "icon": "paste",
@@ -98,7 +98,7 @@
       {
         "icon": "translate",
         "title": "Oberfläche in 10 Sprachen",
-        "text": "Nutzen Sie Unscan auf Deutsch, Englisch, Tschechisch, Französisch, Spanisch, brasilianischem Portugiesisch, vereinfachtem Chinesisch, Japanisch, Italienisch oder Polnisch."
+        "text": "Nutzen Sie UNscan auf Deutsch, Englisch, Tschechisch, Französisch, Spanisch, brasilianischem Portugiesisch, vereinfachtem Chinesisch, Japanisch, Italienisch oder Polnisch."
       },
       {
         "icon": "flash",
@@ -108,7 +108,7 @@
       {
         "icon": "code",
         "title": "Quelloffen",
-        "text": "Der Quellcode steht unter der MIT-Lizenz. Sie können ihn ansehen, ändern und selbst bauen. Unscan basiert auf [Docling](https://github.com/docling-project/docling)."
+        "text": "Der Quellcode steht unter der MIT-Lizenz. Sie können ihn ansehen, ändern und selbst bauen. UNscan basiert auf [Docling](https://github.com/docling-project/docling)."
       },
       {
         "icon": "chip",
@@ -134,12 +134,12 @@
       }
     ],
     "note_title": "Beim ersten Start",
-    "note": "Unscan fragt vor dem Download des Modells Schnell (562 MB) nach. Danach können Sie Dateien offline umwandeln.",
+    "note": "UNscan fragt vor dem Download des Modells Schnell (562 MB) nach. Danach können Sie Dateien offline umwandeln.",
     "shots": "App-Fenster",
     "shot_ready": "Datei ausgewählt",
     "shot_done": "Ergebnis",
-    "alt_ready": "Unscan mit einer ausgewählten gescannten Seite und dem Ausgabeformat Word.",
-    "alt_done": "Unscan zeigt das Ergebnis mit Überschrift, Absatz, Liste und Tabelle."
+    "alt_ready": "UNscan mit einer ausgewählten gescannten Seite und dem Ausgabeformat Word.",
+    "alt_done": "UNscan zeigt das Ergebnis mit Überschrift, Absatz, Liste und Tabelle."
   },
   "use": {
     "title": "Typische Anwendungen",
@@ -150,7 +150,7 @@
       },
       {
         "title": "Gescannte PDF in Word umwandeln",
-        "text": "Bearbeiten Sie gescannte Briefe, Verträge und Arbeitsblätter. Bei digitalen PDFs übernimmt Unscan den vorhandenen Text."
+        "text": "Bearbeiten Sie gescannte Briefe, Verträge und Arbeitsblätter. Bei digitalen PDFs übernimmt UNscan den vorhandenen Text."
       },
       {
         "title": "Tabelle aus einem Bild in Excel übernehmen",
@@ -198,32 +198,32 @@
   },
   "privacy": {
     "title": "Datenschutz und Internetzugriff",
-    "intro": "Unscan verarbeitet Dokumente auf Ihrem Computer. Die App greift in vier Fällen auf das Internet zu.",
+    "intro": "UNscan verarbeitet Dokumente auf Ihrem Computer. Die App greift in vier Fällen auf das Internet zu.",
     "items": [
       "Wenn Sie einem Download des Erkennungsmodells zustimmen.",
-      "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt Unscan die Modellliste von dieser Website. Sonst bietet die App nur ihre zwei Standardmodelle an.",
+      "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt UNscan die Modellliste von dieser Website. Sonst bietet die App nur ihre zwei Standardmodelle an.",
       "Wenn Sie in den Einstellungen die automatische Versionsprüfung auf GitHub aktivieren. Sie ist standardmäßig aus.",
       "Solange das Fenster zur Unterstützung des Projekts geöffnet ist, um das Ko-fi-Formular anzuzeigen."
     ],
-    "outro": "Ihre Dokumente bleiben auf Ihrem Computer. Temporäre Dateien werden nach jeder Umwandlung gelöscht. Unscan sendet weder Telemetrie noch Absturzberichte. Lesen Sie die [Lizenzen und Danksagungen](@licences) oder den [Quellcode]({repo})."
+    "outro": "Ihre Dokumente bleiben auf Ihrem Computer. Temporäre Dateien werden nach jeder Umwandlung gelöscht. UNscan sendet weder Telemetrie noch Absturzberichte. Lesen Sie die [Lizenzen und Danksagungen](@licences) oder den [Quellcode]({repo})."
   },
   "safe": {
     "title": "Eine Warnung beim ersten Öffnen? Das ist normal",
-    "intro": "Unscan ist kostenlos, und ein Zertifikat zum Signieren von Code kostet jedes Jahr Geld. Deshalb sind die Installationsdateien noch nicht signiert, und Windows und macOS melden beim ersten Öffnen einen unbekannten Herausgeber. Die Warnung betrifft den unbekannten Herausgeber, nicht einen Virus in der Datei, und Sie bestätigen sie nur einmal.",
+    "intro": "UNscan ist kostenlos, und ein Zertifikat zum Signieren von Code kostet jedes Jahr Geld. Deshalb sind die Installationsdateien noch nicht signiert, und Windows und macOS melden beim ersten Öffnen einen unbekannten Herausgeber. Die Warnung betrifft den unbekannten Herausgeber, nicht einen Virus in der Datei, und Sie bestätigen sie nur einmal.",
     "windows_steps": [
       "Klicken Sie unter der Meldung auf **Weitere Informationen** (im englischen Windows **More info**).",
-      "Prüfen Sie, dass Unscan-Setup.exe angezeigt wird, und klicken Sie auf **Trotzdem ausführen** (**Run anyway**)."
+      "Prüfen Sie, dass UNscan-Setup.exe angezeigt wird, und klicken Sie auf **Trotzdem ausführen** (**Run anyway**)."
     ],
     "windows_alt": [
       "Englische Windows-SmartScreen-Meldung „Windows protected your PC“ mit markiertem Link More info",
-      "SmartScreen-Meldung nach More info: App Unscan-Setup.exe, unbekannter Herausgeber, mit markierter Schaltfläche Run anyway"
+      "SmartScreen-Meldung nach More info: App UNscan-Setup.exe, unbekannter Herausgeber, mit markierter Schaltfläche Run anyway"
     ],
     "macos_steps": [
-      "Öffnen Sie Unscan. Wenn macOS meldet, dass es die App nicht überprüfen kann, schließen Sie die Meldung.",
-      "Öffnen Sie **Systemeinstellungen → Datenschutz & Sicherheit**, scrollen Sie nach unten, klicken Sie bei Unscan auf **Dennoch öffnen** und bestätigen Sie mit Ihrem Passwort."
+      "Öffnen Sie UNscan. Wenn macOS meldet, dass es die App nicht überprüfen kann, schließen Sie die Meldung.",
+      "Öffnen Sie **Systemeinstellungen → Datenschutz & Sicherheit**, scrollen Sie nach unten, klicken Sie bei UNscan auf **Dennoch öffnen** und bestätigen Sie mit Ihrem Passwort."
     ],
     "linux_steps": [
-      "Machen Sie die Datei ausführbar: Erlauben Sie in ihren **Eigenschaften**, sie als Programm auszuführen, oder führen Sie im Terminal `chmod +x Unscan-x86_64.AppImage` aus.",
+      "Machen Sie die Datei ausführbar: Erlauben Sie in ihren **Eigenschaften**, sie als Programm auszuführen, oder führen Sie im Terminal `chmod +x UNscan-x86_64.AppImage` aus.",
       "Starten Sie sie per Doppelklick. Linux zeigt keine Warnung."
     ],
     "linux_download": "Für Linux herunterladen (AppImage)",
@@ -239,7 +239,7 @@
       "Internetverbindung für den einmaligen Download des Erkennungsmodells"
     ],
     "warning": "Frühe Versionen sind noch nicht signiert. Windows SmartScreen oder macOS können eine Bestätigung der Installation verlangen. [Weitere Informationen](#safe)",
-    "support": "Wenn Unscan Ihnen hilft, können Sie die Entwicklung mit einem Kaffee unterstützen.",
+    "support": "Wenn UNscan Ihnen hilft, können Sie die Entwicklung mit einem Kaffee unterstützen.",
     "support_button": "Einen Kaffee spendieren",
     "all_downloads": "Alle Versionen auf GitHub"
   },
@@ -253,45 +253,45 @@
     "models": "Modellkatalog",
     "home": "Startseite",
     "no_tracking": "Diese Website verwendet keine Cookies und keine Webanalyse.",
-    "disclaimer": "Unscan ist ein unabhängiges Open-Source-Projekt. Es besteht keine Verbindung zu IBM, Docling, Microsoft, Google, The Document Foundation oder Apple. Word und Excel sind Marken von Microsoft. Google Docs und Google Tabellen sind Marken von Google LLC. LibreOffice ist eine Marke von The Document Foundation. Das Design folgt IBM Carbon."
+    "disclaimer": "UNscan ist ein unabhängiges Open-Source-Projekt. Es besteht keine Verbindung zu IBM, Docling, Microsoft, Google, The Document Foundation oder Apple. Word und Excel sind Marken von Microsoft. Google Docs und Google Tabellen sind Marken von Google LLC. LibreOffice ist eine Marke von The Document Foundation. Das Design folgt IBM Carbon."
   },
   "faq": {
     "title": "Häufige Fragen",
     "items": [
       {
-        "q": "Ist Unscan wirklich kostenlos?",
-        "a": "Ja. Unscan ist quelloffen und steht unter der MIT-Lizenz. Sie brauchen kein Konto. Die App hat keine Werbung, kein Wasserzeichen und kein Seitenlimit. Eine Unterstützung über Ko-fi ist freiwillig."
+        "q": "Ist UNscan wirklich kostenlos?",
+        "a": "Ja. UNscan ist quelloffen und steht unter der MIT-Lizenz. Sie brauchen kein Konto. Die App hat keine Werbung, kein Wasserzeichen und kein Seitenlimit. Eine Unterstützung über Ko-fi ist freiwillig."
       },
       {
         "q": "Werden meine Dokumente hochgeladen?",
-        "a": "Unscan verarbeitet Ihre Dateien direkt auf Ihrem Computer. Nach dem Modelldownload funktioniert der Import und die Umwandlung offline. Hier finden Sie [alle Fälle mit Internetzugriff](#privacy)."
+        "a": "UNscan verarbeitet Ihre Dateien direkt auf Ihrem Computer. Nach dem Modelldownload funktioniert der Import und die Umwandlung offline. Hier finden Sie [alle Fälle mit Internetzugriff](#privacy)."
       },
       {
-        "q": "Auf welchen Computern läuft Unscan?",
+        "q": "Auf welchen Computern läuft UNscan?",
         "a": "Auf Windows 10 und 11 (64 Bit) und auf Macs mit Apple-Chip (M1 oder neuer)."
       },
       {
         "q": "Kann ich gescannte PDFs in Word bearbeiten?",
-        "a": "Ja. Unscan verwendet Texterkennung für gescannte Seiten und übernimmt bei digitalen PDFs den vorhandenen Text."
+        "a": "Ja. UNscan verwendet Texterkennung für gescannte Seiten und übernimmt bei digitalen PDFs den vorhandenen Text."
       },
       {
         "q": "Kann ich eine Tabelle aus einem Bild als Excel-Datei speichern?",
-        "a": "Ja. Wählen Sie Excel. Jede erkannte Tabelle erhält ein eigenes Arbeitsblatt. Zahlen, Datumswerte und verbundene Zellen bleiben erhalten. Kennungen mit führenden Nullen bleiben Text. Wenn Unscan keine Tabellen findet, zeigt die App einen Hinweis an."
+        "a": "Ja. Wählen Sie Excel. Jede erkannte Tabelle erhält ein eigenes Arbeitsblatt. Zahlen, Datumswerte und verbundene Zellen bleiben erhalten. Kennungen mit führenden Nullen bleiben Text. Wenn UNscan keine Tabellen findet, zeigt die App einen Hinweis an."
       },
       {
         "q": "Kann ich die Ergebnisse in Google Docs oder Google Tabellen öffnen?",
-        "a": "Ja. Laden Sie die gespeicherte DOCX-, XLSX-, ODT- oder ODS-Datei selbst in Google Drive hoch und öffnen Sie sie dort. Unscan speichert die Ausgabe zunächst lokal."
+        "a": "Ja. Laden Sie die gespeicherte DOCX-, XLSX-, ODT- oder ODS-Datei selbst in Google Drive hoch und öffnen Sie sie dort. UNscan speichert die Ausgabe zunächst lokal."
       },
       {
         "q": "Funktionieren die Dateien in LibreOffice?",
         "a": "Ja. Wählen Sie ODT für Writer und ODS für Calc. LibreOffice öffnet auch Word- und Excel-Dateien."
       },
       {
-        "q": "Wie unterscheidet sich Unscan von der Texterkennung in Windows, macOS und Office?",
-        "a": "Unscan übernimmt neben dem Text auch die Dokumentstruktur. In Word erhalten Sie bearbeitbare Überschriften, Listen und Tabellen."
+        "q": "Wie unterscheidet sich UNscan von der Texterkennung in Windows, macOS und Office?",
+        "a": "UNscan übernimmt neben dem Text auch die Dokumentstruktur. In Word erhalten Sie bearbeitbare Überschriften, Listen und Tabellen."
       },
       {
-        "q": "Welche Sprachen erkennt Unscan?",
+        "q": "Welche Sprachen erkennt UNscan?",
         "a": "Das integrierte Modell Schnell erkennt Englisch, Tschechisch, Französisch, Deutsch, Italienisch, Polnisch, Portugiesisch, Spanisch, Japanisch und vereinfachtes Chinesisch."
       },
       {
@@ -303,16 +303,16 @@
         "a": "Frühe Versionen sind noch nicht signiert. In Windows SmartScreen können Sie „Weitere Informationen“ und „Trotzdem ausführen“ auswählen. Auf dem Mac finden Sie die Bestätigung unter „Datenschutz & Sicherheit“ in den Systemeinstellungen. GitHub Actions baut die Installationsdateien aus dem öffentlichen Quellcode."
       },
       {
-        "q": "Warum braucht Unscan so viel Speicherplatz?",
+        "q": "Warum braucht UNscan so viel Speicherplatz?",
         "a": "Die installierte App belegt wegen der lokalen Texterkennung etwa 1,1 GB. Den separaten Modelldownload von 562 MB bestätigen Sie beim ersten Start."
       },
       {
-        "q": "Installiert Unscan Updates selbst?",
+        "q": "Installiert UNscan Updates selbst?",
         "a": "In den Einstellungen können Sie eine Versionsprüfung auf GitHub aktivieren. Bei einer neuen Version erscheint ein Link zur manuellen Installation."
       },
       {
-        "q": "Gehört Unscan zu IBM oder Docling?",
-        "a": "Unscan ist ein unabhängiges Projekt auf Basis der Bibliothek Docling. Die Oberfläche orientiert sich am IBM Carbon Design System."
+        "q": "Gehört UNscan zu IBM oder Docling?",
+        "a": "UNscan ist ein unabhängiges Projekt auf Basis der Bibliothek Docling. Die Oberfläche orientiert sich am IBM Carbon Design System."
       },
       {
         "q": "Wo kann ich Fehler melden oder Funktionen vorschlagen?",
@@ -322,10 +322,10 @@
   },
   "licences": {
     "title": "Lizenzen und Danksagungen",
-    "meta_title": "Lizenzen und Danksagungen | Unscan",
-    "meta_description": "Unscan steht unter der MIT-Lizenz. Hier finden Sie die verwendeten Bibliotheken, Modelle und Designressourcen mit ihren Lizenzen.",
+    "meta_title": "Lizenzen und Danksagungen | UNscan",
+    "meta_description": "UNscan steht unter der MIT-Lizenz. Hier finden Sie die verwendeten Bibliotheken, Modelle und Designressourcen mit ihren Lizenzen.",
     "breadcrumb": "Lizenzen und Danksagungen",
-    "intro": "Unscan steht unter der [MIT-Lizenz]({repo}/blob/main/LICENSE). Diese Seite nennt die verwendeten Komponenten und ihre Lizenzen. Die genauen Bedingungen für die eingesetzte Version finden Sie beim jeweiligen Projekt.",
+    "intro": "UNscan steht unter der [MIT-Lizenz]({repo}/blob/main/LICENSE). Diese Seite nennt die verwendeten Komponenten und ihre Lizenzen. Die genauen Bedingungen für die eingesetzte Version finden Sie beim jeweiligen Projekt.",
     "head": [
       "Komponente",
       "Verwendung",
@@ -361,10 +361,10 @@
   },
   "catalog": {
     "title": "Modellkatalog",
-    "meta_title": "KI-Modelle für Dokument-OCR: Größen und Lizenzen | Unscan",
-    "meta_description": "Alle Modelle für ganze Seiten aus dem Docling-Katalog mit Größe, Lizenz, Tempo auf einem Laptop und Angaben dazu, ob sie in Unscan laufen.",
+    "meta_title": "KI-Modelle für Dokument-OCR: Größen und Lizenzen | UNscan",
+    "meta_description": "Alle Modelle für ganze Seiten aus dem Docling-Katalog mit Größe, Lizenz, Tempo auf einem Laptop und Angaben dazu, ob sie in UNscan laufen.",
     "breadcrumb": "Modellkatalog",
-    "intro": "Unscan bringt zwei Modelle mit und funktioniert gut mit dem ersten. Hier finden Sie alle Modelle für ganze Seiten aus dem offiziellen [Docling-Modellkatalog]({catalog}), wenn Sie weitere Modelle ausprobieren möchten. Dieselbe Liste finden Sie in den Einstellungen unter „Modell hinzufügen“, sobald Sie dort das Laden der Liste von dieser Website erlauben.",
+    "intro": "UNscan bringt zwei Modelle mit und funktioniert gut mit dem ersten. Hier finden Sie alle Modelle für ganze Seiten aus dem offiziellen [Docling-Modellkatalog]({catalog}), wenn Sie weitere Modelle ausprobieren möchten. Dieselbe Liste finden Sie in den Einstellungen unter „Modell hinzufügen“, sobald Sie dort das Laden der Liste von dieser Website erlauben.",
     "warning_title": "Hinweis:",
     "warning": "Selbst die kleinsten Modelle brauchen auf einem Laptop-Prozessor mehrere Minuten pro Seite. In unserem Test blieb eines davon bei einer Seite mit einer dicht gefüllten Tabelle hängen. Für alltägliche Dokumente ist das integrierte Modell Schnell die bessere Wahl.",
     "head": [

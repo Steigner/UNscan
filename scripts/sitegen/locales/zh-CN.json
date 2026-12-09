@@ -2,9 +2,9 @@
   "locale": "zh_CN",
   "skip": "跳转到正文",
   "meta": {
-    "title": "扫描件免费转 Word 和 Excel，离线 OCR | Unscan",
-    "description": "将扫描件、截图和 PDF 转为可编辑的 Word 和 Excel 文件。Unscan 是免费开源的 OCR 工具，支持 Windows 和搭载 Apple 芯片的 Mac。下载识别模型后即可离线转换。",
-    "image_alt": "Unscan 将扫描页转换为可编辑的 Word 文档或 Excel 工作表。",
+    "title": "扫描件免费转 Word 和 Excel，离线 OCR | UNscan",
+    "description": "将扫描件、截图和 PDF 转为可编辑的 Word 和 Excel 文件。UNscan 是免费开源的 OCR 工具，支持 Windows 和搭载 Apple 芯片的 Mac。下载识别模型后即可离线转换。",
+    "image_alt": "UNscan 将扫描页转换为可编辑的 Word 文档或 Excel 工作表。",
     "tagline": "适用于 Windows 和 macOS 的免费离线扫描件转换工具，支持 Word 和 Excel。",
     "card_title": "扫描件转 Word 和 Excel",
     "card_tag": "免费、离线 · Windows 和 macOS"
@@ -34,9 +34,9 @@
     ],
     "version": "版本 {v}",
     "downloads": "下载 {n} 次",
-    "mobile": "请在 Windows 电脑或搭载 Apple 芯片的 Mac 上下载 Unscan。",
+    "mobile": "请在 Windows 电脑或搭载 Apple 芯片的 Mac 上下载 UNscan。",
     "mobile_link": "将链接发到邮箱",
-    "mobile_subject": "Unscan，免费的扫描件转 Word 和 Excel 工具"
+    "mobile_subject": "UNscan，免费的扫描件转 Word 和 Excel 工具"
   },
   "demo": {
     "label": "扫描页转换为 Word 文档的示例",
@@ -52,7 +52,7 @@
   },
   "why": {
     "title": "转换后可以继续编辑",
-    "intro": "Unscan 还原页面结构，让你直接修改文本和表格。",
+    "intro": "UNscan 还原页面结构，让你直接修改文本和表格。",
     "items": [
       {
         "title": "编辑段落和标题",
@@ -64,7 +64,7 @@
       },
       {
         "title": "文件留在本机",
-        "text": "首次下载模型后，Unscan 可以在本机离线处理文件。"
+        "text": "首次下载模型后，UNscan 可以在本机离线处理文件。"
       },
       {
         "title": "识别不同文字和字符",
@@ -73,7 +73,7 @@
     ]
   },
   "features": {
-    "title": "Unscan 的功能",
+    "title": "UNscan 的功能",
     "items": [
       {
         "icon": "document",
@@ -108,7 +108,7 @@
       {
         "icon": "code",
         "title": "开放源代码",
-        "text": "你可以按 MIT 许可证查看、构建或修改源代码。Unscan 基于 [Docling](https://github.com/docling-project/docling)。"
+        "text": "你可以按 MIT 许可证查看、构建或修改源代码。UNscan 基于 [Docling](https://github.com/docling-project/docling)。"
       },
       {
         "icon": "chip",
@@ -130,7 +130,7 @@
       },
       {
         "title": "打开转换结果",
-        "text": "Unscan 会在原文件所在的文件夹保存结果，并显示预览。可使用 Word、Excel 或 LibreOffice 打开，也可自行上传至 Google 云端硬盘。"
+        "text": "UNscan 会在原文件所在的文件夹保存结果，并显示预览。可使用 Word、Excel 或 LibreOffice 打开，也可自行上传至 Google 云端硬盘。"
       }
     ],
     "note_title": "首次使用",
@@ -138,8 +138,8 @@
     "shots": "应用窗口",
     "shot_ready": "已选择文件",
     "shot_done": "转换结果",
-    "alt_ready": "Unscan 中已选中一页扫描件，输出格式为 Word。",
-    "alt_done": "Unscan 显示转换结果，其中包含标题、段落、列表和表格。"
+    "alt_ready": "UNscan 中已选中一页扫描件，输出格式为 Word。",
+    "alt_done": "UNscan 显示转换结果，其中包含标题、段落、列表和表格。"
   },
   "use": {
     "title": "使用示例",
@@ -198,7 +198,7 @@
   },
   "privacy": {
     "title": "隐私与联网",
-    "intro": "Unscan 在你的电脑上处理文档。应用在以下四种情况下会联网。",
+    "intro": "UNscan 在你的电脑上处理文档。应用在以下四种情况下会联网。",
     "items": [
       "在你同意下载识别模型时。",
       "只有在设置中启用此选项后，应用才会在打开“添加模型”时从本网站加载模型列表。否则，应用仅提供两个默认模型。",
@@ -209,21 +209,21 @@
   },
   "safe": {
     "title": "首次打开时出现警告？这是正常的",
-    "intro": "Unscan 是免费的，而代码签名证书每年都要付费，所以安装程序暂时没有签名。因此，第一次打开应用时，Windows 和 macOS 会提示无法识别发布者。这是关于发布者未知的提醒，并不是在文件中发现了病毒，而且你只需确认一次。",
+    "intro": "UNscan 是免费的，而代码签名证书每年都要付费，所以安装程序暂时没有签名。因此，第一次打开应用时，Windows 和 macOS 会提示无法识别发布者。这是关于发布者未知的提醒，并不是在文件中发现了病毒，而且你只需确认一次。",
     "windows_steps": [
       "点击消息下方的 **更多信息**（英文版 Windows 中为 **More info**）。",
-      "确认显示的是 Unscan-Setup.exe，然后点击 **仍要运行**（**Run anyway**）。"
+      "确认显示的是 UNscan-Setup.exe，然后点击 **仍要运行**（**Run anyway**）。"
     ],
     "windows_alt": [
       "英文版 Windows SmartScreen 提示“Windows protected your PC”，已标出 More info 链接",
-      "点击 More info 后的 SmartScreen 提示：应用 Unscan-Setup.exe，发布者未知，已标出 Run anyway 按钮"
+      "点击 More info 后的 SmartScreen 提示：应用 UNscan-Setup.exe，发布者未知，已标出 Run anyway 按钮"
     ],
     "macos_steps": [
-      "打开 Unscan。当 macOS 提示无法验证该应用时，关闭提示。",
-      "打开 **系统设置 → 隐私与安全性**，向下滚动，点击 Unscan 旁边的 **仍要打开**，然后输入密码确认。"
+      "打开 UNscan。当 macOS 提示无法验证该应用时，关闭提示。",
+      "打开 **系统设置 → 隐私与安全性**，向下滚动，点击 UNscan 旁边的 **仍要打开**，然后输入密码确认。"
     ],
     "linux_steps": [
-      "让文件可执行：在文件的 **属性** 中允许将其作为程序运行，或在终端中运行 `chmod +x Unscan-x86_64.AppImage`。",
+      "让文件可执行：在文件的 **属性** 中允许将其作为程序运行，或在终端中运行 `chmod +x UNscan-x86_64.AppImage`。",
       "双击即可启动。Linux 不会显示警告。"
     ],
     "linux_download": "下载 Linux 版（AppImage）",
@@ -239,7 +239,7 @@
       "首次下载识别模型时需要联网"
     ],
     "warning": "早期版本尚未签名。Windows SmartScreen 或 macOS 可能会在安装前要求确认。[了解详情](#safe)",
-    "support": "如果 Unscan 对你有帮助，可以请开发者喝杯咖啡。",
+    "support": "如果 UNscan 对你有帮助，可以请开发者喝杯咖啡。",
     "support_button": "请开发者喝咖啡",
     "all_downloads": "在 GitHub 查看所有版本"
   },
@@ -253,14 +253,14 @@
     "models": "模型目录",
     "home": "首页",
     "no_tracking": "本网站不使用 Cookie 或访问统计工具。",
-    "disclaimer": "Unscan 是独立开源项目，与 IBM、Docling、Microsoft、Google、The Document Foundation 或 Apple 无隶属关系。Word 和 Excel 是 Microsoft 的商标。Google 文档和 Google 表格是 Google LLC 的商标。LibreOffice 是 The Document Foundation 的商标。网站采用 IBM Carbon 设计规范。"
+    "disclaimer": "UNscan 是独立开源项目，与 IBM、Docling、Microsoft、Google、The Document Foundation 或 Apple 无隶属关系。Word 和 Excel 是 Microsoft 的商标。Google 文档和 Google 表格是 Google LLC 的商标。LibreOffice 是 The Document Foundation 的商标。网站采用 IBM Carbon 设计规范。"
   },
   "faq": {
     "title": "常见问题",
     "items": [
       {
-        "q": "Unscan 免费吗？",
-        "a": "是的。Unscan 是采用 MIT 许可证的开源项目，无需注册，没有广告、水印或页数限制。通过 Ko-fi 支持项目完全自愿。"
+        "q": "UNscan 免费吗？",
+        "a": "是的。UNscan 是采用 MIT 许可证的开源项目，无需注册，没有广告、水印或页数限制。通过 Ko-fi 支持项目完全自愿。"
       },
       {
         "q": "我的文档会上传到网络吗？",
@@ -272,7 +272,7 @@
       },
       {
         "q": "能将扫描版 PDF 转成可编辑的 Word 文档吗？",
-        "a": "可以。Unscan 会识别扫描页中的文字，并在处理电子 PDF 时保留原有文字。"
+        "a": "可以。UNscan 会识别扫描页中的文字，并在处理电子 PDF 时保留原有文字。"
       },
       {
         "q": "可以将图片中的表格保存为 Excel 文件吗？",
@@ -280,7 +280,7 @@
       },
       {
         "q": "能在 Google 文档或 Google 表格中打开结果吗？",
-        "a": "可以。将生成的 DOCX、XLSX、ODT 或 ODS 文件自行上传至 Google 云端硬盘，再打开即可。Unscan 会先把结果保存到本机。"
+        "a": "可以。将生成的 DOCX、XLSX、ODT 或 ODS 文件自行上传至 Google 云端硬盘，再打开即可。UNscan 会先把结果保存到本机。"
       },
       {
         "q": "可以用 LibreOffice 打开吗？",
@@ -288,10 +288,10 @@
       },
       {
         "q": "和 Windows、macOS 或 Office 自带的 OCR 有什么区别？",
-        "a": "Unscan 提取文字的同时还会重建文档结构。在 Word 中可以直接编辑标题、列表和表格。"
+        "a": "UNscan 提取文字的同时还会重建文档结构。在 Word 中可以直接编辑标题、列表和表格。"
       },
       {
-        "q": "Unscan 可以识别哪些语言？",
+        "q": "UNscan 可以识别哪些语言？",
         "a": "内置快速模型可以识别简体中文、捷克语、英语、法语、德语、意大利语、波兰语、葡萄牙语、西班牙语和日语。"
       },
       {
@@ -308,11 +308,11 @@
       },
       {
         "q": "应用会自动安装更新吗？",
-        "a": "你可以在设置中启用 GitHub 版本检查。有更新时，Unscan 会提供链接，方便你手动安装。"
+        "a": "你可以在设置中启用 GitHub 版本检查。有更新时，UNscan 会提供链接，方便你手动安装。"
       },
       {
-        "q": "Unscan 属于 Docling 或 IBM 吗？",
-        "a": "Unscan 是独立项目，使用 Docling 库，界面遵循 IBM Carbon 设计规范。"
+        "q": "UNscan 属于 Docling 或 IBM 吗？",
+        "a": "UNscan 是独立项目，使用 Docling 库，界面遵循 IBM Carbon 设计规范。"
       },
       {
         "q": "在哪里报告问题或提出功能建议？",
@@ -322,10 +322,10 @@
   },
   "licences": {
     "title": "许可证与项目致谢",
-    "meta_title": "许可证与项目致谢 | Unscan 文档转换工具",
-    "meta_description": "Unscan 采用 MIT 许可证，并使用开源软件库、文档识别模型和设计资源。本页列出应用使用的主要组件，介绍它们的用途，并提供许可证信息和上游项目链接。",
+    "meta_title": "许可证与项目致谢 | UNscan 文档转换工具",
+    "meta_description": "UNscan 采用 MIT 许可证，并使用开源软件库、文档识别模型和设计资源。本页列出应用使用的主要组件，介绍它们的用途，并提供许可证信息和上游项目链接。",
     "breadcrumb": "许可证与致谢",
-    "intro": "Unscan 按 [MIT 许可证]({repo}/blob/main/LICENSE) 发布。本页介绍所用组件及其许可证。有关实际使用版本的详细条款，请查阅相应项目的许可文件。",
+    "intro": "UNscan 按 [MIT 许可证]({repo}/blob/main/LICENSE) 发布。本页介绍所用组件及其许可证。有关实际使用版本的详细条款，请查阅相应项目的许可文件。",
     "head": [
       "组件",
       "用途",
@@ -361,10 +361,10 @@
   },
   "catalog": {
     "title": "模型目录",
-    "meta_title": "文档 OCR 的 AI 模型：大小和许可证 | Unscan",
-    "meta_description": "这里汇集了 Docling 目录中所有能识别整页文档的模型。你可以查看每个模型的大小、许可证和在笔记本电脑上的处理速度，以及 Unscan 能否运行该模型。",
+    "meta_title": "文档 OCR 的 AI 模型：大小和许可证 | UNscan",
+    "meta_description": "这里汇集了 Docling 目录中所有能识别整页文档的模型。你可以查看每个模型的大小、许可证和在笔记本电脑上的处理速度，以及 UNscan 能否运行该模型。",
     "breadcrumb": "模型目录",
-    "intro": "Unscan 自带两个模型，第一个模型就能满足日常使用。想试试其他模型的话，这里列出了 [Docling 官方模型目录]({catalog})中所有能识别整页文档的模型。在设置中允许从本网站加载列表后，即可在应用设置中的“添加模型”里看到同一份列表。",
+    "intro": "UNscan 自带两个模型，第一个模型就能满足日常使用。想试试其他模型的话，这里列出了 [Docling 官方模型目录]({catalog})中所有能识别整页文档的模型。在设置中允许从本网站加载列表后，即可在应用设置中的“添加模型”里看到同一份列表。",
     "warning_title": "请注意：",
     "warning": "即使是最小的模型，用笔记本电脑的处理器识别一页也需要几分钟。在我们的测试中，有一个模型在处理含有密集表格的页面时卡住了。日常文档更适合用内置的快速模型。",
     "head": [

@@ -28,7 +28,7 @@ NAMESPACES = {
     "xlink": "http://www.w3.org/1999/xlink",
 }
 VERSION = "1.2"
-GENERATOR = "Unscan"
+GENERATOR = "UNscan"
 
 _WHITESPACE = re.compile(r"\n|\t| +")
 # Characters XML 1.0 cannot store.

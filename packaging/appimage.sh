@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pack the PyInstaller folder dist/Unscan into dist/Unscan-x86_64.AppImage (Linux, x86_64).
+# Pack the PyInstaller folder dist/UNscan into dist/UNscan-x86_64.AppImage (Linux, x86_64).
 # Run from the repository root after PyInstaller:  bash packaging/appimage.sh
 # appimagetool and the AppImage runtime are downloaded once into build/appimage/ and checked
 # against the SHA-256 sums below. To update them, change a version and its sum together.
@@ -11,8 +11,8 @@ RUNTIME_URL=https://github.com/AppImage/type2-runtime/releases/download/20251108
 RUNTIME_SHA256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
 
 tools=build/appimage
-appdir=dist/Unscan.AppDir
-output=dist/Unscan-x86_64.AppImage
+appdir=dist/UNscan.AppDir
+output=dist/UNscan-x86_64.AppImage
 
 fetch() {  # url, sha256, file
   if [ ! -f "$3" ] || ! echo "$2  $3" | sha256sum --check --status; then
@@ -28,14 +28,14 @@ chmod +x "$tools/appimagetool"
 
 rm -rf "$appdir" "$output"
 mkdir -p "$appdir/usr/lib"
-cp -a dist/Unscan "$appdir/usr/lib/unscan"
+cp -a dist/UNscan "$appdir/usr/lib/unscan"
 cp packaging/unscan.desktop "$appdir/unscan.desktop"
 cp src/unscan/assets/icon.png "$appdir/unscan.png"
 ln -s unscan.png "$appdir/.DirIcon"
 cat > "$appdir/AppRun" <<'EOF'
 #!/bin/sh
 here="$(dirname "$(readlink -f "$0")")"
-exec "$here/usr/lib/unscan/Unscan" "$@"
+exec "$here/usr/lib/unscan/UNscan" "$@"
 EOF
 chmod +x "$appdir/AppRun"
 

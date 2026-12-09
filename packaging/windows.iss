@@ -1,6 +1,6 @@
-; Inno Setup script for Unscan. Build after PyInstaller, from the repository root:
+; Inno Setup script for UNscan. Build after PyInstaller, from the repository root:
 ;   iscc /DAppVersion=0.1.0 packaging\windows.iss
-; The result is dist\installer\Unscan-Setup.exe. The release workflow also passes
+; The result is dist\installer\UNscan-Setup.exe. The release workflow also passes
 ; /DAppNumericVersion (0.2.0 for 0.2.0b1) and /DAppURL (the repository's web address).
 
 #ifndef AppVersion
@@ -9,14 +9,14 @@
 #ifndef AppNumericVersion
   #define AppNumericVersion "0.0.0"
 #endif
-#define AppName "Unscan"
-#define AppExe "Unscan.exe"
+#define AppName "UNscan"
+#define AppExe "UNscan.exe"
 
 [Setup]
 AppId={{6D0B8E52-3A47-4C1E-9F6B-2E8A71C4D035}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=Unscan contributors
+AppPublisher=UNscan contributors
 #ifdef AppURL
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/issues
@@ -27,7 +27,7 @@ VersionInfoVersion={#AppNumericVersion}
 VersionInfoProductName={#AppName}
 VersionInfoProductTextVersion={#AppVersion}
 VersionInfoDescription={#AppName} Setup
-VersionInfoCompany=Unscan contributors
+VersionInfoCompany=UNscan contributors
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
@@ -37,7 +37,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 SetupIconFile=..\src\unscan\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 OutputDir=..\dist\installer
-OutputBaseFilename=Unscan-Setup
+OutputBaseFilename=UNscan-Setup
 Compression=lzma2/ultra
 SolidCompression=yes
 WizardStyle=modern
@@ -53,7 +53,7 @@ Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\dist\Unscan\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\UNscan\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
