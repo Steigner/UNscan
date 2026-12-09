@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 from typing import Final, Literal, cast
 
 from . import APP_NAME
+from .fast_options import FastOptions, clean_options
 
 Speed = Literal["hare", "turtle"]
 Language = Literal["en", "cs", "de", "es", "fr", "it", "pl", "pt-BR", "zh-CN", "ja"]
@@ -110,7 +111,10 @@ def clean_label(name: object, icon: object) -> dict[str, str] | None:
 
 @dataclass
 class Settings:
-    """Store model, language, output format, theme, update and online catalogue preferences."""
+    """Store model, language, output format, theme, update and online catalogue preferences.
+
+    ``fast_*`` are the options of the Fast model (see ``fast_options``).
+    """
 
     model: str = "hare"
     language: Language = "en"
@@ -119,6 +123,13 @@ class Settings:
     online_catalog: bool = False
     theme: Theme = "system"
     model_labels: dict[str, dict[str, str]] = field(default_factory=dict)
+    fast_reader: str = "rapidocr_small"
+    fast_tables: str = "accurate"
+    fast_formulas: bool = False
+
+    def fast_options(self) -> FastOptions:
+        """Return the Fast model's options."""
+        return FastOptions(self.fast_reader, self.fast_tables, self.fast_formulas)
 
 
 def load_settings(path: Path | None = None) -> Settings:
@@ -148,6 +159,7 @@ def load_settings(path: Path | None = None) -> Settings:
     online_catalog = data.get("online_catalog")
     theme = data.get("theme")
     labels = data.get("model_labels")
+    fast = clean_options(*(data.get(f"fast_{name}") for name in ("reader", "tables", "formulas")))
     return Settings(
         model=model if is_model_id(model) else defaults.model,
         language=cast(Language, language) if language in LANGUAGE_CODES else defaults.language,
@@ -162,6 +174,9 @@ def load_settings(path: Path | None = None) -> Settings:
         else defaults.online_catalog,
         theme=cast(Theme, theme) if theme in THEMES else defaults.theme,
         model_labels=_load_labels(labels),
+        fast_reader=fast.reader,
+        fast_tables=fast.tables,
+        fast_formulas=fast.formulas,
     )
 
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from unscan.fast_options import FastOptions
 from unscan.settings import (
     ICONS,
     Settings,
@@ -26,6 +27,7 @@ def test_defaults_when_file_missing(app_home: Path) -> None:
 def test_roundtrip(app_home: Path) -> None:
     """Save both preferences to the default path and load them back."""
     settings = Settings("turtle", "it", "xlsx", True, online_catalog=True, theme="dark")
+    settings.fast_tables = "fast"
     path = app_home / "config" / "settings.json"
 
     save_settings(settings)
@@ -38,6 +40,9 @@ def test_roundtrip(app_home: Path) -> None:
         "online_catalog": True,
         "theme": "dark",
         "model_labels": {},
+        "fast_reader": "rapidocr_small",
+        "fast_tables": "fast",
+        "fast_formulas": False,
     }
     assert load_settings() == settings
 
@@ -177,3 +182,13 @@ def test_labels_survive_saving_and_bad_ones_are_dropped(app_home: Path) -> None:
     assert load_settings().model_labels == {"hare": {"name": "ok", "icon": ""}}
     path.write_text('{"model_labels": []}', encoding="utf-8")
     assert load_settings().model_labels == {}
+
+
+def test_options_of_the_fast_model_that_are_not_valid_get_their_defaults(tmp_path: Path) -> None:
+    path = tmp_path / "settings.json"
+    path.write_text(
+        json.dumps({"fast_reader": "easyocr", "fast_tables": "magic", "fast_formulas": "yes"}),
+        encoding="utf-8",
+    )
+    loaded = load_settings(path)
+    assert loaded.fast_options() == FastOptions(reader="easyocr")
