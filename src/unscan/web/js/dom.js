@@ -62,7 +62,9 @@
       for (const attr of [...node.attributes]) {
         const name = attr.name.toLowerCase();
         const isDataImage = name === 'src' && node.tagName === 'IMG' && /^data:image\//i.test(attr.value);
-        if (!isDataImage && !['colspan', 'rowspan', 'class', 'alt', 'title'].includes(name)) {
+        // A formula on a line of its own is drawn as large as in the document.
+        const isMathDisplay = name === 'display' && node.localName === 'math';
+        if (!isDataImage && !isMathDisplay && !['colspan', 'rowspan', 'class', 'alt', 'title'].includes(name)) {
           node.removeAttribute(attr.name);
         }
       }
