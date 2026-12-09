@@ -3,7 +3,7 @@ name = "unscan"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "docling[rapidocr,vlm]>=2.151.1",
+    "docling[rapidocr,vlm,easyocr]>=2.151.1",
     "python-docx>=1.1.2",
     "openpyxl>=3.1.5",
     "certifi>=2026.11.20",

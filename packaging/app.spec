@@ -48,8 +48,16 @@ def add_all(package: str) -> None:
 
 
 # Docling builds its pipelines from plugins and lazy imports, so take all of it. That includes
-# the standard pipeline (hare) and the VLM stage with its inference engines (turtle).
-for name in ("docling", "docling_core", "docling_ibm_models", "docling_parse", "rapidocr"):
+# the standard pipeline (hare) and the VLM stage with its inference engines (turtle). EasyOCR is
+# imported only when the user picks it, so PyInstaller would never find it.
+for name in (
+    "docling",
+    "docling_core",
+    "docling_ibm_models",
+    "docling_parse",
+    "rapidocr",
+    "easyocr",
+):
     add_all(name)
 # pywebview picks its window backend at run time: WebView2 through pythonnet on Windows, WKWebView
 # through PyObjC on macOS, Qt WebEngine through qtpy and PySide6 on Linux. Take the Windows
@@ -58,10 +66,11 @@ add_all("webview")
 if sys.platform == "win32":
     for name in ("clr_loader", "pythonnet"):
         add_all(name)
+# LGPL-3.0 asks for its text and the GPL-3.0 text next to the program. They are needed for Qt on
+# Linux (the PySide6 wheels do not include them) and on every system for python-bidi, which
+# EasyOCR imports.
+datas.append((str(ROOT / "packaging" / "licenses"), "licenses"))
 if sys.platform.startswith("linux"):
-    # Qt is LGPL-3.0, which asks for its text and the GPL-3.0 text next to the program; the
-    # PySide6 wheels do not include them.
-    datas.append((str(ROOT / "packaging" / "licenses"), "licenses"))
     # Only the Qt modules pywebview's Qt window imports through qtpy. PyInstaller's PySide6 hooks
     # then bring Qt WebEngine with its helper process, resources and translations. All of qtpy
     # would pull in every Qt module (3D, Quick, SQL drivers) and double the size.
