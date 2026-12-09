@@ -146,13 +146,15 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "Licencje modeli i bibliotek",
     "catalog.title": "Dodaj model",
     "catalog.intro": (
-        "Opcjonalne modele Docling. Na laptopie odczyt strony może zająć kilka minut."
+        "Opcjonalne modele Docling. Na laptopie odczyt strony przez niektóre z nich "
+        "może zająć kilka minut."
     ),
     "catalog.loading": "Wczytywanie listy…",
     "catalog.failed": (
         "Nie udało się wczytać listy modeli z witryny projektu. Sprawdź połączenie z internetem."
     ),
     "catalog.source_site": "Lista z witryny projektu",
+    "catalog.fit_quick": "Szybki na laptopie: sekundy na stronę",
     "catalog.fit_light": "Kilka minut na stronę na laptopie",
     "catalog.fit_slow": "Bardzo wolny bez karty graficznej",
     "catalog.fit_heavy": "Wymaga wydajnej karty graficznej",

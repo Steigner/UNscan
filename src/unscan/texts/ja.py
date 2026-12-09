@@ -146,7 +146,8 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "モデルとライブラリのライセンス",
     "catalog.title": "モデルを追加",
     "catalog.intro": (
-        "Docling の追加モデルです。ノートパソコンでは 1 ページに数分かかる場合があります。"
+        "Docling の追加モデルです。ノートパソコンでは、モデルによって "
+        "1 ページに数分かかる場合があります。"
     ),
     "catalog.loading": "一覧を読み込んでいます…",
     "catalog.failed": (
@@ -154,6 +155,7 @@ TEXTS: dict[str, str] = {
         "インターネット接続を確認してください。"
     ),
     "catalog.source_site": "プロジェクトサイトのモデル一覧",
+    "catalog.fit_quick": "ノートパソコンでも速い：1 ページ数秒",
     "catalog.fit_light": "ノートパソコンでは 1 ページに数分",
     "catalog.fit_slow": "グラフィックカードがない環境では非常に低速",
     "catalog.fit_heavy": "高性能なグラフィックカードが必要",

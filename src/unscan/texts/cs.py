@@ -136,13 +136,15 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Upravit",
     "catalog.title": "Přidat model",
     "catalog.intro": (
-        "Volitelné modely od Doclingu. Na notebooku může převod jedné stránky trvat několik minut."
+        "Volitelné modely od Doclingu. U některých může na notebooku převod jedné stránky "
+        "trvat několik minut."
     ),
     "catalog.loading": "Načítám seznam…",
     "catalog.failed": (
         "Seznam modelů se nepodařilo načíst z webu projektu. Zkontrolujte připojení k internetu."
     ),
     "catalog.source_site": "Seznam z webu projektu",
+    "catalog.fit_quick": "Na notebooku rychlý: vteřiny na stránku",
     "catalog.fit_light": "Na notebooku pomalý: minuty na stránku",
     "catalog.fit_slow": "Bez grafické karty velmi pomalý",
     "catalog.fit_heavy": "Vyžaduje výkonnou grafickou kartu",

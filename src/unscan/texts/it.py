@@ -139,8 +139,8 @@ TEXTS: dict[str, str] = {
     "settings.edit_model": "Modifica",
     "catalog.title": "Aggiungi un modello",
     "catalog.intro": (
-        "Modelli facoltativi di Docling. Su un portatile l’elaborazione può richiedere qualche "
-        "minuto per pagina."
+        "Modelli facoltativi di Docling. Su un portatile alcuni possono richiedere "
+        "qualche minuto per pagina."
     ),
     "catalog.loading": "Caricamento dell’elenco…",
     "catalog.failed": (
@@ -148,6 +148,7 @@ TEXTS: dict[str, str] = {
         "connessione a Internet."
     ),
     "catalog.source_site": "Elenco dal sito del progetto",
+    "catalog.fit_quick": "Veloce su un portatile: secondi per pagina",
     "catalog.fit_light": "Lento su un portatile: minuti per pagina",
     "catalog.fit_slow": "Molto lento senza scheda grafica",
     "catalog.fit_heavy": "Richiede una scheda grafica potente",

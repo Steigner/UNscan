@@ -127,13 +127,14 @@ TEXTS: dict[str, str] = {
     "settings.add_model": "Add a model…",
     "settings.edit_model": "Edit",
     "catalog.title": "Add a model",
-    "catalog.intro": "Optional models from Docling. They can take minutes per page on a laptop.",
+    "catalog.intro": "Optional models from Docling. Some can take minutes per page on a laptop.",
     "catalog.loading": "Loading the list…",
     "catalog.failed": (
         "The model list could not be loaded from the project website. Check your internet "
         "connection."
     ),
     "catalog.source_site": "List from the project website",
+    "catalog.fit_quick": "Quick on a laptop: seconds per page",
     "catalog.fit_light": "Slow on a laptop: minutes per page",
     "catalog.fit_slow": "Very slow without a graphics card",
     "catalog.fit_heavy": "Needs a powerful graphics card",

@@ -9,8 +9,8 @@
     ['system', 'settings.theme_system'], ['light', 'settings.theme_light'], ['dark', 'settings.theme_dark'],
   ];
   // The keys are spelled out so that the test that every message is used can find them.
-  const FIT = { light: 'catalog.fit_light', slow: 'catalog.fit_slow', heavy: 'catalog.fit_heavy' };
-  const FIT_TAG = { light: 'warn', slow: 'err', heavy: 'err' };
+  const FIT = { quick: 'catalog.fit_quick', light: 'catalog.fit_light', slow: 'catalog.fit_slow', heavy: 'catalog.fit_heavy' };
+  const FIT_TAG = { quick: 'ok', light: 'warn', slow: 'err', heavy: 'err' };
   const REASON = {
     newer_app: 'catalog.reason_newer_app', server: 'catalog.reason_server',
     own_code: 'catalog.reason_own_code', apple_only: 'catalog.reason_apple_only',
