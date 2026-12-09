@@ -17,6 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .catalog import ENGINES, CatalogModel, clean_notes
+from .ocr_engines import OCR_ENGINES, download_ocr_engine, is_ocr_engine
 from .settings import SPEEDS, is_model_id
 
 _FOLDER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,150}")
@@ -37,7 +38,7 @@ def write_snapshot(model: CatalogModel, engine: str, size_mb: int, root: Path) -
 
     Args:
         model: The catalogue entry the user chose.
-        engine: ``mlx`` or ``transformers``.
+        engine: ``mlx`` or ``transformers``, or the key of a classic OCR engine.
         size_mb: Download size in MB for that engine.
         root: The model folder.
     """
@@ -74,7 +75,7 @@ def read_snapshot(model_id: str, root: Path) -> dict[str, object] | None:
     if (
         not isinstance(data, dict)
         or data.get("id") != model_id
-        or data.get("engine") not in ENGINES
+        or data.get("engine") not in (*ENGINES, *OCR_ENGINES)
     ):
         return None
     size = data.get("size_mb")
@@ -113,7 +114,8 @@ def download_extra(model_id: str, root: Path) -> str:
     """Fetch the files of an extra model with Docling's downloader (runs in the online child).
 
     Args:
-        model_id: The Docling full-page preset id; its description must already be stored.
+        model_id: The Docling full-page preset id, or the id of a classic OCR engine; its
+            description must already be stored.
         root: The model folder.
 
     Returns:
@@ -123,13 +125,20 @@ def download_extra(model_id: str, root: Path) -> str:
         RuntimeError: The model is unknown to this app version, cannot run here, or the
             download left no model files.
     """
+    entry = read_snapshot(model_id, root)
+    if entry is None:
+        raise RuntimeError(f"No stored description for {model_id}")
+    if is_ocr_engine(entry["engine"]):
+        return download_ocr_engine(str(entry["engine"]), root)
+    return _download_page_model(model_id, entry, root)
+
+
+def _download_page_model(model_id: str, entry: dict[str, object], root: Path) -> str:
+    """Fetch the repository of a full-page model for the engine chosen when it was added."""
     from docling.datamodel.pipeline_options import VlmConvertOptions
     from docling.datamodel.vlm_engine_options import VlmEngineType
     from docling.models.utils.hf_model_download import download_hf_model
 
-    entry = read_snapshot(model_id, root)
-    if entry is None:
-        raise RuntimeError(f"No stored description for {model_id}")
     try:
         spec = VlmConvertOptions.from_preset(model_id).model_spec
     except Exception as exc:  # noqa: BLE001 - an unknown preset means an older Docling

@@ -6,8 +6,9 @@ The catalogue is a JSON file on the project website. The app reads it when the u
 default models.
 
 The catalogue is data, never code: it can only name models that Docling in this app already
-knows (by preset id), so a changed or hostile catalogue cannot make the app download or run
-anything else. This module must not import any user-interface library or Docling.
+knows (by preset id) or one of the app's classic OCR engines (by key), so a changed or hostile
+catalogue cannot make the app download or run anything else. This module must not import any
+user-interface library or Docling.
 """
 
 from __future__ import annotations
@@ -21,13 +22,14 @@ from http.client import HTTPException
 from importlib.util import find_spec
 from urllib.request import Request, urlopen
 
+from .ocr_engines import OCR_ENGINES
 from .settings import LANGUAGE_CODES, SPEEDS, is_model_id
 from .tls import tls_context
 
 CATALOG_URL = "https://steigner.github.io/UNscan/models.json"
 _MAX_BYTES = 2_000_000
 _TIMEOUT_SECONDS = 8
-_FITS = ("light", "slow", "heavy")
+_FITS = ("quick", "light", "slow", "heavy")
 ENGINES = ("mlx", "transformers")
 
 
@@ -49,6 +51,7 @@ class CatalogModel:
     in_docling: bool
     api_only: bool
     model_card: str
+    ocr: str = ""
 
 
 def _text(value: object, limit: int = 300) -> str:
@@ -73,15 +76,28 @@ def clean_notes(value: object) -> dict[str, str]:
     return notes
 
 
-def _engine_map(value: object, kind: type, keep: Callable[[object], bool]) -> dict:
+def _engine_map(
+    value: object, kind: type, keep: Callable[[object], bool], keys: tuple[str, ...] = ENGINES
+) -> dict:
     if not isinstance(value, dict):
         return {}
-    return {k: v for k, v in value.items() if k in ENGINES and isinstance(v, kind) and keep(v)}
+    return {k: v for k, v in value.items() if k in keys and isinstance(v, kind) and keep(v)}
+
+
+def _ocr_key(item: dict) -> str | None:
+    """Return "" for a full-page model, the engine key of a classic OCR engine, else None."""
+    if item.get("kind") == "vlm_page":
+        return ""
+    ocr = item.get("ocr")
+    if item.get("kind") == "ocr_engine" and isinstance(ocr, str) and ocr in OCR_ENGINES:
+        return ocr
+    return None
 
 
 def _parse_model(item: object) -> CatalogModel | None:
-    """Read one catalogue entry, or None when it is not an installable full-page model."""
-    if not isinstance(item, dict) or item.get("kind") != "vlm_page":
+    """Read one catalogue entry, or None when it is not an installable model."""
+    ocr = _ocr_key(item) if isinstance(item, dict) else None
+    if not isinstance(item, dict) or ocr is None:
         return None
     model_id, name = item.get("id"), _text(item.get("name"), 80)
     if not is_model_id(model_id) or model_id in SPEEDS or not name:
@@ -97,7 +113,9 @@ def _parse_model(item: object) -> CatalogModel | None:
         note=_text(item.get("note"), 400),
         notes=clean_notes(item.get("notes")),
         fit=item.get("fit") if item.get("fit") in _FITS else "heavy",
-        size_mb=_engine_map(item.get("size_mb"), int, lambda v: 0 <= v <= 500_000),
+        size_mb=_engine_map(
+            item.get("size_mb"), int, lambda v: 0 <= v <= 500_000, (*ENGINES, *OCR_ENGINES)
+        ),
         repos=_engine_map(item.get("repos"), str, bool),
         remote_code=_engine_map(item.get("remote_code"), bool, lambda v: True),
         in_docling=item.get("in_docling") is True,
@@ -106,6 +124,7 @@ def _parse_model(item: object) -> CatalogModel | None:
         model_card=card
         if isinstance(card, str) and card.startswith("https://huggingface.co/")
         else "",
+        ocr=ocr,
     )
 
 
@@ -193,11 +212,13 @@ def availability(model: CatalogModel) -> tuple[str | None, str | None]:
     """Choose how a model would run here, or say why it cannot.
 
     Returns:
-        The engine to use, or a reason key (``newer_app``, ``server``, ``apple_only``,
-        ``own_code``) that the page turns into a sentence.
+        The engine to use (for a classic OCR engine its own key), or a reason key (``newer_app``,
+        ``server``, ``apple_only``, ``own_code``) that the page turns into a sentence.
     """
     if not model.in_docling:
         return None, "newer_app"
+    if model.ocr:
+        return model.ocr, None
     engines = usable_engines(model)
     if engines:
         return engines[0], None
@@ -215,7 +236,7 @@ def size_for(model: CatalogModel, engine: str | None) -> int:
     return min(model.size_mb.values(), default=0)
 
 
-_FIT_ORDER = {"light": 0, "slow": 1, "heavy": 2}
+_FIT_ORDER = {"quick": 0, "light": 1, "slow": 2, "heavy": 3}
 
 
 def note_for(model: CatalogModel, language: str) -> tuple[str, str]:

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import threading
 from functools import lru_cache
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -54,7 +55,7 @@ def test_importing_the_converters_does_not_load_docling() -> None:
 
 def _fake_builders(monkeypatch: pytest.MonkeyPatch) -> None:
     @lru_cache(maxsize=1)
-    def build_hare(root: object, language: object) -> object:
+    def build_hare(root: object, language: object, engine: object = "") -> object:
         return object()
 
     @lru_cache(maxsize=1)
@@ -272,3 +273,32 @@ def test_the_page_reader_shares_the_one_model_rule(monkeypatch: pytest.MonkeyPat
     turtle_converter("models")
     assert pipelines._cached_page_vlm.cache_info().currsize == 0
     assert hare_converter("models", "en") is not hare
+
+
+def test_an_ocr_engine_runs_in_the_hare_pipeline_and_shares_the_one_model_rule(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Building it drops the turtle and the page reader, and it is reused for the same engine."""
+    _fake_builders(monkeypatch)
+    monkeypatch.setattr(gc, "collect", lambda *args: 0)
+    turtle_converter("models")
+    engine = pipelines.ocr_engine_converter("models", "cs", "easyocr")
+    assert pipelines.ocr_engine_converter("models", "cs", "easyocr") is engine
+    assert pipelines._cached_turtle.cache_info().currsize == 0
+    assert hare_converter("models", "cs") is not engine
+
+
+def test_the_hare_pipeline_reads_text_with_the_engine_it_was_built_for(tmp_path: Path) -> None:
+    """Hand Docling the engine's options; without an engine it keeps RapidOCR small."""
+    from docling.datamodel.base_models import InputFormat
+
+    def kind(engine: str) -> str:
+        converter = pipelines._cached_hare(tmp_path, "cs", engine)
+        return converter.format_to_options[InputFormat.PDF].pipeline_options.ocr_options.kind
+
+    try:
+        assert kind("easyocr") == "easyocr"
+        assert kind("rapidocr_medium") == "rapidocr"
+        assert kind("") == "rapidocr"
+    finally:
+        pipelines._cached_hare.cache_clear()

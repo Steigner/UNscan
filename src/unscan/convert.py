@@ -15,7 +15,14 @@ from PIL import Image, ImageOps
 
 from .extra_models import read_snapshot
 from .models import enable_offline_mode, models_ready
-from .pipelines import cancel_scope, hare_converter, page_vlm_converter, turtle_converter
+from .ocr_engines import is_ocr_engine
+from .pipelines import (
+    cancel_scope,
+    hare_converter,
+    ocr_engine_converter,
+    page_vlm_converter,
+    turtle_converter,
+)
 from .settings import SPEEDS, Language, app_dirs
 
 if TYPE_CHECKING:
@@ -177,6 +184,8 @@ def _converter_for(model: str, engine: str, language: Language, root: Path) -> D
         return hare_converter(root, language)
     if model == "turtle":
         return turtle_converter(root)
+    if is_ocr_engine(engine):
+        return ocr_engine_converter(root, language, engine)
     return page_vlm_converter(root, model, engine)
 
 
@@ -192,7 +201,8 @@ def convert(
     Args:
         source: Path to a supported file or a clipboard image.
         model: ``hare``, ``turtle`` or the id of an extra model.
-        language: Preferred language within the installed Fast OCR model.
+        language: Preferred language of the text reader (the Fast model and the classic OCR
+            engines; the page-reading models ignore it).
         on_progress: Optional callback for stage and page updates. Docling logs and
             swallows exceptions raised in it, so it cannot cancel; use ``cancel``.
         cancel: Optional event. Once set, the conversion stops at the next page (hare) or

@@ -214,3 +214,34 @@ def test_delete_models_handles_extra_models(tmp_path: Path) -> None:
     assert not models.models_ready("granite_docling", tmp_path)
     assert not (tmp_path / "folder-a").exists()
     assert extra_models.read_snapshot("granite_docling", tmp_path) is None
+
+
+def test_an_ocr_engine_description_round_trips(tmp_path: Path) -> None:
+    """The Settings list and the converter read the engine key back."""
+    write_snapshot(_model("ocr_easyocr", "EasyOCR"), "easyocr", 153, tmp_path)
+    entry = read_snapshot("ocr_easyocr", tmp_path)
+    assert entry is not None
+    assert (entry["engine"], entry["size_mb"]) == ("easyocr", 153)
+
+
+def test_an_ocr_engine_is_downloaded_by_its_own_module(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Never ask the page-model downloader for it, and never touch Hugging Face."""
+    seen: list[str] = []
+    monkeypatch.setattr(
+        extra_models, "download_ocr_engine", lambda engine, root: seen.append(engine) or "EasyOcr"
+    )
+    write_snapshot(_model("ocr_easyocr", "EasyOCR"), "easyocr", 153, tmp_path)
+    assert download_extra("ocr_easyocr", tmp_path) == "EasyOcr"
+    assert seen == ["easyocr"]
+
+
+def test_deleting_an_ocr_engine_leaves_the_fast_models_files(tmp_path: Path) -> None:
+    """The larger RapidOCR has a folder of its own, next to the Fast model's."""
+    (tmp_path / "RapidOcr").mkdir()
+    (tmp_path / "RapidOcr" / "PP-OCRv6_det_small.onnx").write_text("x", encoding="utf-8")
+    _install(tmp_path, "ocr_rapidocr_medium", "RapidOcr-medium", engine="rapidocr_medium")
+    delete_extra("ocr_rapidocr_medium", tmp_path)
+    assert (tmp_path / "RapidOcr" / "PP-OCRv6_det_small.onnx").is_file()
+    assert not (tmp_path / "RapidOcr-medium").exists()

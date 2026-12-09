@@ -273,9 +273,9 @@ def test_failure_without_a_cancel_request_stays_an_error(
     assert exc.value.text_key == "error.generic"
 
 
-def _extra_model(root: Path, model_id: str = "tiny_ocr") -> None:
+def _extra_model(root: Path, model_id: str = "tiny_ocr", engine: str = "mlx") -> None:
     root.mkdir(parents=True, exist_ok=True)
-    description = {"id": model_id, "engine": "mlx", "size_mb": 5, "name": "Tiny"}
+    description = {"id": model_id, "engine": engine, "size_mb": 5, "name": "Tiny"}
     (root / f"{model_id}.json").write_text(json.dumps(description), encoding="utf-8")
     (root / f"{model_id}.ready").write_text("acme--tiny", encoding="utf-8")
 
@@ -309,3 +309,27 @@ def test_an_extra_model_without_its_description_counts_as_missing(app_home: Path
     with pytest.raises(convert_module.ConversionError) as caught:
         convert_module.convert(Path("x.png"), "tiny_ocr", "cs")
     assert caught.value.text_key == "error.models_missing"
+
+
+def test_an_ocr_engine_reads_text_in_the_chosen_language(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Hand the language and the engine to the hare's pipeline, not to the page reader."""
+    _extra_model(app_dirs().models, "ocr_easyocr", engine="easyocr")
+    png_file = tmp_path / "in.png"
+    Image.new("RGB", (20, 10), "white").save(png_file)
+    seen: list[tuple[str, str]] = []
+
+    def build(root: Path, language: str, engine: str) -> object:
+        seen.append((language, engine))
+        return "converter"
+
+    monkeypatch.setattr(convert_module, "ocr_engine_converter", build)
+    monkeypatch.setattr(
+        convert_module, "page_vlm_converter", lambda *args: pytest.fail("not a page reader")
+    )
+    monkeypatch.setattr(
+        convert_module, "_convert_document", lambda *args: DoclingDocument(name="x")
+    )
+    convert_module.convert(png_file, "ocr_easyocr", "cs")
+    assert seen == [("cs", "easyocr")]

@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 from PIL import Image
 
 from .models import _GLM_MLX_REPO, _turtle_repo
+from .ocr_engines import ocr_options as engine_ocr_options
 from .pipeline_stages import cancel_scope as cancel_scope
 from .pipeline_stages import guard_stages, guarded, is_scanned_page, stop_if_cancelled
 from .settings import Language
@@ -66,6 +67,24 @@ def hare_converter(root: Path, language: Language) -> DocumentConverter:
     return _cached_hare(root, language)
 
 
+def ocr_engine_converter(root: Path, language: Language, engine: str) -> DocumentConverter:
+    """Return the cached standard-pipeline converter that reads text with a classic OCR engine.
+
+    It is the hare's pipeline with another text reader, so it releases the same other converters.
+
+    Args:
+        root: Model directory used as Docling's ``artifacts_path``.
+        language: The language the user chose; the engine turns it into its own code.
+        engine: One of ``ocr_engines.OCR_ENGINES``.
+
+    Returns:
+        A converter for images and PDFs; the last combination is reused.
+    """
+    _release(_cached_turtle)
+    _release(_cached_page_vlm)
+    return _cached_hare(root, language, engine)
+
+
 def turtle_converter(root: Path) -> DocumentConverter:
     """Return the cached converter that reads Heron regions with GLM-OCR.
 
@@ -101,7 +120,7 @@ def page_vlm_converter(root: Path, preset: str, engine: str) -> DocumentConverte
 
 
 @lru_cache(maxsize=1)
-def _cached_hare(root: Path, language: Language) -> DocumentConverter:
+def _cached_hare(root: Path, language: Language, engine: str = "") -> DocumentConverter:
     from docling.datamodel.pipeline_options import OcrMode, PdfPipelineOptions, RapidOcrOptions
     from docling.pipeline.standard_pdf_pipeline import StandardPdfPipeline
     from transformers.utils.logging import disable_progress_bar
@@ -137,7 +156,11 @@ def _cached_hare(root: Path, language: Language) -> DocumentConverter:
         generate_picture_images=True,
         images_scale=1.0,
         # PP-OCRv6 uses one multilingual recognizer, including English.
-        ocr_options=RapidOcrOptions(lang=[f"iso:{language}"], scale=1.5),
+        ocr_options=(
+            engine_ocr_options(engine, root, language)
+            if engine
+            else RapidOcrOptions(lang=[f"iso:{language}"], scale=1.5)
+        ),
     )
     return _pdf_image_converter(ScanAwarePipeline, options)
 
