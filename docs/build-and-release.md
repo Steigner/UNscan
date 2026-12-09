@@ -47,7 +47,9 @@ programs flag it more often.
 The prototype's PyInstaller command needed these settings for Docling. Move them into `app.spec`:
 
 - collect everything from `docling`, `docling_core`, `docling_ibm_models`, `docling_parse`,
-  `rapidocr` and `easyocr` (Docling imports it only when the user picks it);
+  `rapidocr`, `easyocr` and on macOS `ocrmac` (Docling imports the last two only when the user
+  picks them in the options of Fast); keep the transformers model code of GLM-OCR and
+  CodeFormulaV2 (`idefics3`, `llama`, `gpt2`);
 - copy `packaging/licenses` (LGPL-3.0 and GPL-3.0) on every system: python-bidi, which EasyOCR needs;
 - collect `webview` (pywebview and its WebView2 files), `clr_loader`, `pythonnet` on Windows, the
   `web/` folder and the data files of `latex2mathml`;

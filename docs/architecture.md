@@ -39,21 +39,22 @@ All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for 
 |---|---|
 | `__main__.py` | Start the app; `--download` (child process) and `--convert` (command line) |
 | `ui_main.py` | Open the window: size and position from the screen, logging, start of the event loop |
-| `ui_api.py` | `Api`: every method the page may call; turns exceptions into text keys |
+| `ui_api.py`, `ui_models.py` | `Api`: every method the page may call; turns exceptions into text keys. `ui_models.ModelsApi` (inherited) holds the model methods and the options of Fast |
 | `workflow.py` | One conversion at a time in a thread: progress, auto-save, previews, "save as" |
 | `model_manager.py` | The one running model download and the delete guard |
 | `catalog.py` | Read the model catalogue from the project website when the switch is on and the user opens "Add a model…". Show what can run on this computer and the note in the interface language. |
 | `extra_models.py` | Extra models from the catalogue: description file, download (child), delete |
-| `ocr_engines.py` | The classic OCR engines an extra model can use: their folders, download and Docling options |
+| `fast_options.py` | The options of Fast (text reader, tables, formulas and code): the add-ons they need, their download and Docling options |
 | `source_info.py` | Name, size, pixel size and a thumbnail of the chosen file (first page for a PDF) |
 | `export_files.py` | Safe, non-overwriting file names; write a format; open or show a file |
 | `notice.py` | Read `assets/NOTICE.md` (licences, one chapter per licence) into data for the licence dialog |
 | `updates.py` | Opt-in look for a newer GitHub release (off by default) |
 | `tls.py` | The certificates the update check and the model list trust: the system's and certifi's |
 | `texts/` | One module per interface language and the `t()` lookup |
-| `convert.py`, `pipelines.py` | Public conversion API; the cached Docling converters (hare, turtle, extra full-page model, extra OCR engine) |
-| `pipeline_stages.py` | Stage cancellation and scan detection shared by the converters |
+| `convert.py`, `pipelines.py` | Public conversion API; the cached Docling converters (hare with its options, turtle, extra full-page model) |
+| `pipeline_stages.py`, `turtle_regions.py` | Stage cancellation and scan detection shared by the converters; how GLM-OCR reads each region |
 | `export_docx.py`, `export_other.py` | Word; Excel, text, Markdown and the HTML preview |
+| `equations.py` | Formula LaTeX as Word equations (Office Math) and as ODT formula objects (MathML) |
 | `export_odt.py`, `export_ods.py` | OpenDocument text and spreadsheet; `odt_styles.py` (page and styles), `odf.py` (XML, text, zip) |
 | `models.py`, `settings.py` | Model lifecycle, preferences, app folders and the shared language list |
 
@@ -64,7 +65,7 @@ without a window. The web files live in `web/`:
 web/index.html          the page: a CSP without inline code, the icon sprite, the script list
 web/css/                fonts, tokens (Carbon Gray 10 / Gray 100), base, components, layout
 web/js/                 dom, i18n, store, model-info, view-form, view-result, view-overlays,
-                        view-support, actions, actions-output, app
+                        view-support, view-fast, actions, actions-output, actions-fast, app
 web/fonts/, web/img/    IBM Plex (SIL OFL), the hare, turtle and coffee pictures, icon.svg
                         (the favicon, drawn by scripts/icon_art.py)
 ```
@@ -142,6 +143,7 @@ Checked against the OASIS ODF 1.2 schema and opened in Word and Excel (see the r
 | Settings | `%APPDATA%\<App>\settings.json` | `~/Library/Application Support/<App>/settings.json` | `~/.local/share/unscan/config/settings.json` |
 | Models | `%LOCALAPPDATA%\<App>\models\` | `~/Library/Application Support/<App>/models/` | `~/.local/share/unscan/models/` |
 | Extra models | in `models/`: `<id>.json` (description), `<id>.ready` (marker: the folder name), the files in `<repo>/` | same | same |
+| Add-ons of Fast | in `models/`: `fast_<add-on>.ready` and `RapidOcr-medium/`, `EasyOcr/`, `docling-project--CodeFormulaV2/` | same | same |
 | Logs | `%LOCALAPPDATA%\<App>\logs\` | `~/Library/Logs/<App>/` | `~/.local/share/unscan/logs/` |
 
 A missing or broken settings file falls back to defaults. The app never crashes because of it.

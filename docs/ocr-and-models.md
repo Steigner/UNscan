@@ -22,8 +22,8 @@ hard inputs (phone photos, poor scans, formulas, handwriting) is not proven yet;
 3. **RapidOCR** (PP-OCRv6 small, multilingual, ONNX) reads text where the page has no text layer.
 
 - RapidOCR beat EasyOCR on the Czech samples: the same diacritics, 2–4× faster, better punctuation and table
-  cells. EasyOCR left the dependencies on 2026-11-22 and came back on 2026-12-09 only as an extra model
-  (see below).
+  cells. EasyOCR left the dependencies on 2026-11-22 and came back on 2026-12-09 only as an option of
+  Fast (see below).
 - OCR runs at a 1.5× render scale. The bundled checkpoints recognise Czech, English, French,
   German, Italian, Japanese, Polish, Portuguese, Simplified Chinese and Spanish.
 - Digital PDFs keep their exact text. A page where one image covers at least 90 % is OCR'd in full, replacing
@@ -77,15 +77,14 @@ Windows. docling-core has no Word export, so the app writes Word itself (`export
 Settings can show "Add a model…" for enthusiasts. The fast and thorough models are enough for
 most documents. The extra ones are the full-page models of Docling's official
 [model catalogue](https://docling-project.github.io/docling/usage/model_catalog/) (Granite-Docling,
-SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and more) and two
-classic text readers that replace RapidOCR small in the Fast pipeline (see below).
+SmolDocling, Nanonets-OCR2, Dolphin, GOT-OCR 2.0, LightOnOCR, MinerU, Surya and more). Docling's
+other stages (text readers, table modes, formulas and code) are options of Fast instead (below).
 
 - **The catalogue** is `site/models.json`, built by `scripts/build_model_catalog.py` and published
   with the project website (GitHub Pages). The script reads the official page, adds repositories
   and revisions from the installed Docling, download size and licence from the Hugging Face API,
   and our notes from `scripts/model_notes.json`. It also lists OCR engines and building blocks
-  (layout, tables, ...) for the website. The app offers the full-page models and the OCR engines
-  that carry an `ocr` key it knows (`scripts/catalog_ocr.py` adds them).
+  (layout, tables, ...) for the website. The app offers only the full-page models.
   Turn on "Load the latest model list from the website" under Updates in Settings to show
   "Add a model…". Each time it opens, the app reads the list from the website. If that fails,
   it shows an error with "Try again". With the switch off, the app offers only its two default
@@ -107,20 +106,44 @@ classic text readers that replace RapidOCR small in the Fast pipeline (see below
   converters first, so only one model is in memory.
 - **Names and pictures:** any model (also the two built-in ones) can be renamed and given one of 24
   emoji (`settings.ICONS`); they are stored as `model_labels` in `settings.json`.
-- **Classic text readers** (`ocr_engines.py`): the extra model keeps Heron and TableFormer and swaps
-  only the text reader, in `pipelines.ocr_engine_converter` (the Fast pipeline with other options).
-  It reads the language chosen in the header. Each reader keeps its files in a folder of its own, so
-  deleting one never harms the Fast model. The other way round it does: Heron and TableFormer live in
-  Fast's folders, so a reader needs Fast. Add a model shows it as unavailable until Fast is installed
-  (`needs_fast`), a conversion without Fast stops with `error.needs_fast` (also in `convert()`, so
-  the command line gets it), and the delete dialog for Fast names the readers that stop working.
-  EasyOCR's home (`EASYOCR_MODULE_PATH`) is set to `EasyOcr/`, so nothing is written to `~/.EasyOCR`.
-  Two are offered, measured 2026-12-09 with the 10 languages:
-  - **RapidOCR (medium)**: PP-OCRv6 medium, 139 MB in `RapidOcr-medium/`, the three files pinned by path.
-    On our Czech screenshot it read like Fast (one letter worse), slightly slower.
-  - **EasyOCR**: 153 MB in `EasyOcr/` (detector plus recognisers for Latin, English, Chinese and
-    Japanese). About twice as slow as Fast; it dropped dashes and table cells. One script per run.
-  Both are offered although they are not better, because they cost one package and no setup; the
-  catalogue notes say so. Not offered: Tesseract (needs a separate installation and Docling has no
-  downloader for it), macOS Vision (untested: there was no Mac), Surya (a GPL plugin), Nemotron
-  OCR (Linux with CUDA 13) and KServe (needs a server).
+
+## Options of Fast
+
+Settings → Fast → "Options" (shown once Fast is downloaded) chooses three things. They are stored in
+`settings.json` (`fast_reader`, `fast_tables`, `fast_formulas`), are part of the cache key of the Fast
+converter (`fast_options.FastOptions`) and exist on the command line as `--reader`, `--tables` and
+`--formulas`. Measured 2026-12-09 on the laptop above:
+
+- **Text reader**: RapidOCR small (the default); RapidOCR medium (PP-OCRv6 medium, 139 MB in
+  `RapidOcr-medium/`, the three files pinned by path; read like small, one letter worse, slightly
+  slower); EasyOCR (153 MB in `EasyOcr/`, recognisers for Latin, English, Chinese and Japanese, one
+  script per run; about twice as slow, dropped dashes and table cells; `EASYOCR_MODULE_PATH` points
+  to `EasyOcr/`, so nothing goes to `~/.EasyOCR`); macOS Vision (ocrmac, nothing to download, shown
+  only on a Mac, untested: there was no Mac). Not offered: Tesseract (separate installation), Surya
+  (a GPL plugin), Nemotron OCR (Linux with CUDA 13), KServe (a server).
+- **Tables**: TableFormer accurate (default) or fast, both part of Fast. Fast took 9.1 s instead of
+  18.6 s on the Czech table page with the same 178 cells, but misplaced cells of an invoice and a
+  paper table. TableFormerV2 (docling-ibm-models 4.0.5) is left out: it fails with transformers
+  5.24 (`cache` instead of `past_key_values`) and, patched, returned one cell per table.
+- **Formulas and code**: Docling's enrichment with CodeFormulaV2 (640 MB in
+  `docling-project--CodeFormulaV2/`). Formulas get LaTeX, code keeps its lines and indentation.
+  About 13–15 s more per page that has formulas or code, loading included.
+- **Add-ons** are the parts that need a download. The download child takes `fast_<add-on>` and
+  writes `fast_<add-on>.ready`; the `fast_` prefix can never be an extra model's id. Add-ons need
+  Fast (Heron and TableFormer are Fast's files): the page offers them only with Fast installed,
+  deleting Fast deletes them, an option whose files are gone falls back to its default
+  (`ui_models`), and a conversion that lacks one stops with `error.option_missing`.
+
+## Formulas in the output
+
+- A formula has LaTeX only when a formula reader read it: CodeFormulaV2, or GLM-OCR in Thorough
+  (`turtle_regions.keep_formula_text`). Otherwise Docling leaves it empty and
+  `convert.keep_unread_formulas` keeps what the text reader saw as a paragraph.
+- Word: `equations.py` turns LaTeX into MathML (latex2mathml) and that into Office Math: fractions,
+  scripts, roots, sums and integrals, growing brackets, matrices, cases, accents, braces, function
+  names. A formula of its own is a display equation, one inside a sentence stays inline, and LaTeX
+  that cannot be read stays text. 19 sample formulas were checked in Word.
+- ODT: each formula is an embedded formula object (`Object N/content.xml`: MathML with the LaTeX as
+  an annotation; the frame's size is a guess). It passes the ODF 1.2 schema and Word turns the
+  objects into equations; LibreOffice is untested (not installed here).
+- Markdown and text keep Docling's `$$…$$`; the preview shows Docling's MathML.
