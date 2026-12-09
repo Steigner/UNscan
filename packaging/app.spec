@@ -141,6 +141,9 @@ for distribution in (
     "unscan",
 ):
     datas += copy_metadata(distribution)
+# python-bidi (LGPL-3.0) ships its own licence texts and the list of the Rust crates compiled
+# into it in its .dist-info folder.
+datas += copy_metadata("python-bidi")
 
 a = Analysis(  # noqa: F821
     [str(ROOT / "packaging" / "launcher.py")],
@@ -152,6 +155,10 @@ a = Analysis(  # noqa: F821
     hooksconfig={},
     runtime_hooks=[],
     excludes=excludes,
+    # LGPL-3.0 lets users swap the library for their own build. PyInstaller would put python-bidi's
+    # Python files into the archive inside the program, so keep them as plain files next to its
+    # compiled part in _internal/bidi.
+    module_collection_mode={"bidi": "py"},
     noarchive=False,
     optimize=0,
 )

@@ -10,11 +10,13 @@ licence. Read each project's own page for the exact terms of the version we use.
 - [python-docx](https://github.com/python-openxml/python-docx): Writes Word files.
 - [openpyxl](https://openpyxl.readthedocs.io/): Writes Excel files.
 - [QtPy](https://github.com/spyder-ide/qtpy): Connects pywebview to Qt (Linux only).
+- [CRAFT](https://github.com/clovaai/CRAFT-pytorch): Finds the text lines for EasyOCR; its trained model comes with the EasyOCR download.
+  Copyright (c) 2019-present NAVER Corp.
 
 ## Apache-2.0
 
 - [RapidOCR](https://github.com/RapidAI/RapidOCR): Text recognition of the Fast model (PaddleOCR models).
-- [EasyOCR](https://github.com/JaidedAI/EasyOCR): Older text reader (optional download).
+- [EasyOCR](https://github.com/JaidedAI/EasyOCR): Older text reader. Its code ships with the app; its models are downloaded only when you add it.
 - [Docling Heron](https://huggingface.co/docling-project/docling-layout-heron): Finds headings, paragraphs, lists, tables and pictures.
 - [IBM Carbon](https://carbondesignsystem.com/): Design system and icons.
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji): The hare, turtle and coffee pictures.
@@ -347,10 +349,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   The Qt libraries are separate files in the app folder, so you can replace them with your own build.
   Source code: https://code.qt.io/ (Qt) and https://code.qt.io/cgit/pyside/pyside-setup.git/ (PySide6).
   The Linux app includes the LGPL-3.0 and GPL-3.0 texts in its folder _internal/licenses.
-- [python-bidi](https://github.com/MeirKriheli/python-bidi): Orders right-to-left text for EasyOCR (optional download).
-  It is a separate file in the app folder, so you can replace it with your own build.
+- [python-bidi](https://github.com/MeirKriheli/python-bidi): Orders right-to-left text for EasyOCR; it ships with every copy of the app.
+  Its files (Python files and the compiled library) are kept as they are in the bidi folder of the app, so you can replace them with your own build.
   Source code: https://github.com/MeirKriheli/python-bidi.
-  The app includes the LGPL-3.0 and GPL-3.0 texts in its licenses folder.
+  The app includes the LGPL-3.0 and GPL-3.0 texts in its licenses folder, and python-bidi's own notices in its python_bidi .dist-info folder.
 
 ## GPL-2.0 with the bootloader exception
 

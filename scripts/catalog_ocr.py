@@ -3,8 +3,10 @@
 Docling's page only names the OCR engines. The app can run two of them in the standard pipeline
 (see ``src/unscan/ocr_engines.py``): a larger RapidOCR model and EasyOCR. Their sizes are what a
 download measured on 2026-12-09, for all ten interface languages together. The licences are those
-of the projects' code, which publish their weights under the same terms. Both are described as our
-own Czech test showed them: neither beat the Fast model.
+of the projects' code; neither states separate terms for its weights. EasyOCR's text-line finder
+is the CRAFT model (MIT, NAVER), which NOTICE.md names. Both engines only replace the text reader
+of the Fast model, so the app offers them once Fast is installed. Both are described as our own
+Czech test showed them: neither beat the Fast model.
 """
 
 from __future__ import annotations
