@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from unscan import ui_api
+from unscan import ui_api, ui_models
 from unscan.extra_models import read_snapshot
 from unscan.settings import ICONS, LANGUAGES, Settings, app_dirs, load_settings
 from unscan.ui_api import Api
@@ -350,7 +350,7 @@ def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> list[bool]:
         calls.append(online)
         return parse_catalog({"schema": 1, "models": entries}) if online else []
 
-    monkeypatch.setattr(ui_api, "load_catalog", load)
+    monkeypatch.setattr(ui_models, "load_catalog", load)
     monkeypatch.setattr("unscan.catalog.sys.platform", "win32")
     return calls
 
@@ -380,7 +380,7 @@ def test_the_catalogue_reports_load_errors(
         assert online
         raise error("bad catalogue")
 
-    monkeypatch.setattr(ui_api, "load_catalog", broken)
+    monkeypatch.setattr(ui_models, "load_catalog", broken)
     assert Api(Settings(online_catalog=True)).catalog()["error"] == "catalog.failed"
 
 
@@ -452,7 +452,7 @@ def test_names_and_deletions_save_under_the_settings_lock(
     def save(settings: Settings) -> None:
         held.append(api._settings_lock.locked())
 
-    monkeypatch.setattr(ui_api, "save_settings", save)
+    monkeypatch.setattr(ui_models, "save_settings", save)
     api.set_model_label("tiny_ocr", "Moje", "")
     api.delete_model("tiny_ocr")
     assert held == [True, True]

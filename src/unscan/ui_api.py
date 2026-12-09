@@ -21,11 +21,10 @@ from PIL import Image, ImageGrab
 from webview.dom import DOMEventHandler
 
 from . import APP_NAME, SUPPORT_EMBED_URL, SUPPORT_URL, __version__
-from .catalog import CatalogModel, availability, listing, load_catalog, size_for
+from .catalog import CatalogModel
 from .convert import SUPPORTED_SUFFIXES
 from .export_files import documents_folder, open_file, safe_stem, show_in_folder, unique_path
-from .extra_models import read_snapshot, uses_fast, write_snapshot
-from .model_manager import ModelBusyError, ModelManager
+from .model_manager import ModelManager
 from .models import models_ready
 from .notice import load_notice
 from .settings import (
@@ -35,36 +34,24 @@ from .settings import (
     OUTPUT_CHOICES,
     OUTPUT_FORMATS,
     PREVIEW_ONLY,
-    SPEEDS,
     THEMES,
     Language,
     OutputChoice,
     OutputFormat,
     Settings,
     app_dirs,
-    clean_label,
-    is_model_id,
     save_settings,
 )
 from .source_info import SourceInfo, describe_source, is_supported
 from .texts import t, texts_for
+from .ui_models import ModelsApi
+from .ui_models import error as _error
+from .ui_models import usable_model as _usable_model
 from .updates import RELEASES_PAGE, check_for_update
 from .workflow import Job, Workflow, WorkflowBusyError
 
 LOG = logging.getLogger("unscan")
 _LINKS = {"support": SUPPORT_URL, "release": RELEASES_PAGE}
-
-
-def _error(key: str, details: str = "") -> dict[str, object]:
-    return {"error": key, "details": details}
-
-
-def _usable_model(value: object) -> str | None:
-    """Return a model id that is built in or downloaded, otherwise None."""
-    if not is_model_id(value):
-        return None
-    model = cast(str, value)
-    return model if model in SPEEDS or read_snapshot(model, app_dirs().models) else None
 
 
 def _format(value: object) -> OutputFormat | None:
@@ -77,8 +64,8 @@ def _choice(value: object) -> OutputChoice | None:
     return cast(OutputChoice, value) if value in OUTPUT_CHOICES else None
 
 
-class Api:
-    """The bridge between the web page and the Python code."""
+class Api(ModelsApi):
+    """The bridge between the web page and the Python code (the model methods are inherited)."""
 
     def __init__(self, settings: Settings) -> None:
         """Keep the settings and start with no file chosen."""
@@ -117,6 +104,7 @@ class Api:
             "labels": settings.model_labels,
             "icons": list(ICONS),
             "models": self._models.overview(),
+            **self.fast_state(),
             "models_path": str(app_dirs().models),
             "folder": str(documents_folder()),
         }
@@ -254,8 +242,6 @@ class Api:
         model = usable
         if not models_ready(model):
             return _error("error.models_missing")
-        if uses_fast(model, app_dirs().models) and not models_ready("hare"):
-            return _error("error.needs_fast")
         job = Job(
             source=self._source,
             model=model,
@@ -263,6 +249,7 @@ class Api:
             output_format=choice,
             folder=self._output_folder(),
             stem=self._stem(name, choice),
+            fast=self._settings.fast_options(),
         )
         try:
             self._workflow.start(job)
@@ -304,81 +291,6 @@ class Api:
         """Show the saved file in the file manager."""
         return self._with_saved(show_in_folder)
 
-    # ----- models ----------------------------------------------------------------------------
-
-    def catalog(self) -> dict[str, object]:
-        """List the models the user can add from the project website.
-
-        With the switch off, the list is empty and the app stays offline.
-        """
-        try:
-            models = load_catalog(self._settings.online_catalog)
-        except (OSError, ValueError):
-            LOG.exception("Could not read the model catalogue")
-            return _error("catalog.failed")
-        self._catalog = {model.id: model for model in models}
-        installed = {
-            name for name, info in self._models.overview().items() if info.get("installed")
-        }
-        rows = listing(models, installed, language=self._settings.language)
-        return {"models": rows}
-
-    def set_model_label(self, model: str, name: str, icon: str) -> dict[str, object]:
-        """Give a model a name and a picture; empty values restore the defaults."""
-        if _usable_model(model) is None:
-            return _error("error.generic", f"unknown model {model!r}")
-        label = clean_label(name, icon)
-        with self._settings_lock:  # see _save: never write an older copy over a newer choice
-            if label:
-                self._settings.model_labels[model] = label
-            else:
-                self._settings.model_labels.pop(model, None)
-            save_settings(self._settings)
-        return {"labels": self._settings.model_labels}
-
-    def download_model(self, model: str) -> dict[str, object]:
-        """Start downloading a built-in model, or an extra one the catalogue list showed."""
-        if not is_model_id(model):
-            return _error("error.generic", model)
-        if model not in SPEEDS:
-            error = self._prepare_extra(model)
-            if error:
-                return error
-        try:
-            self._models.start(model)
-        except ModelBusyError:
-            return _error("models.busy")
-        except OSError as exc:
-            LOG.exception("Could not start the model download")
-            return _error("models.failed", str(exc))
-        return {}
-
-    def download_status(self) -> dict[str, object]:
-        """Return the download progress and the model list."""
-        return {**self._models.poll(), "models": self._models.overview()}
-
-    def cancel_download(self) -> dict[str, object]:
-        """Stop the running download."""
-        self._models.cancel()
-        return {"models": self._models.overview()}
-
-    def delete_model(self, model: str) -> dict[str, object]:
-        """Remove a model from the disk."""
-        if _usable_model(model) is None:
-            return _error("error.generic", model)
-        if self._workflow.busy:
-            return _error("models.busy")
-        try:
-            self._models.delete(model)
-        except ModelBusyError:
-            return _error("models.busy")
-        except OSError as exc:
-            return _error("error.save_failed", str(exc))
-        with self._settings_lock:
-            if self._settings.model_labels.pop(model, None) is not None:
-                save_settings(self._settings)
-        return {"models": self._models.overview(), "labels": self._settings.model_labels}
-
     def shutdown(self) -> None:
         """Stop background work; the window calls this when it closes."""
         self._workflow.cancel()
@@ -400,23 +312,6 @@ class Api:
             except OSError as exc:
                 setattr(self._settings, name, previous)
                 return _error("settings.save_failed", str(exc))
-        return None
-
-    def _prepare_extra(self, model: str) -> dict[str, object] | None:
-        """Store the description of an extra model before its download; return an error or None."""
-        entry = self._catalog.get(model)
-        if entry is None:
-            return _error("error.generic", f"{model} is not in the list that was shown")
-        engine, reason = availability(entry, fast_ready=models_ready("hare"))
-        if engine is None:
-            if reason == "needs_fast":
-                return _error("error.needs_fast")
-            return _error("error.generic", f"{model} cannot run here: {reason}")
-        try:
-            write_snapshot(entry, engine, size_for(entry, engine), app_dirs().models)
-        except OSError as exc:
-            LOG.exception("Could not store the model description")
-            return _error("models.failed", str(exc))
         return None
 
     @staticmethod
