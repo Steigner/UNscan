@@ -68,17 +68,10 @@ def hare_converter(root: Path, language: Language) -> DocumentConverter:
 
 
 def ocr_engine_converter(root: Path, language: Language, engine: str) -> DocumentConverter:
-    """Return the cached standard-pipeline converter that reads text with a classic OCR engine.
+    """Return the cached hare converter whose text reader is ``engine`` (see ``ocr_engines``).
 
-    It is the hare's pipeline with another text reader, so it releases the same other converters.
-
-    Args:
-        root: Model directory used as Docling's ``artifacts_path``.
-        language: The language the user chose; the engine turns it into its own code.
-        engine: One of ``ocr_engines.OCR_ENGINES``.
-
-    Returns:
-        A converter for images and PDFs; the last combination is reused.
+    It is the hare's pipeline with another text reader, so it releases the same other converters
+    and reuses the last combination of model folder, language and engine.
     """
     _release(_cached_turtle)
     _release(_cached_page_vlm)
