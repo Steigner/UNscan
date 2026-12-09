@@ -28,6 +28,7 @@ LIST_TEXT = "List_20_Contents"
 TABLE_HEAD = "Table_20_Heading"
 TABLE_TEXT = "Table_20_Contents"
 PICTURE = "Picture"
+FORMULA = "Formula"
 HEADINGS = {1: "Heading_20_1", 2: "Heading_20_2", 3: "Heading_20_3"}
 BULLETS = "Bullet_20_List"
 NUMBERS = "Numbering_20_List"
@@ -146,6 +147,7 @@ def _add_paragraph_styles(styles: Element) -> None:
         styles, TABLE_HEAD, "Table Heading", parent=TABLE_TEXT, text={"fo:font-weight": "bold"}
     )
     _paragraph(styles, PICTURE, "Picture", paragraph={"fo:margin-top": "0.212cm"})
+    _paragraph(styles, FORMULA, "Formula", paragraph={"fo:text-align": "center"})
 
 
 def _paragraph(

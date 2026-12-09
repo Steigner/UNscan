@@ -24,7 +24,8 @@ from docling_core.types.doc import (
     TextItem,
 )
 
-from .odf import add_text, document_root, node, write_package
+from .equations import formula_object
+from .odf import add_text, document_root, node, write_package, xml_safe
 from .odt_styles import (
     BOLD,
     BOLD_ITALIC,
@@ -32,6 +33,7 @@ from .odt_styles import (
     CAPTION,
     CODE,
     CONTENT_WIDTH_CM,
+    FORMULA,
     HEADINGS,
     ITALIC,
     LIST_INDENT_CM,
@@ -58,6 +60,7 @@ _TEXT_STYLES = {
     DocItemLabel.CODE: CODE,
 }
 _NUMBER_MARKER = re.compile(r"\W*([0-9]{1,9})\W*")
+_EMBED = {"xlink:type": "simple", "xlink:show": "embed", "xlink:actuate": "onLoad"}
 _CELL_PADDING_CM = 0.4
 _CM_PER_INCH = 2.54
 
@@ -81,7 +84,7 @@ def export_odt(document: DoclingDocument, path: Path) -> None:
     content = document_root("office:document-content")
     content.append(writer.styles)
     writer.write_items(node(node(content, "office:body"), "office:text"), CONTENT_WIDTH_CM)
-    write_package(path, MIME_TYPE, content, styles_document(), writer.pictures)
+    write_package(path, MIME_TYPE, content, styles_document(), writer.pictures, writer.formulas)
 
 
 class _Writer:
@@ -91,6 +94,7 @@ class _Writer:
         self.document = document
         self.styles = node(None, "office:automatic-styles")  # tables and pictures need their own
         self.pictures: dict[str, bytes] = {}
+        self.formulas: dict[str, bytes] = {}  # formula objects by folder name: their MathML
         self._next_number: dict[Element, int] = {}  # numbered lists only
         self._literal: set[str] = set()  # lists whose markers stay text
         self._literal_styles: set[int] = set()
@@ -204,15 +208,43 @@ class _Writer:
         style: str | None = None,
     ) -> None:
         parent = item.parent.resolve(self.document) if item.parent else None
-        if isinstance(parent, InlineGroup) and parent.self_ref in inline:
+        in_line = isinstance(parent, InlineGroup)
+        formula = None
+        if item.label == DocItemLabel.FORMULA and item.text.strip():
+            formula = formula_object(item.text, display=not in_line)
+            style = FORMULA if formula is not None and not in_line else style
+        if in_line and parent.self_ref in inline:
             paragraph = inline[parent.self_ref]  # the pieces of one inline group share a paragraph
         else:
             paragraph = self._new_paragraph(target, item, style)
-            if isinstance(parent, InlineGroup):
+            if in_line:
                 inline[parent.self_ref] = paragraph
         if isinstance(item, ListItem) and (marker := item.marker.strip()):
             add_text(paragraph, f"{marker} ")
-        _add_runs(paragraph, item)
+        if formula is not None:
+            self._write_formula(paragraph, item.text, *formula)
+        else:
+            _add_runs(paragraph, item)
+
+    def _write_formula(
+        self, paragraph: Element, latex: str, content: bytes, width: float, height: float
+    ) -> None:
+        """Add a formula object; its LaTeX is also the frame's description for other readers."""
+        name = f"Object {len(self.formulas) + 1}"
+        self.formulas[name] = content
+        frame = node(
+            paragraph,
+            "draw:frame",
+            {
+                "draw:style-name": "Frame",
+                "draw:name": f"Formula{len(self.formulas)}",
+                "text:anchor-type": "as-char",
+                "svg:width": f"{width:.3f}cm",
+                "svg:height": f"{height:.3f}cm",
+            },
+        )
+        node(frame, "draw:object", {**_EMBED, "xlink:href": f"./{name}"})
+        node(frame, "svg:desc").text = xml_safe(latex)
 
     def _new_paragraph(self, target: Element, item: TextItem, style: str | None) -> Element:
         if isinstance(item, SectionHeaderItem) and style is None:
@@ -387,13 +419,7 @@ class _Writer:
                 "svg:height": f"{height:.3f}cm",
             },
         )
-        reference = {
-            "xlink:href": name,
-            "xlink:type": "simple",
-            "xlink:show": "embed",
-            "xlink:actuate": "onLoad",
-        }
-        node(frame, "draw:image", reference)
+        node(frame, "draw:image", {**_EMBED, "xlink:href": name})
 
 
 def _add_runs(paragraph: Element, item: TextItem) -> None:

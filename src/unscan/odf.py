@@ -29,6 +29,7 @@ NAMESPACES = {
 }
 VERSION = "1.2"
 GENERATOR = "UNscan"
+FORMULA_TYPE = "application/vnd.oasis.opendocument.formula"
 
 _WHITESPACE = re.compile(r"\n|\t| +")
 # Characters XML 1.0 cannot store.
@@ -109,6 +110,7 @@ def write_package(
     content: ET.Element,
     styles: ET.Element,
     pictures: dict[str, bytes] | None = None,
+    formulas: dict[str, bytes] | None = None,
 ) -> None:
     """Write an OpenDocument file.
 
@@ -118,8 +120,10 @@ def write_package(
         content: The ``office:document-content`` element.
         styles: The ``office:document-styles`` element.
         pictures: File name inside the package (``Pictures/image1.png``) and its PNG bytes.
+        formulas: Folder of a formula object inside the package (``Object 1``) and its MathML.
     """
     pictures = pictures or {}
+    formulas = {f"{name}/content.xml": data for name, data in (formulas or {}).items()}
     meta = document_root("office:document-meta")
     node(node(meta, "office:meta"), "meta:generator").text = GENERATOR
     manifest = node(None, "manifest:manifest", {"manifest:version": VERSION})
@@ -135,6 +139,15 @@ def write_package(
     for name in pictures:
         entry = {"manifest:full-path": name, "manifest:media-type": "image/png"}
         node(manifest, "manifest:file-entry", entry)
+    for name in formulas:  # each object is a small formula document in its own folder
+        folder = {
+            "manifest:full-path": name.removesuffix("content.xml"),
+            "manifest:version": VERSION,
+            "manifest:media-type": FORMULA_TYPE,
+        }
+        node(manifest, "manifest:file-entry", folder)
+        entry = {"manifest:full-path": name, "manifest:media-type": "text/xml"}
+        node(manifest, "manifest:file-entry", entry)
 
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as package:
         # The format requires the type first and uncompressed, so file managers can sniff it.
@@ -144,6 +157,8 @@ def write_package(
             package.writestr(name, _xml_bytes(element))
         for name, data in pictures.items():
             package.writestr(name, data, compress_type=zipfile.ZIP_STORED)  # PNG is compressed
+        for name, data in formulas.items():
+            package.writestr(name, data)
 
 
 def _xml_bytes(element: ET.Element) -> bytes:

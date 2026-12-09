@@ -100,7 +100,6 @@ def test_export_odt_headings_paragraphs_code_and_captions(
     assert paragraphs[_CZECH_SENTENCE] == "Standard"
     assert paragraphs["Obrázek 1: Graf"] == "Caption"
     assert paragraphs["print('ahoj')"] == "Preformatted_20_Text"
-    assert paragraphs["E = mc^2"] == "Standard"
     # Page headers and footers are items too; the Word export keeps them as well.
     assert "Firma s.r.o." in paragraphs
     assert "Strana 1" in paragraphs
@@ -239,7 +238,54 @@ def test_export_odt_empty_document_is_still_a_document(tmp_path: Path) -> None:
     assert len(body) == 0
 
 
-@pytest.mark.parametrize("name", ["content.xml", "styles.xml", "meta.xml", "META-INF/manifest.xml"])
+def test_export_odt_formulas_are_formula_objects(tmp_path: Path) -> None:
+    """A formula becomes an embedded MathML object; LaTeX that cannot be read stays text."""
+    document = DoclingDocument(name="Formulas")
+    document.add_formula(r"\frac{a}{b}")
+    group = document.add_inline_group()
+    document.add_text(DocItemLabel.TEXT, "Platí ", parent=group)
+    document.add_formula("x^2", parent=group)
+    document.add_text(DocItemLabel.TEXT, " vždy.", parent=group)
+    document.add_formula(r"\frac{1}{")
+    destination = tmp_path / "formulas.odt"
+    export_odt(document, destination)
+
+    display, sentence, broken = _body(destination)
+    assert display.get(_q("text:style-name")) == "Formula"
+    (frame,) = display
+    assert frame.get(_q("text:anchor-type")) == "as-char"
+    assert float(frame.get(_q("svg:width")).removesuffix("cm")) > 0
+    assert frame.find(_q("draw:object")).get(_q("xlink:href")) == "./Object 1"
+    assert frame.find(_q("svg:desc")).text == r"\frac{a}{b}"
+    assert sentence.get(_q("text:style-name")) == "Standard"
+    assert sentence.text == "Platí "
+    inline = sentence[0]
+    assert inline.find(_q("draw:object")).get(_q("xlink:href")) == "./Object 2"
+    assert sentence[-1].tail == "vždy."  # after the space, which follows the object
+    assert broken.get(_q("text:style-name")) == "Standard"
+    assert _text(broken) == r"\frac{1}{"
+
+    with zipfile.ZipFile(destination) as package:
+        manifest = ET.fromstring(package.read("META-INF/manifest.xml"))
+        math = ET.fromstring(package.read("Object 1/content.xml"))
+        assert "Object 3/content.xml" not in package.namelist()
+    types = {
+        entry.get(_q("manifest:full-path")): entry.get(_q("manifest:media-type"))
+        for entry in manifest
+    }
+    assert types["Object 1/"] == "application/vnd.oasis.opendocument.formula"
+    assert types["Object 2/content.xml"] == "text/xml"
+    mathml = "{http://www.w3.org/1998/Math/MathML}"
+    assert math.tag == f"{mathml}math"
+    assert math.find(f".//{mathml}mfrac") is not None
+    annotation = math.find(f".//{mathml}annotation")
+    assert (annotation.get("encoding"), annotation.text) == ("application/x-tex", r"\frac{a}{b}")
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["content.xml", "styles.xml", "meta.xml", "META-INF/manifest.xml", "Object 1/content.xml"],
+)
 def test_export_odt_parts_are_well_formed(
     sample_document: DoclingDocument, tmp_path: Path, name: str
 ) -> None:
