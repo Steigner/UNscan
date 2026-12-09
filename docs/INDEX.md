@@ -16,7 +16,7 @@ Start here. Every document covers one topic and stays under 150 lines.
 ## Status
 
 - Phase: first public release, version 0.1.0 (2026-12-08).
-- Name: **Unscan** (see [product.md](product.md#name-and-icon)). `<App>` in these docs stands for it.
+- Name: **UNscan** (see [product.md](product.md#name-and-icon)). `<App>` in these docs stands for it.
 
 ## Terms
 

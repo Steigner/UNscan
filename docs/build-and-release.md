@@ -99,7 +99,7 @@ PyInstaller cannot build for another system, so each system builds its own insta
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS.txt               # the file is not damaged
-gh attestation verify Unscan-Setup.exe --repo <owner>/<repository>  # built here, from this commit
+gh attestation verify UNscan-Setup.exe --repo <owner>/<repository>  # built here, from this commit
 ```
 
 Attestations of public repositories are free; a private repository needs GitHub Enterprise Cloud.

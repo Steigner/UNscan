@@ -1,6 +1,6 @@
 # Model catalogue maintenance
 
-The Unscan website hosts the model catalogue. The app ships no copy of it.
+The UNscan website hosts the model catalogue. The app ships no copy of it.
 The monthly check opens an issue for maintainers to review.
 
 ## How the data flows

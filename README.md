@@ -1,10 +1,10 @@
-# Unscan
+# UNscan
 
 Turn a screenshot, web clipping, scan, photo or PDF into a Word document you can actually edit.
 A small, free, open-source desktop app for Windows, macOS and Linux. It runs fully offline.
 
 Free converters often give you Word files full of text boxes, broken tables and wrong
-diacritics. Unscan builds real Word headings, paragraphs, lists and tables instead. It is
+diacritics. UNscan builds real Word headings, paragraphs, lists and tables instead. It is
 built on [Docling](https://github.com/docling-project/docling).
 
 ## What it does
@@ -49,16 +49,16 @@ only while that pop-up is open.
 
 Download the latest installer from the GitHub Releases page of this repository:
 
-- **Windows 10/11 (64-bit):** `Unscan-Setup.exe`. It installs for your user only, so no
+- **Windows 10/11 (64-bit):** `UNscan-Setup.exe`. It installs for your user only, so no
   administrator rights are needed.
-- **macOS on Apple Silicon (M1 and newer):** `Unscan.dmg`. Drag the app to Applications.
-- **Linux (x86_64, glibc 2.35 or newer, for example Ubuntu 22.04):** `Unscan-x86_64.AppImage`.
-  Make it executable (`chmod +x Unscan-x86_64.AppImage`) and run it.
+- **macOS on Apple Silicon (M1 and newer):** `UNscan.dmg`. Drag the app to Applications.
+- **Linux (x86_64, glibc 2.35 or newer, for example Ubuntu 22.04):** `UNscan-x86_64.AppImage`.
+  Make it executable (`chmod +x UNscan-x86_64.AppImage`) and run it.
 
 Early builds are not code-signed. Windows SmartScreen may warn you ("More info", then "Run
 anyway"), and macOS may ask you to allow the app in System Settings, Privacy & Security.
 Uninstalling keeps downloaded models. Settings deletes the Fast models. To remove all
-downloaded models, including Turtle models, remove the `Unscan` folder in
+downloaded models, including Turtle models, remove the `UNscan` folder in
 `%LOCALAPPDATA%` (Windows), `~/Library/Application Support` (macOS) or `~/.local/share/unscan`
 (Linux).
 
@@ -95,8 +95,8 @@ On pushes to `main` and on pull requests, GitHub runs the tests on Windows, macO
 uv run pyinstaller packaging/app.spec --noconfirm
 ```
 
-This writes `dist/Unscan/` (Windows, Linux) or `dist/Unscan.app` (macOS). On Linux,
-`bash packaging/appimage.sh` then makes `dist/Unscan-x86_64.AppImage`. On Windows,
+This writes `dist/UNscan/` (Windows, Linux) or `dist/UNscan.app` (macOS). On Linux,
+`bash packaging/appimage.sh` then makes `dist/UNscan-x86_64.AppImage`. On Windows,
 [Inno Setup](https://jrsoftware.org/isinfo.php) then turns the folder into an installer:
 `iscc /DAppVersion=0.1.0 packaging\windows.iss`. PyInstaller cannot build for another system,
 so each system builds its own installer.
@@ -130,7 +130,7 @@ All design documents are in [docs/](docs/INDEX.md): [product](docs/product.md),
 
 ## Licence and credits
 
-Unscan is released under the [MIT licence](LICENSE). It stands on the work of others:
+UNscan is released under the [MIT licence](LICENSE). It stands on the work of others:
 
 - [Docling](https://github.com/docling-project/docling) (MIT), the document conversion engine.
 - [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) (MIT), the model behind the Thorough mode.
