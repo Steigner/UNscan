@@ -8,6 +8,7 @@ import pytest
 
 from unscan import __main__
 from unscan.__main__ import main
+from unscan.fast_options import FastOptions
 from unscan.settings import Speed, app_dirs
 
 
@@ -68,3 +69,22 @@ def test_main_accepts_every_output_format(name: str, monkeypatch: pytest.MonkeyP
 def test_main_rejects_an_unknown_output_format(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--convert", "in.png", "out.pdf"]) == 2
     assert "output must end in .docx, .xlsx, .odt, .ods, .txt, or .md" in capsys.readouterr().err
+
+
+def test_main_passes_the_options_of_the_fast_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    called: list[FastOptions] = []
+    monkeypatch.setattr(
+        __main__, "_convert", lambda source, output, speed, language, fast: called.append(fast) or 0
+    )
+    arguments = ["--convert", "in.png", "out.docx", "--reader", "easyocr", "--formulas"]
+    assert main(arguments) == 0
+    assert main(["--convert", "in.png", "out.docx"]) == 0
+    assert called == [FastOptions(reader="easyocr", formulas=True), FastOptions()]
+
+
+def test_main_download_takes_no_options_of_the_fast_model(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    status = tmp_path / "status.txt"
+    assert main(["--download", "fast_easyocr", "--status-file", str(status), "--formulas"]) == 2
+    assert "accepts no conversion options" in capsys.readouterr().err

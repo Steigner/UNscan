@@ -24,6 +24,7 @@ from unscan.convert import (
     prepare_input,
     remove_repeated_headers,
 )
+from unscan.fast_options import FastOptions
 from unscan.settings import app_dirs
 
 
@@ -311,39 +312,63 @@ def test_an_extra_model_without_its_description_counts_as_missing(app_home: Path
     assert caught.value.text_key == "error.models_missing"
 
 
-def test_an_ocr_engine_reads_text_in_the_chosen_language(
+def test_the_fast_model_reads_with_the_chosen_options(
     app_home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """Hand the language and the engine to the hare's pipeline, not to the page reader."""
-    _extra_model(app_dirs().models, "ocr_easyocr", engine="easyocr")
-    (app_dirs().models / "hare.ready").write_text("", encoding="utf-8")
+    """Hand the language and the options to the hare's pipeline."""
+    root = app_dirs().models
+    root.mkdir(parents=True)
+    for marker in ("hare", "fast_easyocr"):
+        (root / f"{marker}.ready").write_text("", encoding="utf-8")
     png_file = tmp_path / "in.png"
     Image.new("RGB", (20, 10), "white").save(png_file)
-    seen: list[tuple[str, str]] = []
+    seen: list[tuple[str, FastOptions]] = []
 
-    def build(root: Path, language: str, engine: str) -> object:
-        seen.append((language, engine))
+    def build(root: Path, language: str, options: FastOptions) -> object:
+        seen.append((language, options))
         return "converter"
 
-    monkeypatch.setattr(convert_module, "ocr_engine_converter", build)
-    monkeypatch.setattr(
-        convert_module, "page_vlm_converter", lambda *args: pytest.fail("not a page reader")
-    )
+    monkeypatch.setattr(convert_module, "hare_converter", build)
     monkeypatch.setattr(
         convert_module, "_convert_document", lambda *args: DoclingDocument(name="x")
     )
-    convert_module.convert(png_file, "ocr_easyocr", "cs")
-    assert seen == [("cs", "easyocr")]
+    options = FastOptions(reader="easyocr", tables="fast")
+    convert_module.convert(png_file, "hare", "cs", fast=options)
+    convert_module.convert(png_file, "hare", "de")
+    assert seen == [("cs", options), ("de", FastOptions())]
 
 
-def test_an_ocr_engine_without_the_fast_model_asks_for_it(
+def test_a_missing_option_of_the_fast_model_is_named(
     app_home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """Say that Fast is needed instead of failing inside Docling without Heron."""
-    _extra_model(app_dirs().models, "ocr_easyocr", engine="easyocr")
-    monkeypatch.setattr(
-        convert_module, "ocr_engine_converter", lambda *args: pytest.fail("must not load")
-    )
+    """Say which option is gone instead of failing inside Docling without its files."""
+    root = app_dirs().models
+    root.mkdir(parents=True)
+    (root / "hare.ready").write_text("", encoding="utf-8")
+    monkeypatch.setattr(convert_module, "hare_converter", lambda *args: pytest.fail("no load"))
     with pytest.raises(convert_module.ConversionError) as caught:
-        convert_module.convert(tmp_path / "in.png", "ocr_easyocr", "cs")
-    assert caught.value.text_key == "error.needs_fast"
+        options = FastOptions(reader="rapidocr_medium", formulas=True)
+        convert_module.convert(tmp_path / "in.png", "hare", "cs", fast=options)
+    assert caught.value.text_key == "error.option_missing"
+    assert caught.value.details == "rapidocr_medium, codeformula"
+
+
+def test_a_formula_no_reader_read_keeps_the_text_readers_text() -> None:
+    """Docling leaves its text empty; every export would drop the formula."""
+    document = DoclingDocument(name="x")
+    document.add_text(label=DocItemLabel.TEXT, text="Before", orig="Before")
+    document.add_text(label=DocItemLabel.FORMULA, text="", orig="a2 + 8 = 12")
+    document.add_text(label=DocItemLabel.FORMULA, text="a^{2}", orig="a2")
+    document.add_text(label=DocItemLabel.FORMULA, text="", orig=" ")
+    document.add_text(label=DocItemLabel.TEXT, text="After", orig="After")
+
+    convert_module.keep_unread_formulas(document)
+
+    shown = [(item.label, item.text) for item, _ in document.iterate_items()]
+    assert shown == [
+        (DocItemLabel.TEXT, "Before"),
+        (DocItemLabel.TEXT, "a2 + 8 = 12"),
+        (DocItemLabel.FORMULA, "a^{2}"),
+        (DocItemLabel.FORMULA, ""),
+        (DocItemLabel.TEXT, "After"),
+    ]

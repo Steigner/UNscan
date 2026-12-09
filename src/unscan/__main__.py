@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import cast
 
 from . import APP_NAME
+from .fast_options import READERS, TABLE_MODES, FastOptions
 from .models import enable_offline_mode, run_download
 from .settings import (
     LANGUAGE_CODES,
@@ -41,14 +42,15 @@ def _download(speed: str, status_file: Path) -> int:
         return 1
 
 
-def _convert(source: Path, output: Path, speed: str, language: Language) -> int:
+def _convert(source: Path, output: Path, speed: str, language: Language, fast: FastOptions) -> int:
     from .convert import ConversionError, convert
     from .export_files import exporters
     from .export_other import NoTablesError
     from .texts import t
 
     try:
-        exporters()[_output_format(output)](convert(source, speed, language), output)
+        document = convert(source, speed, language, fast=fast)
+        exporters()[_output_format(output)](document, output)
     except ConversionError as exc:
         print(t(exc.text_key, language), file=sys.stderr)
         if exc.details:
@@ -109,10 +111,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--status-file", type=Path)
     parser.add_argument("--speed", metavar="MODEL", type=_model_argument)
     parser.add_argument("--language", choices=LANGUAGE_CODES)
+    # The options of the Fast model (see fast_options); other models ignore them.
+    parser.add_argument("--reader", choices=READERS)
+    parser.add_argument("--tables", choices=TABLE_MODES)
+    parser.add_argument("--formulas", action="store_true")
     try:
         args = parser.parse_args(arguments)
+        conversion_options = (args.speed, args.language, args.reader, args.tables)
         if args.download is not None:
-            if args.status_file is None or args.speed is not None or args.language is not None:
+            if args.status_file is None or args.formulas or any(conversion_options):
                 parser.error("--download requires --status-file and accepts no conversion options")
             return _download(args.download, args.status_file)
 
@@ -126,7 +133,9 @@ def main(argv: list[str] | None = None) -> int:
         return int(exc.code)
 
     enable_offline_mode()
-    return _convert(source, output, args.speed or "hare", args.language or "en")
+    default = FastOptions()
+    fast = FastOptions(args.reader or default.reader, args.tables or default.tables, args.formulas)
+    return _convert(source, output, args.speed or "hare", args.language or "en", fast)
 
 
 if __name__ == "__main__":

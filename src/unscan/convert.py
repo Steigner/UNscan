@@ -14,15 +14,9 @@ from typing import TYPE_CHECKING, Literal
 from PIL import Image, ImageOps
 
 from .extra_models import read_snapshot
+from .fast_options import FastOptions, missing
 from .models import enable_offline_mode, models_ready
-from .ocr_engines import is_ocr_engine
-from .pipelines import (
-    cancel_scope,
-    hare_converter,
-    ocr_engine_converter,
-    page_vlm_converter,
-    turtle_converter,
-)
+from .pipelines import cancel_scope, hare_converter, page_vlm_converter, turtle_converter
 from .settings import SPEEDS, Language, app_dirs
 
 if TYPE_CHECKING:
@@ -146,6 +140,39 @@ def remove_repeated_headers(document: DoclingDocument) -> DoclingDocument:
     return document
 
 
+def keep_unread_formulas(document: DoclingDocument) -> DoclingDocument:
+    """Turn each formula that no formula reader read into a paragraph of the text reader's text.
+
+    Docling leaves such a formula's text empty, so every export would drop it, although the text
+    reader saw something there (``orig``).
+
+    Args:
+        document: The converted document; it is modified in place.
+
+    Returns:
+        The same document.
+    """
+    from docling_core.types.doc import DocItemLabel
+
+    unread = [
+        item
+        for item in document.texts
+        if item.label == DocItemLabel.FORMULA and not item.text and item.orig.strip()
+    ]
+    for item in unread:
+        document.insert_text(
+            sibling=item,
+            label=DocItemLabel.TEXT,
+            text=item.orig,
+            orig=item.orig,
+            prov=item.prov[0] if item.prov else None,
+            content_layer=item.content_layer,
+        )
+    if unread:
+        document.delete_items(node_items=unread)
+    return document
+
+
 def _convert_document(
     converter: DocumentConverter,
     path: Path,
@@ -178,14 +205,14 @@ def _convert_document(
     return result.document
 
 
-def _converter_for(model: str, engine: str, language: Language, root: Path) -> DocumentConverter:
+def _converter_for(
+    model: str, engine: str, language: Language, root: Path, fast: FastOptions
+) -> DocumentConverter:
     """Return the Docling converter for a model; ``engine`` is only used by extra models."""
     if model == "hare":
-        return hare_converter(root, language)
+        return hare_converter(root, language, fast)
     if model == "turtle":
         return turtle_converter(root)
-    if is_ocr_engine(engine):
-        return ocr_engine_converter(root, language, engine)
     return page_vlm_converter(root, model, engine)
 
 
@@ -195,25 +222,27 @@ def convert(
     language: Language,
     on_progress: Callable[[Progress], None] | None = None,
     cancel: threading.Event | None = None,
+    fast: FastOptions | None = None,
 ) -> DoclingDocument:
     """Convert an image or PDF with the selected offline pipeline.
 
     Args:
         source: Path to a supported file or a clipboard image.
         model: ``hare``, ``turtle`` or the id of an extra model.
-        language: Preferred language of the text reader (the Fast model and the classic OCR
-            engines; the page-reading models ignore it).
+        language: Preferred language of the Fast model's text reader (the other models ignore
+            it).
         on_progress: Optional callback for stage and page updates. Docling logs and
             swallows exceptions raised in it, so it cannot cancel; use ``cancel``.
         cancel: Optional event. Once set, the conversion stops at the next page (hare) or
             the next page or region (turtle); the page being read at that moment finishes.
+        fast: The Fast model's readers; the defaults when None. Other models ignore them.
 
     Returns:
         The structured document with repeated page furniture removed.
 
     Raises:
-        ConversionError: Models are missing (for a classic OCR engine also the Fast model), the
-            input is invalid, or conversion fails.
+        ConversionError: Models are missing (for Fast also a chosen option), the input is
+            invalid, or conversion fails.
         ConversionCancelled: ``cancel`` was set before the conversion finished.
     """
     if cancel is not None and cancel.is_set():
@@ -225,9 +254,10 @@ def convert(
     if model not in SPEEDS and extra is None:
         raise ConversionError("error.models_missing", str(root))
     engine = str(extra["engine"]) if extra else ""
-    if is_ocr_engine(engine) and not models_ready("hare", root):
-        # The engine reads text only; the layout and table models are Fast's.
-        raise ConversionError("error.needs_fast", str(root))
+    fast = fast or FastOptions()
+    lacking = missing(fast, root) if model == "hare" else []
+    if lacking:
+        raise ConversionError("error.option_missing", ", ".join(lacking))
 
     enable_offline_mode()
     with TemporaryDirectory() as directory:
@@ -236,9 +266,9 @@ def convert(
             on_progress(Progress("loading_models"))
         try:
             with cancel_scope(cancel):
-                converter = _converter_for(model, engine, language, root)
+                converter = _converter_for(model, engine, language, root, fast)
                 document = _convert_document(converter, path.resolve(), on_progress, cancel)
-            return remove_repeated_headers(document)
+            return keep_unread_formulas(remove_repeated_headers(document))
         except (ConversionError, ConversionCancelled):
             raise
         except Exception as exc:

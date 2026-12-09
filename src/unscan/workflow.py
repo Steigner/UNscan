@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, Literal
 from PIL import Image
 
 from .export_files import export_document
+from .fast_options import FastOptions
 from .settings import PREVIEW_ONLY, Language, OutputChoice, OutputFormat
 
 if TYPE_CHECKING:
@@ -42,6 +43,7 @@ class Job:
     output_format: OutputChoice  # "preview" shows the result and saves no file
     folder: Path
     stem: str
+    fast: FastOptions = field(default_factory=FastOptions)  # used when ``model`` is Fast
     cancel: threading.Event = field(default_factory=threading.Event)
     started: float = field(default_factory=time.monotonic)
     phase: Phase = "converting"
@@ -175,7 +177,9 @@ class Workflow:
                 def progress(update: Progress) -> None:
                     job.progress = update
 
-                document = convert(job.source, job.model, job.language, progress, cancel=job.cancel)
+                document = convert(
+                    job.source, job.model, job.language, progress, job.cancel, job.fast
+                )
             except ConversionCancelled:
                 return
             except ConversionError as exc:

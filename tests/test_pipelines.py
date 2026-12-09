@@ -15,6 +15,7 @@ from docling_core.types.doc import BoundingBox, DocItemLabel, Size
 from PIL import Image
 
 from unscan import pipeline_stages, pipelines, turtle_regions
+from unscan.fast_options import FastOptions
 from unscan.pipelines import hare_converter, turtle_converter, turtle_thread_count
 from unscan.turtle_regions import turtle_image_scale, turtle_text_scale
 
@@ -50,7 +51,7 @@ def test_importing_the_converters_does_not_load_docling() -> None:
 
 def _fake_builders(monkeypatch: pytest.MonkeyPatch) -> None:
     @lru_cache(maxsize=1)
-    def build_hare(root: object, language: object, engine: object = "") -> object:
+    def build_hare(root: object, language: object, fast: object) -> object:
         return object()
 
     @lru_cache(maxsize=1)
@@ -219,7 +220,11 @@ def test_cancel_scope_is_inactive_outside_its_block() -> None:
 
 def _stage_models(**models: object) -> SimpleNamespace:
     names = "preprocessing layout ocr table assemble".split()
-    return SimpleNamespace(**{f"{name}_model": models.get(name, lambda *_: []) for name in names})
+    pipeline = SimpleNamespace(
+        **{f"{name}_model": models.get(name, lambda *_: []) for name in names}
+    )
+    pipeline.enrichment_pipe = []
+    return pipeline
 
 
 def test_guarded_stage_stops_the_remaining_pages_once_cancelled() -> None:
@@ -248,7 +253,7 @@ def test_guarded_stage_stops_the_remaining_pages_once_cancelled() -> None:
 
 def test_every_stage_model_is_guarded() -> None:
     pipeline = _stage_models()
-    originals = vars(pipeline).copy()
+    originals = {name: model for name, model in vars(pipeline).items() if name.endswith("_model")}
     cancel = threading.Event()
     cancel.set()
 
@@ -274,31 +279,61 @@ def test_the_page_reader_shares_the_one_model_rule(monkeypatch: pytest.MonkeyPat
     assert hare_converter("models", "en") is not hare
 
 
-def test_an_ocr_engine_runs_in_the_hare_pipeline_and_shares_the_one_model_rule(
+def test_options_of_the_fast_model_get_their_own_cached_converter(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Building it drops the turtle and the page reader, and it is reused for the same engine."""
+    """The same options reuse the converter; other options build a new one."""
     _fake_builders(monkeypatch)
     monkeypatch.setattr(gc, "collect", lambda *args: 0)
     turtle_converter("models")
-    engine = pipelines.ocr_engine_converter("models", "cs", "easyocr")
-    assert pipelines.ocr_engine_converter("models", "cs", "easyocr") is engine
+    easy = hare_converter("models", "cs", FastOptions(reader="easyocr"))
+    assert hare_converter("models", "cs", FastOptions(reader="easyocr")) is easy
     assert pipelines._cached_turtle.cache_info().currsize == 0
-    assert hare_converter("models", "cs") is not engine
+    assert hare_converter("models", "cs") is not easy
 
 
-def test_the_hare_pipeline_reads_text_with_the_engine_it_was_built_for(tmp_path: Path) -> None:
-    """Hand Docling the engine's options; without an engine it keeps RapidOCR small."""
+def test_the_formula_reader_is_guarded_and_keeps_what_docling_asks_for() -> None:
+    """Docling calls it with keywords and also reads its other members."""
+    cancel = threading.Event()
+    calls: list[dict[str, object]] = []
+
+    def read(**kwargs: object) -> list[object]:
+        calls.append(kwargs)
+        return []
+
+    read.elements_batch_size = 4  # type: ignore[attr-defined]
+    pipeline = _stage_models()
+    pipeline.enrichment_pipe = [read]
+    pipeline_stages.guard_stages(pipeline)
+    guarded = pipeline.enrichment_pipe[0]
+    with pipelines.cancel_scope(cancel):
+        guarded(doc="d", element_batch=[1])
+        cancel.set()
+        with pytest.raises(pipeline_stages._Cancelled):
+            guarded(doc="d", element_batch=[2])
+    assert calls == [{"doc": "d", "element_batch": [1]}]
+    assert guarded.elements_batch_size == 4
+
+
+def test_the_hare_pipeline_hands_docling_the_chosen_readers(tmp_path: Path) -> None:
+    """Text reader, table reader and the formula reader reach Docling's options."""
     from docling.datamodel.base_models import InputFormat
 
-    def kind(engine: str) -> str:
-        converter = pipelines._cached_hare(tmp_path, "cs", engine)
-        return converter.format_to_options[InputFormat.PDF].pipeline_options.ocr_options.kind
+    def options(fast: FastOptions) -> object:
+        converter = pipelines._cached_hare(tmp_path, "cs", fast)
+        return converter.format_to_options[InputFormat.PDF].pipeline_options
 
     try:
-        assert kind("easyocr") == "easyocr"
-        assert kind("rapidocr_medium") == "rapidocr"
-        assert kind("") == "rapidocr"
+        default = options(FastOptions())
+        assert default.ocr_options.kind == "rapidocr" and default.ocr_options.model_size != "medium"
+        assert default.table_structure_options.mode.value == "accurate"
+        assert not default.do_formula_enrichment and not default.do_code_enrichment
+        chosen = options(FastOptions("easyocr", "fast", formulas=True))
+        assert chosen.ocr_options.kind == "easyocr"
+        assert chosen.table_structure_options.mode.value == "fast"
+        assert chosen.do_formula_enrichment and chosen.do_code_enrichment
+        assert chosen.code_formula_options.model_spec.name == "CodeFormulaV2"
+        assert chosen.code_formula_options.engine_options.engine_type.value == "transformers"
     finally:
         pipelines._cached_hare.cache_clear()
 

@@ -13,8 +13,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from . import fast_options
+from .fast_options import FastOptions
 from .models import _GLM_MLX_REPO, _turtle_repo
-from .ocr_engines import ocr_options as engine_ocr_options
 from .pipeline_stages import cancel_scope as cancel_scope
 from .pipeline_stages import guard_stages, guarded, is_scanned_page
 from .settings import Language
@@ -41,33 +42,26 @@ def _release(cache: Callable[..., object]) -> None:
         gc.collect()
 
 
-def hare_converter(root: Path, language: Language) -> DocumentConverter:
-    """Return the cached standard-pipeline converter with RapidOCR.
+def hare_converter(
+    root: Path, language: Language, options: FastOptions | None = None
+) -> DocumentConverter:
+    """Return the cached standard-pipeline converter with the Fast model's chosen readers.
 
     Only one speed's converter stays resident: building this one releases the turtle's.
     Scanned pages in a mixed PDF get full-page OCR; other pages keep native text.
 
     Args:
         root: Model directory used as Docling's ``artifacts_path``.
-        language: Preferred language for the bundled RapidOCR recognizer.
+        language: Preferred language of the text reader.
+        options: The text, table and formula readers (see ``fast_options``); the defaults when
+            None.
 
     Returns:
         A converter for images and PDFs; the last combination is reused.
     """
     _release(_cached_turtle)
     _release(_cached_page_vlm)
-    return _cached_hare(root, language)
-
-
-def ocr_engine_converter(root: Path, language: Language, engine: str) -> DocumentConverter:
-    """Return the cached hare converter whose text reader is ``engine`` (see ``ocr_engines``).
-
-    It is the hare's pipeline with another text reader, so it releases the same other converters
-    and reuses the last combination of model folder, language and engine.
-    """
-    _release(_cached_turtle)
-    _release(_cached_page_vlm)
-    return _cached_hare(root, language, engine)
+    return _cached_hare(root, language, options or FastOptions())
 
 
 def turtle_converter(root: Path) -> DocumentConverter:
@@ -105,8 +99,8 @@ def page_vlm_converter(root: Path, preset: str, engine: str) -> DocumentConverte
 
 
 @lru_cache(maxsize=1)
-def _cached_hare(root: Path, language: Language, engine: str = "") -> DocumentConverter:
-    from docling.datamodel.pipeline_options import OcrMode, PdfPipelineOptions, RapidOcrOptions
+def _cached_hare(root: Path, language: Language, fast: FastOptions) -> DocumentConverter:
+    from docling.datamodel.pipeline_options import OcrMode, PdfPipelineOptions
     from docling.pipeline.standard_pdf_pipeline import StandardPdfPipeline
     from transformers.utils.logging import disable_progress_bar
 
@@ -140,13 +134,14 @@ def _cached_hare(root: Path, language: Language, engine: str = "") -> DocumentCo
         do_table_structure=True,
         generate_picture_images=True,
         images_scale=1.0,
-        # PP-OCRv6 uses one multilingual recognizer, including English.
-        ocr_options=(
-            engine_ocr_options(engine, root, language)
-            if engine
-            else RapidOcrOptions(lang=[f"iso:{language}"], scale=1.5)
-        ),
+        ocr_options=fast_options.ocr_options(fast.reader, root, language),
+        table_structure_options=fast_options.table_options(fast.tables),
+        do_code_enrichment=fast.formulas,
+        do_formula_enrichment=fast.formulas,
     )
+    if fast.formulas:
+        engine = _transformers_options(options.accelerator_options)
+        options.code_formula_options = fast_options.code_formula_options(engine)
     return _pdf_image_converter(ScanAwarePipeline, options)
 
 

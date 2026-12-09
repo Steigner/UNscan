@@ -57,10 +57,28 @@ def guarded(model: Callable[..., Iterable[Page]]) -> Callable[..., Iterable[Page
     return run
 
 
+class _GuardedEnrichment:
+    """An enrichment model (such as the formula reader) that refuses its next batch after a cancel.
+
+    Docling asks an enrichment model for more than the call, so everything else is passed on.
+    """
+
+    def __init__(self, model: Callable[..., Iterable[object]]) -> None:
+        self._model = model
+
+    def __getattr__(self, name: str) -> object:
+        return getattr(self._model, name)
+
+    def __call__(self, *args: object, **kwargs: object) -> Iterable[object]:
+        stop_if_cancelled()
+        return self._model(*args, **kwargs)
+
+
 def guard_stages(pipeline: StandardPdfPipeline) -> None:
     """Make every stage model of a built pipeline refuse its next batch after a cancel."""
     for stage in "preprocessing layout ocr table assemble".split():
         setattr(pipeline, f"{stage}_model", guarded(getattr(pipeline, f"{stage}_model")))
+    pipeline.enrichment_pipe = [_GuardedEnrichment(model) for model in pipeline.enrichment_pipe]
 
 
 def is_scanned_page(page: Page) -> bool:

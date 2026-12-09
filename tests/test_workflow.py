@@ -48,7 +48,7 @@ def test_a_conversion_finishes_saves_and_previews(
 ) -> None:
     """Report progress, then save next to the chosen folder and offer every preview."""
 
-    def fake(source, speed, language, on_progress, cancel):
+    def fake(source, speed, language, on_progress, cancel, fast):
         on_progress(Progress("converting", 1, 3))
         return sample_document
 
@@ -85,7 +85,7 @@ def test_progress_is_reported_while_converting(
     """Show the stage and the page numbers while the pipeline works."""
     release = threading.Event()
 
-    def fake(source, speed, language, on_progress, cancel):
+    def fake(source, speed, language, on_progress, cancel, fast):
         on_progress(Progress("converting", 2, 5))
         release.wait(10)
         return sample_document
@@ -146,7 +146,7 @@ def test_cancel_discards_the_result_and_the_next_job_waits(
     order: list[str] = []
     started, release = threading.Event(), threading.Event()
 
-    def fake(source, speed, language, on_progress, cancel):
+    def fake(source, speed, language, on_progress, cancel, fast):
         order.append("start")
         started.set()
         release.wait(10)
