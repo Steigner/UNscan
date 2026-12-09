@@ -14,14 +14,9 @@ from docling.datamodel.base_models import Cluster, VlmStopReason
 from docling_core.types.doc import BoundingBox, DocItemLabel, Size
 from PIL import Image
 
-from unscan import pipeline_stages, pipelines
-from unscan.pipelines import (
-    hare_converter,
-    turtle_converter,
-    turtle_image_scale,
-    turtle_text_scale,
-    turtle_thread_count,
-)
+from unscan import pipeline_stages, pipelines, turtle_regions
+from unscan.pipelines import hare_converter, turtle_converter, turtle_thread_count
+from unscan.turtle_regions import turtle_image_scale, turtle_text_scale
 
 
 def test_turtle_page_images_are_downscaled() -> None:
@@ -126,7 +121,7 @@ def test_region_cut_by_the_token_limit_keeps_text_and_marks_it(
     page = _page([_text_cluster()])
 
     with caplog.at_level(logging.WARNING, logger="unscan.pipelines"):
-        texts = pipelines._recognize_turtle_page(page, _stage(VlmStopReason.LENGTH))
+        texts = turtle_regions._recognize_turtle_page(page, _stage(VlmStopReason.LENGTH))
 
     assert texts == {0: "partial text […]"}
     assert "page 3, region 0" in caplog.text
@@ -136,13 +131,15 @@ def test_region_with_an_inference_error_still_fails() -> None:
     page = _page([_text_cluster()])
 
     with pytest.raises(RuntimeError, match="GLM-OCR"):
-        pipelines._recognize_turtle_page(page, _stage(VlmStopReason.INFERENCE_ERROR))
+        turtle_regions._recognize_turtle_page(page, _stage(VlmStopReason.INFERENCE_ERROR))
 
 
 def test_finished_region_has_no_marker() -> None:
     page = _page([_text_cluster()])
 
-    texts = pipelines._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE, "# Done"))
+    texts = turtle_regions._recognize_turtle_page(
+        page, _stage(VlmStopReason.END_OF_SEQUENCE, "# Done")
+    )
 
     assert texts == {0: "Done"}
 
@@ -153,7 +150,9 @@ def test_page_with_only_pictures_is_read_as_a_whole(picture_ids: list[int]) -> N
     pictures = [Cluster(id=i, label=DocItemLabel.PICTURE, bbox=bbox) for i in picture_ids]
     page = _page(pictures)
 
-    texts = pipelines._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE, "INVOICE"))
+    texts = turtle_regions._recognize_turtle_page(
+        page, _stage(VlmStopReason.END_OF_SEQUENCE, "INVOICE")
+    )
 
     page_cluster = page.predictions.layout.clusters[-1]
     assert page_cluster.label == DocItemLabel.TEXT
@@ -169,9 +168,9 @@ def test_page_with_only_pictures_is_read_as_a_whole(picture_ids: list[int]) -> N
 )
 def test_cut_table_keeps_the_marker_in_its_last_cell(cut: str) -> None:
     cluster = Cluster(id=0, label=DocItemLabel.TABLE, bbox=BoundingBox(l=0, t=0, r=10, b=10))
-    content = cut + pipelines._TRUNCATION_MARKER
+    content = cut + turtle_regions.TRUNCATION_MARKER
 
-    table = pipelines._turtle_table(SimpleNamespace(page_no=1), cluster, content)
+    table = turtle_regions._turtle_table(SimpleNamespace(page_no=1), cluster, content)
 
     assert table.num_cols == 2
     assert table.table_cells[-1].text == "2 […]"
@@ -180,7 +179,7 @@ def test_cut_table_keeps_the_marker_in_its_last_cell(cut: str) -> None:
 def test_page_with_a_text_region_gets_no_extra_cluster() -> None:
     page = _page([_text_cluster()])
 
-    pipelines._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE))
+    turtle_regions._recognize_turtle_page(page, _stage(VlmStopReason.END_OF_SEQUENCE))
 
     assert len(page.predictions.layout.clusters) == 1
 
@@ -202,7 +201,7 @@ def test_turtle_stops_between_regions_once_cancelled() -> None:
     stage.process_images = process_images
 
     with pipelines.cancel_scope(cancel), pytest.raises(pipeline_stages._Cancelled):
-        pipelines._recognize_turtle_page(_page(_regions(4)), stage)
+        turtle_regions._recognize_turtle_page(_page(_regions(4)), stage)
 
     assert len(read) == 1
 
@@ -213,7 +212,7 @@ def test_cancel_scope_is_inactive_outside_its_block() -> None:
     with pipelines.cancel_scope(cancel):
         pass
 
-    texts = pipelines._recognize_turtle_page(_page(_regions(2)), _stage(VlmStopReason.LENGTH))
+    texts = turtle_regions._recognize_turtle_page(_page(_regions(2)), _stage(VlmStopReason.LENGTH))
 
     assert sorted(texts) == [0, 1]
 
