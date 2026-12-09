@@ -99,9 +99,9 @@ TEXTS: dict[str, str] = {
     ),
     "error.clipboard_empty": "W schowku nie ma obrazu. Najpierw skopiuj zrzut ekranu.",
     "error.models_missing": "Przed konwersją pobierz potrzebne modele.",
-    "error.needs_fast": (
-        "Ten czytnik tekstu działa razem z modelem Szybki. Najpierw pobierz model Szybki w "
-        "Ustawieniach."
+    "error.option_missing": (
+        "Brakuje opcji wybranej dla modelu Szybki. Wybierz inną w Ustawieniach albo pobierz ją "
+        "ponownie."
     ),
     "error.generic": (
         "Nie udało się ukończyć konwersji. Możesz skopiować szczegóły i zgłosić problem."
@@ -143,6 +143,7 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "Dodaj model…",
     "settings.edit_model": "Edytuj",
+    "settings.fast_options": "Opcje",
     "settings.support": "Wesprzyj projekt",
     "settings.support_note": "Możesz wesprzeć rozwój UNscan, stawiając autorowi kawę.",
     "settings.support_button": "Wesprzyj projekt",
@@ -150,15 +151,13 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "Licencje modeli i bibliotek",
     "catalog.title": "Dodaj model",
     "catalog.intro": (
-        "Opcjonalne modele Docling. Na laptopie odczyt strony przez niektóre z nich "
-        "może zająć kilka minut."
+        "Opcjonalne modele Docling. Na laptopie odczyt strony może zająć kilka minut."
     ),
     "catalog.loading": "Wczytywanie listy…",
     "catalog.failed": (
         "Nie udało się wczytać listy modeli z witryny projektu. Sprawdź połączenie z internetem."
     ),
     "catalog.source_site": "Lista z witryny projektu",
-    "catalog.fit_quick": "Szybki na laptopie: sekundy na stronę",
     "catalog.fit_light": "Kilka minut na stronę na laptopie",
     "catalog.fit_slow": "Bardzo wolny bez karty graficznej",
     "catalog.fit_heavy": "Wymaga wydajnej karty graficznej",
@@ -166,7 +165,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Wymaga osobnego serwera",
     "catalog.reason_own_code": "Uruchamia własny kod i jest zablokowany",
     "catalog.reason_apple_only": "Tylko na Maki z układem Apple",
-    "catalog.reason_needs_fast": "Wymaga wcześniejszego pobrania modelu Szybki",
     "catalog.installed": "Zainstalowany",
     "catalog.license": "Licencja: {license}",
     "edit.title": "Nazwa i obrazek",
@@ -203,12 +201,53 @@ TEXTS: dict[str, str] = {
     "models.delete_body": (
         "Model zostanie usunięty z komputera. Możesz pobrać go ponownie w dowolnym momencie."
     ),
-    "models.delete_fast_note": (
-        "Te modele też z niego korzystają i nie będą działać, dopóki nie pobierzesz go ponownie: "
-        "{names}."
-    ),
     "models.deleted": "Model został usunięty.",
     "models.busy": "Poczekaj na zakończenie konwersji lub pobierania, aby zmienić model.",
+    "fast.intro": (
+        "Model Szybki odczytuje stronę w kilku krokach. Niektóre z nich możesz tu zmienić. "
+        "Dodatkowe części pobiera się raz, a potem działają bez internetu."
+    ),
+    "fast.reader": "Czytnik tekstu",
+    "fast.tables": "Tabele",
+    "fast.formulas": "Wzory i kod",
+    "fast.reader_small": "Standardowy",
+    "fast.reader_small_note": "RapidOCR, część modelu Szybki.",
+    "fast.reader_medium": "Większy RapidOCR",
+    "fast.reader_medium_note": (
+        "Większa wersja standardowego czytnika. W naszym teście z językiem czeskim czytała mniej "
+        "więcej tak samo dobrze, tylko nieco wolniej, bez wyraźnej poprawy."
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "Starszy czytnik tekstu, który obsługuje naraz tylko jedno pismo. W naszych testach był "
+        "około dwa razy wolniejszy, w czeskim tekście gubił myślniki, a niektóre komórki tabel "
+        "zostawiał puste. Oferujemy go do porównań."
+    ),
+    "fast.reader_vision": "Rozpoznawanie tekstu w macOS",
+    "fast.reader_vision_note": (
+        "Rozpoznawanie tekstu firmy Apple wbudowane w macOS. Nic nie trzeba pobierać."
+    ),
+    "fast.tables_accurate": "Dokładne",
+    "fast.tables_accurate_note": "Starannie odczytuje układ każdej tabeli.",
+    "fast.tables_fast": "Szybsze",
+    "fast.tables_fast_note": (
+        "Około dwa razy szybsze. W naszych testach równie dobrze odczytało czeską tabelę, ale w "
+        "dwóch innych tabelach umieściło komórki w złych miejscach."
+    ),
+    "fast.formulas_off": "Wyłączone",
+    "fast.formulas_off_note": "Wzory zostają tekstem, tak jak zobaczył je czytnik tekstu.",
+    "fast.formulas_on": "Odczytuj wzory i kod",
+    "fast.formulas_on_note": (
+        "Kolejny model odczytuje wzory, które dokumenty Word i ODT pokazują potem jako prawdziwe "
+        "równania, i zachowuje układ kodu. W naszym teście dodał około 15 s na stronę."
+    ),
+    "fast.downloaded": "Pobrano · {size}",
+    "fast.to_download": "Pobierz · {size}",
+    "fast.delete": "Usuń {name}",
+    "fast.summary": "Opcje: {options}.",
+    "fast.summary_tables": "szybsze tabele",
+    "fast.summary_formulas": "wzory i kod",
+    "fast.delete_also": "Jego pobrane opcje również zostaną usunięte.",
     "update.available": "Dostępna jest wersja {version}.",
     "update.open": "Otwórz stronę pobierania",
     "update.latest": "Używasz najnowszej wersji.",

@@ -91,8 +91,9 @@ TEXTS: dict[str, str] = {
     "error.unreadable": "Could not read this file. Try opening it or choose another image or PDF.",
     "error.clipboard_empty": "The clipboard has no image. Copy a screenshot first.",
     "error.models_missing": "The models for this mode are not downloaded yet.",
-    "error.needs_fast": (
-        "This text reader works together with the Fast model. Download Fast in Settings first."
+    "error.option_missing": (
+        "An option chosen for the Fast model is missing. Choose another one in Settings, or "
+        "download it again."
     ),
     "error.generic": "The conversion failed. You can copy the details and report the problem.",
     "error.save_failed": "The file could not be saved. Is it open in another program?",
@@ -129,15 +130,15 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "Add a model…",
     "settings.edit_model": "Edit",
+    "settings.fast_options": "Options",
     "catalog.title": "Add a model",
-    "catalog.intro": "Optional models from Docling. Some can take minutes per page on a laptop.",
+    "catalog.intro": "Optional models from Docling. They can take minutes per page on a laptop.",
     "catalog.loading": "Loading the list…",
     "catalog.failed": (
         "The model list could not be loaded from the project website. Check your internet "
         "connection."
     ),
     "catalog.source_site": "List from the project website",
-    "catalog.fit_quick": "Quick on a laptop: seconds per page",
     "catalog.fit_light": "Slow on a laptop: minutes per page",
     "catalog.fit_slow": "Very slow without a graphics card",
     "catalog.fit_heavy": "Needs a powerful graphics card",
@@ -145,7 +146,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Needs its own server program",
     "catalog.reason_own_code": "Runs its own code, which is not allowed",
     "catalog.reason_apple_only": "Only for Apple Silicon Macs",
-    "catalog.reason_needs_fast": "Needs the Fast model downloaded first",
     "catalog.installed": "Installed",
     "catalog.license": "Licence: {license}",
     "edit.title": "Name and picture",
@@ -184,11 +184,51 @@ TEXTS: dict[str, str] = {
     "models.delete_body": (
         "The model is removed from this computer. You can download it again later."
     ),
-    "models.delete_fast_note": (
-        "These models also use it and will not work until you download it again: {names}."
-    ),
     "models.deleted": "The model was deleted.",
     "models.busy": "The model cannot be changed right now. Wait for the conversion or download.",
+    "fast.intro": (
+        "Fast reads a page in several steps. You can change some of them here. Extra parts are "
+        "downloaded once and then work offline."
+    ),
+    "fast.reader": "Text reader",
+    "fast.tables": "Tables",
+    "fast.formulas": "Formulas and code",
+    "fast.reader_small": "Standard",
+    "fast.reader_small_note": "RapidOCR, part of Fast.",
+    "fast.reader_medium": "Larger RapidOCR",
+    "fast.reader_medium_note": (
+        "The larger version of the standard reader. In our Czech test it read about as well, only "
+        "a little slower, with no clear gain."
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "An older text reader that handles one script at a time. In our tests it was about twice "
+        "as slow, dropped dashes in Czech text and left some table cells empty. Offered for "
+        "comparison."
+    ),
+    "fast.reader_vision": "macOS text recognition",
+    "fast.reader_vision_note": "Apple's text recognition, built into macOS. Nothing to download.",
+    "fast.tables_accurate": "Accurate",
+    "fast.tables_accurate_note": "Reads the structure of each table carefully.",
+    "fast.tables_fast": "Faster",
+    "fast.tables_fast_note": (
+        "About twice as fast. In our tests it read a Czech table just as well, but put cells in "
+        "the wrong place in two other tables."
+    ),
+    "fast.formulas_off": "Off",
+    "fast.formulas_off_note": "Formulas stay text, as the text reader saw them.",
+    "fast.formulas_on": "Read formulas and code",
+    "fast.formulas_on_note": (
+        "Another model reads formulas, which Word and ODT documents then show as real equations, "
+        "and keeps the layout of code. In our test it added about 15 s per page."
+    ),
+    "fast.downloaded": "Downloaded · {size}",
+    "fast.to_download": "Download · {size}",
+    "fast.delete": "Delete {name}",
+    "fast.summary": "Options: {options}.",
+    "fast.summary_tables": "faster tables",
+    "fast.summary_formulas": "formulas and code",
+    "fast.delete_also": "Its downloaded options are deleted too.",
     "update.available": "A new version {version} is available.",
     "update.open": "Open the download page",
     "update.latest": "You are using the latest version.",

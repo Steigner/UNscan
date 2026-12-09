@@ -103,9 +103,9 @@ TEXTS: dict[str, str] = {
         "A área de transferência não contém imagens. Copie uma captura de tela primeiro."
     ),
     "error.models_missing": "Baixe os modelos necessários antes de converter.",
-    "error.needs_fast": (
-        "Este leitor de texto funciona junto com o modelo Rápido. Primeiro baixe o Rápido em "
-        "Configurações."
+    "error.option_missing": (
+        "Está faltando uma opção escolhida para o modelo Rápido. Escolha outra em Configurações ou"
+        " baixe-a novamente."
     ),
     "error.generic": (
         "Não foi possível concluir a conversão. Você pode copiar os detalhes para relatar o "
@@ -148,6 +148,7 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "Adicionar modelo…",
     "settings.edit_model": "Editar",
+    "settings.fast_options": "Opções",
     "settings.support": "Apoiar o projeto",
     "settings.support_note": "Você pode apoiar o desenvolvimento do UNscan com um café.",
     "settings.support_button": "Apoiar o projeto",
@@ -155,8 +156,7 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "Licenças de modelos e bibliotecas",
     "catalog.title": "Adicionar modelo",
     "catalog.intro": (
-        "Modelos opcionais do Docling. Em um notebook, certos modelos podem levar "
-        "alguns minutos por página."
+        "Modelos opcionais do Docling. Em um notebook, cada página pode levar alguns minutos."
     ),
     "catalog.loading": "Carregando a lista…",
     "catalog.failed": (
@@ -164,7 +164,6 @@ TEXTS: dict[str, str] = {
         "com a internet."
     ),
     "catalog.source_site": "Lista do site do projeto",
-    "catalog.fit_quick": "Rápido em um notebook: segundos por página",
     "catalog.fit_light": "Alguns minutos por página em um notebook",
     "catalog.fit_slow": "Muito lento sem placa de vídeo",
     "catalog.fit_heavy": "Requer placa de vídeo potente",
@@ -172,7 +171,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Requer um servidor próprio",
     "catalog.reason_own_code": "Executa código próprio e está bloqueado",
     "catalog.reason_apple_only": "Somente para Mac com chip da Apple",
-    "catalog.reason_needs_fast": "Requer baixar antes o modelo Rápido",
     "catalog.installed": "Instalado",
     "catalog.license": "Licença: {license}",
     "edit.title": "Nome e imagem",
@@ -207,11 +205,56 @@ TEXTS: dict[str, str] = {
     "models.delete_body": (
         "O modelo será removido deste computador. Você pode baixá-lo novamente quando precisar."
     ),
-    "models.delete_fast_note": (
-        "Estes modelos também o usam e não vão funcionar até você baixá-lo novamente: {names}."
-    ),
     "models.deleted": "O modelo foi excluído.",
     "models.busy": "Aguarde a conclusão da conversão ou do download para trocar de modelo.",
+    "fast.intro": (
+        "O modelo Rápido lê uma página em várias etapas. Aqui você pode mudar algumas delas. As "
+        "partes extras são baixadas uma vez e depois funcionam offline."
+    ),
+    "fast.reader": "Leitor de texto",
+    "fast.tables": "Tabelas",
+    "fast.formulas": "Fórmulas e código",
+    "fast.reader_small": "Padrão",
+    "fast.reader_small_note": "RapidOCR, parte do modelo Rápido.",
+    "fast.reader_medium": "RapidOCR maior",
+    "fast.reader_medium_note": (
+        "A versão maior do leitor padrão. No nosso teste em tcheco, ela leu quase tão bem, só um "
+        "pouco mais devagar, sem ganho claro."
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "Um leitor de texto mais antigo, que trabalha com uma escrita por vez. Nos nossos testes, "
+        "ele foi cerca de duas vezes mais lento, perdeu travessões em texto em tcheco e deixou "
+        "algumas células de tabela em branco. Está disponível para comparação."
+    ),
+    "fast.reader_vision": "Reconhecimento de texto do macOS",
+    "fast.reader_vision_note": (
+        "O reconhecimento de texto da Apple que vem no macOS. Nada para baixar."
+    ),
+    "fast.tables_accurate": "Preciso",
+    "fast.tables_accurate_note": "Lê com cuidado a estrutura de cada tabela.",
+    "fast.tables_fast": "Mais rápido",
+    "fast.tables_fast_note": (
+        "Cerca de duas vezes mais rápido. Nos nossos testes, leu uma tabela em tcheco igualmente "
+        "bem, mas colocou células no lugar errado em outras duas tabelas."
+    ),
+    "fast.formulas_off": "Desligado",
+    "fast.formulas_off_note": (
+        "As fórmulas ficam como texto, do jeito que o leitor de texto as viu."
+    ),
+    "fast.formulas_on": "Ler fórmulas e código",
+    "fast.formulas_on_note": (
+        "Outro modelo lê as fórmulas, que os documentos Word e ODT depois mostram como equações de"
+        " verdade, e mantém o layout do código. No nosso teste, ele acrescentou cerca de 15 s por "
+        "página."
+    ),
+    "fast.downloaded": "Baixado · {size}",
+    "fast.to_download": "Baixar · {size}",
+    "fast.delete": "Excluir {name}",
+    "fast.summary": "Opções: {options}.",
+    "fast.summary_tables": "tabelas mais rápidas",
+    "fast.summary_formulas": "fórmulas e código",
+    "fast.delete_also": "As opções baixadas dele também são excluídas.",
     "update.available": "A versão {version} está disponível.",
     "update.open": "Abrir página de download",
     "update.latest": "Você já está usando a versão mais recente.",

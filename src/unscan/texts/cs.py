@@ -99,9 +99,8 @@ TEXTS: dict[str, str] = {
     ),
     "error.clipboard_empty": "Ve schránce není obrázek. Nejprve zkopírujte snímek obrazovky.",
     "error.models_missing": "Modely pro tento režim ještě nejsou stažené.",
-    "error.needs_fast": (
-        "Tato čtečka textu pracuje spolu s modelem Rychlý. Nejdřív si v Nastavení stáhněte model "
-        "Rychlý."
+    "error.option_missing": (
+        "Volba zvolená pro model Rychlý chybí. Vyberte v Nastavení jinou, nebo ji stáhněte znovu."
     ),
     "error.generic": "Převod se nezdařil. Můžete zkopírovat podrobnosti a nahlásit problém.",
     "error.save_failed": "Soubor se nepodařilo uložit. Není otevřený v jiném programu?",
@@ -138,17 +137,16 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "Přidat model…",
     "settings.edit_model": "Upravit",
+    "settings.fast_options": "Možnosti",
     "catalog.title": "Přidat model",
     "catalog.intro": (
-        "Volitelné modely od Doclingu. U některých může na notebooku převod jedné stránky "
-        "trvat několik minut."
+        "Volitelné modely od Doclingu. Na notebooku může převod jedné stránky trvat několik minut."
     ),
     "catalog.loading": "Načítám seznam…",
     "catalog.failed": (
         "Seznam modelů se nepodařilo načíst z webu projektu. Zkontrolujte připojení k internetu."
     ),
     "catalog.source_site": "Seznam z webu projektu",
-    "catalog.fit_quick": "Na notebooku rychlý: vteřiny na stránku",
     "catalog.fit_light": "Na notebooku pomalý: minuty na stránku",
     "catalog.fit_slow": "Bez grafické karty velmi pomalý",
     "catalog.fit_heavy": "Vyžaduje výkonnou grafickou kartu",
@@ -156,7 +154,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Vyžaduje vlastní serverový program",
     "catalog.reason_own_code": "Spouští vlastní kód, což není povoleno",
     "catalog.reason_apple_only": "Jen pro Mac s čipem Apple",
-    "catalog.reason_needs_fast": "Nejdřív je potřeba stáhnout model Rychlý",
     "catalog.installed": "Nainstalováno",
     "catalog.license": "Licence: {license}",
     "edit.title": "Název a obrázek",
@@ -194,11 +191,53 @@ TEXTS: dict[str, str] = {
     "models.done": "Model je připravený.",
     "models.delete_title": "Smazat model „{name}“?",
     "models.delete_body": "Model se odstraní z tohoto počítače. Později ho můžete stáhnout znovu.",
-    "models.delete_fast_note": (
-        "Používají ho i tyto modely a do opětovného stažení nebudou fungovat: {names}."
-    ),
     "models.deleted": "Model byl smazán.",
     "models.busy": "Model teď nejde změnit. Počkejte na dokončení převodu nebo stahování.",
+    "fast.intro": (
+        "Model Rychlý čte stránku v několika krocích. Některé z nich tu můžete změnit. Další části"
+        " se stáhnou jednou a pak fungují bez internetu."
+    ),
+    "fast.reader": "Čtečka textu",
+    "fast.tables": "Tabulky",
+    "fast.formulas": "Vzorce a kód",
+    "fast.reader_small": "Standardní",
+    "fast.reader_small_note": "RapidOCR, součást modelu Rychlý.",
+    "fast.reader_medium": "Větší RapidOCR",
+    "fast.reader_medium_note": (
+        "Větší verze standardní čtečky. V našem testu češtiny četla zhruba stejně dobře, jen o "
+        "něco pomaleji, bez zřetelného zlepšení."
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "Starší čtečka textu, která zvládá vždy jen jedno písmo. V našich testech byla zhruba "
+        "dvakrát pomalejší, v českém textu vynechávala pomlčky a některé buňky tabulek nechala "
+        "prázdné. Nabízíme ji pro srovnání."
+    ),
+    "fast.reader_vision": "Rozpoznávání textu v macOS",
+    "fast.reader_vision_note": (
+        "Rozpoznávání textu od Applu, které je součástí macOS. Nic se nestahuje."
+    ),
+    "fast.tables_accurate": "Přesné",
+    "fast.tables_accurate_note": "Pečlivě čte stavbu každé tabulky.",
+    "fast.tables_fast": "Rychlejší",
+    "fast.tables_fast_note": (
+        "Zhruba dvakrát rychlejší. V našich testech přečetlo českou tabulku stejně dobře, ale ve "
+        "dvou jiných tabulkách umístilo buňky na špatná místa."
+    ),
+    "fast.formulas_off": "Vypnuto",
+    "fast.formulas_off_note": "Vzorce zůstanou textem, tak jak je viděla čtečka textu.",
+    "fast.formulas_on": "Číst vzorce a kód",
+    "fast.formulas_on_note": (
+        "Další model přečte vzorce, které pak dokumenty Word a ODT zobrazí jako skutečné rovnice, "
+        "a zachová rozvržení kódu. V našem testu přidal zhruba 15 s na stránku."
+    ),
+    "fast.downloaded": "Staženo · {size}",
+    "fast.to_download": "Stáhnout · {size}",
+    "fast.delete": "Smazat {name}",
+    "fast.summary": "Možnosti: {options}.",
+    "fast.summary_tables": "rychlejší tabulky",
+    "fast.summary_formulas": "vzorce a kód",
+    "fast.delete_also": "Smažou se i jeho stažené možnosti.",
     "update.available": "Je dostupná nová verze {version}.",
     "update.open": "Otevřít stránku ke stažení",
     "update.latest": "Používáte nejnovější verzi.",

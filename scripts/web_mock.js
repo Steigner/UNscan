@@ -17,13 +17,6 @@
       note: 'Tiny page reader from IBM that writes Docling\'s own format.', license: 'apache-2.0', fit: 'light',
     };
   }
-  // 'reader' adds an installed classic text reader, which works only together with Fast.
-  if (flags.has('reader')) {
-    models.ocr_rapidocr_medium = {
-      installed: true, builtin: false, size_mb: 139, name: 'RapidOCR (medium)', engine: 'rapidocr_medium',
-      needs_fast: true, note: 'The larger version of the text reader inside Fast.', license: 'apache-2.0', fit: 'quick',
-    };
-  }
   // The plan the real bridge returns: the cleaned name, the free file name and whether it was numbered.
   const plan = (fmt, name) => {
     const stem = (name || '').trim() || D.stem;
@@ -38,6 +31,19 @@
   const labels = flags.has('labels') ? { hare: { name: 'Moje rychlé', icon: '🦊' }, granite_docling: { name: 'Malá kachna', icon: '🦆' } } : {};
   let phase = 'idle';
   let downloaded = 0;
+  let downloading = '';
+  // The options of Fast: 'easyocr', 'fasttables' and 'formulas' choose them, 'mac' offers macOS Vision.
+  const fast = {
+    reader: flags.has('easyocr') ? 'easyocr' : 'rapidocr_small', tables: flags.has('fasttables') ? 'fast' : 'accurate',
+    formulas: flags.has('formulas'),
+  };
+  const addons = {
+    rapidocr_medium: { installed: false, size_mb: 139 }, easyocr: { installed: flags.has('easyocr'), size_mb: 153 },
+    codeformula: { installed: flags.has('formulas'), size_mb: 640 },
+  };
+  const readers = ['rapidocr_small', 'rapidocr_medium', 'easyocr', ...(flags.has('mac') ? ['macos_vision'] : [])];
+  const fastState = () => ({ fast: { ...fast }, addons, readers });
+  const SETTING = { fast_reader: 'reader', fast_tables: 'tables', fast_formulas: 'formulas' };
 
   if (flags.has('dark') || flags.has('light')) {
     const real = window.matchMedia.bind(window);
@@ -47,7 +53,7 @@
 
   // Headless Edge draws no frames while its virtual clock runs, so the page would not be redrawn
   // between the steps of the click-through below; timers work.
-  if (flags.has('flows')) window.requestAnimationFrame = (callback) => setTimeout(callback, 16);
+  if (flags.has('flows') || flags.has('fastflow')) window.requestAnimationFrame = (callback) => setTimeout(callback, 16);
 
   window.pywebview = {
     api: {
@@ -62,13 +68,14 @@
           theme: flags.has('theme-dark') ? 'dark' : flags.has('theme-light') ? 'light' : 'system',
         },
         labels, icons: D.icons, models, models_path: 'C:\\Users\\Jana\\AppData\\Local\\UNscan\\models',
+        ...fastState(),
       }),
+      set_fast_option: async (name, value) => { fast[SETTING[name]] = value; return fastState(); },
       set_language: async (code) => { D.language = code; return { texts: D.texts[code] }; },
       set_option: async (name, value) => { if (name === 'output_format') format = value; return {}; },
       // 'unreachable' imitates a failed request for the website's model list.
       catalog: async () => flags.has('unreachable') ? { error: 'catalog.failed' } : ({
-        models: (flags.has('nohare') ? D.catalog_without_fast : D.catalog)
-          .map((m) => ({ ...m, installed: Boolean(models[m.id]) })),
+        models: D.catalog.map((m) => ({ ...m, installed: Boolean(models[m.id]) })),
       }),
       set_model_label: async (id, name, icon) => { if (name || icon) labels[id] = { name, icon }; else delete labels[id]; return { labels }; },
       notice: async () => D.notice,
@@ -97,14 +104,23 @@
       save_as: async (fmt) => ({ name: 'Tab. 1.5.' + fmt, path: `${folder}\\Tab. 1.5.${fmt}` }),
       open_saved: async () => ({}),
       show_saved: async () => ({}),
-      download_model: async () => { downloaded = 0; return {}; },
+      download_model: async (id) => { downloaded = 0; downloading = id; return {}; },
       download_status: async () => {
         await sleep(50);
         downloaded = flags.has('dlerror') ? downloaded : Math.min(1, downloaded + 0.2);
-        return { state: flags.has('dlerror') ? 'error' : 'running', speed: 'turtle', progress: flags.has('dlerror') ? 0.3 : 0.45, models };
+        // The click-through finishes a download of a part of the options of Fast.
+        if (flags.has('fastflow') && downloading.startsWith('fast_')) {
+          addons[downloading.slice(5)].installed = true;
+          return { state: 'done', progress: 1, models, ...fastState() };
+        }
+        return { state: flags.has('dlerror') ? 'error' : 'running', speed: 'turtle', progress: flags.has('dlerror') ? 0.3 : 0.45, models, ...fastState() };
       },
       cancel_download: async () => ({ models }),
-      delete_model: async (id) => { delete models[id]; delete labels[id]; return { models, labels }; },
+      delete_model: async (id) => {
+        if (id.startsWith('fast_')) addons[id.slice(5)].installed = false;
+        if (id === 'fast_easyocr' || id === 'fast_rapidocr_medium') fast.reader = 'rapidocr_small';
+        delete models[id]; delete labels[id]; return { models, labels, ...fastState() };
+      },
     },
   };
 
@@ -135,8 +151,53 @@
     if (flags.has('catalog')) { act.openCatalog(); }
     if (flags.has('catalog-confirm')) { await act.loadCatalog(); act.addCatalogModel(window.MOCK_DATA.catalog[0]); }
     if (flags.has('edit')) { act.openSettings(); await sleep(60); act.openEdit('hare'); }
+    if (flags.has('fast-options')) { act.openSettings(); await sleep(60); act.openFastOptions(); }
+    if (flags.has('fast-confirm')) { act.openFastOptions(); await sleep(60); act.chooseFastOption('formulas', 'on'); }
+    if (flags.has('fast-delete')) { act.openFastOptions(); await sleep(60); act.askDeleteAddon('codeformula'); }
     if (flags.has('flows')) await clickThrough();
+    if (flags.has('fastflow')) await fastFlow();
   });
+
+  /* Choose, download and delete options of Fast as a user would and print what happened (#fastflow). */
+  async function fastFlow() {
+    const S = window.OTG.state;
+    const click = async (name) => {
+      const element = document.querySelector(`[data-f="${name}"]`);
+      if (!element) throw new Error(`no ${name}`);
+      element.click();
+      await sleep(120);
+    };
+    const log = [];
+    try {
+      window.OTG.act.openSettings();
+      await sleep(60);
+      await click('fast-options');
+      log.push(`opened: ${S.modal.type}`);
+      await click('fo-tables-fast');
+      log.push(`tables = ${S.fast.tables}, checked = ${document.querySelector('[data-f="fo-tables-fast"]').getAttribute('aria-checked')}`);
+      await click('fo-reader-easyocr');
+      log.push(`easyocr asks: ${S.modal.type} ${S.modal.model}`);
+      await click('modal-no');
+      log.push(`declined, back in: ${S.modal.type}, reader = ${S.fast.reader}`);
+      await click('fo-reader-easyocr');
+      await click('modal-yes');
+      await sleep(700);
+      log.push(`downloaded, back in: ${S.modal && S.modal.type}, reader = ${S.fast.reader}, installed = ${S.addons.easyocr.installed}`);
+      await click('fdel-easyocr');
+      log.push(`delete asks: ${S.modal.type} ${S.modal.model}`);
+      await click('modal-yes');
+      await sleep(100);
+      log.push(`deleted, back in: ${S.modal.type}, reader = ${S.fast.reader}, installed = ${S.addons.easyocr.installed}`);
+      await click('modal-no');
+      log.push(`closed: modal = ${S.modal}, help = ${document.querySelector('.help').textContent}`);
+    } catch (error) {
+      log.push(`ERROR ${error.message}`);
+    }
+    const box = document.createElement('pre');
+    Object.assign(box.style, { position: 'fixed', left: '0', top: '60px', zIndex: '999', background: '#fff', color: '#000', margin: '0', padding: '8px', font: '12px monospace', whiteSpace: 'pre-wrap' });
+    box.textContent = log.join('\n');
+    document.body.append(box);
+  }
 
   /* Click through the form as a user would and print what happened on the page (#flows).
    * The screenshot then shows whether every step ran without an error. */

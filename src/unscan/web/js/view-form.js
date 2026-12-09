@@ -87,7 +87,8 @@
     const info = S.models[S.model];
     const size = OTG.i18n.megabytes(info.size_mb);
     const status = info.installed ? t('model.help_installed', { size }) : t('model.help_missing', { size });
-    return [OTG.modelInfo.note(S.model), status].filter(Boolean).join(' ');
+    const options = S.model === 'hare' && info.installed ? OTG.views.fastSummary() : '';
+    return [OTG.modelInfo.note(S.model), [status, options].filter(Boolean).join(' · ')].filter(Boolean).join(' ');
   }
 
   function formatSwitcher() {

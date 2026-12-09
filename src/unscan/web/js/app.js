@@ -158,7 +158,7 @@
       app: { name: boot.app_name, version: boot.version, paste: boot.paste, modelsPath: boot.models_path, supportEmbed: boot.support_embed },
       languages: boot.languages, lang: boot.language, folder: boot.folder, defaultFolder: boot.folder,
       model, format, autoUpdate, onlineCatalog, theme, models: boot.models, labels: boot.labels,
-      icons: boot.icons,
+      icons: boot.icons, fast: boot.fast, addons: boot.addons, readers: boot.readers,
     });
     if (!boot.models.hare.installed) OTG.act.askDownload('hare', false);
     if (autoUpdate) OTG.act.checkUpdate(false);

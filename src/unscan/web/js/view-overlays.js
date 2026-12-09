@@ -9,12 +9,11 @@
     ['system', 'settings.theme_system'], ['light', 'settings.theme_light'], ['dark', 'settings.theme_dark'],
   ];
   // The keys are spelled out so that the test that every message is used can find them.
-  const FIT = { quick: 'catalog.fit_quick', light: 'catalog.fit_light', slow: 'catalog.fit_slow', heavy: 'catalog.fit_heavy' };
-  const FIT_TAG = { quick: 'ok', light: 'warn', slow: 'err', heavy: 'err' };
+  const FIT = { light: 'catalog.fit_light', slow: 'catalog.fit_slow', heavy: 'catalog.fit_heavy' };
+  const FIT_TAG = { light: 'warn', slow: 'err', heavy: 'err' };
   const REASON = {
     newer_app: 'catalog.reason_newer_app', server: 'catalog.reason_server',
     own_code: 'catalog.reason_own_code', apple_only: 'catalog.reason_apple_only',
-    needs_fast: 'catalog.reason_needs_fast',
   };
 
   function languageMenu() {
@@ -58,11 +57,17 @@
       : h('button', { type: 'button', class: 'btn tertiary sm', 'data-f': 'get-' + id,
         onclick: () => OTG.act.askDownload(id, false) }, t('settings.download'));
     const meta = t(model.installed ? 'settings.installed' : 'settings.missing', { size: info().sizeText(id) });
+    // Fast's text reader, tables and formulas can be changed once it is downloaded.
+    const options = id === 'hare' && model.installed && h('button', {
+      type: 'button', class: 'btn ghost sm opts', 'data-f': 'fast-options',
+      'aria-label': `${t('settings.fast_options')}: ${info().name(id)}`, onclick: OTG.act.openFastOptions,
+    }, icon('adjust'), h('span', null, t('settings.fast_options')));
     return h('div', { class: 'row' },
       info().icon(id),
       h('div', { class: 'grow' },
         h('div', { class: 'rt' }, info().name(id)),
-        h('div', { class: 'meta' }, meta)),
+        h('div', { class: 'meta' }, meta),
+        options),
       h('button', { type: 'button', class: 'ibtn', 'data-f': 'edit-' + id, title: t('settings.edit_model'),
         'aria-label': `${t('settings.edit_model')}: ${info().name(id)}`, onclick: () => OTG.act.openEdit(id) },
       icon('edit')),
@@ -129,8 +134,8 @@
 
   function confirmModal(modal) {
     const name = info().name(modal.model);
-    // A download chosen in the catalogue returns to the catalogue when the user declines.
-    const decline = modal.from === 'catalog' ? OTG.act.openCatalog : OTG.act.closeOverlay;
+    // A download chosen in the catalogue or the options of Fast returns there when declined.
+    const decline = { catalog: OTG.act.openCatalog, fast: OTG.act.openFastOptions }[modal.from] || OTG.act.closeOverlay;
     return modalShell(t('models.label', { name }), t('models.confirm_title'), 'm-title',
       h('div', { class: 'mb' }, t('models.body', { size: info().sizeText(modal.model), path: S.app.modelsPath })),
       h('div', { class: 'mf' },
@@ -163,15 +168,15 @@
 
   function deleteModal(modal) {
     const name = info().name(modal.model);
-    // The classic OCR engines read with Fast's layout and table models.
-    const users = modal.model !== 'hare' ? [] : Object.keys(S.models)
-      .filter((id) => S.models[id].needs_fast).map((id) => info().name(id));
+    // A part of an option of Fast is deleted from the options and goes back to them.
+    const option = modal.from === 'fast';
+    const withOptions = modal.model === 'hare' && Object.values(S.addons).some((part) => part.installed);
     return modalShell(null, t('models.delete_title', { name }), 'm-title3',
-      h('div', { class: 'mb' }, h('p', {}, t('models.delete_body')),
-        users.length ? h('p', {}, t('models.delete_fast_note', { names: users.join(', ') })) : null),
+      h('div', { class: 'mb' }, [t('models.delete_body'), withOptions && t('fast.delete_also')].filter(Boolean).join(' ')),
       h('div', { class: 'mf' },
-        actionButton(t('models.cancel'), 'secondary', OTG.act.closeOverlay, null, 'modal-no'),
-        actionButton(t('settings.delete'), 'danger', () => OTG.act.deleteModel(modal.model), 'trash', 'modal-yes')),
+        actionButton(t('models.cancel'), 'secondary', option ? OTG.act.openFastOptions : OTG.act.closeOverlay, null, 'modal-no'),
+        actionButton(t('settings.delete'), 'danger',
+          () => (option ? OTG.act.deleteAddon : OTG.act.deleteModel)(modal.model), 'trash', 'modal-yes')),
       true);
   }
 
@@ -293,7 +298,7 @@
     // The support pop-up is drawn by view-support.js, outside this layer.
     return {
       confirm: confirmModal, downloading: downloadingModal, delete: deleteModal, licenses: licensesModal,
-      catalog: catalogModal, edit: editModal,
+      catalog: catalogModal, edit: editModal, fast: (fast) => OTG.views.fastModal(fast),
     }[m.type]?.(m) ?? null;
   }
 
@@ -321,5 +326,5 @@
     ];
   }
 
-  window.OTG.views = Object.assign(window.OTG.views || {}, { languageMenu, modelMenu, layer });
+  window.OTG.views = Object.assign(window.OTG.views || {}, { languageMenu, modelMenu, layer, modalShell, actionButton });
 })();

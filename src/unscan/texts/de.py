@@ -106,9 +106,9 @@ TEXTS: dict[str, str] = {
         "In der Zwischenablage ist kein Bild. Kopieren Sie zuerst einen Screenshot."
     ),
     "error.models_missing": "Die Modelle für diesen Modus sind noch nicht geladen.",
-    "error.needs_fast": (
-        "Diese Texterkennung arbeitet mit dem Modell Schnell zusammen. Laden Sie zuerst Schnell in "
-        "den Einstellungen herunter."
+    "error.option_missing": (
+        "Eine für das Modell Schnell gewählte Option fehlt. Wählen Sie in den Einstellungen eine "
+        "andere oder laden Sie sie erneut herunter."
     ),
     "error.generic": (
         "Die Umwandlung ist fehlgeschlagen. Sie können die Details kopieren und das Problem melden."
@@ -153,10 +153,10 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "Modell hinzufügen…",
     "settings.edit_model": "Bearbeiten",
+    "settings.fast_options": "Optionen",
     "catalog.title": "Modell hinzufügen",
     "catalog.intro": (
-        "Optionale Modelle von Docling. Auf einem Laptop kann bei manchen eine Seite "
-        "mehrere Minuten dauern."
+        "Optionale Modelle von Docling. Auf einem Laptop kann eine Seite mehrere Minuten dauern."
     ),
     "catalog.loading": "Liste wird geladen…",
     "catalog.failed": (
@@ -164,7 +164,6 @@ TEXTS: dict[str, str] = {
         "Internetverbindung."
     ),
     "catalog.source_site": "Liste von der Projektwebsite",
-    "catalog.fit_quick": "Auf dem Laptop schnell: Sekunden pro Seite",
     "catalog.fit_light": "Auf dem Laptop langsam: Minuten pro Seite",
     "catalog.fit_slow": "Ohne Grafikkarte sehr langsam",
     "catalog.fit_heavy": "Braucht eine leistungsstarke Grafikkarte",
@@ -172,7 +171,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "Braucht ein eigenes Serverprogramm",
     "catalog.reason_own_code": "Führt eigenen Code aus, was nicht erlaubt ist",
     "catalog.reason_apple_only": "Nur für Macs mit Apple-Chip",
-    "catalog.reason_needs_fast": "Braucht zuerst das Modell Schnell",
     "catalog.installed": "Installiert",
     "catalog.license": "Lizenz: {license}",
     "edit.title": "Name und Bild",
@@ -217,14 +215,56 @@ TEXTS: dict[str, str] = {
     "models.delete_body": (
         "Das Modell wird von diesem Computer entfernt. Sie können es später erneut laden."
     ),
-    "models.delete_fast_note": (
-        "Auch diese Modelle nutzen es und funktionieren erst wieder, wenn Sie es erneut laden: "
-        "{names}."
-    ),
     "models.deleted": "Das Modell wurde gelöscht.",
     "models.busy": (
         "Das Modell kann gerade nicht geändert werden. Warten Sie auf Umwandlung oder Download."
     ),
+    "fast.intro": (
+        "Das Modell Schnell liest eine Seite in mehreren Schritten. Einige davon können Sie hier "
+        "ändern. Zusätzliche Teile werden einmal heruntergeladen und funktionieren dann offline."
+    ),
+    "fast.reader": "Texterkennung",
+    "fast.tables": "Tabellen",
+    "fast.formulas": "Formeln und Code",
+    "fast.reader_small": "Standard",
+    "fast.reader_small_note": "RapidOCR, Teil des Modells Schnell.",
+    "fast.reader_medium": "Größeres RapidOCR",
+    "fast.reader_medium_note": (
+        "Die größere Version der Standard-Texterkennung. In unserem Test mit tschechischen Texten "
+        "las sie ungefähr gleich gut, nur etwas langsamer, ohne klaren Vorteil."
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "Ein älterer Texterkenner, der jeweils nur eine Schrift verarbeitet. In unseren Tests war "
+        "er etwa doppelt so langsam, ließ in tschechischem Text Gedankenstriche aus und ließ "
+        "einige Tabellenzellen leer. Er ist zum Vergleichen gedacht."
+    ),
+    "fast.reader_vision": "Texterkennung von macOS",
+    "fast.reader_vision_note": (
+        "Die in macOS eingebaute Texterkennung von Apple. Nichts wird heruntergeladen."
+    ),
+    "fast.tables_accurate": "Genau",
+    "fast.tables_accurate_note": "Liest den Aufbau jeder Tabelle sorgfältig.",
+    "fast.tables_fast": "Schneller",
+    "fast.tables_fast_note": (
+        "Etwa doppelt so schnell. In unseren Tests las es eine tschechische Tabelle genauso gut, "
+        "setzte aber in zwei anderen Tabellen Zellen an falsche Stellen."
+    ),
+    "fast.formulas_off": "Aus",
+    "fast.formulas_off_note": "Formeln bleiben Text, so wie die Texterkennung sie gesehen hat.",
+    "fast.formulas_on": "Formeln und Code lesen",
+    "fast.formulas_on_note": (
+        "Ein weiteres Modell liest Formeln, die Word- und ODT-Dokumente dann als echte Gleichungen"
+        " zeigen, und behält das Layout von Code bei. In unserem Test kamen etwa 15 s pro Seite "
+        "hinzu."
+    ),
+    "fast.downloaded": "Heruntergeladen · {size}",
+    "fast.to_download": "Herunterladen · {size}",
+    "fast.delete": "{name} löschen",
+    "fast.summary": "Optionen: {options}.",
+    "fast.summary_tables": "schnellere Tabellen",
+    "fast.summary_formulas": "Formeln und Code",
+    "fast.delete_also": "Seine heruntergeladenen Optionen werden ebenfalls gelöscht.",
     "update.available": "Eine neue Version {version} ist verfügbar.",
     "update.open": "Download-Seite öffnen",
     "update.latest": "Sie verwenden die neueste Version.",

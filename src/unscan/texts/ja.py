@@ -104,9 +104,9 @@ TEXTS: dict[str, str] = {
         "クリップボードに画像がありません。先にスクリーンショットをコピーしてください。"
     ),
     "error.models_missing": "変換に必要なモデルをダウンロードしてください。",
-    "error.needs_fast": (
-        "この文字認識は「高速」モデルと組み合わせて動作します。"
-        "先に設定で「高速」をダウンロードしてください。"
+    "error.option_missing": (
+        "「高速」モデルに選んだオプションが見つかりません。設定で別のものを選ぶか、もう一度ダウ"
+        "ンロードしてください。"
     ),
     "error.generic": "変換を完了できませんでした。詳細をコピーして問題を報告できます。",
     "error.save_failed": (
@@ -143,6 +143,7 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "モデルを追加…",
     "settings.edit_model": "編集",
+    "settings.fast_options": "オプション",
     "settings.support": "プロジェクトを支援",
     "settings.support_note": "UNscan が役に立ったら、開発者にコーヒーを贈って開発を支援できます。",
     "settings.support_button": "プロジェクトを支援",
@@ -150,8 +151,7 @@ TEXTS: dict[str, str] = {
     "settings.licenses": "モデルとライブラリのライセンス",
     "catalog.title": "モデルを追加",
     "catalog.intro": (
-        "Docling の追加モデルです。ノートパソコンでは、モデルによって "
-        "1 ページに数分かかる場合があります。"
+        "Docling の追加モデルです。ノートパソコンでは 1 ページに数分かかる場合があります。"
     ),
     "catalog.loading": "一覧を読み込んでいます…",
     "catalog.failed": (
@@ -159,7 +159,6 @@ TEXTS: dict[str, str] = {
         "インターネット接続を確認してください。"
     ),
     "catalog.source_site": "プロジェクトサイトのモデル一覧",
-    "catalog.fit_quick": "ノートパソコンでも速い：1 ページ数秒",
     "catalog.fit_light": "ノートパソコンでは 1 ページに数分",
     "catalog.fit_slow": "グラフィックカードがない環境では非常に低速",
     "catalog.fit_heavy": "高性能なグラフィックカードが必要",
@@ -167,7 +166,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "専用のサーバーが必要",
     "catalog.reason_own_code": "独自のコードを実行するため無効",
     "catalog.reason_apple_only": "Apple シリコン搭載の Mac のみ",
-    "catalog.reason_needs_fast": "先に「高速」モデルのダウンロードが必要",
     "catalog.installed": "インストール済み",
     "catalog.license": "ライセンス：{license}",
     "edit.title": "名前とアイコン",
@@ -204,11 +202,54 @@ TEXTS: dict[str, str] = {
     "models.delete_body": (
         "モデルはこのコンピューターから削除されます。必要なときに再ダウンロードできます。"
     ),
-    "models.delete_fast_note": (
-        "次のモデルもこのモデルを使うため、再ダウンロードするまで使えません：{names}"
-    ),
     "models.deleted": "モデルを削除しました。",
     "models.busy": "変換やダウンロードが終わってからモデルを変更してください。",
+    "fast.intro": (
+        "「高速」モデルはページを複数の段階で読み取ります。ここではその一部を変更できます。追"
+        "加のパーツは一度ダウンロードすれば、その後はオフラインで使えます。"
+    ),
+    "fast.reader": "文字認識",
+    "fast.tables": "表",
+    "fast.formulas": "数式とコード",
+    "fast.reader_small": "標準",
+    "fast.reader_small_note": "RapidOCR。「高速」モデルに含まれています。",
+    "fast.reader_medium": "大きい RapidOCR",
+    "fast.reader_medium_note": (
+        "標準の文字認識の大きい版です。チェコ語のテストではほぼ同じ精度で、少し遅く、はっきり"
+        "した改善はありませんでした。"
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "古いタイプの文字認識で、一度に 1 つの文字体系しか扱えません。私たちのテストでは約"
+        " 2 倍遅く、チェコ語の文章でダッシュが抜け、表のセルが空になる箇所もありました。比"
+        "較用に用意しています。"
+    ),
+    "fast.reader_vision": "macOS の文字認識",
+    "fast.reader_vision_note": (
+        "macOS に組み込まれた Apple の文字認識です。ダウンロードは不要です。"
+    ),
+    "fast.tables_accurate": "精度優先",
+    "fast.tables_accurate_note": "各表の構造を丁寧に読み取ります。",
+    "fast.tables_fast": "速度優先",
+    "fast.tables_fast_note": (
+        "約 2 倍速くなります。私たちのテストではチェコ語の表は同じように読み取れましたが、"
+        "別の 2 つの表ではセルの位置がずれました。"
+    ),
+    "fast.formulas_off": "オフ",
+    "fast.formulas_off_note": "数式は文字認識が読み取ったとおりのテキストのままになります。",
+    "fast.formulas_on": "数式とコードを読み取る",
+    "fast.formulas_on_note": (
+        "別のモデルが数式を読み取り、Word と ODT の文書では本物の数式として表示され"
+        "ます。コードのレイアウトも保たれます。私たちのテストでは 1 ページあたり約 15 "
+        "秒長くかかりました。"
+    ),
+    "fast.downloaded": "ダウンロード済み · {size}",
+    "fast.to_download": "ダウンロード · {size}",
+    "fast.delete": "{name} を削除",
+    "fast.summary": "オプション：{options}。",
+    "fast.summary_tables": "表は速度優先",
+    "fast.summary_formulas": "数式とコード",
+    "fast.delete_also": "ダウンロードしたオプションも削除されます。",
     "update.available": "新しいバージョン {version} が利用できます。",
     "update.open": "ダウンロードページを開く",
     "update.latest": "最新バージョンをお使いです。",

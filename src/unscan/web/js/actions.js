@@ -350,7 +350,8 @@
       set({ modal: null });
       return problem(result);
     }
-    set({ modal: { type: 'downloading', model, thenConvert, progress: null, failed: false } });
+    const from = S.modal && S.modal.from; // where the dialogs go back to
+    set({ modal: { type: 'downloading', model, thenConvert, from, progress: null, failed: false } });
     pollDownload(++downloadToken);
   }
 
@@ -361,6 +362,7 @@
       // A model that is still downloading is not in the list yet: keep what the dialogs show.
       const waiting = S.modal && S.models[S.modal.model];
       S.models = status.models;
+      OTG.act.takeFast(status);
       if (waiting && !S.models[S.modal.model]) S.models[S.modal.model] = waiting;
       if (status.state === 'done') return downloaded();
       if (status.state === 'error') return set({ modal: { ...S.modal, failed: true } });
@@ -383,7 +385,8 @@
   }
 
   function downloaded() {
-    const { model, thenConvert: again } = S.modal;
+    const { model, thenConvert: again, from } = S.modal;
+    if (from === 'fast') return OTG.act.addonDownloaded();
     set({ modal: null, models: S.models });
     toast('ok', t('models.done'));
     // A model added from the catalogue is what the user wants to use next.
@@ -394,8 +397,10 @@
 
   async function cancelDownload() {
     downloadToken++;
+    const from = S.modal && S.modal.from;
     const result = await api().cancel_download();
     set({ modal: null, models: result.models });
+    if (from === 'fast') return OTG.act.openFastOptions();
     OTG.restoreFocus(returnFocus);
   }
 
@@ -403,6 +408,7 @@
     set({ modal: null });
     const result = await api().delete_model(model);
     if (result.error) return problem(result);
+    OTG.act.takeFast(result); // deleting Fast deletes the parts of its options too
     set({ models: result.models, labels: result.labels });
     if (S.model === model || !S.models[S.model]) setModel('hare');
     toast('ok', t('models.deleted'));

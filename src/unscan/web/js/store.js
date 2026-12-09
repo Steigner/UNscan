@@ -19,11 +19,14 @@
     outRenamed: false, // that file name exists already, so Python added a number
     models: { hare: { installed: false, size_mb: 0 }, turtle: { installed: false, size_mb: 0 } },
     labels: {}, // the user's name and picture per model: { id: { name, icon } }
+    fast: { reader: 'rapidocr_small', tables: 'accurate', formulas: false }, // the options of Fast
+    addons: {}, // the parts some options need: { id: { installed, size_mb } }
+    readers: ['rapidocr_small'], // the text readers this computer can run
     icons: [], // the pictures the user may choose from
     catalog: { state: 'idle', models: [] }, // idle | loading | ready | error
     menu: null, // lang | model | export
     panel: null, // settings
-    modal: null, // { type: confirm | downloading | delete | licenses | support | catalog | edit, ... }
+    modal: null, // { type: confirm | downloading | delete | licenses | support | catalog | edit | fast, ... }
     // licenses: { notice, open: [chapter numbers that are unfolded], full: [chapters showing their text] }
     busy: { elapsed: 0, stage: 'loading_models', page: null, total: null },
     result: null,

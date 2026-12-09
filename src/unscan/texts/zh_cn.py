@@ -88,7 +88,7 @@ TEXTS: dict[str, str] = {
     "error.unreadable": "无法读取文件。请尝试打开它，或选择其他图片或 PDF。",
     "error.clipboard_empty": "剪贴板中没有图片。请先复制截图。",
     "error.models_missing": "请先下载转换所需的模型。",
-    "error.needs_fast": "此文字识别器需要与“快速”模型配合使用。请先在设置中下载“快速”。",
+    "error.option_missing": "为“快速”模型选择的选项缺失。请在设置中选择其他选项，或重新下载。",
     "error.generic": "转换未能完成。你可以复制详细信息来报告问题。",
     "error.save_failed": "无法保存文件。如果文件已在其他程序中打开，请关闭后重试。",
     "error.cell_too_long": "单元格内容超过 Excel 的 32,767 字符上限。请将文档保存为 Word。",
@@ -118,17 +118,17 @@ TEXTS: dict[str, str] = {
     ),
     "settings.add_model": "添加模型…",
     "settings.edit_model": "编辑",
+    "settings.fast_options": "选项",
     "settings.support": "支持项目",
     "settings.support_note": "如果觉得 UNscan 好用，可以请开发者喝杯咖啡。",
     "settings.support_button": "支持项目",
     "settings.version": "版本 {version} · MIT 许可证",
     "settings.licenses": "模型和软件库的许可证",
     "catalog.title": "添加模型",
-    "catalog.intro": ("Docling 提供的可选模型。在笔记本电脑上，部分模型处理一页可能需要几分钟。"),
+    "catalog.intro": ("Docling 提供的可选模型。在笔记本电脑上处理一页可能需要几分钟。"),
     "catalog.loading": "正在加载列表…",
     "catalog.failed": "无法从项目网站加载模型列表。请检查互联网连接。",
     "catalog.source_site": "来自项目网站的模型列表",
-    "catalog.fit_quick": "笔记本电脑上很快：每页几秒",
     "catalog.fit_light": "笔记本电脑上每页需几分钟",
     "catalog.fit_slow": "没有显卡时速度很慢",
     "catalog.fit_heavy": "需要高性能显卡",
@@ -136,7 +136,6 @@ TEXTS: dict[str, str] = {
     "catalog.reason_server": "需要独立的服务程序",
     "catalog.reason_own_code": "会运行自身代码，因此已禁用",
     "catalog.reason_apple_only": "仅适用于搭载 Apple 芯片的 Mac",
-    "catalog.reason_needs_fast": "需要先下载“快速”模型",
     "catalog.installed": "已安装",
     "catalog.license": "许可证：{license}",
     "edit.title": "名称和图标",
@@ -165,9 +164,49 @@ TEXTS: dict[str, str] = {
     "models.done": "模型已就绪。",
     "models.delete_title": "要删除“{name}”模型吗？",
     "models.delete_body": "模型将从这台电脑中删除。需要时可重新下载。",
-    "models.delete_fast_note": "以下模型也会用到它，重新下载前将无法使用：{names}",
     "models.deleted": "模型已删除。",
     "models.busy": "请等待转换或下载完成后再更改模型。",
+    "fast.intro": (
+        "“快速”模型分几个步骤读取页面，可在此更改其中一些步骤。额外的部分只需下载一次，之后"
+        "即可离线使用。"
+    ),
+    "fast.reader": "文字识别器",
+    "fast.tables": "表格",
+    "fast.formulas": "公式和代码",
+    "fast.reader_small": "标准",
+    "fast.reader_small_note": "RapidOCR，“快速”模型自带。",
+    "fast.reader_medium": "较大的 RapidOCR",
+    "fast.reader_medium_note": (
+        "标准识别器的较大版本。在我们的捷克语测试中，它的识别效果相近，速度略慢，没有明显提升。"
+    ),
+    "fast.reader_easyocr": "EasyOCR",
+    "fast.reader_easyocr_note": (
+        "较早期的文字识别器，一次只能处理一种文字。在我们的测试中，它慢约一倍，在捷克语文本中"
+        "漏掉了破折号，还有些表格单元格是空的。提供它是为了便于对比。"
+    ),
+    "fast.reader_vision": "macOS 文字识别",
+    "fast.reader_vision_note": "macOS 内置的 Apple 文字识别。无需下载。",
+    "fast.tables_accurate": "精确",
+    "fast.tables_accurate_note": "仔细读取每个表格的结构。",
+    "fast.tables_fast": "更快",
+    "fast.tables_fast_note": (
+        "速度约快一倍。在我们的测试中，它读取一个捷克语表格的效果同样好，但在另外两个表格中把"
+        "一些单元格放错了位置。"
+    ),
+    "fast.formulas_off": "关闭",
+    "fast.formulas_off_note": "公式保持为文字，即文字识别器所看到的样子。",
+    "fast.formulas_on": "读取公式和代码",
+    "fast.formulas_on_note": (
+        "另一个模型会读取公式，Word 和 ODT 文档随后会将其显示为真正的公式，同时保留"
+        "代码的排版。在我们的测试中，每页大约多花 15 秒。"
+    ),
+    "fast.downloaded": "已下载 · {size}",
+    "fast.to_download": "下载 · {size}",
+    "fast.delete": "删除{name}",
+    "fast.summary": "选项：{options}。",
+    "fast.summary_tables": "更快的表格",
+    "fast.summary_formulas": "公式和代码",
+    "fast.delete_also": "其已下载的选项也会一并删除。",
     "update.available": "新版本 {version} 已发布。",
     "update.open": "打开下载页面",
     "update.latest": "你使用的是最新版本。",
