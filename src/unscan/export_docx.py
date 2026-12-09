@@ -28,6 +28,8 @@ from docx.shared import Emu, Inches, Pt, Twips
 from docx.table import _Cell
 from docx.text.paragraph import Paragraph
 
+from .equations import omml
+
 TEMPLATE_PATH = Path(__file__).with_name("assets") / "template.docx"
 _TEXT_STYLES = {
     DocItemLabel.TITLE: "Title",
@@ -91,7 +93,8 @@ def _write_text(
             style = f"Heading {min(item.level, 3)}"
 
     parent = item.parent.resolve(document) if item.parent else None
-    if isinstance(parent, InlineGroup):
+    inline = isinstance(parent, InlineGroup)
+    if inline:
         paragraph = inline_paragraphs.get(parent.self_ref)
         if paragraph is None:
             paragraph = output.add_paragraph(style=style)
@@ -100,7 +103,18 @@ def _write_text(
         paragraph = output.add_paragraph(style=style)
     if isinstance(item, ListItem) and (marker := item.marker.strip()):
         paragraph.add_run(f"{marker} ")
+    if item.label == DocItemLabel.FORMULA and _add_equation(paragraph, item.text, not inline):
+        return
     _add_text_run(paragraph, item)
+
+
+def _add_equation(paragraph: Paragraph, latex: str, display: bool) -> bool:
+    """Add a formula's LaTeX as a Word equation; False when it cannot be read as LaTeX."""
+    equation = omml(latex, display) if latex.strip() else None
+    if equation is None:
+        return False
+    paragraph._p.append(equation)
+    return True
 
 
 def _add_text_run(paragraph: Paragraph, item: TextItem) -> None:

@@ -18,8 +18,10 @@ from docx import Document
 from docx.document import Document as WordDocument
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
+from docx.text.paragraph import Paragraph
 from PIL import Image
 
+from unscan.equations import OMML as _M
 from unscan.export_docx import TEMPLATE_PATH, export_docx
 
 
@@ -323,10 +325,51 @@ def test_floating_item_children_appear_once_in_reading_order(kind: str, tmp_path
 
 
 def test_code_uses_code_style(word_sample: WordDocument) -> None:
-    """Use the template's Code style for code and plain text for equations."""
+    """Use the template's Code style for code."""
     styles = {p.text: p.style.name for p in word_sample.paragraphs}
     assert styles["print('ahoj')"] == "Code"
-    assert styles["E = mc^2"] == "Normal"
+
+
+def _math(paragraph: Paragraph) -> list[str]:
+    """Return the Office Math elements of a paragraph, as tag names, in order."""
+    return [child.tag.split("}")[1] for child in paragraph._p if child.tag.startswith(f"{{{_M}}}")]
+
+
+def test_formula_becomes_word_equation(word_sample: WordDocument) -> None:
+    """A formula's LaTeX becomes a Word equation in a paragraph of its own."""
+    (paragraph,) = [p for p in word_sample.paragraphs if _math(p)]
+    assert _math(paragraph) == ["oMathPara"]
+    assert paragraph.style.name == "Normal"
+    assert "".join(t.text for t in paragraph._p.iter(f"{{{_M}}}t")) == "E=mc2"
+
+
+def test_formula_in_a_line_stays_in_it(tmp_path: Path) -> None:
+    """A formula inside a sentence becomes an equation between the sentence's words."""
+    document = DoclingDocument(name="Inline")
+    group = document.add_inline_group()
+    document.add_text(DocItemLabel.TEXT, "Platí ", parent=group)
+    document.add_formula("x^2", parent=group)
+    document.add_text(DocItemLabel.TEXT, " vždy.", parent=group)
+    path = tmp_path / "inline.docx"
+    export_docx(document, path)
+    (paragraph,) = Document(path).paragraphs
+    assert [child.tag.split("}")[1] for child in paragraph._p if child.tag != qn("w:pPr")] == [
+        "r",
+        "oMath",
+        "r",
+    ]
+    assert paragraph.text == "Platí  vždy."
+
+
+def test_unreadable_formula_stays_text(tmp_path: Path) -> None:
+    """LaTeX that cannot be read stays as its text."""
+    document = DoclingDocument(name="Broken")
+    document.add_formula(r"\frac{1}{")
+    path = tmp_path / "broken.docx"
+    export_docx(document, path)
+    (paragraph,) = Document(path).paragraphs
+    assert paragraph.text == r"\frac{1}{"
+    assert not _math(paragraph)
 
 
 def test_bold_and_italic_kept(tmp_path: Path) -> None:
