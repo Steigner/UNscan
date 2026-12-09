@@ -95,21 +95,27 @@ if sys.platform.startswith("linux"):
         "PySide6.QtDataVisualization",
         "qtpy.QtDataVisualization",
     ]
-if sys.platform == "darwin":  # GLM-OCR runs through MLX on Apple Silicon
-    for name in ("mlx", "mlx_vlm"):
+if sys.platform == "darwin":
+    # GLM-OCR runs through MLX on Apple Silicon. Docling imports ocrmac (macOS text recognition,
+    # a text reader of Fast) only when the user picks it.
+    for name in ("mlx", "mlx_vlm", "ocrmac"):
         if importlib.util.find_spec(name) is not None:
             add_all(name)
 
 datas += collect_data_files("latex2mathml")
 
 # transformers loads models lazily by name, which PyInstaller cannot see. Keep its core, the
-# Auto* classes and the model code GLM-OCR needs (glm_ocr inherits from glm4v; its processor
-# is glm46v's), and leave out the several hundred other model families.
+# Auto* classes, the model code GLM-OCR needs (glm_ocr inherits from glm4v; its processor
+# is glm46v's) and CodeFormulaV2's (idefics3 with a llama text model and a GPT-2 tokenizer, the
+# formula and code reader of Fast), and leave out the several hundred other model families.
 _TRANSFORMERS_MODELS = (
     "transformers.models.auto",
     "transformers.models.glm_ocr",
     "transformers.models.glm46v",
     "transformers.models.glm4v",
+    "transformers.models.idefics3",
+    "transformers.models.llama",
+    "transformers.models.gpt2",
 )
 
 
