@@ -9,6 +9,7 @@ import any user-interface library or the catalogue.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
@@ -107,6 +108,9 @@ def ocr_options(engine: str, root: Path, language: Language) -> OcrOptions:
 
     if engine == "easyocr":
         # Docling reads EasyOCR files from <root>/EasyOcr and never downloads when it has a root.
+        # EasyOCR still makes a folder for custom networks in its home, ~/.EasyOCR unless this
+        # is set; it reads the variable when Docling first imports it, after this call.
+        os.environ["EASYOCR_MODULE_PATH"] = str(root / _FOLDERS[engine])
         return EasyOcrOptions(lang=[f"iso:{language}"])
     if engine == "rapidocr_medium":
         folder = root / _FOLDERS[engine]

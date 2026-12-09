@@ -1,5 +1,6 @@
 """Test the classic OCR engines: their files, their Docling options and their download."""
 
+import os
 from pathlib import Path
 
 import pytest
@@ -114,3 +115,9 @@ def test_engines_keep_their_files_apart_from_the_fast_model() -> None:
     """Deleting an engine removes its folder, so the folders must not be the Fast model's."""
     assert set(ocr_engines._FOLDERS.values()).isdisjoint({"RapidOcr"})
     assert len(set(ocr_engines._FOLDERS.values())) == len(OCR_ENGINES)
+
+
+def test_easyocr_keeps_its_home_in_its_own_folder(tmp_path: Path) -> None:
+    """EasyOCR would otherwise make ~/.EasyOCR in the user's home folder."""
+    ocr_options("easyocr", tmp_path, "cs")
+    assert os.environ["EASYOCR_MODULE_PATH"] == str(tmp_path / "EasyOcr")

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -18,6 +20,17 @@ from docling_core.types.doc import (
 from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(autouse=True)
+def _restore_easyocr_home() -> Iterator[None]:
+    """Undo the EasyOCR home that building EasyOCR options sets for the rest of the process."""
+    before = os.environ.get("EASYOCR_MODULE_PATH")
+    yield
+    if before is None:
+        os.environ.pop("EASYOCR_MODULE_PATH", None)
+    else:
+        os.environ["EASYOCR_MODULE_PATH"] = before
 
 
 @pytest.fixture
