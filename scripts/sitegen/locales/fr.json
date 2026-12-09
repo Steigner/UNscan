@@ -353,7 +353,10 @@
       "glm_ocr": "Modèle Approfondi, disponible en téléchargement",
       "plex": "Police de l’application et du site",
       "carbon": "Système de design et icônes",
-      "noto": "Illustrations du lièvre, de la tortue et du café"
+      "noto": "Illustrations du lièvre, de la tortue et du café",
+      "codeformula": "Lit les formules et le code (téléchargement facultatif)",
+      "latex2mathml": "Transforme les formules en équations pour Word et ODT",
+      "ocrmac": "Utilise la reconnaissance de texte de macOS (Mac uniquement)"
     },
     "terms": {
       "pytorch": "BSD-3-Clause et autres",
@@ -367,7 +370,7 @@
     "breadcrumb": "Catalogue de modèles",
     "intro": "UNscan est fourni avec deux modèles et fonctionne bien avec le premier. Ce catalogue réunit tous les modèles pleine page du [catalogue officiel de Docling]({catalog}) pour les personnes qui souhaitent faire des essais. Vous retrouvez la même liste dans les Paramètres, sous « Ajouter un modèle », une fois que vous avez autorisé dans les Paramètres le chargement de la liste depuis ce site.",
     "warning_title": "Attention :",
-    "warning": "Même les plus petits modèles prennent plusieurs minutes par page sur le processeur d’un ordinateur portable. Lors de notre essai, l’un d’eux s’est bloqué sur une page avec un tableau très dense. Les deux lecteurs de texte rapides, RapidOCR (medium) et EasyOCR, font exception : ils prennent quelques secondes, mais lors de nos tests aucun n’a mieux lu que le modèle Rapide. Pour les documents courants, le modèle Rapide intégré est le meilleur choix.",
+    "warning": "Même les plus petits modèles prennent plusieurs minutes par page sur le processeur d’un ordinateur portable. Lors de notre essai, l’un d’eux s’est bloqué sur une page avec un tableau très dense. Pour les documents courants, le modèle Rapide intégré est le meilleur choix.",
     "head": [
       "Modèle",
       "Taille",
@@ -377,7 +380,6 @@
       "Description"
     ],
     "fit": {
-      "quick": "Quelques secondes par page",
       "light": "Plusieurs minutes par page",
       "slow": "Très lent",
       "heavy": "Demande un ordinateur puissant"

@@ -353,7 +353,10 @@
       "glm_ocr": "Modelo Detalhado, de download opcional",
       "plex": "Fonte do aplicativo e do site",
       "carbon": "Sistema de design e ícones",
-      "noto": "Ilustrações de lebre, tartaruga e café"
+      "noto": "Ilustrações de lebre, tartaruga e café",
+      "codeformula": "Lê fórmulas e código (download opcional)",
+      "latex2mathml": "Transforma fórmulas em equações para Word e ODT",
+      "ocrmac": "Usa o reconhecimento de texto do macOS (só Mac)"
     },
     "terms": {
       "pytorch": "BSD-3-Clause e outras",
@@ -367,7 +370,7 @@
     "breadcrumb": "Catálogo de modelos",
     "intro": "O UNscan vem com dois modelos e funciona bem com o primeiro. Este catálogo reúne todos os modelos de página inteira do [catálogo oficial de modelos do Docling]({catalog}) para quem quer experimentar. A mesma lista aparece no aplicativo em Configurações, na opção “Adicionar modelo”, quando você permite nas Configurações que ela seja carregada deste site.",
     "warning_title": "Atenção:",
-    "warning": "Até os modelos menores levam alguns minutos por página no processador de um notebook. No nosso teste, um deles travou em uma página com uma tabela muito carregada. As exceções são os dois leitores de texto rápidos, RapidOCR (medium) e EasyOCR: levam segundos, mas nos nossos testes nenhum leu melhor que o modelo Rápido. Para documentos do dia a dia, o modelo Rápido integrado é a melhor escolha.",
+    "warning": "Até os modelos menores levam alguns minutos por página no processador de um notebook. No nosso teste, um deles travou em uma página com uma tabela muito carregada. Para documentos do dia a dia, o modelo Rápido integrado é a melhor escolha.",
     "head": [
       "Modelo",
       "Tamanho",
@@ -377,7 +380,6 @@
       "Descrição"
     ],
     "fit": {
-      "quick": "Segundos por página",
       "light": "Minutos por página",
       "slow": "Muito lento",
       "heavy": "Requer um computador potente"

@@ -353,7 +353,10 @@
       "glm_ocr": "Model Dokładny do opcjonalnego pobrania",
       "plex": "Krój pisma aplikacji i witryny",
       "carbon": "System projektu i ikony",
-      "noto": "Ilustracje zająca, żółwia i kawy"
+      "noto": "Ilustracje zająca, żółwia i kawy",
+      "codeformula": "Odczytuje wzory i kod (opcjonalne pobranie)",
+      "latex2mathml": "Zamienia wzory na równania dla Worda i ODT",
+      "ocrmac": "Korzysta z rozpoznawania tekstu w macOS (tylko Mac)"
     },
     "terms": {
       "pytorch": "BSD-3-Clause i inne",
@@ -367,7 +370,7 @@
     "breadcrumb": "Katalog modeli",
     "intro": "UNscan zawiera dwa modele i dobrze działa z pierwszym z nich. Jeśli chcesz poeksperymentować, tutaj znajdziesz wszystkie modele całostronicowe z oficjalnego [katalogu modeli Docling]({catalog}). Tę samą listę zobaczysz w Ustawieniach po wybraniu „Dodaj model”, gdy zezwolisz w Ustawieniach na wczytywanie listy z tej witryny.",
     "warning_title": "Uwaga:",
-    "warning": "Nawet najmniejsze modele potrzebują kilku minut na stronę na procesorze laptopa. W naszym teście jeden z nich zatrzymał się na stronie z gęsto wypełnioną tabelą. Wyjątkiem są dwa szybkie czytniki tekstu, RapidOCR (medium) i EasyOCR: potrzebują kilku sekund, ale w naszych testach żaden nie czytał lepiej niż model Szybki. Do zwykłych dokumentów lepszym wyborem jest wbudowany model Szybki.",
+    "warning": "Nawet najmniejsze modele potrzebują kilku minut na stronę na procesorze laptopa. W naszym teście jeden z nich zatrzymał się na stronie z gęsto wypełnioną tabelą. Do zwykłych dokumentów lepszym wyborem jest wbudowany model Szybki.",
     "head": [
       "Model",
       "Rozmiar",
@@ -377,7 +380,6 @@
       "Opis"
     ],
     "fit": {
-      "quick": "Kilka sekund na stronę",
       "light": "Kilka minut na stronę",
       "slow": "Bardzo wolny",
       "heavy": "Wymaga wydajnego komputera"

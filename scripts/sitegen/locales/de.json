@@ -353,7 +353,10 @@
       "glm_ocr": "Modell Gründlich als optionaler Download",
       "plex": "Schrift der App und der Website",
       "carbon": "Designsystem und Symbole",
-      "noto": "Bilder von Hase, Schildkröte und Kaffee"
+      "noto": "Bilder von Hase, Schildkröte und Kaffee",
+      "codeformula": "Liest Formeln und Code als optionaler Download",
+      "latex2mathml": "Wandelt Formeln in Gleichungen für Word und ODT um",
+      "ocrmac": "Nutzt die Texterkennung von macOS (nur Mac)"
     },
     "terms": {
       "pytorch": "BSD-3-Clause und weitere",
@@ -367,7 +370,7 @@
     "breadcrumb": "Modellkatalog",
     "intro": "UNscan bringt zwei Modelle mit und funktioniert gut mit dem ersten. Hier finden Sie alle Modelle für ganze Seiten aus dem offiziellen [Docling-Modellkatalog]({catalog}), wenn Sie weitere Modelle ausprobieren möchten. Dieselbe Liste finden Sie in den Einstellungen unter „Modell hinzufügen“, sobald Sie dort das Laden der Liste von dieser Website erlauben.",
     "warning_title": "Hinweis:",
-    "warning": "Selbst die kleinsten Modelle brauchen auf einem Laptop-Prozessor mehrere Minuten pro Seite. In unserem Test blieb eines davon bei einer Seite mit einer dicht gefüllten Tabelle hängen. Ausnahmen sind die beiden schnellen Texterkenner RapidOCR (medium) und EasyOCR: Sie brauchen nur Sekunden, lasen in unseren Tests aber beide nicht besser als das Modell Schnell. Für alltägliche Dokumente ist das integrierte Modell Schnell die bessere Wahl.",
+    "warning": "Selbst die kleinsten Modelle brauchen auf einem Laptop-Prozessor mehrere Minuten pro Seite. In unserem Test blieb eines davon bei einer Seite mit einer dicht gefüllten Tabelle hängen. Für alltägliche Dokumente ist das integrierte Modell Schnell die bessere Wahl.",
     "head": [
       "Modell",
       "Größe",
@@ -377,7 +380,6 @@
       "Beschreibung"
     ],
     "fit": {
-      "quick": "Sekunden pro Seite",
       "light": "Minuten pro Seite",
       "slow": "Sehr langsam",
       "heavy": "Braucht einen leistungsstarken Computer"

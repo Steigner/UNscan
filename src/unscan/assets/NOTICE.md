@@ -10,13 +10,15 @@ licence. Read each project's own page for the exact terms of the version we use.
 - [python-docx](https://github.com/python-openxml/python-docx): Writes Word files.
 - [openpyxl](https://openpyxl.readthedocs.io/): Writes Excel files.
 - [QtPy](https://github.com/spyder-ide/qtpy): Connects pywebview to Qt (Linux only).
+- [latex2mathml](https://github.com/roniemartinez/latex2mathml): Turns formulas into equations for Word and ODT files.
+- [ocrmac](https://github.com/straussmaximilian/ocrmac): Uses the text recognition of macOS when you choose it in the options of Fast (Mac only).
 - [CRAFT](https://github.com/clovaai/CRAFT-pytorch): Finds the text lines for EasyOCR; its trained model comes with the EasyOCR download.
   Copyright (c) 2019-present NAVER Corp.
 
 ## Apache-2.0
 
 - [RapidOCR](https://github.com/RapidAI/RapidOCR): Text recognition of the Fast model (PaddleOCR models).
-- [EasyOCR](https://github.com/JaidedAI/EasyOCR): Older text reader. Its code ships with the app; its models are downloaded only when you add it.
+- [EasyOCR](https://github.com/JaidedAI/EasyOCR): Older text reader. Its code ships with the app; its models are downloaded only when you choose it in the options of Fast.
 - [Docling Heron](https://huggingface.co/docling-project/docling-layout-heron): Finds headings, paragraphs, lists, tables and pictures.
 - [IBM Carbon](https://carbondesignsystem.com/): Design system and icons.
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji): The hare, turtle and coffee pictures.
@@ -242,6 +244,7 @@ licence. Read each project's own page for the exact terms of the version we use.
 ## CDLA-Permissive-2.0
 
 - [TableFormer](https://huggingface.co/docling-project/docling-models): Rebuilds rows, columns and merged cells of tables.
+- [CodeFormulaV2](https://huggingface.co/docling-project/CodeFormulaV2): Reads formulas and code when you turn this on in the options of Fast (optional download).
 
 ## SIL Open Font License 1.1
 

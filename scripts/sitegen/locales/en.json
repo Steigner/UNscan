@@ -353,7 +353,10 @@
       "glm_ocr": "The Thorough model (optional download)",
       "plex": "The typeface of the app and this site",
       "carbon": "Design system and icons",
-      "noto": "The hare, turtle and coffee pictures"
+      "noto": "The hare, turtle and coffee pictures",
+      "codeformula": "Reads formulas and code (optional download)",
+      "latex2mathml": "Turns formulas into equations for Word and ODT",
+      "ocrmac": "Uses the text recognition of macOS (Mac only)"
     },
     "terms": {
       "pytorch": "BSD-3-Clause and others",
@@ -367,7 +370,7 @@
     "breadcrumb": "Model catalogue",
     "intro": "UNscan ships with two models and works well with the first one. This catalogue lists every full-page model of the official [Docling model catalogue]({catalog}) for enthusiasts who want to experiment. The app shows the same list under Settings, Add a model, once you allow it in Settings to load the list from this website.",
     "warning_title": "A word of caution:",
-    "warning": "Even the smallest models need minutes per page on a laptop processor, and in our test one of them stopped on a dense table page. The two quick text readers, RapidOCR (medium) and EasyOCR, are the exception: they take seconds, but neither read better than Fast in our tests. For everyday documents the built-in Fast model is the better choice.",
+    "warning": "Even the smallest models need minutes per page on a laptop processor, and in our test one of them stopped on a dense table page. For everyday documents the built-in Fast model is the better choice.",
     "head": [
       "Model",
       "Size",
@@ -377,7 +380,6 @@
       "What it is"
     ],
     "fit": {
-      "quick": "Seconds per page",
       "light": "Minutes per page",
       "slow": "Very slow",
       "heavy": "Needs a powerful computer"
