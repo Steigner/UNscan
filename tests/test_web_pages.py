@@ -91,6 +91,132 @@ def test_cleaning_preserves_the_article(
 
 
 @pytest.mark.parametrize(
+    "content",
+    [
+        "<main><p>Story.</p></main>",
+        '<div role="main"><p>Story.</p></div>',
+        "<article><p>Story.</p></article>",
+        "<div><p>Story. " + "Article text. " * 20 + "</p></div>",
+    ],
+)
+def test_page_wide_form_keeps_content(tmp_path: Path, content: str) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(
+        "<body><p>Text outside the form is longer than the story.</p>"
+        f"<form>{content}<input><button>Search</button></form>"
+        "<form><p>Newsletter</p></form></body>",
+        encoding="utf-8",
+    )
+    clean_page(Fetched(path, "HTML", "https://example.test/page", "text/html"))
+    html = path.read_text(encoding="utf-8")
+    assert "Story." in html
+    assert not any(piece in html for piece in ("<form", "<input", "Search", "Newsletter"))
+
+
+def test_article_header_keeps_outermost_content_in_order(tmp_path: Path) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(
+        "<article><header><nav><p>Menu</p></nav><h1>Title</h1><div><p>Lead"
+        " <time>at noon</time></p><figure><figcaption><p>Caption</p></figcaption></figure>"
+        '<address>Author</address><p><time>Today</time><span class="share-links">Share</span></p>'
+        "<ul><li>Languages</li></ul>"
+        "<a>Share</a></div></header></article>",
+        encoding="utf-8",
+    )
+    clean_page(Fetched(path, "HTML", "https://example.test/page", "text/html"))
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    assert soup.body.decode_contents() == (
+        "<h1>Title</h1><p>Lead <time>at noon</time></p>"
+        "<figure><figcaption><p>Caption</p></figcaption></figure>"
+        "<address>Author</address><p><time>Today</time></p>"
+    )
+
+
+def test_article_footer_survives_markdown_export(tmp_path: Path) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(
+        "<footer>Site links</footer><main><p>Story</p><footer><p>Article note</p></footer></main>",
+        encoding="utf-8",
+    )
+    fetched = Fetched(path, "HTML", "https://example.test/page", "text/html")
+    document = convert_html(fetched, None, None)
+    markdown = document.export_to_markdown()
+    assert "Article note" in markdown and "Site links" not in markdown
+    assert "<div><p>Article note</p></div>" in path.read_text(encoding="utf-8")
+
+
+def test_content_panels_use_labels_before_chrome_is_removed(tmp_path: Path) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(
+        '<section role="tabpanel" hidden>Outside</section><main>'
+        '<nav><button id="tab">Python</button></nav>'
+        '<section role="tabpanel" hidden aria-hidden="true" aria-labelledby="tab" '
+        'aria-label="Ignored"><p>Run Python.</p></section>'
+        '<section role="tabpanel" aria-hidden="true" aria-labelledby="missing" '
+        'aria-label="Shell"><p>Run a shell.</p></section>'
+        '<section role="tabpanel" hidden><p>Unlabelled content.</p></section>'
+        '<section role="tabpanel" hidden><a href="/a">Most read story</a></section>'
+        "<p hidden>Still hidden</p></main>",
+        encoding="utf-8",
+    )
+    fetched = Fetched(path, "HTML", "https://example.test/page", "text/html")
+    document = convert_html(fetched, None, None)
+    markdown = document.export_to_markdown()
+    assert markdown == (
+        "**Python**\n\nRun Python.\n\n**Shell**\n\nRun a shell.\n\nUnlabelled content."
+    )
+
+
+@pytest.mark.parametrize("role", ["doc-footnote", "doc-endnotes", "doc-note"])
+def test_document_asides_survive_markdown_export(tmp_path: Path, role: str) -> None:
+    path = tmp_path / "page.html"
+    note = f'<aside role="{role}"><p>Document note</p></aside>'
+    if role == "doc-footnote":
+        note = f"<aside>{note}</aside>"
+    path.write_text(
+        f"<main>{note}<aside>Sidebar</aside></main>",
+        encoding="utf-8",
+    )
+    fetched = Fetched(path, "HTML", "https://example.test/page", "text/html")
+    document = convert_html(fetched, None, None)
+    assert document.export_to_markdown() == "Document note"
+
+
+@pytest.mark.parametrize(
+    ("attributes", "name"),
+    [
+        ('data-src="first.png" data-lazy-src="second.png"', "first.png"),
+        (
+            'src="data:image/gif;base64,abc" data-src="file:///x" data-lazy-src="lazy.png"',
+            "lazy.png",
+        ),
+        ('src="spacer.gif?size=1" data-original="original.png"', "original.png"),
+        ('srcset="small.png 1x, large.png 2x" data-srcset="other.png"', "small.png"),
+        ('srcset="javascript:no 1x" data-srcset="small.png, large.png"', "small.png"),
+        ('src="real.png" data-src="other.png"', "real.png"),
+    ],
+)
+def test_lazy_images_use_first_usable_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, attributes: str, name: str
+) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(f'<main><img alt="Lead photo" {attributes}></main>', encoding="utf-8")
+
+    def fetch(
+        url: str, folder: Path, cancel: object, *, pictures: PictureBudget, allow_private: bool
+    ) -> Fetched:
+        assert url == f"https://example.test/news/{name}" and not allow_private
+        picture = folder / "picture.png"
+        Image.new("RGB", (50, 50)).save(picture)
+        return Fetched(picture, "PNG", url, "image/png")
+
+    monkeypatch.setattr(links, "fetch", fetch)
+    clean_page(Fetched(path, "HTML", "https://example.test/news/page", "text/html"))
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    assert soup.img["alt"] == "Lead photo" and soup.img["src"].startswith("data:image/png;base64,")
+
+
+@pytest.mark.parametrize(
     ("base", "address"),
     [
         ("../media/", "https://example.test/media/card.png"),
@@ -253,3 +379,20 @@ def test_empty_web_page_raises_link_empty(tmp_path: Path) -> None:
         convert_html(Fetched(path, "HTML", "https://example.test/app", "text/html"), None, None)
     assert failure.value.text_key == "error.link_empty"
     assert failure.value.details
+
+
+def test_links_point_to_the_web_not_to_the_temporary_file(tmp_path: Path) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(
+        '<base href="https://docs.test/3/"><main><p><a href="os.html#x">os</a> '
+        '<a href="../builtins.html">builtins</a> <a href="#local">here</a> '
+        '<a href="mailto:a@example.test">mail</a> <a href="javascript:run()">run</a></p></main>',
+        encoding="utf-8",
+    )
+    fetched = Fetched(path, "HTML", "https://docs.test/3/library/page.html", "text/html")
+    markdown = convert_html(fetched, None, None).export_to_markdown()
+    assert "(https://docs.test/3/os.html#x)" in markdown
+    assert "(https://docs.test/builtins.html)" in markdown
+    assert "(#local)" in markdown and "mail" in markdown
+    assert "mailto" not in markdown and "javascript" not in markdown
+    assert str(tmp_path) not in markdown

@@ -7,7 +7,7 @@ from base64 import b64decode, b64encode
 from html import escape
 from io import BytesIO
 from threading import Event
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Tag
 from docling.backend.utils.table_spans import MAX_COLSPAN, MAX_ROWSPAN, table_width
@@ -19,19 +19,20 @@ from .links import PICTURE_LIMIT, Fetched, PictureBudget
 
 _CHROME = (
     "script, style, noscript, template, iframe, form, button, input, select, textarea, nav, "
-    "aside, head, title, [hidden], "
+    'aside:not([role="doc-footnote"], [role="doc-endnotes"], [role="doc-note"], '
+    ':has(> [role="doc-footnote"])), '
+    "head, title, [hidden], "
     '[role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"], '
     '[role="search"]'
 )
-# A <header> or <footer> of the whole page is site chrome. Inside the article or the main content
-# a <header> holds the article's title (Wikipedia keeps its <h1> there) next to menus, so only its
-# headings stay; such a <footer> holds the article's own notes and stays.
 _PAGE_PARTS = "header, footer"
-_HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
+_HEADER_CONTENT = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "figure", "time", "address"]
+_HEADER_CHROME = '[role="menu"], [role="menubar"], [class*="share"], [class*="social"]'
 _MAX_IMAGES = 40
 _PICTURE_PIXEL_LIMIT = 40_000_000
 _TABLE_CELL_LIMIT = 250_000
 _IMAGE_FORMATS = ("PNG", "JPEG", "GIF", "WEBP")
+_PLACEHOLDER_NAME = re.compile(r"(?:placeholder|spacer|transparent|blank|1x1)\.(?:gif|png|svg)")
 _REFRESH_CONTENT = re.compile(
     r"\s*([0-9]+(?:\.[0-9]+)?)\s*[;,]\s*url\s*=\s*(.+)", re.IGNORECASE | re.DOTALL
 )
@@ -77,6 +78,62 @@ def _is_content(tag: Tag) -> bool:
 
 def _text_length(tag: Tag) -> int:
     return len(tag.get_text(" ", strip=True))
+
+
+def _unwrap_page_forms(soup: BeautifulSoup) -> None:
+    body_length = _text_length(soup.body or soup)
+    for form in soup.find_all("form"):
+        if form.find(_is_content) or (body_length and 3 * _text_length(form) >= 2 * body_length):
+            form.unwrap()
+
+
+def _link_share(tag: Tag) -> float:
+    text = _text_length(tag)
+    return sum(_text_length(link) for link in tag.find_all("a")) / text if text else 1.0
+
+
+def _reveal_tab_panels(soup: BeautifulSoup) -> None:
+    for panel in soup.select('[role="tabpanel"]'):
+        # Tabs of links ("most read", "latest") are site chrome; instructions are mostly text.
+        if panel.find_parent(_is_content) is None or _link_share(panel) >= 0.5:
+            continue
+        panel.attrs.pop("hidden", None)
+        panel.attrs.pop("aria-hidden", None)
+        # The tab controls can be removed as chrome after their labels have been read.
+        label = (
+            " ".join(
+                tab.get_text(" ", strip=True)
+                for label_id in str(panel.get("aria-labelledby", "")).split()
+                if (tab := soup.find(id=label_id)) is not None
+            ).strip()
+            or str(panel.get("aria-label", "")).strip()
+        )
+        if label:
+            paragraph = soup.new_tag("p")
+            bold = soup.new_tag("strong", string=label)
+            paragraph.append(bold)
+            panel.insert(0, paragraph)
+
+
+def _clean_page_parts(soup: BeautifulSoup) -> None:
+    for tag in soup.select(_PAGE_PARTS):
+        if tag.decomposed:
+            continue
+        if tag.find_parent(_is_content) is None:
+            tag.decompose()
+        elif tag.name == "header":
+            for widget in tag.select(_HEADER_CHROME):
+                if not widget.decomposed:
+                    widget.decompose()
+            kept = []
+            for part in tag.find_all(_HEADER_CONTENT):
+                # Extracting an outer element keeps all of its descendants in place.
+                if any(parent is tag for parent in part.parents):
+                    kept.append(part.extract())
+            tag.replace_with(*kept)
+        else:
+            # Docling excludes footer furniture from the default exports.
+            tag.name = "div"
 
 
 def _article(soup: BeautifulSoup) -> Tag:
@@ -184,7 +241,7 @@ def _inline_picture(
     return f"data:image/{image_format.lower()};base64,{encoded}"
 
 
-def _picture_base(soup: BeautifulSoup, url: str) -> str:
+def _page_base(soup: BeautifulSoup, url: str) -> str:
     base = soup.find("base", href=True)
     if base is not None:
         try:
@@ -196,12 +253,56 @@ def _picture_base(soup: BeautifulSoup, url: str) -> str:
     return url
 
 
+def _absolute_links(article: Tag, base: str) -> None:
+    # Docling resolves a relative link against the temporary file, which would leave a path on
+    # the user's disk in the document (even for mailto:). Other links keep only their text.
+    for link in article.find_all("a", href=True):
+        href = str(link["href"]).strip()
+        if href.startswith("#"):
+            continue
+        try:
+            address = urljoin(base, href)
+        except ValueError:
+            address = ""
+        if links.is_web_url(address):
+            link["href"] = address
+        else:
+            del link["href"]
+
+
 def _image_address(base: str, src: str) -> str:
     try:
         address = urljoin(base, src) if src else ""
     except ValueError:
         return ""
     return address if address.lower().startswith("data:") or links.is_web_url(address) else ""
+
+
+def _placeholder(address: str) -> bool:
+    if address.lower().startswith("data:"):
+        return len(address) < 1024
+    return bool(_PLACEHOLDER_NAME.fullmatch(urlsplit(address).path.rsplit("/", 1)[-1].lower()))
+
+
+def _image_source(image: Tag, base: str) -> str:
+    src = _image_address(base, str(image.get("src") or "").strip())
+    if src and not _placeholder(src):
+        return src
+    for attr in ("data-src", "data-lazy-src", "data-original"):
+        address = _image_address(base, str(image.get(attr) or "").strip())
+        if address:
+            return address
+    for attr in ("srcset", "data-srcset"):
+        candidates = str(image.get(attr) or "").split(maxsplit=1)
+        if candidates:
+            first = candidates[0]
+            if not first.lower().startswith("data:"):
+                first = first.partition(",")[0]
+            address = _image_address(base, first.rstrip(","))
+            if address:
+                return address
+    # Small inline images can be real pictures when there is no replacement.
+    return src
 
 
 def _prepare_images(article: Tag, base: str, fetched: Fetched, cancel: Event | None) -> None:
@@ -216,7 +317,7 @@ def _prepare_images(article: Tag, base: str, fetched: Fetched, cancel: Event | N
         if _tiny(image.get("width")) or _tiny(image.get("height")):
             image.decompose()
             continue
-        address = _image_address(base, str(image.get("src") or "").strip())
+        address = _image_source(image, base)
         inlined = ""
         if address:
             attempts += 1
@@ -232,19 +333,16 @@ def clean_page(fetched: Fetched, cancel: Event | None = None) -> str:
     raw = fetched.path.read_bytes()
     soup = BeautifulSoup(raw, "html.parser", from_encoding=fetched.charset)
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    base = _picture_base(soup, fetched.final_url)
+    base = _page_base(soup, fetched.final_url)
+    _unwrap_page_forms(soup)
+    _reveal_tab_panels(soup)
     for tag in soup.select(_CHROME):
         if not tag.decomposed:
             tag.decompose()
-    for tag in soup.select(_PAGE_PARTS):
-        if tag.decomposed:
-            continue
-        if tag.find_parent(_is_content) is None:
-            tag.decompose()
-        elif tag.name == "header":
-            tag.replace_with(*[heading.extract() for heading in tag.find_all(_HEADINGS)])
+    _clean_page_parts(soup)
     article = _article(soup)
     _bound_tables(article)
+    _absolute_links(article, base)
     _prepare_images(article, base, fetched, cancel)
     fetched.path.write_text(
         '<!doctype html><html><head><meta charset="utf-8">'
