@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+from conftest import FakeWindow
 
 from unscan import fast_options, ui_api
 from unscan.settings import Settings, app_dirs, load_settings
@@ -99,13 +100,14 @@ def test_deleting_an_option_or_fast_puts_back_the_defaults(app_home: Path) -> No
 
 
 def test_a_conversion_with_fast_takes_the_chosen_options(
-    app_home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, window: FakeWindow, png: Path
 ) -> None:
     _ready("hare", "fast_easyocr")
     jobs: list[object] = []
     monkeypatch.setattr(ui_api.Workflow, "start", lambda self, job: jobs.append(job))
     api = Api(Settings())
     api.set_fast_option("fast_reader", "easyocr")
-    api._source = tmp_path / "in.png"
+    window.dialog_answer = [str(png)]
+    api.choose_file()
     assert api.start_convert("hare", "docx") == {}
     assert jobs[0].fast == fast_options.FastOptions(reader="easyocr")

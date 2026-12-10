@@ -1,8 +1,7 @@
 """Look for a newer release on GitHub, only when the user switched update checks on.
 
-This is the only network use besides model downloads. It sends nothing but an anonymous
-request for the latest release and never downloads or installs anything. It must not import
-any user-interface library.
+It sends only an anonymous request for the latest release and never downloads or installs
+an update. It must not import any user-interface library.
 """
 
 from __future__ import annotations

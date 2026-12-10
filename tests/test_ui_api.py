@@ -1,49 +1,19 @@
 """Test the bridge between the web page and Python without opening a window."""
 
 import json
+import threading
+import time
 from pathlib import Path
 
 import pytest
+from conftest import FakeWindow
 from PIL import Image
 
-from unscan import ui_api, ui_models
+from unscan import links, ui_api, ui_models, ui_sources
+from unscan.convert import ConversionCancelled
 from unscan.extra_models import read_snapshot
 from unscan.settings import ICONS, LANGUAGES, Settings, app_dirs, load_settings
 from unscan.ui_api import Api
-
-
-class FakeWindow:
-    """Records what the API asks the window to do."""
-
-    def __init__(self) -> None:
-        self.dialog_answer: list[str] | None = None
-        self.dialogs: list[tuple[object, dict]] = []
-        self.scripts: list[str] = []
-
-    def create_file_dialog(self, kind: object, **options: object) -> list[str] | None:
-        self.dialogs.append((kind, options))
-        return self.dialog_answer
-
-    def evaluate_js(self, script: str) -> None:
-        self.scripts.append(script)
-
-
-@pytest.fixture
-def window(monkeypatch: pytest.MonkeyPatch) -> FakeWindow:
-    """Give every Api the same fake window."""
-    fake = FakeWindow()
-    monkeypatch.setattr(Api, "_window", staticmethod(lambda: fake))
-    monkeypatch.setattr(Api, "_bind_drop", lambda self: None)
-    return fake
-
-
-@pytest.fixture
-def png(tmp_path: Path) -> Path:
-    """A small supported input."""
-    path = tmp_path / "in" / "Scan 1.png"
-    path.parent.mkdir()
-    Image.new("RGB", (40, 30), "white").save(path)
-    return path
 
 
 def test_bootstrap_has_everything_for_the_first_screen(app_home: Path, window: FakeWindow) -> None:
@@ -122,7 +92,7 @@ def test_choosing_a_file_describes_it_and_plans_the_output(
     (png.parent / "Scan 1.docx").touch()
     window.dialog_answer = [str(png)]
     result = Api(Settings()).choose_file()
-    assert result["file"]["name"] == "Scan 1.png" and result["file"]["width"] == 40
+    assert result["sources"][0]["name"] == "Scan 1.png" and result["sources"][0]["width"] == 40
     assert result["folder"] == str(png.parent) and result["name"] == "Scan 1 (2).docx"
     assert result["stem"] == "Scan 1" and result["renamed"] is True
 
@@ -152,10 +122,10 @@ def test_pasted_images_go_to_documents(
     app_home: Path, window: FakeWindow, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A clipboard image has no folder of its own."""
-    monkeypatch.setattr(ui_api.ImageGrab, "grabclipboard", lambda: Image.new("RGB", (9, 9)))
-    monkeypatch.setattr(ui_api, "documents_folder", lambda: Path("DOCS"))
+    monkeypatch.setattr(ui_sources.ImageGrab, "grabclipboard", lambda: Image.new("RGB", (9, 9)))
+    monkeypatch.setattr(ui_sources, "documents_folder", lambda: Path("DOCS"))
     result = Api(Settings(language="en")).paste_image()
-    assert result["file"]["pasted"] is True and result["folder"] == "DOCS"
+    assert result["sources"][0]["pasted"] is True and result["folder"] == "DOCS"
     assert result["name"].startswith("Pasted screenshot") and result["name"].endswith(".docx")
 
 
@@ -167,7 +137,7 @@ def test_clipboard_without_usable_content(
     app_home: Path, window: FakeWindow, monkeypatch: pytest.MonkeyPatch, clipboard: object, key: str
 ) -> None:
     """Explain what is wrong."""
-    monkeypatch.setattr(ui_api.ImageGrab, "grabclipboard", lambda: clipboard)
+    monkeypatch.setattr(ui_sources.ImageGrab, "grabclipboard", lambda: clipboard)
     assert Api(Settings()).paste_image()["error"] == key
 
 
@@ -180,7 +150,7 @@ def test_an_unreadable_clipboard_counts_as_empty(
     def grab() -> None:
         raise problem
 
-    monkeypatch.setattr(ui_api.ImageGrab, "grabclipboard", grab)
+    monkeypatch.setattr(ui_sources.ImageGrab, "grabclipboard", grab)
     assert Api(Settings()).paste_image()["error"] == "error.clipboard_empty"
 
 
@@ -304,21 +274,52 @@ def test_update_check_maps_results(monkeypatch: pytest.MonkeyPatch) -> None:
     assert api.check_update() == {"state": "failed"}
 
 
-def test_dropped_files_are_accepted_and_pushed_to_the_page(
-    app_home: Path, window: FakeWindow, png: Path
-) -> None:
-    """Read the path pywebview adds to the DOM drop event."""
+def test_unsupported_and_empty_drops(app_home: Path, window: FakeWindow) -> None:
+    """Report unsupported files through the queued call and ignore empty events."""
     api = Api(Settings())
-    api._on_drop({"dataTransfer": {"files": [{"name": png.name, "pywebviewFullPath": str(png)}]}})
-    script = window.scripts[0]
-    assert script.startswith("window.OTG && OTG.onFileChosen(")
-    payload = json.loads(script.removeprefix("window.OTG && OTG.onFileChosen(").removesuffix(")"))
-    assert payload["file"]["name"] == "Scan 1.png"
-
     api._on_drop({"dataTransfer": {"files": [{"name": "a.txt", "pywebviewFullPath": "C:/a.txt"}]}})
-    assert '"error": "error.unsupported"' in window.scripts[1]
+    assert api.add_dropped(1)["error"] == "error.unsupported"
     api._on_drop({"dataTransfer": {"files": []}})
-    assert len(window.scripts) == 2
+    assert len(window.scripts) == 1
+
+
+@pytest.mark.parametrize("blocked", [False, True])
+def test_shutdown_waits_for_download_cleanup_with_a_timeout(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, blocked: bool
+) -> None:
+    """Give a cancelled download time to clean up and bound the wait for a stuck read."""
+    started, release = threading.Event(), threading.Event()
+    downloads: list[Path] = []
+
+    def fetch(url: str, folder: Path, cancel: threading.Event) -> links.Fetched:
+        target = folder / "partial.pdf"
+        target.write_bytes(b"partial download")
+        downloads.append(target)
+        started.set()
+        assert cancel.wait(10)
+        if blocked:
+            release.wait(10)
+        else:
+            time.sleep(0.05)  # simulate a read unwinding after cancellation
+        raise ConversionCancelled
+
+    monkeypatch.setattr(links, "fetch", fetch)
+    if blocked:
+        monkeypatch.setattr(ui_api, "_CLOSE_TIMEOUT", 0.05)
+    api = Api(Settings())
+    api.add_links("https://example.test/a.pdf")
+    assert api.start_convert("hare", "preview") == {}
+    try:
+        assert started.wait(10)
+        api.shutdown()
+        assert api.poll()["phase"] == "cancelled"
+        assert api._workflow.busy is blocked
+        assert downloads[0].exists() is blocked
+    finally:
+        release.set()
+        api._workflow.cancel()
+        api._workflow.wait(10)
+    assert not downloads[0].exists()
 
 
 def _catalog(monkeypatch: pytest.MonkeyPatch, *ids: str) -> list[bool]:

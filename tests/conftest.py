@@ -117,3 +117,39 @@ def sample_document() -> DoclingDocument:
         document.add_text(label, text, prov=provenance)
 
     return document
+
+
+class FakeWindow:
+    """Records what the API asks the window to do."""
+
+    def __init__(self) -> None:
+        self.dialog_answer: list[str] | None = None
+        self.dialogs: list[tuple[object, dict]] = []
+        self.scripts: list[str] = []
+
+    def create_file_dialog(self, kind: object, **options: object) -> list[str] | None:
+        self.dialogs.append((kind, options))
+        return self.dialog_answer
+
+    def evaluate_js(self, script: str) -> None:
+        self.scripts.append(script)
+
+
+@pytest.fixture
+def window(monkeypatch: pytest.MonkeyPatch) -> FakeWindow:
+    """Give every Api the same fake window."""
+    from unscan.ui_api import Api
+
+    fake = FakeWindow()
+    monkeypatch.setattr(Api, "_window", staticmethod(lambda: fake))
+    monkeypatch.setattr(Api, "_bind_drop", lambda self: None)
+    return fake
+
+
+@pytest.fixture
+def png(tmp_path: Path) -> Path:
+    """A small supported input."""
+    path = tmp_path / "in" / "Scan 1.png"
+    path.parent.mkdir()
+    Image.new("RGB", (40, 30), "white").save(path)
+    return path
