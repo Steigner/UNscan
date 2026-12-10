@@ -165,7 +165,7 @@ input.fld { border-radius: 0; font: inherit; letter-spacing: inherit; }
 .mf { display: flex; height: 4rem; flex: none; }
 .mf .btn { flex: 1; }
 .panel {
-  position: absolute; z-index: 50; top: 0; bottom: 0; right: 0; width: min(26.25rem, 100%);
+  position: absolute; z-index: 50; top: 0; bottom: 0; right: 0; width: min(28rem, 100%);
   background: var(--layer); box-shadow: var(--shadow); display: flex; flex-direction: column;
 }
 .ph { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 1.5rem; min-height: 3rem; border-bottom: 1px solid var(--bs); }
@@ -176,14 +176,24 @@ input.fld { border-radius: 0; font: inherit; letter-spacing: inherit; }
 .row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--bs); }
 .row .rt { font-weight: 600; }
 .after-models { margin-top: 0.75rem; }
-.row .btn.opts { gap: 0.5rem; margin: 0.25rem 0 0 -1rem; }
+/* Model rows: the commands share one line and one size, centred against the icon and the text. */
+.row > .grow { align-self: center; }
+.cmds { display: flex; flex: none; align-items: center; gap: 0.25rem; }
+.cmds .btn { flex: none; justify-content: center; gap: 0.5rem; height: 2rem; padding: 0 0.625rem; white-space: nowrap; }
+.cmds .btn:not(:has(.cl)) { padding: 0; width: 2rem; }
+.pb { container-type: inline-size; }
+/* In a very narrow panel the commands keep only their icons (title and aria-label stay). */
+@container (max-width: 23rem) {
+  .cmds .btn { padding: 0; width: 2rem; }
+  .cmds .cl { display: none; }
+}
 .kofi { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1rem; background: var(--field); }
 /* The Ko-fi blue; the dark text keeps a contrast of about 7:1. */
 .btn.kofi-btn { justify-content: flex-start; gap: 0.5rem; background: #72a4f2; color: #161616; font-weight: 600; }
 .btn.kofi-btn:hover { background: #8db5f5; }
 .kofi-cup { width: 1.25rem; height: 1.25rem; flex: none; }
 .modal.catalog { width: min(46rem, calc(100% - 2rem)); height: min(44rem, calc(100% - 2rem)); }
-.cat-intro { padding: 0.5rem 1rem 1rem; color: var(--text2); max-width: 40rem; }
+.cat-intro { padding: 0.5rem 1rem 1rem; color: var(--text2); max-width: 23rem; }
 .cat-list { flex: 1 1 0; min-height: 0; overflow-y: auto; border-top: 1px solid var(--bs); }
 .cat-row { display: flex; align-items: center; gap: 1rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--bs); }
 .cat-row.off .rt, .cat-row.off .cat-note { color: var(--text2); }

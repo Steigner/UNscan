@@ -51,27 +51,31 @@
 
   function modelRow(id) {
     const model = S.models[id];
+    const label = (text) => h('span', { class: 'cl' }, text);
     const action = model.installed
       ? h('button', { type: 'button', class: 'btn ghost dang sm', 'data-f': 'del-' + id,
-        onclick: () => OTG.act.askDelete(id) }, icon('trash'), t('settings.delete'))
+        title: t('settings.delete'), onclick: () => OTG.act.askDelete(id) }, icon('trash'), label(t('settings.delete')))
       : h('button', { type: 'button', class: 'btn tertiary sm', 'data-f': 'get-' + id,
-        onclick: () => OTG.act.askDownload(id, false) }, t('settings.download'));
+        title: t('settings.download'), onclick: () => OTG.act.askDownload(id, false) },
+      icon('dl'), label(t('settings.download')));
     const meta = t(model.installed ? 'settings.installed' : 'settings.missing', { size: info().sizeText(id) });
     // Fast's text reader, tables and formulas can be changed once it is downloaded.
     const options = id === 'hare' && model.installed && h('button', {
-      type: 'button', class: 'btn ghost sm opts', 'data-f': 'fast-options',
+      type: 'button', class: 'btn ghost sm', 'data-f': 'fast-options', title: t('settings.fast_options'),
       'aria-label': `${t('settings.fast_options')}: ${info().name(id)}`, onclick: OTG.act.openFastOptions,
-    }, icon('adjust'), h('span', null, t('settings.fast_options')));
+    }, icon('adjust'), label(t('settings.fast_options')));
+    // One row of commands, all the same size: edit, Options (Fast only), then Delete or Download.
     return h('div', { class: 'row' },
       info().icon(id),
       h('div', { class: 'grow' },
         h('div', { class: 'rt' }, info().name(id)),
-        h('div', { class: 'meta' }, meta),
-        options),
-      h('button', { type: 'button', class: 'ibtn', 'data-f': 'edit-' + id, title: t('settings.edit_model'),
-        'aria-label': `${t('settings.edit_model')}: ${info().name(id)}`, onclick: () => OTG.act.openEdit(id) },
-      icon('edit')),
-      action);
+        h('div', { class: 'meta' }, meta)),
+      h('div', { class: 'cmds' },
+        h('button', { type: 'button', class: 'btn ghost sm', 'data-f': 'edit-' + id, title: t('settings.edit_model'),
+          'aria-label': `${t('settings.edit_model')}: ${info().name(id)}`, onclick: () => OTG.act.openEdit(id) },
+        icon('edit')),
+        options,
+        action));
   }
 
   function settingsPanel() {
