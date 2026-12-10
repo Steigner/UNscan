@@ -160,6 +160,26 @@ def _pdf_image_converter(
     )
 
 
+def html_converter() -> DocumentConverter:
+    """Read cleaned HTML and its inlined pictures."""
+    from docling.datamodel.backend_options import HTMLBackendOptions
+    from docling.datamodel.base_models import InputFormat
+    from docling.document_converter import DocumentConverter, HTMLFormatOption
+
+    # A 10 MiB picture fits in Docling's 20 MiB data URI limit, even with base64.
+    options = HTMLBackendOptions(
+        fetch_images=True,
+        enable_remote_fetch=False,
+        enable_local_fetch=False,
+        infer_furniture=False,
+        add_title=False,
+    )
+    return DocumentConverter(
+        allowed_formats=[InputFormat.HTML],
+        format_options={InputFormat.HTML: HTMLFormatOption(backend_options=options)},
+    )
+
+
 def turtle_thread_count(cpus: int | None) -> int:
     """Choose Docling's thread count for turtle inference.
 

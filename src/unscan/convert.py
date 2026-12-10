@@ -16,7 +16,13 @@ from PIL import Image, ImageOps
 from .extra_models import read_snapshot
 from .fast_options import FastOptions, missing
 from .models import enable_offline_mode, models_ready
-from .pipelines import cancel_scope, hare_converter, page_vlm_converter, turtle_converter
+from .pipelines import (
+    cancel_scope,
+    hare_converter,
+    html_converter,
+    page_vlm_converter,
+    turtle_converter,
+)
 from .settings import SPEEDS, Language, app_dirs
 
 if TYPE_CHECKING:
@@ -24,16 +30,22 @@ if TYPE_CHECKING:
     from docling.document_converter import DocumentConverter
     from docling_core.types.doc import DoclingDocument
 
+    from .links import Fetched
+
 SUPPORTED_SUFFIXES: frozenset[str] = frozenset({".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"})
 
 
 class ConversionError(Exception):
     """A conversion failure with a user-facing text key and diagnostic details."""
 
-    def __init__(self, text_key: str, details: str = "") -> None:
+    def __init__(
+        self, text_key: str, details: str = "", *, source: int | None = None, source_name: str = ""
+    ) -> None:
         """Store the localized message key and the diagnostic details."""
         self.text_key = text_key
         self.details = details
+        self.source = source
+        self.source_name = source_name
         super().__init__(details or text_key)
 
 
@@ -45,9 +57,85 @@ class ConversionCancelled(Exception):
 class Progress:
     """A conversion stage and the page position when available."""
 
-    stage: Literal["loading_models", "converting"]
+    stage: Literal["downloading", "loading_models", "converting"]
     page: int | None = None
     total_pages: int | None = None
+    source: int = 1
+    total_sources: int = 1
+
+
+def convert_html(
+    fetched: Fetched, on_progress: Callable[[Progress], None] | None, cancel: threading.Event | None
+) -> DoclingDocument:
+    """Read the HTML article and embed its supported pictures with the Docling backend."""
+    from docling_core.types.doc import ContentLayer, PictureItem, TableItem, TextItem
+
+    from .web_pages import clean_page
+
+    if on_progress is not None:
+        on_progress(Progress("converting"))
+    title = clean_page(fetched, cancel)
+    if cancel is not None and cancel.is_set():
+        raise ConversionCancelled
+    document = _convert_document(html_converter(), fetched.path, on_progress, cancel)
+    if not any(
+        isinstance(item, TableItem)
+        or (isinstance(item, PictureItem) and item.image is not None)
+        or (isinstance(item, TextItem) and item.text.strip())
+        for item, _ in document.iterate_items(included_content_layers={ContentLayer.BODY})
+    ):
+        raise ConversionError(
+            "error.link_empty", "The page has no readable text, tables or pictures."
+        )
+    document.name = title or document.name
+    return document
+
+
+def concatenate(documents: list[DoclingDocument]) -> DoclingDocument:
+    """Combine the documents in reading order, preserving a single document as-is."""
+    if len(documents) == 1:
+        return documents[0]
+    from docling_core.types.doc import DoclingDocument
+
+    combined = DoclingDocument.concatenate(documents)
+    _restore_rich_cells(documents, combined)
+    return combined
+
+
+def _restore_rich_cells(documents: list[DoclingDocument], combined: DoclingDocument) -> None:
+    from docling_core.types.doc import ContentLayer, RichTableCell, TableItem
+
+    if not any(
+        isinstance(cell, RichTableCell)
+        for document in documents
+        for table in document.tables
+        for cell in table.data.table_cells
+    ):
+        return
+    options = dict(
+        with_groups=True, traverse_pictures=True, included_content_layers=set(ContentLayer)
+    )
+    # Docling indexes each input in traversal order. Use the same order to recover
+    # each input's reference mapping without relying on partially rewritten cell refs.
+    combined_items = (
+        item for item, _ in combined.iterate_items(**options) if item is not combined.body
+    )
+    for document in documents:
+        items = {
+            item.self_ref: next(combined_items)
+            for item, _ in document.iterate_items(**options)
+            if item is not document.body
+        }
+        for table in document.tables:
+            merged = items.get(table.self_ref)
+            if isinstance(merged, TableItem):
+                for original, cell in zip(
+                    table.data.table_cells, merged.data.table_cells, strict=True
+                ):
+                    if isinstance(original, RichTableCell) and (
+                        target := items.get(original.ref.cref)
+                    ):
+                        cell.ref = target.get_ref()
 
 
 def _write_png(image: Image.Image, temp_dir: Path) -> Path:
