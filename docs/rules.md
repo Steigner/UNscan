@@ -54,18 +54,30 @@ A module docstring says in 1–3 lines what the module is for and what it must n
 ## Dependencies
 
 - v1 runtime dependencies: `docling-slim` with the chosen extras (they bring PyTorch and
-  transformers), `pywebview`, `python-docx`, `openpyxl`, `pillow`.
+  transformers), `pywebview`, `python-docx`, `openpyxl`, `pillow`, `beautifulsoup4` (already used
+  by Docling, about 110 KB compressed).
 - A new dependency needs one line in the pull request: what it is for and how big it is.
 - Prefer the standard library. No pandoc, no web frameworks, no config or DI frameworks.
 
 ## Offline and privacy
 
-- Only four things may use the network: the download child process started by `models.py`, only
+- Only five things may use the network: the download child process started by `models.py`, only
   after the user clicks "Download"; `updates.py`, only while the user has switched on
   "Check for new versions automatically" in Settings (off by default); `catalog.py`, only while the
   user has switched on "Load the latest model list from the website" in Settings (off by default)
-  and opens "Add a model…" (one request for `models.json` on the project website); and the Ko-fi
-  iframe of the "Support me" pop-up, which exists only while the user has that pop-up open.
+  and opens "Add a model…" (one request for `models.json` on the project website); the Ko-fi
+  iframe of the "Support me" pop-up, which exists only while the user has that pop-up open; and
+  the links the user adds, only when they start a conversion.
+- Link conversion makes HTTP(S) requests for the linked file or HTML (through the system proxy
+  when one is set, like the update check). It follows HTTP(S) redirects and up to three quick
+  `<meta http-equiv="refresh">` redirects with delays of at most five seconds. It also fetches
+  picture addresses from `<img src>` in the retained main content.
+  Redirects and picture requests can reach non-public addresses only if the input link is non-public.
+  At most 40 pictures are tried, with limits of 10 MiB and 40 million pixels per picture
+  and 60 MiB and 150 million pixels per page. UNscan
+  checks PNG, JPEG, GIF and WEBP by their bytes and passes them to Docling as inline data.
+  Requests send the UNscan User-Agent with no cookies, login or referrer. Scripts, stylesheets
+  and frames are never fetched. Docling reads pictures from inline data only.
 - The model catalogue is data, never code. It can only name Docling presets that the installed
   Docling already knows; the repository, revision and engine are looked up in Docling itself
   (`extra_models.py`), never taken from the catalogue. A model that needs `trust_remote_code`
@@ -73,8 +85,8 @@ A module docstring says in 1–3 lines what the module is for and what it must n
 - The CSP allows frames from `https://ko-fi.com` and nothing else (`frame-src`; a test checks
   it). The iframe is sandboxed without top navigation and sends no referrer.
 - No telemetry, no crash reporting. The version check sends no information about the user.
-- Other links are handed to the user's browser (`open_link`); the page never sends an address.
-- Documents never leave the computer. Temporary files are deleted after conversion.
+- Support and release links are handed to the user's browser (`open_link`).
+- Docling never uploads documents. Temporary files are deleted after conversion.
 
 ## Tests
 

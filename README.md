@@ -1,7 +1,7 @@
 # UNscan
 
 Turn a screenshot, web clipping, scan, photo or PDF into a Word document you can actually edit.
-A small, free, open-source desktop app for Windows, macOS and Linux. It runs fully offline.
+A small, free, open-source desktop app for Windows, macOS and Linux. Local files work offline.
 
 Free converters often give you Word files full of text boxes, broken tables and wrong
 diacritics. UNscan builds real Word headings, paragraphs, lists and tables instead. It is
@@ -17,6 +17,7 @@ built on [Docling](https://github.com/docling-project/docling).
    is saved next to the file, and a preview of it can be opened.
 
 - **Inputs:** PNG, JPG/JPEG, GIF, WEBP and PDF (digital or scanned).
+- **Links and multiple inputs:** combine files, screenshots and links to web pages, PDFs or images.
 - **Word output:** no text boxes and no absolute positioning. Headings, lists and tables are
   real Word headings, lists and tables, and pictures stay pictures.
 
@@ -36,8 +37,8 @@ Portuguese, Simplified Chinese and Spanish.
 ## First run: model download
 
 On first start, the app asks before downloading the Fast models (562 MB). If you choose
-"Not now", opening, dropping or pasting an input while the models are missing brings back
-the prompt. After the download, conversions work offline. Your documents never leave your
+"Not now", clicking "Convert" with a missing model brings back the prompt.
+After the download, local conversions work offline. Your documents never leave your
 computer, and there is no telemetry. Settings show which models are installed and let you
 download, delete, rename or add them (extra models for enthusiasts, from Docling's official
 catalogue). One switch lets the app check GitHub for a newer version. Another shows "Add a model…"
@@ -75,6 +76,7 @@ The same executable also runs without a window:
 
 ```bash
 uv run python -m unscan --convert scan.png result.docx --speed hare --language cs
+uv run python -m unscan --convert scan.png https://example.com/report.pdf result.docx
 uv run python -m unscan --download hare --status-file status.txt
 ```
 

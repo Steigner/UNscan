@@ -3,8 +3,8 @@
 ## In one sentence
 
 A tiny, free, open-source desktop app for Windows, macOS and Linux that turns a screenshot, web
-clipping, scan, photo or PDF into a Word document you can actually work with. It runs fully
-offline and is built on Docling.
+clipping, scan, photo or PDF into a Word document you can actually work with. It reads local
+files offline and is built on Docling.
 
 ## Why it exists
 
@@ -28,10 +28,11 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
 
 - **Inputs:** PNG, JPG/JPEG, GIF, WEBP, PDF (digital or scanned), a screenshot pasted with
   Ctrl+V (Cmd+V on macOS), files dropped onto the window or picked with "Choose file".
+- **Links and multiple inputs:** combine up to 50 files, screenshots or web links in one result.
 - **Outputs:** Word `.docx` (the main output), Excel `.xlsx` (tables), OpenDocument text `.odt`
   and spreadsheet `.ods` (tables; LibreOffice, Google Docs and Sheets), plain text `.txt` and
   Markdown `.md`. A last choice, "Preview", saves nothing and only shows the result.
-- **Conversion:** the user chooses a file, a model, an output format and, if they like, their own
+- **Conversion:** the user chooses sources, a model, an output format and, if they like, their own
   file name, then presses one button ("Convert to Word"). Fast (hare, Docling's standard
   pipeline) is the default; Thorough (turtle, experimental) is a slow option. The result is
   saved automatically (its full path is shown, with "Show in folder"); a document preview can be
@@ -78,8 +79,8 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
 ## Anti-goals (a failure even if it "works")
 
 - Word output that looks right but is painful to edit.
-- Any network access other than a model download the user agreed to, the opt-in version check,
-  the opt-in latest model list or the Ko-fi pop-up the user opened.
+- Network access is limited to agreed model downloads, opt-in version and model list checks,
+  the open Ko-fi pop-up and fetching the links the user chose to convert.
 - Silently invented, repeated or dropped text.
 - Code that only its author understands.
 
