@@ -204,14 +204,14 @@ TEXTS: dict[str, str] = {
     "fast.reader_small_note": "RapidOCR, součást modelu Rychlý.",
     "fast.reader_medium": "Větší RapidOCR",
     "fast.reader_medium_note": (
-        "Větší verze standardní čtečky. V našem testu češtiny četla zhruba stejně dobře, jen o "
-        "něco pomaleji, bez zřetelného zlepšení."
+        "Větší verze standardní čtečky. V našich testech četla zhruba stejně dobře, jen o něco "
+        "pomaleji, bez zřetelného zlepšení."
     ),
     "fast.reader_easyocr": "EasyOCR",
     "fast.reader_easyocr_note": (
         "Starší čtečka textu, která zvládá vždy jen jedno písmo. V našich testech byla zhruba "
-        "dvakrát pomalejší, v českém textu vynechávala pomlčky a některé buňky tabulek nechala "
-        "prázdné. Nabízíme ji pro srovnání."
+        "dvakrát pomalejší, v textu vynechávala pomlčky a některé buňky tabulek nechala prázdné. "
+        "Nabízíme ji pro srovnání."
     ),
     "fast.reader_vision": "Rozpoznávání textu v macOS",
     "fast.reader_vision_note": (
@@ -221,7 +221,7 @@ TEXTS: dict[str, str] = {
     "fast.tables_accurate_note": "Pečlivě čte stavbu každé tabulky.",
     "fast.tables_fast": "Rychlejší",
     "fast.tables_fast_note": (
-        "Zhruba dvakrát rychlejší. V našich testech přečetlo českou tabulku stejně dobře, ale ve "
+        "Zhruba dvakrát rychlejší. V našich testech jednu tabulku přečetlo stejně dobře, ale ve "
         "dvou jiných tabulkách umístilo buňky na špatná místa."
     ),
     "fast.formulas_off": "Vypnuto",

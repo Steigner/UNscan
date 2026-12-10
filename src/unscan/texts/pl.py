@@ -214,14 +214,14 @@ TEXTS: dict[str, str] = {
     "fast.reader_small_note": "RapidOCR, część modelu Szybki.",
     "fast.reader_medium": "Większy RapidOCR",
     "fast.reader_medium_note": (
-        "Większa wersja standardowego czytnika. W naszym teście z językiem czeskim czytała mniej "
-        "więcej tak samo dobrze, tylko nieco wolniej, bez wyraźnej poprawy."
+        "Większa wersja standardowego czytnika. W naszych testach czytała mniej więcej tak samo "
+        "dobrze, tylko nieco wolniej, bez wyraźnej poprawy."
     ),
     "fast.reader_easyocr": "EasyOCR",
     "fast.reader_easyocr_note": (
         "Starszy czytnik tekstu, który obsługuje naraz tylko jedno pismo. W naszych testach był "
-        "około dwa razy wolniejszy, w czeskim tekście gubił myślniki, a niektóre komórki tabel "
-        "zostawiał puste. Oferujemy go do porównań."
+        "około dwa razy wolniejszy, w tekście gubił myślniki, a niektóre komórki tabel zostawiał "
+        "puste. Oferujemy go do porównań."
     ),
     "fast.reader_vision": "Rozpoznawanie tekstu w macOS",
     "fast.reader_vision_note": (
@@ -231,7 +231,7 @@ TEXTS: dict[str, str] = {
     "fast.tables_accurate_note": "Starannie odczytuje układ każdej tabeli.",
     "fast.tables_fast": "Szybsze",
     "fast.tables_fast_note": (
-        "Około dwa razy szybsze. W naszych testach równie dobrze odczytało czeską tabelę, ale w "
+        "Około dwa razy szybsze. W naszych testach równie dobrze odczytało jedną tabelę, ale w "
         "dwóch innych tabelach umieściło komórki w złych miejscach."
     ),
     "fast.formulas_off": "Wyłączone",

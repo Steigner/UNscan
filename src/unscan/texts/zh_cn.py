@@ -177,12 +177,12 @@ TEXTS: dict[str, str] = {
     "fast.reader_small_note": "RapidOCR，“快速”模型自带。",
     "fast.reader_medium": "较大的 RapidOCR",
     "fast.reader_medium_note": (
-        "标准识别器的较大版本。在我们的捷克语测试中，它的识别效果相近，速度略慢，没有明显提升。"
+        "标准识别器的较大版本。在我们的测试中，它的识别效果相近，速度略慢，没有明显提升。"
     ),
     "fast.reader_easyocr": "EasyOCR",
     "fast.reader_easyocr_note": (
-        "较早期的文字识别器，一次只能处理一种文字。在我们的测试中，它慢约一倍，在捷克语文本中"
-        "漏掉了破折号，还有些表格单元格是空的。提供它是为了便于对比。"
+        "较早期的文字识别器，一次只能处理一种文字。在我们的测试中，它慢约一倍，在文本中漏掉了破折号"
+        "，还有些表格单元格是空的。提供它是为了便于对比。"
     ),
     "fast.reader_vision": "macOS 文字识别",
     "fast.reader_vision_note": "macOS 内置的 Apple 文字识别。无需下载。",
@@ -190,8 +190,8 @@ TEXTS: dict[str, str] = {
     "fast.tables_accurate_note": "仔细读取每个表格的结构。",
     "fast.tables_fast": "更快",
     "fast.tables_fast_note": (
-        "速度约快一倍。在我们的测试中，它读取一个捷克语表格的效果同样好，但在另外两个表格中把"
-        "一些单元格放错了位置。"
+        "速度约快一倍。在我们的测试中，它读取一个表格的效果同样好，但在另外两个表格中把一些单元格放"
+        "错了位置。"
     ),
     "fast.formulas_off": "关闭",
     "fast.formulas_off_note": "公式保持为文字，即文字识别器所看到的样子。",

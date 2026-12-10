@@ -229,14 +229,14 @@ TEXTS: dict[str, str] = {
     "fast.reader_small_note": "RapidOCR, inclus dans le modèle Rapide.",
     "fast.reader_medium": "RapidOCR plus grand",
     "fast.reader_medium_note": (
-        "La version plus grande du lecteur standard. Lors de notre test en tchèque, elle a lu à "
-        "peu près aussi bien, un peu plus lentement, sans gain net."
+        "La version plus grande du lecteur standard. Lors de nos tests, elle a lu à peu près aussi "
+        "bien, un peu plus lentement, sans gain net."
     ),
     "fast.reader_easyocr": "EasyOCR",
     "fast.reader_easyocr_note": (
-        "Un ancien lecteur de texte qui ne traite qu’une écriture à la fois. Lors de nos tests, il"
-        " était environ deux fois plus lent, perdait des tirets dans le texte tchèque et laissait "
-        "certaines cellules de tableau vides. Il est proposé à titre de comparaison."
+        "Un ancien lecteur de texte qui ne traite qu’une écriture à la fois. Lors de nos tests, il "
+        "était environ deux fois plus lent, perdait des tirets dans le texte et laissait certaines "
+        "cellules de tableau vides. Il est proposé à titre de comparaison."
     ),
     "fast.reader_vision": "Reconnaissance de texte de macOS",
     "fast.reader_vision_note": (
@@ -246,8 +246,8 @@ TEXTS: dict[str, str] = {
     "fast.tables_accurate_note": "Lit avec soin la structure de chaque tableau.",
     "fast.tables_fast": "Plus rapide",
     "fast.tables_fast_note": (
-        "Environ deux fois plus rapide. Lors de nos tests, il a lu un tableau tchèque tout aussi "
-        "bien, mais a placé des cellules au mauvais endroit dans deux autres tableaux."
+        "Environ deux fois plus rapide. Lors de nos tests, il a lu un tableau tout aussi bien, "
+        "mais a placé des cellules au mauvais endroit dans deux autres tableaux."
     ),
     "fast.formulas_off": "Désactivé",
     "fast.formulas_off_note": (
