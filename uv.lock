@@ -2565,6 +2565,7 @@ name = "unscan"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "beautifulsoup4" },
     { name = "certifi" },
     { name = "docling", extra = ["easyocr", "rapidocr", "vlm"] },
     { name = "docling", extra = ["ocrmac"], marker = "sys_platform == 'darwin'" },
@@ -2587,6 +2588,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "beautifulsoup4" },
     { name = "certifi", specifier = ">=2026.11.20" },
     { name = "docling", extras = ["ocrmac"], marker = "sys_platform == 'darwin'", specifier = ">=2.151.1" },
     { name = "docling", extras = ["rapidocr", "vlm", "easyocr"], specifier = ">=2.151.1" },

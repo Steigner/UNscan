@@ -3,6 +3,7 @@ name = "unscan"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "beautifulsoup4",
     "docling[rapidocr,vlm,easyocr]>=2.151.1",
     # macOS text recognition, one of the text readers of Fast.
     "docling[ocrmac]>=2.151.1; sys_platform == 'darwin'",
