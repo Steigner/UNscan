@@ -57,13 +57,27 @@ def test_main_replaces_missing_std_streams(monkeypatch: pytest.MonkeyPatch) -> N
     "name", ["out.docx", "out.XLSX", "out.odt", "out.ods", "out.txt", "out.md"]
 )
 def test_main_accepts_every_output_format(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    called: list[tuple[Path, Path]] = []
+    called: list[tuple[list[Path], Path]] = []
     monkeypatch.setattr(
         __main__, "_convert", lambda source, output, *_: called.append((source, output)) or 0
     )
 
     assert main(["--convert", "in.png", name]) == 0
-    assert called == [(Path("in.png"), Path(name))]
+    assert called == [([Path("in.png")], Path(name))]
+
+
+def test_main_keeps_multiple_inputs_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    called = []
+    monkeypatch.setattr(__main__, "_convert", lambda *args: called.append(args) or 0)
+    address = "https://example.test/scan.pdf"
+    assert main(["--convert", "scan.png", address, "another.pdf", "out.docx"]) == 0
+    assert called[0][:2] == ([Path("scan.png"), address, Path("another.pdf")], Path("out.docx"))
+
+
+def test_main_rejects_too_many_inputs(capsys: pytest.CaptureFixture[str]) -> None:
+    inputs = [f"in{number}.png" for number in range(51)]
+    assert main(["--convert", *inputs, "out.docx"]) == 2
+    assert "--convert combines at most 50 inputs" in capsys.readouterr().err
 
 
 def test_main_rejects_an_unknown_output_format(capsys: pytest.CaptureFixture[str]) -> None:
