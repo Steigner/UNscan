@@ -85,7 +85,8 @@ Every action is pinned to a commit SHA, with its version in a comment.
   3. each uploads its installer as a workflow artifact;
   4. a final job downloads the three, writes `SHA256SUMS.txt`, creates a build provenance
      attestation and a **draft** GitHub Release with `<App>-Setup.exe`, `<App>.dmg`,
-     `<App>-x86_64.AppImage` and the sums. A maintainer publishes it after trying the installers.
+     `<App>-x86_64.AppImage` and the sums. Its text is the version's section of `CHANGELOG.md`,
+     followed by GitHub's list of commits. A maintainer publishes it after trying the installers.
 - "Run workflow" on the release workflow (manual start) builds the three installers without a
   release. They stay as workflow artifacts for 90 days: a way to try the packaging.
 
@@ -93,10 +94,13 @@ PyInstaller cannot build for another system, so each system builds its own insta
 
 ## Making a release
 
-1. Update `version` in `pyproject.toml`. It is the only place with the version number; the About
-   dialog and the installer read it from there.
-2. Commit, then run `git tag v0.1.0` and `git push origin v0.1.0`.
-3. Wait for the release workflow, then try the installers on real machines.
+1. Update `version` in `pyproject.toml` and run `uv lock`. It is the only place with the version
+   number; the About dialog and the installer read it from there.
+2. Add a section `## <version> (<date>)` to `CHANGELOG.md`, and the news to the website
+   (`scripts/sitegen/locales/*.json`, then `uv run python scripts/build_site.py`). Without the
+   section the release workflow stops before it creates the release.
+3. Commit, then run `git tag v0.2.0` and `git push origin v0.2.0` (with the new version).
+4. Wait for the release workflow, then try the installers on real machines.
 
 ## Checking a download
 
