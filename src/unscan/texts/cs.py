@@ -5,20 +5,32 @@ TEXTS: dict[str, str] = {
     "header.settings": "Nastavení",
     "main.title": "Převést dokument",
     "main.subtitle": (
-        "Převeďte obrázek nebo PDF na soubor, který můžete upravovat. Převod probíhá ve vašem "
-        "počítači."
+        "Převeďte obrázky, PDF a webové stránky na soubor, který můžete upravovat. Převod probíhá "
+        "ve vašem počítači."
     ),
-    "step.file": "Soubor",
+    "step.file": "Soubory a odkazy",
     "step.output": "Výstup",
-    "drop.title": "Přetáhněte sem obrázek nebo PDF",
-    "drop.subtitle": "nebo vložte snímek obrazovky pomocí {paste}",
-    "drop.choose": "Vybrat soubor",
-    "drop.formats": "PNG, JPG, GIF, WEBP nebo PDF",
-    "drop.release": "Pusťte soubor kamkoli do okna",
-    "file.remove": "Odebrat soubor",
-    "file.hint": "Chcete jiný soubor? Přetáhněte ho sem nebo klikněte na ×.",
+    "drop.title": "Přetáhněte sem obrázky nebo PDF",
+    "drop.subtitle": "nebo vložte snímek obrazovky či odkaz pomocí {paste}",
+    "drop.choose": "Vybrat soubory",
+    "drop.formats": "PNG, JPG, GIF, WEBP nebo PDF · nebo odkaz na webovou stránku",
+    "drop.release": "Pusťte soubory kamkoli do okna",
     "file.preview_alt": "Náhled vybraného souboru",
     "file.pasted_name": "Vložený snímek obrazovky",
+    "link.placeholder": "https://…",
+    "link.label": "Odkaz na webovou stránku, obrázek nebo PDF",
+    "link.add": "Přidat",
+    "link.help": "Vložte jeden nebo více odkazů: na webovou stránku, obrázek nebo PDF.",
+    "sources.list": "Vstupy",
+    "sources.add_files": "Přidat soubory",
+    "sources.remove": "Odebrat {name}",
+    "sources.up": "Posunout {name} nahoru",
+    "sources.down": "Posunout {name} dolů",
+    "sources.combined": "Vstupů: {count} → spojí se do jednoho souboru v tomto pořadí",
+    "sources.skipped": (
+        "Přeskočené položky: {count} (nepodporované, duplicitní nebo to není odkaz)."
+    ),
+    "sources.too_many": "Lze spojit nejvýše {max} vstupů.",
     "model.label": "Model rozpoznávání",
     "model.hare.name": "Rychlý",
     "model.hare.desc": "Screenshoty, výstřižky z webu a digitální PDF. Obvykle 3–15 s na stranu.",
@@ -66,7 +78,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Změnit…",
     "out.name": "Název souboru",
     "out.renamed": "Tento název už existuje. Soubor se uloží jako {name}.",
-    "footer.need_file": "Nejdřív vyberte soubor.",
+    "footer.need_file": "Nejdřív přidejte soubor nebo odkaz.",
     "footer.local": "Zpracování proběhne jen v tomto počítači.",
     "convert.retry": "Zkusit znovu",
     "busy.label": "Probíhá převod",
@@ -74,6 +86,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Načítám modely (jen poprvé)…",
     "busy.stage": "Rozpoznávám text a tabulky…",
     "busy.page": "Strana {current} z {total}",
+    "busy.source": "Vstup {current} z {total}",
+    "busy.inputs": "Vstupů: {count}",
+    "busy.downloading": "Stahuji odkaz…",
     "busy.cancel": "Zrušit",
     "busy.aria": "Převod dokumentu",
     "busy.refused": "Počkejte prosím na dokončení zpracování aktuálního dokumentu.",
@@ -98,6 +113,18 @@ TEXTS: dict[str, str] = {
         "Soubor se nepodařilo přečíst. Zkuste ho otevřít nebo vyberte jiný obrázek či PDF."
     ),
     "error.clipboard_empty": "Ve schránce není obrázek. Nejprve zkopírujte snímek obrazovky.",
+    "error.link_invalid": "To není webová adresa. Odkaz musí začínat http:// nebo https://.",
+    "error.link_failed": (
+        "Odkaz se nepodařilo stáhnout. Zkontrolujte adresu a připojení k internetu."
+    ),
+    "error.link_too_big": "Soubor, na který odkaz vede, je příliš velký ke stažení.",
+    "error.link_unsupported": "Tento odkaz nevede na webovou stránku, obrázek ani PDF.",
+    "error.link_empty": (
+        "Tato stránka neobsahuje text, který UNscan umí přečíst. "
+        "Některé stránky zobrazují text jen pomocí JavaScriptu; "
+        "takovou stránku uložte v prohlížeči jako PDF a převeďte PDF."
+    ),
+    "error.in_source": "Vstup {number}: {name}",
     "error.models_missing": "Modely pro tento režim ještě nejsou stažené.",
     "error.option_missing": (
         "Volba zvolená pro model Rychlý chybí. Vyberte v Nastavení jinou, nebo ji stáhněte znovu."

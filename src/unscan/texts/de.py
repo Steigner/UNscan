@@ -5,20 +5,32 @@ TEXTS: dict[str, str] = {
     "header.settings": "Einstellungen",
     "main.title": "Dokument umwandeln",
     "main.subtitle": (
-        "Wandeln Sie ein Bild oder eine PDF-Datei in eine bearbeitbare Datei um. Die Umwandlung "
-        "läuft auf Ihrem Computer."
+        "Wandeln Sie Bilder, PDF-Dateien und Webseiten in eine bearbeitbare Datei um. Die "
+        "Umwandlung läuft auf Ihrem Computer."
     ),
-    "step.file": "Datei",
+    "step.file": "Dateien und Links",
     "step.output": "Ausgabe",
-    "drop.title": "Ziehen Sie ein Bild oder eine PDF-Datei hierher",
-    "drop.subtitle": "oder fügen Sie mit {paste} einen Screenshot ein",
-    "drop.choose": "Datei auswählen",
-    "drop.formats": "PNG, JPG, GIF, WEBP oder PDF",
-    "drop.release": "Datei einfach irgendwo im Fenster ablegen",
-    "file.remove": "Datei entfernen",
-    "file.hint": "Eine andere Datei? Ziehen Sie sie hierher oder klicken Sie auf ×.",
+    "drop.title": "Ziehen Sie Bilder oder PDF-Dateien hierher",
+    "drop.subtitle": "oder fügen Sie mit {paste} einen Screenshot oder Link ein",
+    "drop.choose": "Dateien auswählen",
+    "drop.formats": "PNG, JPG, GIF, WEBP oder PDF · oder ein Link zu einer Webseite",
+    "drop.release": "Dateien einfach irgendwo im Fenster ablegen",
     "file.preview_alt": "Vorschau der ausgewählten Datei",
     "file.pasted_name": "Eingefügter Screenshot",
+    "link.placeholder": "https://…",
+    "link.label": "Link zu einer Webseite, einem Bild oder einer PDF-Datei",
+    "link.add": "Hinzufügen",
+    "link.help": "Fügen Sie einen oder mehrere Links ein: Webseite, Bild oder PDF-Datei.",
+    "sources.list": "Eingaben",
+    "sources.add_files": "Dateien hinzufügen",
+    "sources.remove": "{name} entfernen",
+    "sources.up": "{name} nach oben",
+    "sources.down": "{name} nach unten",
+    "sources.combined": "Eingaben: {count} → in dieser Reihenfolge zu einer Datei zusammengefasst",
+    "sources.skipped": (
+        "Übersprungene Einträge: {count} (nicht unterstützt, doppelt oder kein Link)."
+    ),
+    "sources.too_many": "Es können höchstens {max} Eingaben zusammengefasst werden.",
     "model.label": "Erkennungsmodell",
     "model.hare.name": "Schnell",
     "model.hare.desc": "Screenshots, Web-Ausschnitte und digitale PDFs. Meist 3–15 s pro Seite.",
@@ -68,7 +80,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Ändern…",
     "out.name": "Dateiname",
     "out.renamed": "Dieser Name ist schon vergeben. Gespeichert wird als {name}.",
-    "footer.need_file": "Wählen Sie zuerst eine Datei aus.",
+    "footer.need_file": "Fügen Sie zuerst eine Datei oder einen Link hinzu.",
     "footer.local": "Die Verarbeitung erfolgt nur auf diesem Computer.",
     "convert.retry": "Erneut versuchen",
     "busy.label": "Umwandlung läuft",
@@ -76,6 +88,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Modelle werden geladen (nur beim ersten Mal)…",
     "busy.stage": "Text und Tabellen werden erkannt…",
     "busy.page": "Seite {current} von {total}",
+    "busy.source": "Eingabe {current} von {total}",
+    "busy.inputs": "Eingaben: {count}",
+    "busy.downloading": "Link wird heruntergeladen…",
     "busy.cancel": "Abbrechen",
     "busy.aria": "Dokumentumwandlung",
     "busy.refused": "Bitte warten Sie, bis das aktuelle Dokument verarbeitet ist.",
@@ -105,6 +120,23 @@ TEXTS: dict[str, str] = {
     "error.clipboard_empty": (
         "In der Zwischenablage ist kein Bild. Kopieren Sie zuerst einen Screenshot."
     ),
+    "error.link_invalid": (
+        "Das ist keine Webadresse. Ein Link muss mit http:// oder https:// beginnen."
+    ),
+    "error.link_failed": (
+        "Der Link konnte nicht heruntergeladen werden. Prüfen Sie die Adresse und Ihre "
+        "Internetverbindung."
+    ),
+    "error.link_too_big": "Die verlinkte Datei ist zu groß zum Herunterladen.",
+    "error.link_unsupported": (
+        "Dieser Link führt weder zu einer Webseite noch zu einem Bild oder einer PDF-Datei."
+    ),
+    "error.link_empty": (
+        "Diese Seite enthält keinen Text, den UNscan lesen kann. "
+        "Manche Seiten zeigen ihren Text nur mit JavaScript an; "
+        "speichere eine solche Seite im Browser als PDF und wandle das PDF um."
+    ),
+    "error.in_source": "Eingabe {number}: {name}",
     "error.models_missing": "Die Modelle für diesen Modus sind noch nicht geladen.",
     "error.option_missing": (
         "Eine für das Modell Schnell gewählte Option fehlt. Wählen Sie in den Einstellungen eine "

@@ -5,20 +5,32 @@ TEXTS: dict[str, str] = {
     "header.settings": "Configuración",
     "main.title": "Convertir un documento",
     "main.subtitle": (
-        "Convierte una imagen o un PDF en un archivo editable. La conversión se realiza en "
+        "Convierte imágenes, PDF y páginas web en un archivo editable. La conversión se realiza en "
         "tu equipo."
     ),
-    "step.file": "Archivo",
+    "step.file": "Archivos y enlaces",
     "step.output": "Salida",
-    "drop.title": "Arrastra aquí una imagen o un PDF",
-    "drop.subtitle": "o pega una captura de pantalla con {paste}",
-    "drop.choose": "Seleccionar archivo",
-    "drop.formats": "PNG, JPG, GIF, WEBP o PDF",
-    "drop.release": "Suelta el archivo en cualquier parte de la ventana",
-    "file.remove": "Quitar archivo",
-    "file.hint": "Arrastra otro archivo o pulsa × para quitar este.",
+    "drop.title": "Arrastra aquí imágenes o PDF",
+    "drop.subtitle": "o pega una captura de pantalla o un enlace con {paste}",
+    "drop.choose": "Seleccionar archivos",
+    "drop.formats": "PNG, JPG, GIF, WEBP o PDF · o un enlace a una página web",
+    "drop.release": "Suelta los archivos en cualquier parte de la ventana",
     "file.preview_alt": "Vista previa del archivo seleccionado",
     "file.pasted_name": "Captura de pantalla pegada",
+    "link.placeholder": "https://…",
+    "link.label": "Enlace a una página web, una imagen o un PDF",
+    "link.add": "Añadir",
+    "link.help": "Pega uno o varios enlaces: una página web, una imagen o un PDF.",
+    "sources.list": "Entradas",
+    "sources.add_files": "Añadir archivos",
+    "sources.remove": "Quitar {name}",
+    "sources.up": "Subir {name}",
+    "sources.down": "Bajar {name}",
+    "sources.combined": "Entradas: {count} → se combinan en un solo archivo, en este orden",
+    "sources.skipped": (
+        "Elementos omitidos: {count} (no compatibles, duplicados o que no son un enlace)."
+    ),
+    "sources.too_many": "Se pueden combinar como máximo {max} entradas.",
     "model.label": "Modelo de reconocimiento",
     "model.hare.name": "Rápido",
     "model.hare.desc": (
@@ -67,7 +79,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Cambiar…",
     "out.name": "Nombre del archivo",
     "out.renamed": "Ese nombre ya existe. Se guardará como {name}.",
-    "footer.need_file": "Selecciona un archivo para empezar.",
+    "footer.need_file": "Añade primero un archivo o un enlace.",
     "footer.local": "La conversión se realiza en este equipo.",
     "convert.retry": "Reintentar",
     "busy.label": "Convirtiendo",
@@ -75,6 +87,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Cargando los modelos por primera vez…",
     "busy.stage": "Reconociendo texto y tablas…",
     "busy.page": "Página {current} de {total}",
+    "busy.source": "Entrada {current} de {total}",
+    "busy.inputs": "Entradas: {count}",
+    "busy.downloading": "Descargando el enlace…",
     "busy.cancel": "Cancelar",
     "busy.aria": "Conversión de documentos",
     "busy.refused": "Espera a que termine la conversión en curso.",
@@ -101,6 +116,20 @@ TEXTS: dict[str, str] = {
     "error.clipboard_empty": (
         "El portapapeles no contiene una imagen. Copia primero una captura de pantalla."
     ),
+    "error.link_invalid": (
+        "Eso no es una dirección web. Un enlace debe empezar por http:// o https://."
+    ),
+    "error.link_failed": (
+        "No se pudo descargar el enlace. Comprueba la dirección y tu conexión a internet."
+    ),
+    "error.link_too_big": "El archivo del enlace es demasiado grande para descargarlo.",
+    "error.link_unsupported": "Este enlace no lleva a una página web, una imagen ni un PDF.",
+    "error.link_empty": (
+        "Esta página no tiene texto que UNscan pueda leer. "
+        "Algunas páginas muestran su texto solo con JavaScript; "
+        "guarda esa página como PDF en tu navegador y convierte el PDF."
+    ),
+    "error.in_source": "Entrada {number}: {name}",
     "error.models_missing": "Descarga los modelos necesarios antes de convertir.",
     "error.option_missing": (
         "Falta una opción elegida para el modelo Rápido. Elige otra en Configuración o vuelve a "

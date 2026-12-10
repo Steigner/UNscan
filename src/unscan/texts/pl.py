@@ -5,20 +5,32 @@ TEXTS: dict[str, str] = {
     "header.settings": "Ustawienia",
     "main.title": "Konwertuj dokument",
     "main.subtitle": (
-        "Zamień obraz lub PDF na plik, który możesz edytować. Konwersja odbywa się na Twoim "
-        "komputerze."
+        "Zamień obrazy, pliki PDF i strony internetowe na plik, który możesz edytować. Konwersja "
+        "odbywa się na Twoim komputerze."
     ),
-    "step.file": "Plik",
+    "step.file": "Pliki i linki",
     "step.output": "Wynik",
-    "drop.title": "Przeciągnij tutaj obraz lub PDF",
-    "drop.subtitle": "lub wklej zrzut ekranu za pomocą {paste}",
-    "drop.choose": "Wybierz plik",
-    "drop.formats": "PNG, JPG, GIF, WEBP lub PDF",
-    "drop.release": "Upuść plik w dowolnym miejscu okna",
-    "file.remove": "Usuń plik",
-    "file.hint": "Przeciągnij inny plik lub kliknij ×, by usunąć bieżący.",
+    "drop.title": "Przeciągnij tutaj obrazy lub pliki PDF",
+    "drop.subtitle": "lub wklej zrzut ekranu albo link za pomocą {paste}",
+    "drop.choose": "Wybierz pliki",
+    "drop.formats": "PNG, JPG, GIF, WEBP lub PDF · albo link do strony internetowej",
+    "drop.release": "Upuść pliki w dowolnym miejscu okna",
     "file.preview_alt": "Podgląd wybranego pliku",
     "file.pasted_name": "Wklejony zrzut ekranu",
+    "link.placeholder": "https://…",
+    "link.label": "Link do strony internetowej, obrazu lub pliku PDF",
+    "link.add": "Dodaj",
+    "link.help": "Wklej jeden lub kilka linków: do strony internetowej, obrazu lub pliku PDF.",
+    "sources.list": "Elementy",
+    "sources.add_files": "Dodaj pliki",
+    "sources.remove": "Usuń {name}",
+    "sources.up": "Przesuń {name} w górę",
+    "sources.down": "Przesuń {name} w dół",
+    "sources.combined": "Elementy: {count} → zostaną połączone w jeden plik w tej kolejności",
+    "sources.skipped": (
+        "Pominięte elementy: {count} (nieobsługiwane, zduplikowane lub niebędące linkiem)."
+    ),
+    "sources.too_many": "Można połączyć najwyżej {max} elementów.",
     "model.label": "Model rozpoznawania",
     "model.hare.name": "Szybki",
     "model.hare.desc": (
@@ -66,7 +78,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Zmień…",
     "out.name": "Nazwa pliku",
     "out.renamed": "Ta nazwa jest już zajęta. Plik zostanie zapisany jako {name}.",
-    "footer.need_file": "Wybierz plik, aby zacząć.",
+    "footer.need_file": "Najpierw dodaj plik lub link.",
     "footer.local": "Konwersja odbywa się na tym komputerze.",
     "convert.retry": "Spróbuj ponownie",
     "busy.label": "Konwertowanie",
@@ -74,6 +86,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Ładowanie modeli przy pierwszym użyciu…",
     "busy.stage": "Rozpoznawanie tekstu i tabel…",
     "busy.page": "Strona {current} z {total}",
+    "busy.source": "Element {current} z {total}",
+    "busy.inputs": "Elementy: {count}",
+    "busy.downloading": "Pobieranie linku…",
     "busy.cancel": "Anuluj",
     "busy.aria": "Konwersja dokumentu",
     "busy.refused": "Poczekaj na zakończenie bieżącej konwersji.",
@@ -98,6 +113,18 @@ TEXTS: dict[str, str] = {
         "Nie udało się odczytać pliku. Spróbuj go otworzyć lub wybierz inny obraz albo PDF."
     ),
     "error.clipboard_empty": "W schowku nie ma obrazu. Najpierw skopiuj zrzut ekranu.",
+    "error.link_invalid": (
+        "To nie jest adres internetowy. Link musi zaczynać się od http:// lub https://."
+    ),
+    "error.link_failed": "Nie udało się pobrać linku. Sprawdź adres i połączenie z internetem.",
+    "error.link_too_big": "Plik, do którego prowadzi link, jest za duży, aby go pobrać.",
+    "error.link_unsupported": "Ten link nie prowadzi do strony internetowej, obrazu ani pliku PDF.",
+    "error.link_empty": (
+        "Ta strona nie zawiera tekstu, który UNscan potrafi odczytać. "
+        "Niektóre strony pokazują tekst tylko za pomocą JavaScriptu; "
+        "zapisz taką stronę w przeglądarce jako PDF i przekonwertuj ten PDF."
+    ),
+    "error.in_source": "Element {number}: {name}",
     "error.models_missing": "Przed konwersją pobierz potrzebne modele.",
     "error.option_missing": (
         "Brakuje opcji wybranej dla modelu Szybki. Wybierz inną w Ustawieniach albo pobierz ją "

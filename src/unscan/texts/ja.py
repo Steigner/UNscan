@@ -5,19 +5,30 @@ TEXTS: dict[str, str] = {
     "header.settings": "設定",
     "main.title": "文書を変換",
     "main.subtitle": (
-        "画像や PDF を編集できるファイルに変換します。処理はお使いのコンピューターで行われます。"
+        "画像、PDF、Web ページを編集できるファイルに変換します。処理はお使いのコンピューターで行わ"
+        "れます。"
     ),
-    "step.file": "ファイル",
+    "step.file": "ファイルとリンク",
     "step.output": "出力",
     "drop.title": "画像や PDF をここにドラッグ",
-    "drop.subtitle": "または {paste} でスクリーンショットを貼り付け",
+    "drop.subtitle": "または {paste} でスクリーンショットやリンクを貼り付け",
     "drop.choose": "ファイルを選択",
-    "drop.formats": "PNG、JPG、GIF、WEBP、PDF",
+    "drop.formats": "PNG、JPG、GIF、WEBP、PDF、または Web ページへのリンク",
     "drop.release": "ウィンドウ内でファイルをドロップ",
-    "file.remove": "ファイルを取り除く",
-    "file.hint": "別のファイルをドロップすると入れ替わります。× を押すと取り除けます。",
     "file.preview_alt": "選択したファイルのプレビュー",
     "file.pasted_name": "貼り付けたスクリーンショット",
+    "link.placeholder": "https://…",
+    "link.label": "Web ページ、画像、PDF へのリンク",
+    "link.add": "追加",
+    "link.help": "リンクを 1 つまたは複数貼り付けられます（Web ページ、画像、PDF）。",
+    "sources.list": "入力",
+    "sources.add_files": "ファイルを追加",
+    "sources.remove": "{name} を取り除く",
+    "sources.up": "{name} を上へ移動",
+    "sources.down": "{name} を下へ移動",
+    "sources.combined": "入力：{count} 件 → この順番で 1 つのファイルにまとめます",
+    "sources.skipped": "スキップした項目：{count} 件（非対応、重複、またはリンクではないもの）。",
+    "sources.too_many": "まとめられる入力は最大 {max} 件です。",
     "model.label": "認識モデル",
     "model.hare.name": "高速",
     "model.hare.desc": (
@@ -64,7 +75,7 @@ TEXTS: dict[str, str] = {
     "out.change": "変更…",
     "out.name": "ファイル名",
     "out.renamed": "この名前は既に使われています。{name} として保存されます。",
-    "footer.need_file": "変換するファイルを選択してください。",
+    "footer.need_file": "先にファイルまたはリンクを追加してください。",
     "footer.local": "処理はこのコンピューターで行われます。",
     "convert.retry": "再試行",
     "busy.label": "変換中",
@@ -72,6 +83,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "初回使用のためモデルを読み込んでいます…",
     "busy.stage": "文字と表を認識しています…",
     "busy.page": "{total} ページ中 {current} ページ",
+    "busy.source": "{total} 件中 {current} 件目",
+    "busy.inputs": "入力：{count} 件",
+    "busy.downloading": "リンクをダウンロードしています…",
     "busy.cancel": "キャンセル",
     "busy.aria": "文書の変換",
     "busy.refused": "現在の変換が終わるまでお待ちください。",
@@ -103,6 +117,20 @@ TEXTS: dict[str, str] = {
     "error.clipboard_empty": (
         "クリップボードに画像がありません。先にスクリーンショットをコピーしてください。"
     ),
+    "error.link_invalid": (
+        "Web アドレスではありません。リンクは http:// または https:// で始まる必要があります。"
+    ),
+    "error.link_failed": (
+        "リンクをダウンロードできませんでした。アドレスとインターネット接続を確認してください。"
+    ),
+    "error.link_too_big": "リンク先のファイルが大きすぎてダウンロードできません。",
+    "error.link_unsupported": "このリンクの先は Web ページ・画像・PDF のいずれでもありません。",
+    "error.link_empty": (
+        "このページには UNscan が読み取れるテキストがありません。"
+        "JavaScript でしかテキストを表示しないページもあります。"
+        "そのページをブラウザで PDF として保存し、PDF を変換してください。"
+    ),
+    "error.in_source": "入力 {number}：{name}",
     "error.models_missing": "変換に必要なモデルをダウンロードしてください。",
     "error.option_missing": (
         "「高速」モデルに選んだオプションが見つかりません。設定で別のものを選ぶか、もう一度ダウ"

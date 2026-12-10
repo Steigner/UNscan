@@ -5,20 +5,30 @@ TEXTS: dict[str, str] = {
     "header.settings": "Impostazioni",
     "main.title": "Converti un documento",
     "main.subtitle": (
-        "Converta un’immagine o un PDF in un file modificabile. La conversione avviene sul suo "
-        "computer."
+        "Converta immagini, PDF e pagine web in un file modificabile. La conversione avviene sul "
+        "suo computer."
     ),
-    "step.file": "File",
+    "step.file": "File e link",
     "step.output": "Output",
-    "drop.title": "Trascini qui un’immagine o un PDF",
-    "drop.subtitle": "oppure incolli uno screenshot con {paste}",
+    "drop.title": "Trascini qui immagini o PDF",
+    "drop.subtitle": "oppure incolli uno screenshot o un link con {paste}",
     "drop.choose": "Scegli file",
-    "drop.formats": "PNG, JPG, GIF, WEBP o PDF",
-    "drop.release": "Rilasci il file in un punto qualsiasi della finestra",
-    "file.remove": "Rimuovi file",
-    "file.hint": "Un altro file? Lo trascini qui o faccia clic su ×.",
+    "drop.formats": "PNG, JPG, GIF, WEBP o PDF · oppure un link a una pagina web",
+    "drop.release": "Rilasci i file in un punto qualsiasi della finestra",
     "file.preview_alt": "Anteprima del file selezionato",
     "file.pasted_name": "Screenshot incollato",
+    "link.placeholder": "https://…",
+    "link.label": "Link a una pagina web, a un’immagine o a un PDF",
+    "link.add": "Aggiungi",
+    "link.help": "Incolli uno o più link: una pagina web, un’immagine o un PDF.",
+    "sources.list": "Elementi",
+    "sources.add_files": "Aggiungi file",
+    "sources.remove": "Rimuovi {name}",
+    "sources.up": "Sposta {name} in alto",
+    "sources.down": "Sposta {name} in basso",
+    "sources.combined": "Elementi: {count} → uniti in un unico file, in questo ordine",
+    "sources.skipped": "Elementi saltati: {count} (non supportati, duplicati o non un link).",
+    "sources.too_many": "Si possono unire al massimo {max} elementi.",
     "model.label": "Modello di riconoscimento",
     "model.hare.name": "Rapido",
     "model.hare.desc": ("Screenshot, ritagli dal web e PDF digitali. Di solito 3–15 s per pagina."),
@@ -66,7 +76,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Cambia…",
     "out.name": "Nome del file",
     "out.renamed": "Questo nome esiste già. Verrà salvato come {name}.",
-    "footer.need_file": "Scelga prima un file.",
+    "footer.need_file": "Aggiunga prima un file o un link.",
     "footer.local": "L’elaborazione avviene solo su questo computer.",
     "convert.retry": "Riprova",
     "busy.label": "Conversione in corso",
@@ -74,6 +84,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Caricamento dei modelli (solo la prima volta)…",
     "busy.stage": "Riconoscimento di testo e tabelle…",
     "busy.page": "Pagina {current} di {total}",
+    "busy.source": "Elemento {current} di {total}",
+    "busy.inputs": "Elementi: {count}",
+    "busy.downloading": "Download del link in corso…",
     "busy.cancel": "Annulla",
     "busy.aria": "Conversione del documento",
     "busy.refused": "Attenda il termine dell’elaborazione del documento corrente.",
@@ -98,6 +111,23 @@ TEXTS: dict[str, str] = {
         "Impossibile leggere il file. Provi ad aprirlo o scelga un’altra immagine o un altro PDF."
     ),
     "error.clipboard_empty": "Negli appunti non c’è nessuna immagine. Copi prima uno screenshot.",
+    "error.link_invalid": (
+        "Questo non è un indirizzo web. Un link deve iniziare con http:// o https://."
+    ),
+    "error.link_failed": (
+        "Non è stato possibile scaricare il link. Controlli l’indirizzo e la connessione a "
+        "internet."
+    ),
+    "error.link_too_big": "Il file collegato è troppo grande per essere scaricato.",
+    "error.link_unsupported": (
+        "Questo link non porta né a una pagina web, né a un’immagine, né a un PDF."
+    ),
+    "error.link_empty": (
+        "Questa pagina non contiene testo che UNscan possa leggere. "
+        "Alcune pagine mostrano il testo solo con JavaScript; "
+        "salva la pagina come PDF nel browser e converti il PDF."
+    ),
+    "error.in_source": "Elemento {number}: {name}",
     "error.models_missing": "I modelli per questa modalità non sono ancora stati scaricati.",
     "error.option_missing": (
         "Manca un’opzione scelta per il modello Rapido. Ne scelga un’altra nelle Impostazioni o la"

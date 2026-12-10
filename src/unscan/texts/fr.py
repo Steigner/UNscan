@@ -5,20 +5,30 @@ TEXTS: dict[str, str] = {
     "header.settings": "Paramètres",
     "main.title": "Convertir un document",
     "main.subtitle": (
-        "Convertissez une image ou un PDF en fichier modifiable. La conversion se fait sur "
-        "votre ordinateur."
+        "Convertissez des images, des PDF et des pages web en fichier modifiable. La conversion se "
+        "fait sur votre ordinateur."
     ),
-    "step.file": "Fichier",
+    "step.file": "Fichiers et liens",
     "step.output": "Sortie",
-    "drop.title": "Déposez ici une image ou un PDF",
-    "drop.subtitle": "ou collez une capture d’écran avec {paste}",
-    "drop.choose": "Choisir un fichier",
-    "drop.formats": "PNG, JPG, GIF, WEBP ou PDF",
-    "drop.release": "Déposez le fichier n’importe où dans la fenêtre",
-    "file.remove": "Retirer le fichier",
-    "file.hint": "Un autre fichier ? Déposez-le ici ou cliquez sur ×.",
+    "drop.title": "Déposez ici des images ou des PDF",
+    "drop.subtitle": "ou collez une capture d’écran ou un lien avec {paste}",
+    "drop.choose": "Choisir des fichiers",
+    "drop.formats": "PNG, JPG, GIF, WEBP ou PDF · ou un lien vers une page web",
+    "drop.release": "Déposez les fichiers n’importe où dans la fenêtre",
     "file.preview_alt": "Aperçu du fichier sélectionné",
     "file.pasted_name": "Capture d’écran collée",
+    "link.placeholder": "https://…",
+    "link.label": "Lien vers une page web, une image ou un PDF",
+    "link.add": "Ajouter",
+    "link.help": "Collez un ou plusieurs liens : une page web, une image ou un PDF.",
+    "sources.list": "Éléments",
+    "sources.add_files": "Ajouter des fichiers",
+    "sources.remove": "Retirer {name}",
+    "sources.up": "Monter {name}",
+    "sources.down": "Descendre {name}",
+    "sources.combined": "Éléments : {count} → réunis dans un seul fichier, dans cet ordre",
+    "sources.skipped": "Éléments ignorés : {count} (non pris en charge, en double ou pas un lien).",
+    "sources.too_many": "Vous pouvez réunir {max} éléments au maximum.",
     "model.label": "Modèle de reconnaissance",
     "model.hare.name": "Rapide",
     "model.hare.desc": (
@@ -71,7 +81,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Modifier…",
     "out.name": "Nom du fichier",
     "out.renamed": "Ce nom existe déjà. Le fichier sera enregistré sous {name}.",
-    "footer.need_file": "Choisissez d’abord un fichier.",
+    "footer.need_file": "Ajoutez d’abord un fichier ou un lien.",
     "footer.local": "Le traitement se fait uniquement sur cet ordinateur.",
     "convert.retry": "Réessayer",
     "busy.label": "Conversion en cours",
@@ -79,6 +89,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Chargement des modèles (la première fois seulement)…",
     "busy.stage": "Reconnaissance du texte et des tableaux…",
     "busy.page": "Page {current} sur {total}",
+    "busy.source": "Élément {current} sur {total}",
+    "busy.inputs": "Éléments : {count}",
+    "busy.downloading": "Téléchargement du lien…",
     "busy.cancel": "Annuler",
     "busy.aria": "Conversion du document",
     "busy.refused": "Veuillez patienter jusqu’à la fin du traitement du document en cours.",
@@ -106,6 +119,20 @@ TEXTS: dict[str, str] = {
     "error.clipboard_empty": (
         "Le presse-papiers ne contient pas d’image. Copiez d’abord une capture d’écran."
     ),
+    "error.link_invalid": (
+        "Ce n’est pas une adresse web. Un lien doit commencer par http:// ou https://."
+    ),
+    "error.link_failed": (
+        "Le lien n’a pas pu être téléchargé. Vérifiez l’adresse et votre connexion internet."
+    ),
+    "error.link_too_big": "Le fichier lié est trop volumineux pour être téléchargé.",
+    "error.link_unsupported": "Ce lien ne mène ni à une page web, ni à une image, ni à un PDF.",
+    "error.link_empty": (
+        "Cette page ne contient aucun texte que UNscan puisse lire. "
+        "Certaines pages n’affichent leur texte qu’avec JavaScript ; "
+        "enregistrez-la en PDF depuis votre navigateur, puis convertissez le PDF."
+    ),
+    "error.in_source": "Élément {number} : {name}",
     "error.models_missing": "Les modèles de ce mode n’ont pas encore été téléchargés.",
     "error.option_missing": (
         "Une option choisie pour le modèle Rapide est manquante. Choisissez-en une autre dans les "

@@ -5,19 +5,29 @@ TEXTS: dict[str, str] = {
     "header.settings": "Settings",
     "main.title": "Convert a document",
     "main.subtitle": (
-        "Turn an image or PDF into an editable file. Conversion runs on your computer."
+        "Turn images, PDFs and web pages into an editable file. Conversion runs on your computer."
     ),
-    "step.file": "File",
+    "step.file": "Files and links",
     "step.output": "Output",
-    "drop.title": "Drop an image or PDF here",
-    "drop.subtitle": "or paste a screenshot with {paste}",
-    "drop.choose": "Choose file",
-    "drop.formats": "PNG, JPG, GIF, WEBP or PDF",
-    "drop.release": "Drop the file anywhere in the window",
-    "file.remove": "Remove file",
-    "file.hint": "Want a different file? Drop it here or click ×.",
+    "drop.title": "Drop images or PDFs here",
+    "drop.subtitle": "or paste a screenshot or a link with {paste}",
+    "drop.choose": "Choose files",
+    "drop.formats": "PNG, JPG, GIF, WEBP or PDF · or a link to a web page",
+    "drop.release": "Drop the files anywhere in the window",
     "file.preview_alt": "Preview of the selected file",
     "file.pasted_name": "Pasted screenshot",
+    "link.placeholder": "https://…",
+    "link.label": "Link to a web page, image or PDF",
+    "link.add": "Add",
+    "link.help": "Paste one or more links: a web page, an image or a PDF.",
+    "sources.list": "Inputs",
+    "sources.add_files": "Add files",
+    "sources.remove": "Remove {name}",
+    "sources.up": "Move {name} up",
+    "sources.down": "Move {name} down",
+    "sources.combined": "Inputs: {count} → combined into one file, in this order",
+    "sources.skipped": "Skipped items: {count} (unsupported, duplicate or not a link).",
+    "sources.too_many": "At most {max} inputs can be combined.",
     "model.label": "Recognition model",
     "model.hare.name": "Fast",
     "model.hare.desc": "Screenshots, web clippings and digital PDFs. Usually 3–15 s per page.",
@@ -60,7 +70,7 @@ TEXTS: dict[str, str] = {
     "out.change": "Change…",
     "out.name": "File name",
     "out.renamed": "That name is taken. It will be saved as {name}.",
-    "footer.need_file": "Choose a file first.",
+    "footer.need_file": "Add a file or a link first.",
     "footer.local": "Processing happens only on this computer.",
     "convert.retry": "Try again",
     "busy.label": "Converting",
@@ -68,6 +78,9 @@ TEXTS: dict[str, str] = {
     "busy.loading_models": "Loading models (only the first time)…",
     "busy.stage": "Recognising text and tables…",
     "busy.page": "Page {current} of {total}",
+    "busy.source": "Input {current} of {total}",
+    "busy.inputs": "Inputs: {count}",
+    "busy.downloading": "Downloading the link…",
     "busy.cancel": "Cancel",
     "busy.aria": "Document conversion",
     "busy.refused": "Please wait until the current document is done.",
@@ -90,6 +103,18 @@ TEXTS: dict[str, str] = {
     "error.unsupported": "This file type is not supported. Use PNG, JPG, GIF, WEBP or PDF.",
     "error.unreadable": "Could not read this file. Try opening it or choose another image or PDF.",
     "error.clipboard_empty": "The clipboard has no image. Copy a screenshot first.",
+    "error.link_invalid": "That is not a web address. A link must start with http:// or https://.",
+    "error.link_failed": (
+        "The link could not be downloaded. Check the address and your internet connection."
+    ),
+    "error.link_too_big": "The linked file is too large to download.",
+    "error.link_unsupported": "This link leads to neither a web page, an image nor a PDF.",
+    "error.link_empty": (
+        "This page has no text UNscan can read. "
+        "Some pages show their text only with JavaScript; "
+        "save such a page as a PDF in your browser and convert the PDF."
+    ),
+    "error.in_source": "Input {number}: {name}",
     "error.models_missing": "The models for this mode are not downloaded yet.",
     "error.option_missing": (
         "An option chosen for the Fast model is missing. Choose another one in Settings, or "
