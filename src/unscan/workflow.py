@@ -14,11 +14,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
-from PIL import Image
-
 from .export_files import export_document
 from .fast_options import FastOptions
 from .settings import PREVIEW_ONLY, Language, OutputChoice, OutputFormat
+from .source_info import Source
 
 if TYPE_CHECKING:
     from docling_core.types.doc import DoclingDocument
@@ -37,7 +36,7 @@ class WorkflowBusyError(Exception):
 class Job:
     """One conversion request and everything it produced."""
 
-    source: Path | Image.Image
+    sources: tuple[Source, ...]
     model: str
     language: Language
     output_format: OutputChoice  # "preview" shows the result and saves no file
@@ -52,27 +51,40 @@ class Job:
     seconds: float = 0.0
     saved: Path | None = None
     problem: tuple[str, str] | None = None  # (text key, details) of the conversion or save error
+    failed_source: int | None = None
+    failed_name: str = ""
     html: str = ""
     text: str = ""
 
-    def fail(self, key: str, details: str) -> None:
+    def fail(
+        self, key: str, details: str, source: int | None = None, source_name: str = ""
+    ) -> None:
         """Mark the job as failed unless the user already cancelled it."""
         if not self.cancel.is_set():
             self.problem = (key, details)
+            self.failed_source, self.failed_name = source, source_name
             self.phase = "error"
 
     def snapshot(self) -> dict[str, object]:
         """Describe the job for the window as a JSON-friendly dictionary."""
-        data: dict[str, object] = {"phase": self.phase}
-        if self.phase == "converting":
+        phase = self.phase
+        data: dict[str, object] = {"phase": phase}
+        if phase == "converting":
             progress = self.progress
-            data["elapsed"] = time.monotonic() - self.started
-            data["stage"] = progress.stage if progress else "loading_models"
-            data["page"] = progress.page if progress else None
-            data["total_pages"] = progress.total_pages if progress else None
-        elif self.phase == "error" and self.problem is not None:
-            data["error"] = {"key": self.problem[0], "details": self.problem[1]}
-        elif self.phase == "done":
+            data.update(
+                elapsed=time.monotonic() - self.started,
+                stage=progress.stage if progress else "loading_models",
+                page=progress.page if progress else None,
+                total_pages=progress.total_pages if progress else None,
+                source=progress.source if progress else 1,
+                total_sources=len(self.sources),
+            )
+        elif phase == "error" and self.problem is not None:
+            error: dict[str, object] = {"key": self.problem[0], "details": self.problem[1]}
+            if self.failed_source is not None:
+                error.update(source=self.failed_source, source_name=self.failed_name)
+            data["error"] = error
+        elif phase == "done":
             data.update(self._result())
         return data
 
@@ -86,6 +98,7 @@ class Job:
             "html": self.html,
             "text": self.text,
             "has_tables": bool(self.document and self.document.tables),
+            "total_sources": len(self.sources),
         }
 
 
@@ -127,10 +140,18 @@ class Workflow:
 
     def cancel(self) -> None:
         """Stop the running conversion at the next safe point and forget its result."""
-        job = self._job
-        if job is not None and job.phase == "converting":
-            job.cancel.set()
-            job.phase = "cancelled"
+        with self._lock:
+            job = self._job
+            if job is not None and job.phase == "converting":
+                job.cancel.set()
+                job.phase = "cancelled"
+
+    def wait(self, timeout: float) -> None:
+        """Give the conversion thread up to timeout seconds to finish."""
+        with self._lock:
+            worker = self._worker
+        if worker is not None:
+            worker.join(timeout)
 
     def reset(self) -> None:
         """Cancel any conversion and discard the finished document."""
@@ -165,7 +186,8 @@ class Workflow:
         return self._job.saved if self._job is not None else None
 
     def _run(self, job: Job, previous: threading.Thread | None) -> None:
-        from .convert import ConversionCancelled, ConversionError, convert
+        from .batch import convert_sources
+        from .convert import ConversionCancelled, ConversionError
 
         try:
             if previous is not None:
@@ -177,21 +199,21 @@ class Workflow:
                 def progress(update: Progress) -> None:
                     job.progress = update
 
-                document = convert(
-                    job.source, job.model, job.language, progress, job.cancel, job.fast
+                document = convert_sources(
+                    job.sources, job.model, job.language, progress, job.cancel, job.fast
                 )
             except ConversionCancelled:
                 return
             except ConversionError as exc:
-                job.fail(exc.text_key, exc.details)
+                LOG.exception("Conversion failed")
+                job.fail(exc.text_key, exc.details, exc.source, exc.source_name)
                 return
             self._finish(job, document)
         except Exception:
             LOG.exception("Conversion failed")
             job.fail("error.generic", traceback.format_exc())
 
-    @staticmethod
-    def _finish(job: Job, document: DoclingDocument) -> None:
+    def _finish(self, job: Job, document: DoclingDocument) -> None:
         """Store the result, auto-save it (not for the preview) and finish the job."""
         from .export_other import NoTablesError, document_html, document_text
 
@@ -199,6 +221,8 @@ class Workflow:
         job.html = document_html(document)
         job.text = document_text(document)
         job.seconds = time.monotonic() - job.started
+        if job.cancel.is_set():
+            return
         try:
             if job.output_format != PREVIEW_ONLY:
                 job.saved = export_document(document, job.folder, job.stem, job.output_format)
@@ -208,5 +232,9 @@ class Workflow:
             job.problem = ("error.cell_too_long", str(exc))
         except OSError as exc:
             job.problem = ("error.save_failed", str(exc))
-        if not job.cancel.is_set():
-            job.phase = "done"
+        with self._lock:
+            if job.cancel.is_set():
+                if job.saved is not None:
+                    job.saved.unlink(missing_ok=True)
+            else:
+                job.phase = "done"

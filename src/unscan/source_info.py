@@ -9,13 +9,17 @@ import base64
 import io
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from PIL import Image, ImageOps
 
 from .convert import SUPPORTED_SUFFIXES
 
+MAX_SOURCES = 50  # inputs combined into one document
 _THUMBNAIL_SIDE = 1600
 _JPEG_QUALITY = 85
+
+type Source = Path | Image.Image | str
 
 
 @dataclass(frozen=True)
@@ -29,6 +33,8 @@ class SourceInfo:
     height: int | None
     thumbnail: str
     pasted: bool
+    id: str
+    url: str | None = None
 
     def as_dict(self) -> dict[str, object]:
         """Return the fields as a JSON-friendly dictionary."""
@@ -69,12 +75,34 @@ def _pdf_first_page(path: Path) -> str:
         return ""
 
 
-def describe_source(source: Path | Image.Image, pasted_name: str) -> SourceInfo:
+def link_name(url: str) -> str:
+    """Show a short, readable address without its query string or fragment."""
+    try:
+        parts = urlsplit(url)
+        label = (parts.hostname or "") + unquote(parts.path).rstrip("/")
+    except ValueError:
+        label = ""
+    label = label or url
+    return label if len(label) <= 80 else f"{label[:79]}…"
+
+
+def link_stem(url: str) -> str:
+    """Use the last path segment without its extension, or the host for a home page."""
+    from .export_files import safe_stem
+
+    parts = urlsplit(url)
+    segment = unquote(parts.path.rstrip("/").rsplit("/", 1)[-1])
+    host = safe_stem(parts.hostname or "", "document", drop_extension=False)
+    return safe_stem(segment, host)
+
+
+def describe_source(source: Source, pasted_name: str, source_id: str = "") -> SourceInfo:
     """Read the facts about an input and build its preview.
 
     Args:
-        source: A supported file or an image from the clipboard.
+        source: A supported file, a clipboard image or a web address.
         pasted_name: Display name for clipboard images.
+        source_id: Stable id assigned by the bridge.
 
     Returns:
         The file name, type, size, pixel size and a preview picture.
@@ -83,13 +111,19 @@ def describe_source(source: Path | Image.Image, pasted_name: str) -> SourceInfo:
         OSError: The file cannot be read.
         ValueError: The image is damaged or too large to open safely.
     """
+    if isinstance(source, str):
+        return SourceInfo(link_name(source), "LINK", None, None, None, "", False, source_id, source)
     if isinstance(source, Image.Image):
         width, height = source.size
-        return SourceInfo(pasted_name, "PNG", None, width, height, _data_url(source), True)
+        return SourceInfo(
+            pasted_name, "PNG", None, width, height, _data_url(source), True, source_id
+        )
 
     size = source.stat().st_size
     if source.suffix.lower() == ".pdf":
-        return SourceInfo(source.name, "PDF", size, None, None, _pdf_first_page(source), False)
+        return SourceInfo(
+            source.name, "PDF", size, None, None, _pdf_first_page(source), False, source_id
+        )
     try:
         with Image.open(source) as image:
             image.load()
@@ -98,4 +132,4 @@ def describe_source(source: Path | Image.Image, pasted_name: str) -> SourceInfo:
             thumbnail = _data_url(image)
     except Image.DecompressionBombError as exc:
         raise ValueError(str(exc)) from exc
-    return SourceInfo(source.name, kind, size, width, height, thumbnail, False)
+    return SourceInfo(source.name, kind, size, width, height, thumbnail, False, source_id)

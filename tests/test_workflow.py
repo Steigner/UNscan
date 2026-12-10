@@ -9,13 +9,14 @@ import pytest
 from docling_core.types.doc import DoclingDocument
 
 from unscan import convert as convert_module
+from unscan import links
 from unscan.convert import ConversionCancelled, ConversionError, Progress
 from unscan.workflow import Job, Workflow, WorkflowBusyError
 
 
 def _job(tmp_path: Path, fmt: str = "docx") -> Job:
     return Job(
-        source=tmp_path / "in.png",
+        sources=(tmp_path / "in.png",),
         model="hare",
         language="cs",
         output_format=fmt,  # type: ignore[arg-type]
@@ -41,6 +42,18 @@ def _patch_convert(monkeypatch: pytest.MonkeyPatch, fake: Callable[..., DoclingD
 def test_idle_before_any_job() -> None:
     """Report nothing to show."""
     assert Workflow().status() == {"phase": "idle"}
+
+
+def test_snapshot_uses_the_phase_from_its_first_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    job = _job(tmp_path)
+    phases = iter(("converting", "done"))
+    monkeypatch.setattr(Job, "phase", property(lambda self: next(phases)))
+    status = job.snapshot()
+    assert status["phase"] == "converting"
+    assert status["stage"] == "loading_models"
+    assert next(phases) == "done"
 
 
 def test_a_conversion_finishes_saves_and_previews(
@@ -204,3 +217,89 @@ def test_reset_forgets_everything(
     _wait_for(workflow, ("done",))
     workflow.reset()
     assert workflow.status() == {"phase": "idle"} and workflow.saved_path() is None
+
+
+def test_multiple_inputs_download_first_and_report_progress(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sample_document: DoclingDocument
+) -> None:
+    release = threading.Event()
+    order = []
+
+    def fetch(url: str, folder: Path, cancel: threading.Event) -> links.Fetched:
+        order.append(url)
+        assert release.wait(10)
+        return links.Fetched(folder / "download.png", "PNG", url, "image/png")
+
+    def convert(source, model, language, progress, cancel, fast):
+        order.append(source.name)
+        progress(Progress("converting", 1, 1))
+        return sample_document
+
+    monkeypatch.setattr(links, "fetch", fetch)
+    _patch_convert(monkeypatch, convert)
+    workflow = Workflow()
+    job = _job(tmp_path, "preview")
+    url = "https://example.test/input.png"
+    job.sources = (*job.sources, url, tmp_path / "last.pdf")
+    workflow.start(job)
+    try:
+        until = time.monotonic() + 10
+        while workflow.status().get("stage") != "downloading" and time.monotonic() < until:
+            time.sleep(0.01)
+        progress = workflow.status()
+        assert (progress["stage"], progress["source"], progress["total_sources"]) == (
+            "downloading",
+            2,
+            3,
+        )
+    finally:
+        release.set()
+    assert _wait_for(workflow, ("done",))["total_sources"] == 3
+    assert order == [url, "in.png", "download.png", "last.pdf"]
+    assert (job.progress.source, job.progress.total_sources) == (3, 3)
+
+
+def test_failed_download_names_the_input_without_starting_ocr(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fetch(*args):
+        raise ConversionError("error.link_failed", "HTTP 404")
+
+    monkeypatch.setattr(links, "fetch", fetch)
+    _patch_convert(monkeypatch, lambda *args: pytest.fail("No model should be loaded"))
+    workflow = Workflow()
+    job = _job(tmp_path)
+    job.sources = (*job.sources, "https://example.test/missing")
+    workflow.start(job)
+    assert _wait_for(workflow, ("error",))["error"] == {
+        "key": "error.link_failed",
+        "details": "HTTP 404",
+        "source": 2,
+        "source_name": "example.test/missing",
+    }
+    assert not job.folder.exists()
+
+
+def test_cancel_multi_input_job_before_the_next_input(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sample_document: DoclingDocument
+) -> None:
+    started, release = threading.Event(), threading.Event()
+    visited = []
+
+    def convert(source, model, language, progress, cancel, fast):
+        visited.append(source)
+        started.set()
+        assert release.wait(10)
+        return sample_document
+
+    _patch_convert(monkeypatch, convert)
+    workflow = Workflow()
+    job = _job(tmp_path)
+    job.sources = (*job.sources, tmp_path / "second.png")
+    workflow.start(job)
+    assert started.wait(10)
+    workflow.cancel()
+    release.set()
+    workflow._worker.join(10)
+    assert visited == [job.sources[0]]
+    assert workflow.status()["phase"] == "cancelled" and not job.folder.exists()
