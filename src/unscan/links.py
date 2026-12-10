@@ -14,7 +14,7 @@ from threading import Event
 from time import monotonic
 from typing import IO
 from urllib.error import HTTPError
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import (
     HTTPHandler,
     HTTPRedirectHandler,
@@ -36,6 +36,8 @@ _HTML_LIMIT = 20 * 1024 * 1024
 _CHUNK = 64 * 1024
 _HTML_TYPES = {"text/html", "application/xhtml+xml"}
 _REDIRECTS = {301, 302, 303, 307, 308}
+_REFUSALS = {401, 403, 429, 451}
+_CONSENT_MARKERS = ("consent", "cookie", "gdpr", "souhlas")
 _MAX_REDIRECTS = 10
 _SOCKET_TIMEOUT = 2
 _CONNECT_TIMEOUT = 30
@@ -410,6 +412,24 @@ def _check_destination(url: str, allow_private: bool) -> None:
         raise ConversionError("error.link_failed", "Blocked a request to a non-public address.")
 
 
+def _check_consent_redirect(source: str | None, target: str) -> None:
+    if source is None or source == target:
+        return
+
+    def is_consent(url: str) -> bool:
+        parts = urlsplit(url)
+        host, path = unquote(parts.hostname or "").lower(), unquote(parts.path).lower()
+        return any(marker in host or marker in path for marker in _CONSENT_MARKERS)
+
+    if is_consent(target) and not is_consent(source):
+        raise ConversionError("error.link_refused", "The website redirected to a consent page.")
+
+
+def _response_error(status: int, reason: str) -> ConversionError:
+    key = "error.link_refused" if status in _REFUSALS else "error.link_failed"
+    return ConversionError(key, f"HTTP {status}: {reason}")
+
+
 def fetch(
     url: str,
     folder: Path,
@@ -417,13 +437,15 @@ def fetch(
     *,
     pictures: PictureBudget | None = None,
     allow_private: bool | None = None,
+    original_url: str | None = None,
 ) -> Fetched:
     """Fetch an HTTP(S) link into an existing temporary directory.
 
     When a picture budget is supplied, use the actual image URL and accept only
     supported image bytes within its per-picture and remaining page limits.
     For a picture or a checked meta-refresh destination, pass the permission
-    derived from the user's original link.
+    derived from the user's original link. For a meta refresh, also pass that
+    original URL so the consent check uses the link the user chose.
 
     Raises:
         ConversionError: The address, response type, size or transfer is invalid.
@@ -433,6 +455,7 @@ def fetch(
     if not is_web_url(url):
         raise ConversionError("error.link_invalid")
     target = url if pictures is not None else rewrite_share_link(url)
+    consent_source = None if pictures is not None else original_url or url
     # Dropbox links with dl=1 are already download addresses.
     share_link = pictures is None and (
         target != url or urlsplit(url).hostname in {"dropbox.com", "www.dropbox.com"}
@@ -448,7 +471,8 @@ def fetch(
             with _open(target, transfer) as response:
                 if response.status not in _REDIRECTS:
                     if not 200 <= response.status < 300:
-                        raise OSError(f"HTTP {response.status}: {response.reason}")
+                        raise _response_error(response.status, response.reason)
+                    _check_consent_redirect(consent_source, target)
                     return _store(
                         response, target, folder, transfer, share_link, pictures, allow_private
                     )
@@ -460,6 +484,6 @@ def fetch(
         raise OSError("Too many redirects.")
     except HTTPError as exc:
         exc.close()  # the error page is never read: it is not sent on
-        raise ConversionError("error.link_failed", f"HTTP {exc.code}: {exc.reason}") from exc
+        raise _response_error(exc.code, exc.reason) from exc
     except (OSError, ValueError, http.client.HTTPException) as exc:
         raise ConversionError("error.link_failed", str(exc)) from exc

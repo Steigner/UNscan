@@ -62,7 +62,9 @@ def _download(source: str, folder: Path, cancel: Event | None) -> links.Fetched:
         if not result.allow_private and links.is_non_public(address):
             break
         result.path.unlink(missing_ok=True)
-        result = links.fetch(address, folder, cancel, allow_private=result.allow_private)
+        result = links.fetch(
+            address, folder, cancel, allow_private=result.allow_private, original_url=source
+        )
     return result
 
 

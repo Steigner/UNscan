@@ -122,6 +122,11 @@ TEXTS: dict[str, str] = {
     "error.link_unsupported": (
         "Questo link non porta né a una pagina web, né a un’immagine, né a un PDF."
     ),
+    "error.link_refused": (
+        "Il sito non ha permesso a UNscan di scaricare la pagina. Blocca i download "
+        "automatici o chiede prima il tuo consenso. Apri il link nel browser, salva la "
+        "pagina come PDF e converti quel file."
+    ),
     "error.link_empty": (
         "Questa pagina non contiene testo che UNscan possa leggere. "
         "Alcune pagine mostrano il testo solo con JavaScript; "

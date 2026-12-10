@@ -104,6 +104,10 @@ TEXTS: dict[str, str] = {
     "error.link_failed": "无法下载该链接。请检查网址和网络连接。",
     "error.link_too_big": "链接指向的文件太大，无法下载。",
     "error.link_unsupported": "该链接指向的不是网页、图片或 PDF。",
+    "error.link_refused": (
+        "网站未允许 UNscan 下载该页面。网站可能屏蔽了自动下载，或要求先征得你的同意。"
+        "请在浏览器中打开链接，将页面保存为 PDF，然后转换该 PDF 文件。"
+    ),
     "error.link_empty": (
         "此网页没有 UNscan 能读取的文字。"
         "有些网页只用 JavaScript 显示文字；请在浏览器中将该网页另存为 PDF，再转换这个 PDF。"

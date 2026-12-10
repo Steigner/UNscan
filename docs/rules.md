@@ -71,7 +71,8 @@ A module docstring says in 1–3 lines what the module is for and what it must n
 - Link conversion makes HTTP(S) requests for the linked file or HTML (through the system proxy
   when one is set, like the update check). It follows HTTP(S) redirects and up to three quick
   `<meta http-equiv="refresh">` redirects with delays of at most five seconds. It also fetches
-  picture addresses from `<img src>` in the retained main content.
+  picture addresses from `<img>` in the retained main content, including lazy-loading attributes
+  when the primary address is missing or a placeholder.
   Redirects and picture requests can reach non-public addresses only if the input link is non-public.
   At most 40 pictures are tried, with limits of 10 MiB and 40 million pixels per picture
   and 60 MiB and 150 million pixels per page. UNscan

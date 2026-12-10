@@ -34,6 +34,8 @@ def server() -> Iterator[str]:
                     "/redirect-wrong": "ftp://127.0.0.1/image",
                     "/redirect-loop": "/redirect-loop",
                     "/redirect-private": loopback + "/valid-picture",
+                    "/redirect-wall": "/nastaveni-Souhlasu",
+                    "/redirect-cookie-policy": "/nastaveni-Souhlasu",
                 }.get(self.path, "/image")
                 self.send_header("Location", target)
                 self.end_headers()
@@ -47,6 +49,11 @@ def server() -> Iterator[str]:
                 "/page": (200, "text/html; charset=windows-1252", b"<p>Caf\xe9</p>"),
                 "/sniff": (200, "text/plain", b"\xef\xbb\xbf  <!DOCTYPE HTML><p>Hi</p>"),
                 "/other": (200, "text/plain", b"not a document"),
+                "/nastaveni-Souhlasu": (200, "text/html", b"<p>Consent settings</p>"),
+                **{
+                    f"/refused/{status}": (status, "text/html", b"Private body")
+                    for status in (401, 403, 429, 451)
+                },
                 "/%C5%BDlu%C5%A5/%E7%8C%AB%20x?x=%E7%8C%AB%2F": (200, "image/png", png),
                 "/valid-picture": (200, "text/plain", png),
                 "/picture-page": (
@@ -310,6 +317,26 @@ def test_invalid_responses(server: str, tmp_path: Path, route: str, key: str) ->
     assert failure.value.text_key == key
     assert "Private body" not in failure.value.details
     assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("status", [401, 403, 429, 451])
+def test_http_refusals_have_a_specific_message(server: str, tmp_path: Path, status: int) -> None:
+    with pytest.raises(ConversionError, match=f"HTTP {status}:") as failure:
+        links.fetch(f"{server}/refused/{status}", tmp_path)
+    assert failure.value.text_key == "error.link_refused"
+    assert not list(tmp_path.iterdir())
+
+
+def test_redirect_to_consent_wall_is_refused(server: str, tmp_path: Path) -> None:
+    with pytest.raises(ConversionError, match="consent page") as failure:
+        links.fetch(server + "/redirect-wall", tmp_path)
+    assert failure.value.text_key == "error.link_refused"
+    assert not list(tmp_path.iterdir())
+
+
+def test_explicit_cookie_link_can_redirect_to_consent(server: str, tmp_path: Path) -> None:
+    result = links.fetch(server + "/redirect-cookie-policy", tmp_path)
+    assert result.final_url == server + "/nastaveni-Souhlasu"
 
 
 def test_rewritten_link_must_not_return_html(

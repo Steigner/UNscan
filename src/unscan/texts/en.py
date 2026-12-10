@@ -109,6 +109,11 @@ TEXTS: dict[str, str] = {
     ),
     "error.link_too_big": "The linked file is too large to download.",
     "error.link_unsupported": "This link leads to neither a web page, an image nor a PDF.",
+    "error.link_refused": (
+        "The website did not let UNscan download the page. It blocks automated downloads or "
+        "asks for consent first. Open the link in your browser, save the page as a PDF and "
+        "convert that PDF."
+    ),
     "error.link_empty": (
         "This page has no text UNscan can read. "
         "Some pages show their text only with JavaScript; "

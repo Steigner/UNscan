@@ -22,7 +22,12 @@ def test_conversion_follows_a_refresh_page(monkeypatch: pytest.MonkeyPatch) -> N
     addresses = []
 
     def fetch(
-        url: str, folder: Path, cancel: Event | None, *, allow_private: bool | None = None
+        url: str,
+        folder: Path,
+        cancel: Event | None,
+        *,
+        allow_private: bool | None = None,
+        original_url: str | None = None,
     ) -> Fetched:
         addresses.append(url)
         stub = folder / "stub.html"
@@ -34,6 +39,7 @@ def test_conversion_follows_a_refresh_page(monkeypatch: pytest.MonkeyPatch) -> N
             return Fetched(stub, "HTML", "https://example.test/posts/stub", "text/html")
         assert not stub.exists()
         assert allow_private is False
+        assert original_url == source
         page = folder / "story.html"
         page.write_text(
             "<title>The story</title><main><p>Article text</p></main>", encoding="utf-8"
@@ -61,9 +67,15 @@ def test_meta_refresh_retains_original_link_permission(
     addresses = []
 
     def fetch(
-        url: str, folder: Path, cancel: Event | None, *, allow_private: bool | None = None
+        url: str,
+        folder: Path,
+        cancel: Event | None,
+        *,
+        allow_private: bool | None = None,
+        original_url: str | None = None,
     ) -> Fetched:
         assert allow_private is (None if url == source else private_input)
+        assert original_url == (None if url == source else source)
         addresses.append(url)
         page = folder / f"page-{len(addresses)}.html"
         next_url = {source: intermediate, intermediate: destination}.get(url)
