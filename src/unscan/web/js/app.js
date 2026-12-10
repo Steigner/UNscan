@@ -6,6 +6,8 @@
   const $ = (id) => document.getElementById(id);
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   let pendingFocus = null;
+  let pasteTimer = null;
+  const PASTE_WAIT_MS = 150;
 
   /** Move focus to the element with this data-f name after the next draw. */
   OTG.restoreFocus = (name) => {
@@ -57,6 +59,7 @@
     const restorePreview = keepScroll('.pv');
     const restoreCatalog = keepScroll('.cat-list');
     const restoreLicences = keepScroll('.lic-list');
+    const restoreSources = keepScroll('.srcs');
     const [content, footer] = mainContent();
     document.body.dataset.step = S.step;
     fill($('hdr'), OTG.views.header());
@@ -70,6 +73,7 @@
     restorePreview();
     restoreCatalog();
     restoreLicences();
+    restoreSources();
     // The settings panel stays under the name dialog; only the top layer takes the keyboard.
     const panel = document.querySelector('.panel');
     if (panel) panel.toggleAttribute('inert', Boolean(S.modal));
@@ -95,8 +99,7 @@
         if (trigger) OTG.restoreFocus(trigger);
       }
     } else if (mod && !typing && event.key.toLowerCase() === 'v' && !S.modal && !S.panel) {
-      event.preventDefault();
-      OTG.act.pasteImage();
+      expectPaste();
     } else if (mod && !typing && event.key.toLowerCase() === 'o' && !S.modal && !S.panel) {
       event.preventDefault();
       OTG.act.chooseFile();
@@ -108,6 +111,25 @@
       const step = event.key === 'ArrowDown' ? 1 : -1;
       items[(at + step + items.length) % items.length].focus();
     }
+  }
+
+  /** Ctrl+V or ⌘V pressed with nothing to type in: the `paste` event normally follows at once.
+   * If a browser engine sends none for a page without a text field, the image is pasted after all. */
+  function expectPaste() {
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(OTG.act.pasteImage, PASTE_WAIT_MS);
+  }
+
+  /** A link (or several) on the clipboard is added; anything else is asked from Python as an image. */
+  function onPaste(event) {
+    clearTimeout(pasteTimer);
+    const target = event.target;
+    const typing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+    if (typing || S.modal || S.panel) return;
+    event.preventDefault();
+    const text = event.clipboardData ? event.clipboardData.getData('text/plain') : '';
+    if (/https?:\/\/\S/i.test(text)) OTG.act.addLinks(text);
+    else OTG.act.pasteImage();
   }
 
   function onDocumentClick(event) {
@@ -156,7 +178,7 @@
     set({
       ready: true,
       app: { name: boot.app_name, version: boot.version, paste: boot.paste, modelsPath: boot.models_path, supportEmbed: boot.support_embed },
-      languages: boot.languages, lang: boot.language, folder: boot.folder, defaultFolder: boot.folder,
+      languages: boot.languages, lang: boot.language, folder: boot.folder,
       model, format, autoUpdate, onlineCatalog, theme, models: boot.models, labels: boot.labels,
       icons: boot.icons, fast: boot.fast, addons: boot.addons, readers: boot.readers,
     });
@@ -165,10 +187,11 @@
   }
 
   OTG.onRender(render);
-  OTG.onFileChosen = (result) => OTG.act.onFileChosen(result);
+  OTG.onFilesDropped = (id) => { OTG.act.onFilesDropped(id); };
   watchTheme();
   watchDrag();
   document.addEventListener('keydown', onKeyDown);
+  document.addEventListener('paste', onPaste);
   // The browser's own menu (reload, print, save as) does not belong in an app.
   document.addEventListener('contextmenu', (event) => event.preventDefault());
   document.addEventListener('click', onDocumentClick);

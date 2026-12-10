@@ -1,4 +1,4 @@
-/* Header and the form: choose a file, choose the output. */
+/* Header and the form: choose the inputs (view-sources.js), choose the output. */
 (function () {
   'use strict';
 
@@ -28,43 +28,6 @@
 
   function step(number, title, id) {
     return h('h2', { class: 'sec', id }, h('span', { class: 'num' }, number), title);
-  }
-
-  function dropZone() {
-    return h('button', { type: 'button', class: 'drop', 'data-f': 'drop', onclick: OTG.act.chooseFile },
-      icon('upload', 32),
-      h('span', { class: 'dt' }, t('drop.title')),
-      h('span', { class: 'dd' }, t('drop.subtitle', { paste: S.app.paste })),
-      h('span', { class: 'btn tertiary md' }, t('drop.choose'), icon('add')),
-      h('span', { class: 'df' }, t('drop.formats')));
-  }
-
-  function fileMeta(file) {
-    const dims = file.width ? `${file.width} × ${file.height} px` : '';
-    return [file.kind, dims, file.size ? OTG.i18n.bytes(file.size) : ''].filter(Boolean).join(' · ');
-  }
-
-  function fileName(file) {
-    const dot = file.name.lastIndexOf('.');
-    const split = !file.pasted && dot > 0;
-    return h('span', { class: 'nm' },
-      h('b', { title: file.name }, split ? file.name.slice(0, dot) : file.name),
-      split && h('span', null, file.name.slice(dot)));
-  }
-
-  function fileTile() {
-    const file = S.file;
-    return h('div', { class: 'tile' },
-      h('div', { class: 'file' },
-        icon(file.kind === 'PDF' ? 'document' : 'image', 20),
-        h('div', { class: 'fn' }, fileName(file), h('span', { class: 'meta' }, fileMeta(file))),
-        h('span', { class: 'okmark' }, icon('checkf', 20)),
-        h('button', {
-          type: 'button', class: 'ibtn', 'data-f': 'remove', 'aria-label': t('file.remove'),
-          title: t('file.remove'), onclick: OTG.act.removeFile,
-        }, icon('close', 20))),
-      h('div', { class: 'thumb' }, S.thumb || icon('image', 32)),
-      h('div', { class: 'help' }, t('file.hint')));
   }
 
   function modelField() {
@@ -144,20 +107,21 @@
     return h('div', { class: 'note er', role: 'alert' },
       icon('errf', 20),
       h('div', { class: 'nb' },
-        h('div', { class: 'nt' }, t('error.convert_title')), h('div', null, t(error.key))),
+        h('div', { class: 'nt' }, t('error.convert_title')), h('div', null, t(error.key)),
+        error.source_name && h('div', { class: 'meta' },
+          t('error.in_source', { number: error.source, name: error.source_name }))),
       error.details && h('button', { type: 'button', class: 'btn ghost md', onclick: OTG.act.copyDetails },
         icon('copy'), t('error.copy_details')));
   }
 
   function formView() {
-    const hasFile = S.step !== 'empty';
     return h('div', { class: 'shell' },
       h('h1', { class: 'h1' }, t('main.title')),
       h('p', { class: 'sub' }, t('main.subtitle')),
       S.step === 'error' && errorNote(),
       h('div', { class: 'grid' },
         h('section', { class: 'col', 'aria-labelledby': 'h-file' },
-          step(1, t('step.file'), 'h-file'), hasFile ? fileTile() : dropZone()),
+          step(1, t('step.file'), 'h-file'), OTG.views.inputsStep()),
         h('section', { class: 'col', 'aria-labelledby': 'h-out' },
           step(2, t('step.output'), 'h-out'),
           // Nothing is saved for the preview, so there is no folder and no file name to ask for.

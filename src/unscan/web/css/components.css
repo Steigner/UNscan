@@ -52,6 +52,8 @@ button.fld:hover { background: var(--hover); }
   font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
 .pair { display: flex; gap: 0.5rem; align-items: stretch; }
 .pair .fld { flex: 1; }
+input.fld { border-radius: 0; font: inherit; letter-spacing: inherit; }
+.fld::placeholder { color: var(--text2); opacity: 0.8; }
 .cs { display: flex; }
 .cs button {
   flex: 1; min-width: 0; height: 2.5rem; padding: 0 0.5rem; background: var(--field); color: var(--text);

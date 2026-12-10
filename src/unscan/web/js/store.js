@@ -8,12 +8,13 @@
     languages: {},
     lang: 'en',
     step: 'empty', // empty | ready | converting | done | error
-    file: null, // what Python said about the chosen file
-    thumb: null, // the <img> element for the preview, created once per file
+    sources: [], // the inputs in the order they are combined, as Python sent them
+    thumbs: {}, // the <img> element of each source with a picture: { id: element }, created once
+    linkText: '', // what the link field holds (typing must not redraw the page)
+    nameTyped: false, // the user typed their own file name, so a new first input keeps it
     model: 'hare',
     format: 'docx',
     folder: '',
-    defaultFolder: '',
     outStem: '', // the file name as the user typed it, without the extension
     outName: '', // the free file name Python planned, with the extension
     outRenamed: false, // that file name exists already, so Python added a number
@@ -28,7 +29,7 @@
     panel: null, // settings
     modal: null, // { type: confirm | downloading | delete | licenses | support | catalog | edit | fast, ... }
     // licenses: { notice, open: [chapter numbers that are unfolded], full: [chapters showing their text] }
-    busy: { elapsed: 0, stage: 'loading_models', page: null, total: null },
+    busy: { elapsed: 0, stage: 'loading_models', page: null, total: null, source: 1, sources: 1 },
     result: null,
     paper: null, // the sanitised preview element, created once per result
     previewOpen: false, // the document preview is folded away until the user opens it

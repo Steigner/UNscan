@@ -1,6 +1,8 @@
 /* A stand-in for the Python side, used only by scripts/web_snapshot.py to draw the page in a
  * plain browser. The data comes from mock-data.js (generated from the real Python code).
- * The URL hash picks the screen: #ready, #converting, #done, #error, #settings, #dark ... */
+ * The URL hash picks the screen: #ready, #converting, #done, #error, #settings, #dark ...
+ * Several inputs: #multi (PDF, PNG, link), #link (one link), #many (8 inputs), #dl-link
+ * (downloading), #skipped (a warning toast), #inputflow and #dropflow (click-throughs). */
 (function () {
   'use strict';
 
@@ -19,11 +21,52 @@
   }
   // The plan the real bridge returns: the cleaned name, the free file name and whether it was numbered.
   const plan = (fmt, name) => {
-    const stem = (name || '').trim() || D.stem;
+    const stem = (name || '').trim() || defaultStem();
+    const collision = flags.has('planflow') && fmt === 'docx';
+    const nameForFormat = `${stem}${collision ? ' (2)' : ''}.${fmt}`;
     return {
-      folder: folder, stem, name: fmt === 'preview' ? '' : `${stem}.${fmt}`,
-      renamed: flags.has('renamed') && fmt !== 'preview',
+      folder, stem, name: fmt === 'preview' || !sources.length ? '' : nameForFormat,
+      renamed: collision || (flags.has('renamed') && fmt !== 'preview'),
     };
+  };
+  // The inputs, kept like Python keeps them; every call that changes them answers with the whole list.
+  const MAX = 50;
+  let sources = [];
+  const drops = new Map();
+  let counter = 0;
+  const base = () => D.file || { name: 'scan.png', kind: 'PNG', size: 655000, width: 954, height: 772, thumbnail: '', pasted: false };
+  const fileItem = (name, kind) => ({ ...base(), id: 's' + (++counter), name, kind: kind || 'PNG', url: null, pasted: false,
+    ...(kind === 'PDF' ? { width: null, height: null, size: 1240000 } : {}) });
+  const label = (url) => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const linkItem = (url) => ({ id: 's' + (++counter), name: label(url), kind: 'LINK', url, size: null, width: null, height: null,
+    thumbnail: '', pasted: false });
+  function defaultStem() {
+    const first = sources[0];
+    if (!first) return '';
+    if (first.kind !== 'LINK') return first.name.replace(/\.[^.]+$/, '');
+    const last = new URL(first.url).pathname.split('/').filter(Boolean).pop();
+    return last ? last.replace(/\.[^.]+$/, '') : new URL(first.url).hostname;
+  }
+  const answer = (skipped) => ({ sources: sources.map((item) => ({ ...item })), ...plan(format, ''), skipped });
+  function seed() {
+    if (flags.has('link')) sources = [linkItem('https://en.wikipedia.org/wiki/Optical_character_recognition')];
+    else if (flags.has('many')) {
+      sources = [fileItem('Annual report 2026 - final version with a very long name that does not fit.pdf', 'PDF'),
+        fileItem('scan 1.png'), fileItem('scan 2.png'), linkItem('https://example.com/docs/report.pdf'),
+        linkItem('https://www.example.org/a/very/long/path/that/goes/on/and/on/page.html?query=1&other=2'),
+        fileItem('scan 3.png'), fileItem('scan 10.png'), { ...fileItem('Pasted screenshot'), pasted: true }];
+    } else if (flags.has('multi')) {
+      sources = [fileItem('scan 1.pdf', 'PDF'), fileItem('Tab. 1.5.png'), linkItem('https://example.com/docs/report.pdf')];
+    } else if (flags.has('planflow') || flags.has('dropflow')) sources = [fileItem('a.png')];
+    else sources = [fileItem(base().name, base().kind)];
+    return answer(flags.has('skipped') ? 2 : 0);
+  }
+  const added = (items, skipped) => {
+    const room = MAX - sources.length;
+    if (!items.length || room <= 0) return { error: 'sources.too_many', details: '' };
+    sources = sources.concat(items.slice(0, room));
+    phase = 'idle';
+    return answer((skipped || 0) + Math.max(0, items.length - room));
   };
   let folder = D.folder;
   let format = flags.has('xlsx') ? 'xlsx' : flags.has('fmt-preview') ? 'preview' : 'docx';
@@ -53,7 +96,9 @@
 
   // Headless Edge draws no frames while its virtual clock runs, so the page would not be redrawn
   // between the steps of the click-through below; timers work.
-  if (flags.has('flows') || flags.has('fastflow')) window.requestAnimationFrame = (callback) => setTimeout(callback, 16);
+  if (['flows', 'fastflow', 'inputflow', 'raceflow', 'dropflow'].some((name) => flags.has(name))) {
+    window.requestAnimationFrame = (callback) => setTimeout(callback, 16);
+  }
 
   window.pywebview = {
     api: {
@@ -68,7 +113,7 @@
           theme: flags.has('theme-dark') ? 'dark' : flags.has('theme-light') ? 'light' : 'system',
         },
         labels, icons: D.icons, models, models_path: 'C:\\Users\\Jana\\AppData\\Local\\UNscan\\models',
-        ...fastState(),
+        folder, ...fastState(),
       }),
       set_fast_option: async (name, value) => { fast[SETTING[name]] = value; return fastState(); },
       set_language: async (code) => { D.language = code; return { texts: D.texts[code] }; },
@@ -81,19 +126,58 @@
       notice: async () => D.notice,
       open_link: async () => {},
       check_update: async () => ({ state: 'latest' }),
-      choose_file: async () => ({ file: D.file, ...plan(format, '') }),
-      paste_image: async () => ({ error: 'error.clipboard_empty', details: '' }),
-      clear: async () => { phase = 'idle'; return {}; },
+      choose_file: async () => added([fileItem('scan ' + (counter + 1) + '.pdf', 'PDF'), fileItem('Tab. 1.5 (' + (counter + 2) + ').png')]),
+      paste_image: async () => (flags.has('clipboard-image')
+        ? added([{ ...fileItem('Pasted screenshot'), pasted: true }]) : { error: 'error.clipboard_empty', details: '' }),
+      add_links: async (text) => {
+        if (flags.has('slowadd')) await sleep(700); // Python still busy when Convert is clicked (#raceflow)
+        const found = (text.match(/https?:\/\/[^\s]+/gi) || []).filter((url) => /^https?:\/\/[^/.]+\./i.test(url));
+        const fresh = found.filter((url) => !sources.some((item) => item.url === url));
+        if (!found.length) return { error: 'error.link_invalid', details: '' };
+        if (!fresh.length) return { ...answer(found.length), changed: false };
+        const result = added(fresh.map(linkItem), found.length - fresh.length);
+        if (flags.has('planflow')) await sleep(700); // deliver the old format after it changes
+        return result;
+      },
+      add_dropped: async (id, refuse) => {
+        const item = drops.get(id);
+        drops.delete(id);
+        if (!item) return { cancelled: true };
+        if (refuse || phase === 'converting') return { error: 'busy.refused', details: '' };
+        return added([item]);
+      },
+      remove_source: async (id) => { sources = sources.filter((item) => item.id !== id); return answer(0); },
+      move_source: async (id, step) => {
+        const at = sources.findIndex((item) => item.id === id);
+        const to = at + step;
+        if (at >= 0 && to >= 0 && to < sources.length) [sources[at], sources[to]] = [sources[to], sources[at]];
+        return answer(0);
+      },
+      clear: async () => { phase = 'idle'; sources = []; folder = D.folder; return answer(0); },
       choose_folder: async (name) => { folder = 'C:\\Users\\Jana\\Desktop'; return plan(format, name); },
-      plan: async (fmt, name) => plan(fmt, name),
+      plan: async (fmt, name) => {
+        const result = plan(fmt, name);
+        if (flags.has('planflow') && fmt === 'docx') await sleep(1100);
+        return result;
+      },
       start_convert: async (model, fmt, name) => {
+        if (!sources.length) return { error: 'error.unreadable', details: '' };
         format = fmt; typedName = name;
-        phase = flags.has('error') ? 'error' : flags.has('converting') ? 'converting' : 'done';
+        phase = flags.has('error') ? 'error' : ['converting', 'dl-link', 'raceconv', 'dropflow']
+          .some((name) => flags.has(name)) ? 'converting' : 'done';
         return {};
       },
       poll: async () => {
         await sleep(80);
-        if (phase === 'converting') return { phase, elapsed: 7.4, stage: flags.has('pages') ? 'converting' : 'loading_models', page: 2, total_pages: 5 };
+        const total = sources.length;
+        if (phase === 'idle') return { phase, ...answer(0) };
+        if (phase === 'converting') {
+          const stage = flags.has('dl-link') ? 'downloading' : flags.has('pages') ? 'converting' : 'loading_models';
+          return { phase, elapsed: 7.4, stage, page: 2, total_pages: 5, source: Math.min(2, total), total_sources: total };
+        }
+        if (phase === 'error' && total > 2) {
+          return { phase, error: { key: 'error.link_failed', details: 'HTTP 404', source: 3, source_name: sources[2].name } };
+        }
         if (phase === 'error') return { phase, error: { key: 'error.generic', details: 'Traceback (most recent call last): ...' } };
         const unsaved = flags.has('unsaved') || format === 'preview';
         return { phase: 'done', seconds: 4.2, saved: unsaved ? null : `${folder}\\${plan(format, typedName).name}`,
@@ -128,13 +212,13 @@
   window.addEventListener('load', async () => {
     await sleep(150);
     const act = window.OTG.act;
-    const wantsFile = ['ready', 'converting', 'done', 'error', 'unsaved', 'settings', 'model-menu', 'lang-menu',
+    const wantsFile = ['multi', 'link', 'many', 'skipped', 'dl-link', 'ready', 'converting', 'done', 'error', 'unsaved', 'settings', 'model-menu', 'lang-menu',
       'export-menu', 'delete', 'confirm', 'downloading', 'toast', 'open', 'catalog', 'edit', 'catalog-confirm', 'renamed', 'typed']
       .some((name) => flags.has(name));
-    if (wantsFile) act.onFileChosen({ file: D.file, ...plan(format, '') });
+    if (wantsFile) act.onFileChosen(seed());
     await sleep(60);
     if (flags.has('typed')) { act.typeName('Moje smlouva'); await sleep(400); }
-    if (['converting', 'done', 'error', 'unsaved', 'export-menu', 'open'].some((n) => flags.has(n))) await act.convert();
+    if (['converting', 'done', 'error', 'unsaved', 'export-menu', 'open', 'dl-link'].some((n) => flags.has(n))) await act.convert();
     await sleep(500);
     if (flags.has('open')) act.togglePreview();
     if (flags.has('licenses')) await act.showLicenses();
@@ -155,8 +239,101 @@
     if (flags.has('fast-confirm')) { act.openFastOptions(); await sleep(60); act.chooseFastOption('formulas', 'on'); }
     if (flags.has('fast-delete')) { act.openFastOptions(); await sleep(60); act.askDeleteAddon('codeformula'); }
     if (flags.has('flows')) await clickThrough();
+    if (flags.has('inputflow')) await inputFlow();
     if (flags.has('fastflow')) await fastFlow();
+    if (flags.has('raceflow')) await raceFlow();
+    if (flags.has('dropflow')) await dropFlow();
   });
+
+  /* Convert during a pending add. #planflow switches formats, #fmt-preview pastes a duplicate. */
+  async function raceFlow() {
+    const S = window.OTG.state;
+    const log = [];
+    try {
+      window.OTG.act.onFileChosen(seed());
+      await sleep(100);
+      const adding = window.OTG.act.addLinks('https://slow.example.com/a.pdf');
+      await sleep(100);
+      log.push(`link pending: step = ${S.step}, inputs = ${S.sources.length}`);
+      if (flags.has('planflow')) {
+        await window.OTG.act.setFormat('md');
+        await adding;
+        await sleep(500); // the slower Word plan has also answered before Convert is clicked
+        log.push(`before Convert: format = ${S.format}, plan = ${S.outName}`);
+      }
+      document.querySelector('[data-f="convert"]').click();
+      await adding;
+      await sleep(30);
+      log.push(`after starting Convert: step = ${S.step}, inputs = ${S.sources.length}`);
+      await sleep(900);
+      log.push(`after the poll: step = ${S.step}, result = ${Boolean(S.result)}`);
+      if (flags.has('planflow')) log.push(`plan = ${S.outName}, saved = ${S.result.saved}`);
+      if (S.step === 'done' && S.format === 'preview') {
+        const data = new DataTransfer();
+        data.setData('text/plain', 'https://slow.example.com/a.pdf');
+        document.body.dispatchEvent(new ClipboardEvent('paste', {
+          clipboardData: data, bubbles: true, cancelable: true,
+        }));
+        await window.OTG.act.inQueue(() => {});
+        log.push(`duplicate: step = ${S.step}, preview open = ${S.previewOpen}`);
+        log.push(`toast = ${S.toast.text}`);
+      }
+      if (S.step === 'converting') {
+        window.OTG.act.onFileChosen(answer(0)); // inject a stale list answer
+        await sleep(300);
+        log.push(`late answer while converting: step = ${S.step}, inputs = ${S.sources.length}`);
+      }
+    } catch (error) {
+      log.push(`ERROR ${error.message}`);
+    }
+    const box = document.createElement('pre');
+    box.id = 'flows';
+    Object.assign(box.style, { position: 'fixed', left: '0', top: '60px', zIndex: '999', background: '#fff', color: '#000', margin: '0', padding: '8px', font: '12px monospace', whiteSpace: 'pre-wrap' });
+    box.textContent = log.join('\n');
+    document.body.append(box);
+  }
+
+  /* Simulate a native drop between polls and, separately, a job reset before the next poll. */
+  async function dropFlow() {
+    const { state: S, act } = window.OTG;
+    const log = [];
+    const names = () => S.sources.map((item) => item.name).join(' | ');
+    try {
+      act.onFileChosen(seed());
+      await act.convert();
+      await sleep(120);
+      phase = 'done';
+      drops.set(1, fileItem('refused.png'));
+      window.OTG.onFilesDropped(1);
+      await act.inQueue(() => {});
+      log.push(`worker finished, page busy: ${S.step}, ${S.sources.length} inputs`);
+      log.push(`toast = ${S.toast.text}`);
+      await sleep(400);
+      log.push(`next poll: ${S.step}, result = ${Boolean(S.result)}`);
+
+      await act.convert();
+      sources.push(fileItem('recovered.png'));
+      phase = 'idle';
+      await sleep(400);
+      log.push(`idle recovery: ${S.step}, ${names()}`);
+
+      drops.set(2, fileItem('accepted.png'));
+      window.OTG.onFilesDropped(2);
+      window.OTG.onFilesDropped(2);
+      await act.inQueue(() => {});
+      log.push(`drop consumed once: ${S.step}, ${names()}`);
+    } catch (error) {
+      log.push(`ERROR ${error.message}`);
+    }
+    const box = document.createElement('pre');
+    box.id = 'flows';
+    Object.assign(box.style, {
+      position: 'fixed', left: '0', top: '60px', zIndex: '999', background: '#fff', color: '#000',
+      margin: '0', padding: '8px', font: '12px monospace', whiteSpace: 'pre-wrap',
+    });
+    box.textContent = log.join('\n');
+    document.body.append(box);
+  }
 
   /* Choose, download and delete options of Fast as a user would and print what happened (#fastflow). */
   async function fastFlow() {
@@ -199,6 +376,61 @@
     document.body.append(box);
   }
 
+  /* Add, paste, move and remove inputs as a user would and print what happened (#inputflow). */
+  async function inputFlow() {
+    const S = window.OTG.state;
+    const log = [];
+    const names = () => S.sources.map((item) => item.name).join(' | ');
+    const click = async (name) => {
+      const element = document.querySelector(`[data-f="${name}"]`);
+      if (!element) throw new Error(`no ${name}`);
+      element.click();
+      await sleep(200);
+    };
+    const paste = async (target, text) => {
+      const data = new DataTransfer();
+      data.setData('text/plain', text);
+      const event = new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true });
+      target.dispatchEvent(event);
+      await sleep(250);
+      return event.defaultPrevented;
+    };
+    try {
+      log.push(`start: step = ${S.step}, drop zone = ${Boolean(document.querySelector('[data-f="drop"]'))}`);
+      const field = document.getElementById('link-in');
+      field.value = 'https://example.com/docs/report.pdf';
+      field.dispatchEvent(new Event('input'));
+      field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      await sleep(300);
+      log.push(`typed link + Enter: ${names()}; field now "${document.getElementById('link-in').value}"; focus = ${document.activeElement.dataset.f}`);
+      const prevented = await paste(document.getElementById('link-in'), 'https://a.example.com/x\nhttps://b.example.com/y.png\n');
+      log.push(`multi-line paste in the field: prevented = ${prevented}, ${S.sources.length} inputs`);
+      log.push(`single address in the field: prevented = ${await paste(document.getElementById('link-in'), 'https://c.example.com/z')}`);
+      document.activeElement.blur();
+      await paste(document.body, 'https://d.example.com/page and https://e.example.com/page2');
+      log.push(`global paste of links on body: ${S.sources.length} inputs, last = ${S.sources[S.sources.length - 1].name}`);
+      await paste(document.body, 'no link here');
+      log.push(`global paste of text without a link: toast = ${S.toast && S.toast.text}`);
+      await click('dn-' + S.sources[0].id);
+      log.push(`moved first down: ${names()}`);
+      await click('up-' + S.sources[1].id);
+      log.push(`moved it up again: ${names()}; focus = ${document.activeElement.dataset.f}`);
+      await click('rm-' + S.sources[0].id);
+      log.push(`removed first: ${S.sources.length} inputs; focus = ${document.activeElement.dataset.f}; name field = ${S.outStem}`);
+      await click('add-files');
+      log.push(`added files: ${S.sources.length} inputs`);
+      while (S.sources.length) await click('rm-' + S.sources[0].id);
+      log.push(`all removed: step = ${S.step}, focus = ${document.activeElement.dataset.f}`);
+    } catch (error) {
+      log.push(`ERROR ${error.message}`);
+    }
+    const box = document.createElement('pre');
+    box.id = 'flows';
+    Object.assign(box.style, { position: 'fixed', left: '0', top: '60px', zIndex: '999', background: '#fff', color: '#000', margin: '0', padding: '8px', font: '12px monospace', whiteSpace: 'pre-wrap' });
+    box.textContent = log.join('\n');
+    document.body.append(box);
+  }
+
   /* Click through the form as a user would and print what happened on the page (#flows).
    * The screenshot then shows whether every step ran without an error. */
   async function clickThrough() {
@@ -211,7 +443,7 @@
     };
     const log = [];
     try {
-      window.OTG.act.onFileChosen({ file: D.file, ...plan(format, '') });
+      window.OTG.act.onFileChosen(seed());
       await sleep(100);
       await click('[data-f="fmt-preview"]');
       log.push(`preview: name field hidden = ${!document.getElementById('out-name')}, button = ${document.querySelector('[data-f="convert"]').textContent}`);

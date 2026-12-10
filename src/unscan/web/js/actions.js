@@ -195,57 +195,30 @@
 
   const openLink = (name) => api().open_link(name);
 
-  // ----- choosing the input --------------------------------------------------------------------
-
-  function onFileChosen(result) {
-    if (!result || result.cancelled) return;
-    if (result.error) return problem(result);
-    const file = result.file;
-    const thumb = file.thumbnail ? h('img', { src: file.thumbnail, alt: t('file.preview_alt') }) : null;
-    convertToken++;
-    set({
-      file, thumb, folder: result.folder, outStem: result.stem, outName: result.name,
-      outRenamed: result.renamed, step: 'ready', result: null, paper: null, error: null, menu: null,
-    });
-  }
-
-  async function chooseFile() {
-    if (S.step === 'converting') return toast('warn', t('busy.refused'));
-    onFileChosen(await api().choose_file());
-  }
-
-  async function pasteImage() {
-    if (S.step === 'converting') return toast('warn', t('busy.refused'));
-    onFileChosen(await api().paste_image());
-  }
-
-  async function removeFile() {
-    await api().clear();
-    convertToken++;
-    set({
-      file: null, thumb: null, step: 'empty', result: null, paper: null, error: null, menu: null,
-      folder: S.defaultFolder, outStem: '', outName: '', outRenamed: false,
-    });
-    OTG.restoreFocus('drop');
-  }
+  // The inputs (files, pasted images and links) are in actions-sources.js.
 
   async function chooseFolder() {
     const result = await api().choose_folder(S.outStem);
     if (result.cancelled) return;
     if (result.error) return problem(result);
-    set({ folder: result.folder, outName: result.name, outRenamed: result.renamed });
+    return OTG.act.refreshPlan();
   }
 
   // ----- converting ----------------------------------------------------------------------------
 
-  async function convert() {
+  /** Start after the list changes still waiting for Python (they share a queue), then look again. */
+  function convert() {
+    return OTG.act.inQueue(startConvert);
+  }
+
+  async function startConvert() {
     if (S.step === 'empty' || S.step === 'converting') return;
     if (!S.models[S.model].installed) return askDownload(S.model, true);
-    const result = await api().start_convert(S.model, S.format, S.outStem);
+    const result = await api().start_convert(S.model, S.format, S.nameTyped ? S.outStem : '');
     if (result.error) return problem(result);
     set({
       step: 'converting', error: null, menu: null,
-      busy: { elapsed: 0, stage: 'loading_models', page: null, total: null },
+      busy: { elapsed: 0, stage: 'loading_models', page: null, total: null, source: 1, sources: S.sources.length },
     });
     OTG.restoreFocus('cancel');
     pollConvert(++convertToken);
@@ -264,6 +237,7 @@
       if (status.phase === 'converting') updateBusy(status);
       else if (status.phase === 'done') return finish(status);
       else if (status.phase === 'error') return set({ step: 'error', error: status.error });
+      else if (status.phase === 'idle') return OTG.act.applySources(status);
       else return;
       await sleep(250);
     }
@@ -271,8 +245,11 @@
 
   function updateBusy(status) {
     const old = S.busy;
-    const busy = { elapsed: status.elapsed, stage: status.stage, page: status.page, total: status.total_pages };
-    const structural = busy.stage !== old.stage || busy.page !== old.page || busy.total !== old.total;
+    const busy = {
+      elapsed: status.elapsed, stage: status.stage, page: status.page, total: status.total_pages,
+      source: status.source || 1, sources: status.total_sources || old.sources,
+    };
+    const structural = ['stage', 'page', 'total', 'source', 'sources'].some((name) => busy[name] !== old[name]);
     S.busy = busy;
     if (structural) set({ busy });
     else OTG.views.tickBusy();
@@ -302,7 +279,12 @@
   }
 
   function newDocument() {
-    return removeFile();
+    return OTG.act.clearSources();
+  }
+
+  /** Stop watching a running job: the inputs changed or were cleared under it. */
+  function forgetJob() {
+    convertToken++;
   }
 
   // ----- the result ----------------------------------------------------------------------------
@@ -489,8 +471,8 @@
   window.OTG.act = {
     toggleMenu, closeOverlay, openSettings, openSupport, showLicenses, toggleChapter, toggleChapterText,
     setLanguage, setModel, formatKeys, themeKeys, setTheme, togglePreview, toggleAutoUpdate, toggleOnlineCatalog,
-    checkUpdate, openLink, onFileChosen, chooseFile,
-    pasteImage, removeFile, chooseFolder, convert, cancelConvert, newDocument, openFile,
+    checkUpdate, openLink, forgetJob,
+    chooseFolder, convert, cancelConvert, newDocument, openFile,
     showInFolder, saveAs, copyText, copyDetails, askDownload, askDelete, startDownload,
     cancelDownload, deleteModel, dismissToast, toast, loadCatalog, openCatalog, addCatalogModel, openEdit,
     editName, pickIcon, resetLabel, saveLabel,

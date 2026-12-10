@@ -5,25 +5,46 @@
   const { h, icon, rich, state: S } = window.OTG;
   const t = (key, values) => OTG.i18n.t(key, values);
 
-  function convertingView() {
-    const busy = S.busy;
+  /** "Input 2 of 4 · Page 1 of 5": where the job is now. */
+  function busyCaption(busy) {
     const known = busy.stage === 'converting' && busy.total;
     let caption = t('busy.stage');
     if (busy.stage === 'loading_models') caption = t('busy.loading_models');
+    else if (busy.stage === 'downloading') caption = t('busy.downloading');
     else if (known) caption = t('busy.page', { current: busy.page || 0, total: busy.total });
+    const several = busy.sources > 1 && busy.stage !== 'loading_models' && busy.stage !== 'downloading';
+    return several ? `${t('busy.source', { current: busy.source, total: busy.sources })} · ${caption}` : caption;
+  }
+
+  /** How far the job is: the pages of this input within all inputs. */
+  function busyShare(busy) {
+    const within = (busy.page || 0) / busy.total;
+    return Math.round(((busy.source - 1 + within) / busy.sources) * 100);
+  }
+
+  function inputLine() {
+    const first = S.sources[0];
+    const many = S.sources.length > 1;
+    return h('div', { class: 'meta fileline' }, icon(many ? 'document' : OTG.views.iconName(first)),
+      h('span', { class: 'nowrap' }, many ? t('busy.inputs', { count: S.sources.length }) : first.name));
+  }
+
+  function convertingView() {
+    const busy = S.busy;
+    const known = busy.stage === 'converting' && busy.total;
     const bar = h('div', {
       class: 'pbar' + (known ? '' : ' ind'), role: 'progressbar', 'aria-label': t('busy.aria'),
     }, h('span', { id: 'busy-bar' }));
-    if (known) bar.firstChild.style.width = Math.round(((busy.page || 0) / busy.total) * 100) + '%';
+    if (known) bar.firstChild.style.width = busyShare(busy) + '%';
     return h('div', { class: 'shell grow' },
       h('div', { class: 'center', role: 'status', 'aria-live': 'polite' },
         h('div', { class: 'cbox' },
           h('div', { class: 'mlbl' }, t('busy.label')),
           h('h2', null, t('busy.title')),
-          h('div', { class: 'meta fileline' }, icon('image'), h('span', { class: 'nowrap' }, S.file ? S.file.name : '')),
+          inputLine(),
           bar,
           h('div', { class: 'help split' },
-            h('span', { id: 'busy-caption' }, caption),
+            h('span', { id: 'busy-caption' }, busyCaption(busy)),
             h('span', { id: 'busy-clock' }, OTG.i18n.clock(busy.elapsed))))));
   }
 

@@ -89,6 +89,7 @@ def take_snapshots(
     language: str,
     scale: str,
     data: dict[str, object],
+    budget: int = 4000,
 ) -> list[Path]:
     """Draw the page for every size and state and save one PNG for each.
 
@@ -99,6 +100,7 @@ def take_snapshots(
         language: App language code (also part of the file names).
         scale: Device scale factor, for example ``1.5``.
         data: The mock's data from ``mock_data``.
+        budget: Milliseconds of page time before the screenshot; click-through states need more.
 
     Returns:
         The saved files, in the order of ``sizes`` then ``states``.
@@ -133,7 +135,7 @@ def take_snapshots(
                     "--hide-scrollbars",
                     f"--window-size={size.replace('x', ',')}",
                     f"--force-device-scale-factor={scale}",
-                    "--virtual-time-budget=4000",
+                    f"--virtual-time-budget={budget}",
                     f"--screenshot={target}",
                     (site / "index.html").as_uri() + "#" + state,
                 ]
@@ -152,6 +154,7 @@ def main() -> None:
     parser.add_argument("--state", action="append", help="mock state flags, comma separated")
     parser.add_argument("--lang", default="cs")
     parser.add_argument("--scale", default="1", help="device scale factor, for example 1.5")
+    parser.add_argument("--budget", type=int, default=4000, help="page time in ms before the shot")
     args = parser.parse_args()
     saved = take_snapshots(
         args.output,
@@ -160,6 +163,7 @@ def main() -> None:
         args.lang,
         args.scale,
         mock_data(args.lang),
+        args.budget,
     )
     for path in saved:
         print(path)
