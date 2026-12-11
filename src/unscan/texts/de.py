@@ -166,9 +166,8 @@ TEXTS: dict[str, str] = {
         "Dieser Link führt weder zu einer Webseite noch zu einem Bild oder einer PDF-Datei."
     ),
     "error.link_refused": (
-        "Die Website hat den Download durch UNscan abgelehnt. Sie blockiert automatische "
-        "Downloads oder verlangt zuerst Ihre Zustimmung. Öffnen Sie den Link im Browser, "
-        "speichern Sie die Seite als PDF und wandeln Sie diese Datei um."
+        "Die Website hat den Download abgelehnt. Versuchen Sie, die Seite im UNscan-Browser "
+        "zu erfassen und zur Umwandlung hinzuzufügen."
     ),
     "error.link_empty": (
         "Diese Seite enthält keinen Text, den UNscan lesen kann. Vielleicht ist eine "

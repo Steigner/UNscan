@@ -152,9 +152,8 @@ TEXTS: dict[str, str] = {
     "error.link_too_big": "Plik, do którego prowadzi link, jest za duży, aby go pobrać.",
     "error.link_unsupported": "Ten link nie prowadzi do strony internetowej, obrazu ani pliku PDF.",
     "error.link_refused": (
-        "Witryna nie pozwoliła aplikacji UNscan pobrać strony. Blokuje automatyczne "
-        "pobieranie lub najpierw prosi o zgodę. Otwórz link w przeglądarce, zapisz stronę "
-        "jako plik PDF i przekonwertuj ten plik."
+        "Witryna odrzuciła próbę pobrania strony. Spróbuj przechwycić ją w przeglądarce UNscan "
+        "i dodać do konwersji."
     ),
     "error.link_empty": (
         "Ta strona nie ma tekstu, który UNscan mógłby odczytać. Może wymagać logowania "

@@ -150,9 +150,7 @@ TEXTS: dict[str, str] = {
     "error.link_too_big": "Soubor, na který odkaz vede, je příliš velký ke stažení.",
     "error.link_unsupported": "Tento odkaz nevede na webovou stránku, obrázek ani PDF.",
     "error.link_refused": (
-        "Web nedovolil aplikaci UNscan stáhnout stránku. Blokuje automatické stahování nebo "
-        "nejdřív žádá o souhlas. Otevřete odkaz v prohlížeči, uložte stránku jako PDF a "
-        "převeďte tento soubor."
+        "Web odmítl stažení stránky. Zkuste ji zachytit v prohlížeči UNscan a přidat k převodu."
     ),
     "error.link_empty": (
         "Na této stránce není text, který by UNscan přečetl. Možná vyžaduje přihlášení, "

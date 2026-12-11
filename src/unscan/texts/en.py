@@ -140,9 +140,8 @@ TEXTS: dict[str, str] = {
     "error.link_too_big": "The linked file is too large to download.",
     "error.link_unsupported": "This link leads to neither a web page, an image nor a PDF.",
     "error.link_refused": (
-        "The website did not let UNscan download the page. It blocks automated downloads or "
-        "asks for consent first. Open the link in your browser, save the page as a PDF and "
-        "convert that PDF."
+        "The website refused the download. Try capturing the page in the UNscan browser "
+        "and adding it for conversion."
     ),
     "error.link_empty": (
         "This page has no text UNscan can read. It may need you to sign in, or it shows "
