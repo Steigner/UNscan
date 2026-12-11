@@ -1,4 +1,7 @@
-"""Download input links before converting and combining the ordered source list."""
+"""Download input links before converting and combining the ordered source list.
+
+A page captured in the browser is already on disk; it is read like a downloaded page.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +9,7 @@ from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 from threading import Event
 from typing import TYPE_CHECKING
@@ -14,7 +18,7 @@ from . import convert, links, web_pages
 from .convert import ConversionCancelled, ConversionError, Progress
 from .fast_options import FastOptions
 from .settings import Language
-from .source_info import Source, link_name
+from .source_info import CapturedPage, Source, link_name
 from .texts import t
 
 if TYPE_CHECKING:
@@ -26,6 +30,8 @@ def _source_name(source: Source, language: Language) -> str:
         return source.name
     if isinstance(source, str):
         return link_name(source)
+    if isinstance(source, CapturedPage):
+        return source.title or link_name(source.url)
     return t("file.pasted_name", language)
 
 
@@ -66,6 +72,14 @@ def _download(source: str, folder: Path, cancel: Event | None) -> links.Fetched:
             address, folder, cancel, allow_private=result.allow_private, original_url=source
         )
     return result
+
+
+def _captured(page: CapturedPage, folder: Path, index: int) -> links.Fetched:
+    """Copy a captured page, because reading it rewrites the file."""
+    path = folder / f"captured-{index}.html"
+    copyfile(page.path, path)
+    allow_private = links.is_non_public(page.url)
+    return links.Fetched(path, "HTML", page.url, "text/html", "utf-8", allow_private, True)
 
 
 def _download_inputs(
@@ -113,6 +127,8 @@ def convert_sources(
         for index, source in enumerate(sources, start=1):
             with _input_context(source, index, len(sources), language, cancel):
                 download = fetched.get(index)
+                if isinstance(source, CapturedPage):
+                    download = _captured(source, Path(directory), index)
                 if download and download.kind == "HTML":
                     document = convert.convert_html(download, report_input, cancel)
                 else:

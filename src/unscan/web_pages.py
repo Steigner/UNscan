@@ -7,6 +7,7 @@ from base64 import b64decode, b64encode
 from html import escape
 from io import BytesIO
 from threading import Event
+from typing import TYPE_CHECKING
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Tag
@@ -16,6 +17,9 @@ from PIL import Image
 from . import links
 from .convert import ConversionCancelled, ConversionError
 from .links import PICTURE_LIMIT, Fetched, PictureBudget
+
+if TYPE_CHECKING:
+    from docling_core.types.doc import DoclingDocument
 
 _CHROME = (
     "script, style, noscript, template, iframe, form, button, input, select, textarea, nav, "
@@ -29,9 +33,12 @@ _PAGE_PARTS = "header, footer"
 _HEADER_CONTENT = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "figure", "time", "address"]
 _HEADER_CHROME = '[role="menu"], [role="menubar"], [class*="share"], [class*="social"]'
 _MAX_IMAGES = 40
+_MAX_CAPTURED_IMAGES = 200  # a whole page from the browser, mostly pictures it already holds
 _PICTURE_PIXEL_LIMIT = 40_000_000
 _TABLE_CELL_LIMIT = 250_000
 _IMAGE_FORMATS = ("PNG", "JPEG", "GIF", "WEBP")
+# How the browser marks a formula (see web/browser/capture.js): the TeX source between brackets.
+_TEX = re.compile("\u27e6tex:(.+?)\u27e7", re.DOTALL)
 _PLACEHOLDER_NAME = re.compile(r"(?:placeholder|spacer|transparent|blank|1x1)\.(?:gif|png|svg)")
 _REFRESH_CONTENT = re.compile(
     r"\s*([0-9]+(?:\.[0-9]+)?)\s*[;,]\s*url\s*=\s*(.+)", re.IGNORECASE | re.DOTALL
@@ -318,11 +325,12 @@ def _image_source(image: Tag, base: str) -> str:
 
 def _prepare_images(article: Tag, base: str, fetched: Fetched, cancel: Event | None) -> None:
     budget = PictureBudget()
+    limit = _MAX_CAPTURED_IMAGES if fetched.whole_page else _MAX_IMAGES
     attempts = 0
     for image in article.find_all("img"):
         if cancel is not None and cancel.is_set():
             raise ConversionCancelled
-        if attempts == _MAX_IMAGES or not budget.remaining:
+        if attempts == limit or not budget.remaining:
             image.decompose()
             continue
         if _tiny(image.get("width")) or _tiny(image.get("height")):
@@ -339,12 +347,8 @@ def _prepare_images(article: Tag, base: str, fetched: Fetched, cancel: Event | N
             image.decompose()
 
 
-def clean_page(fetched: Fetched, cancel: Event | None = None) -> str:
-    """Replace the temporary HTML with main content, returning the page title."""
-    raw = fetched.path.read_bytes()
-    soup = BeautifulSoup(raw, "html.parser", from_encoding=fetched.charset)
-    title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    base = _page_base(soup, fetched.final_url)
+def _main_content(soup: BeautifulSoup) -> Tag:
+    """Keep the story of a downloaded page and drop the menus and other site chrome."""
     _unwrap_page_forms(soup)
     _reveal_tab_panels(soup)
     for tag in soup.select(_CHROME):
@@ -354,6 +358,78 @@ def clean_page(fetched: Fetched, cancel: Event | None = None) -> str:
     article = _article(soup)
     if heading is not None and article.find("h1") is None:
         article.insert(0, heading)
+    return article
+
+
+def _whole_page(soup: BeautifulSoup) -> Tag:
+    """Keep a captured page as the user saw it: the browser already left out what was hidden."""
+    for tag in soup.select("script, style, noscript, template, iframe"):
+        if not tag.decomposed:
+            tag.decompose()
+    for footer in soup.find_all("footer"):
+        footer.name = "div"  # Docling leaves footers out of the exports
+    _separate_formulas(soup)
+    return soup.body or soup
+
+
+def _separate_formulas(soup: BeautifulSoup) -> None:
+    """Let Docling see each marked formula on its own, so that it can become an equation.
+
+    Docling joins a formula inside a <span> with the words beside it. In a list item it keeps
+    apart only an inline formula that has a neighbour.
+    """
+    marks = soup.select("[data-m]")
+    if not marks:
+        return
+    for span in soup.find_all("span"):
+        span.unwrap()
+    for mark in marks:
+        item = mark.find_parent("li")
+        if item is None:
+            continue
+        mark.name = "code"
+        if item.get_text(strip=True) == mark.get_text(strip=True):
+            mark.insert_after("​")
+
+
+def restore_formulas(document: DoclingDocument) -> None:
+    """Turn the formulas the browser marked into formula items, so exports write equations.
+
+    A formula that is a text of its own becomes a formula item. Anywhere else, such as in a
+    list item or a table cell, only the marks are removed and the TeX source stays as text.
+    """
+    from docling_core.types.doc import FormulaItem, ListItem, TableItem, TextItem
+
+    for index, item in enumerate(document.texts):
+        if not isinstance(item, TextItem) or not _TEX.search(item.text):
+            continue
+        whole = _TEX.fullmatch(item.text.strip())
+        if whole and not isinstance(item, ListItem):
+            document.texts[index] = FormulaItem(
+                self_ref=item.self_ref,
+                parent=item.parent,
+                content_layer=item.content_layer,
+                text=whole[1],
+                orig=whole[1],
+            )
+        else:
+            item.text = _TEX.sub(r"\1", item.text)
+    for table in (item for item, _ in document.iterate_items() if isinstance(item, TableItem)):
+        for cell in table.data.table_cells:
+            cell.text = _TEX.sub(r"\1", cell.text)
+
+
+def clean_page(fetched: Fetched, cancel: Event | None = None) -> str:
+    """Replace the temporary HTML with its content, returning the page title.
+
+    A downloaded page is cut down to its main content; a page captured in the browser is kept
+    whole. Both get the same limits for tables, links and pictures.
+    """
+    raw = fetched.path.read_bytes()
+    soup = BeautifulSoup(raw, "html.parser", from_encoding=fetched.charset)
+    title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    base = _page_base(soup, fetched.final_url)
+    article = _whole_page(soup) if fetched.whole_page else _main_content(soup)
     _bound_tables(article)
     _absolute_links(article, base)
     _prepare_images(article, base, fetched, cancel)

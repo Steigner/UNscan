@@ -58,6 +58,7 @@ class Fetched:
     content_type: str
     charset: str | None = None
     allow_private: bool = False
+    whole_page: bool = False  # captured in the browser: keep it all
 
 
 @dataclass

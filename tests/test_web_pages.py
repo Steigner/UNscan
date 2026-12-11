@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
+from docling_core.types.doc import DocItemLabel, DoclingDocument, TableCell, TableData
 from PIL import Image, PngImagePlugin
 
 from unscan import links, web_pages
@@ -421,3 +422,70 @@ def test_links_point_to_the_web_not_to_the_temporary_file(tmp_path: Path) -> Non
     assert "(#local)" in markdown and "mail" in markdown
     assert "mailto" not in markdown and "javascript" not in markdown
     assert str(tmp_path) not in markdown
+
+
+def test_a_captured_page_keeps_its_menus_and_all_pictures(tmp_path: Path) -> None:
+    pixel = BytesIO()
+    Image.new("RGB", (4, 4), "red").save(pixel, "PNG")
+    data = "data:image/png;base64," + base64.b64encode(pixel.getvalue()).decode("ascii")
+    path = tmp_path / "page.html"
+    path.write_text(
+        "<title>T</title><body><nav>Menu</nav><script>drop</script><p>Text</p>"
+        "<footer>Foot</footer>" + f'<img src="{data}">' * 60 + "</body>",
+        encoding="utf-8",
+    )
+    fetched = Fetched(path, "HTML", "https://example.test/a", "text/html", "utf-8", whole_page=True)
+    assert clean_page(fetched) == "T"
+    soup = BeautifulSoup(path.read_text("utf-8"), "html.parser")
+    assert soup.body.get_text("|", strip=True) == "Menu|Text|Foot"
+    assert not soup.find("footer") and len(soup.find_all("img")) == 60
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        # How an editor wraps a formula that is followed by words in the same paragraph.
+        '<p><span><span><div data-m="0">{mark}</div></span></span><span>where:</span></p>',
+        '<ul><li><span>so</span> <div data-m="0">{mark}</div></li></ul>',
+        '<ul><li><code data-m="0">{mark}</code></li></ul>',
+        '<ul><li><span><div data-m="0">{mark}</div></span></li></ul>',
+    ],
+)
+def test_a_captured_formula_stays_an_equation_in_any_wrapper(tmp_path: Path, body: str) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(body.format(mark="⟦tex:a^{2}⟧"), encoding="utf-8")
+    fetched = Fetched(path, "HTML", "https://example.test/a", "text/html", "utf-8", whole_page=True)
+
+    document = convert_html(fetched, None, None)
+
+    formulas = [item.text for item in document.texts if item.label == DocItemLabel.FORMULA]
+    assert formulas == ["a^{2}"]
+    assert not any("a^{2}" in item.text for item in document.texts if item.label != "formula")
+
+
+def test_marked_formulas_become_formula_items() -> None:
+    mark = "⟦tex:{}⟧".format
+    document = DoclingDocument(name="page")
+    document.add_text(DocItemLabel.PARAGRAPH, mark("E = mc^2"))
+    group = document.add_inline_group()
+    document.add_text(DocItemLabel.TEXT, "Speed", parent=group)
+    document.add_code(mark("v = \\lambda f"), parent=group)
+    items = document.add_list_group()
+    document.add_list_item(mark("a_1"), parent=items)
+    document.add_heading(f"About {mark('x')}")
+    cell = TableCell(
+        text=mark("y^2"),
+        start_row_offset_idx=0,
+        end_row_offset_idx=1,
+        start_col_offset_idx=0,
+        end_col_offset_idx=1,
+    )
+    document.add_table(TableData(num_rows=1, num_cols=1, table_cells=[cell]))
+
+    web_pages.restore_formulas(document)
+
+    formulas = [item.text for item in document.texts if item.label == DocItemLabel.FORMULA]
+    assert formulas == ["E = mc^2", "v = \\lambda f"]
+    assert [item.text for item in document.texts][-2:] == ["a_1", "About x"]
+    assert document.tables[0].data.table_cells[0].text == "y^2"
+    assert "⟦" not in document.export_to_markdown()

@@ -19,7 +19,19 @@ MAX_SOURCES = 50  # inputs combined into one document
 _THUMBNAIL_SIDE = 1600
 _JPEG_QUALITY = 85
 
-type Source = Path | Image.Image | str
+_TITLE_LENGTH = 120
+
+
+@dataclass(frozen=True)
+class CapturedPage:
+    """A page taken over from the built-in browser: its saved HTML, address and title."""
+
+    path: Path
+    url: str
+    title: str
+
+
+type Source = Path | Image.Image | str | CapturedPage
 
 
 @dataclass(frozen=True)
@@ -100,7 +112,7 @@ def describe_source(source: Source, pasted_name: str, source_id: str = "") -> So
     """Read the facts about an input and build its preview.
 
     Args:
-        source: A supported file, a clipboard image or a web address.
+        source: A supported file, a clipboard image, a web address or a captured page.
         pasted_name: Display name for clipboard images.
         source_id: Stable id assigned by the bridge.
 
@@ -113,6 +125,9 @@ def describe_source(source: Source, pasted_name: str, source_id: str = "") -> So
     """
     if isinstance(source, str):
         return SourceInfo(link_name(source), "LINK", None, None, None, "", False, source_id, source)
+    if isinstance(source, CapturedPage):
+        name = source.title[:_TITLE_LENGTH] or link_name(source.url)
+        return SourceInfo(name, "PAGE", None, None, None, "", False, source_id, source.url)
     if isinstance(source, Image.Image):
         width, height = source.size
         return SourceInfo(

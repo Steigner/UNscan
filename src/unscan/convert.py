@@ -70,7 +70,7 @@ def convert_html(
     """Read the HTML article and embed its supported pictures with the Docling backend."""
     from docling_core.types.doc import ContentLayer, PictureItem, TableItem, TextItem
 
-    from .web_pages import clean_page
+    from .web_pages import clean_page, restore_formulas
 
     if on_progress is not None:
         on_progress(Progress("converting"))
@@ -78,6 +78,8 @@ def convert_html(
     if cancel is not None and cancel.is_set():
         raise ConversionCancelled
     document = _convert_document(html_converter(), fetched.path, on_progress, cancel)
+    if fetched.whole_page:
+        restore_formulas(document)
     if not any(
         isinstance(item, TableItem)
         or (isinstance(item, PictureItem) and item.image is not None)
