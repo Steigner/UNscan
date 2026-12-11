@@ -98,6 +98,7 @@
             'aria-checked': String(id === S.theme), tabindex: id === S.theme ? '0' : '-1',
             onclick: () => OTG.act.setTheme(id),
           }, t(key)))),
+        OTG.views.signInsSection(),
         h('h3', { class: 'sh spaced' }, t('settings.updates')),
         h('div', { class: 'row' },
           h('div', { class: 'grow' },
@@ -303,6 +304,7 @@
     return {
       confirm: confirmModal, downloading: downloadingModal, delete: deleteModal, licenses: licensesModal,
       catalog: catalogModal, edit: editModal, fast: (fast) => OTG.views.fastModal(fast),
+      signins: () => OTG.views.signInsModal(),
     }[m.type]?.(m) ?? null;
   }
 

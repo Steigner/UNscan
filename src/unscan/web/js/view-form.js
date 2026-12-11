@@ -110,6 +110,7 @@
         h('div', { class: 'nt' }, t('error.convert_title')), h('div', null, t(error.key)),
         error.source_name && h('div', { class: 'meta' },
           t('error.in_source', { number: error.source, name: error.source_name }))),
+      OTG.views.browserRetry(error),
       error.details && h('button', { type: 'button', class: 'btn ghost md', onclick: OTG.act.copyDetails },
         icon('copy'), t('error.copy_details')));
   }

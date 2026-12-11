@@ -11,6 +11,7 @@
     sources: [], // the inputs in the order they are combined, as Python sent them
     thumbs: {}, // the <img> element of each source with a picture: { id: element }, created once
     linkText: '', // what the link field holds (typing must not redraw the page)
+    sites: [], // the websites the built-in browser keeps a sign-in for
     nameTyped: false, // the user typed their own file name, so a new first input keeps it
     model: 'hare',
     format: 'docx',

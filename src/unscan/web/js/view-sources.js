@@ -5,7 +5,8 @@
   const { h, icon, state: S } = window.OTG;
   const t = (key, values) => OTG.i18n.t(key, values);
 
-  const isLink = (source) => source.kind === 'LINK';
+  // A link to download, or a page already taken over from the browser: both are web pages.
+  const isLink = (source) => source.kind === 'LINK' || source.kind === 'PAGE';
   const iconName = (source) => (isLink(source) ? 'link' : source.kind === 'PDF' ? 'document' : 'image');
 
   function dropZone() {
@@ -31,10 +32,12 @@
         }),
         h('button', { type: 'button', class: 'btn tertiary md', 'data-f': 'link-add', onclick: OTG.act.addLinkFromField },
           t('link.add'), icon('add'))),
-      h('div', { class: 'help', id: 'link-help' }, t('link.help')));
+      h('div', { class: 'help', id: 'link-help' }, t('link.help')),
+      OTG.views.browserButton());
   }
 
   function fileMeta(source) {
+    if (source.kind === 'PAGE') return `${t('browser.captured')} · ${source.url}`;
     if (isLink(source)) return source.url || '';
     const dims = source.width ? `${source.width} × ${source.height} px` : '';
     return [source.kind, dims, source.size ? OTG.i18n.bytes(source.size) : ''].filter(Boolean).join(' · ');

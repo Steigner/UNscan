@@ -216,8 +216,8 @@ input.fld { border-radius: 0; font: inherit; letter-spacing: inherit; }
 .modal.support { width: min(34rem, calc(100% - 2rem)); height: min(48rem, calc(100% - 2rem)); }
 .kofi-frame { flex: 1 1 0; min-height: 0; width: 100%; margin-top: 1rem; border: 0; background: #f9f9f9; color-scheme: light; }
 .sf { flex: none; display: flex; align-items: center; gap: 1rem; padding: 0.5rem 0.5rem 0.5rem 1rem; border-top: 1px solid var(--bs); font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.02rem; color: var(--text2); }
-.modal.fast { width: min(40rem, calc(100% - 2rem)); }
-.mb.fast-list { flex: 0 1 auto; padding: 0 0 1rem; border-top: 1px solid var(--bs); }
+.modal.fast, .modal.signins { width: min(40rem, calc(100% - 2rem)); }
+.mb.fast-list, .mb.signins-list { flex: 0 1 auto; padding: 0 0 1rem; border-top: 1px solid var(--bs); }
 .fgroup { padding: 0.5rem 1rem 0; }
 .fgroup .sh { margin: 0.5rem 0; }
 .opt { display: flex; align-items: center; gap: 0.25rem; border-top: 1px solid var(--bs); }

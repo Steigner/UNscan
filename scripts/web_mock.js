@@ -124,6 +124,7 @@
       }),
       set_model_label: async (id, name, icon) => { if (name || icon) labels[id] = { name, icon }; else delete labels[id]; return { labels }; },
       notice: async () => D.notice,
+      browser_sites: async () => ({ sites: ['bmedic.cz', 'wikipedia.org'] }),
       open_link: async () => {},
       check_update: async () => ({ state: 'latest' }),
       choose_file: async () => added([fileItem('scan ' + (counter + 1) + '.pdf', 'PDF'), fileItem('Tab. 1.5 (' + (counter + 2) + ').png')]),
@@ -225,6 +226,7 @@
     if (flags.has('licenses-open')) { act.toggleChapter(0); act.toggleChapter(1); act.toggleChapterText(1); }
     if (flags.has('settings')) act.openSettings();
     if (flags.has('support')) act.openSupport();
+    if (flags.has('signins')) { act.openSettings(); await sleep(60); act.openSignIns(); }
     if (flags.has('model-menu')) act.toggleMenu('model');
     if (flags.has('lang-menu')) act.toggleMenu('lang');
     if (flags.has('export-menu')) act.toggleMenu('export');

@@ -19,6 +19,7 @@ from .links import parse_links
 from .settings import OUTPUT_CHOICES, PREVIEW_ONLY, OutputChoice, Settings
 from .source_info import (
     MAX_SOURCES,
+    CapturedPage,
     Source,
     SourceInfo,
     describe_source,
@@ -186,7 +187,9 @@ class SourcesApi:
         source, info = self._sources[0]
         if isinstance(source, str):
             return link_stem(source)
-        return safe_stem(info.name, "document")
+        # A dot in a page title is part of the title, not the start of an extension.
+        page = isinstance(source, CapturedPage)
+        return safe_stem(info.name, "document", drop_extension=not page)
 
     def _stem(self, typed: str, choice: OutputChoice) -> str:
         text = typed.strip()

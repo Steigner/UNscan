@@ -34,11 +34,13 @@ from .settings import (
     app_dirs,
     save_settings,
 )
+from .source_info import CapturedPage
 from .texts import texts_for
+from .ui_browser_api import BrowserApi
 from .ui_models import ModelsApi
 from .ui_models import error as _error
 from .ui_models import usable_model as _usable_model
-from .ui_sources import SourcesApi, output_choice
+from .ui_sources import output_choice
 from .updates import RELEASES_PAGE, check_for_update
 from .workflow import Job, Workflow, WorkflowBusyError
 
@@ -52,7 +54,7 @@ def _format(value: object) -> OutputFormat | None:
     return cast(OutputFormat, value) if value in OUTPUT_FORMATS else None
 
 
-class Api(ModelsApi, SourcesApi):
+class Api(ModelsApi, BrowserApi):
     """The bridge between the web page and the Python code."""
 
     def __init__(self, settings: Settings) -> None:
@@ -160,7 +162,9 @@ class Api(ModelsApi, SourcesApi):
             if usable is None or choice is None:
                 return _error("error.generic", f"{model}/{output_format}")
             sources = tuple(source for source, _ in self._sources)
-            if len(sources) == 1 and not isinstance(sources[0], str) and not models_ready(usable):
+            # Web pages are read without a model.
+            page = isinstance(sources[0], (str, CapturedPage))
+            if len(sources) == 1 and not page and not models_ready(usable):
                 return _error("error.models_missing")
             job = Job(
                 sources=sources,
@@ -221,6 +225,7 @@ class Api(ModelsApi, SourcesApi):
         self._models.stop()
         # A link download may need a socket timeout before it can clean up its temporary files.
         self._workflow.wait(_CLOSE_TIMEOUT)
+        self._browser.cleanup()
 
     # ----- internals -------------------------------------------------------------------------
 
