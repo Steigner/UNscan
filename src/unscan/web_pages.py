@@ -308,13 +308,10 @@ def _image_source(image: Tag, base: str) -> str:
             return address
     for attr in ("srcset", "data-srcset"):
         candidates = str(image.get(attr) or "").split(maxsplit=1)
-        if candidates:
-            first = candidates[0]
-            if not first.lower().startswith("data:"):
-                first = first.partition(",")[0]
-            address = _image_address(base, first.rstrip(","))
-            if address:
-                return address
+        # Only a comma at the end of the address separates candidates: CDN addresses hold commas.
+        address = _image_address(base, candidates[0].rstrip(",")) if candidates else ""
+        if address:
+            return address
     # Small inline images can be real pictures when there is no replacement.
     return src
 

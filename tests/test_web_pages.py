@@ -217,6 +217,7 @@ def test_document_asides_survive_markdown_export(tmp_path: Path, role: str) -> N
         ('src="spacer.gif?size=1" data-original="original.png"', "original.png"),
         ('srcset="small.png 1x, large.png 2x" data-srcset="other.png"', "small.png"),
         ('srcset="javascript:no 1x" data-srcset="small.png, large.png"', "small.png"),
+        ('srcset="w_300,h_200/small.png 1x, w_600,h_400/large.png 2x"', "w_300,h_200/small.png"),
         ('src="real.png" data-src="other.png"', "real.png"),
     ],
 )
