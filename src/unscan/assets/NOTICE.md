@@ -9,9 +9,12 @@ licence. Read each project's own page for the exact terms of the version we use.
 - [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR): The Thorough model (optional download).
 - [python-docx](https://github.com/python-openxml/python-docx): Writes Word files.
 - [openpyxl](https://openpyxl.readthedocs.io/): Writes Excel files.
+- [beautifulsoup4](https://www.crummy.com/software/BeautifulSoup/bs4/): Keeps the main content of a web page you add as a link.
+- [soupsieve](https://github.com/facelessuser/soupsieve): Finds the parts of a web page for beautifulsoup4.
 - [QtPy](https://github.com/spyder-ide/qtpy): Connects pywebview to Qt (Linux only).
 - [latex2mathml](https://github.com/roniemartinez/latex2mathml): Turns formulas into equations for Word and ODT files.
 - [ocrmac](https://github.com/straussmaximilian/ocrmac): Uses the text recognition of macOS when you choose it in the options of Fast (Mac only).
+- [PyObjC (CoreML and Vision)](https://pyobjc.readthedocs.io/): Lets ocrmac call the text recognition of macOS (Mac only).
 - [CRAFT](https://github.com/clovaai/CRAFT-pytorch): Finds the text lines for EasyOCR; its trained model comes with the EasyOCR download.
   Copyright (c) 2019-present NAVER Corp.
 
@@ -19,6 +22,7 @@ licence. Read each project's own page for the exact terms of the version we use.
 
 - [RapidOCR](https://github.com/RapidAI/RapidOCR): Text recognition of the Fast model (PaddleOCR models).
 - [EasyOCR](https://github.com/JaidedAI/EasyOCR): Older text reader. Its code ships with the app; its models are downloaded only when you choose it in the options of Fast.
+- [ninja](https://ninja-build.org/): Installed with EasyOCR, which lists it as a requirement.
 - [Docling Heron](https://huggingface.co/docling-project/docling-layout-heron): Finds headings, paragraphs, lists, tables and pictures.
 - [IBM Carbon](https://carbondesignsystem.com/): Design system and icons.
 - [Noto Emoji](https://github.com/googlefonts/noto-emoji): The hare, turtle and coffee pictures.
@@ -234,8 +238,15 @@ licence. Read each project's own page for the exact terms of the version we use.
 ## BSD-3-Clause
 
 - [pywebview](https://pywebview.flowrl.com/): Shows the app window.
+- [scikit-image](https://scikit-image.org/): Prepares images for EasyOCR.
+- [lazy-loader](https://github.com/scientific-python/lazy-loader): Loads the parts of scikit-image that EasyOCR uses.
+- [tifffile](https://github.com/cgohlke/tifffile): Reads TIFF images for scikit-image.
 - [PyTorch](https://pytorch.org/): Runs the layout and table models.
   Some parts of PyTorch come under other licences, among them Apache-2.0, MIT and Zlib.
+
+## BSD-2-Clause
+
+- [imageio](https://github.com/imageio/imageio): Reads and writes images for scikit-image.
 
 ## MIT-CMU
 

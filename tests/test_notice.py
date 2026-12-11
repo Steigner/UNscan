@@ -71,6 +71,7 @@ def test_the_shipped_notice_is_grouped_by_licence() -> None:
         "MIT",
         "Apache-2.0",
         "BSD-3-Clause",
+        "BSD-2-Clause",
         "MIT-CMU",
         "CDLA-Permissive-2.0",
         "SIL Open Font License 1.1",
