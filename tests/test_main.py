@@ -12,6 +12,31 @@ from unscan.fast_options import FastOptions
 from unscan.settings import Speed, app_dirs
 
 
+@pytest.mark.parametrize("mode", ["window", "convert", "download"])
+def test_main_migrates_before_dispatch(
+    app_home: Path, monkeypatch: pytest.MonkeyPatch, mode: str
+) -> None:
+    from unscan import ui_main
+
+    calls = []
+
+    def dispatch(*args: object) -> int:
+        calls.append(mode)
+        return 0
+
+    arguments = {
+        "window": [],
+        "convert": ["--convert", "in.png", "out.docx"],
+        "download": ["--download", "hare", "--status-file", str(app_home / "status.txt")],
+    }
+    monkeypatch.setattr(__main__, "migrate_app_dirs", lambda: calls.append("migration"))
+    monkeypatch.setattr(ui_main, "run_app", dispatch)
+    monkeypatch.setattr(__main__, "_convert", dispatch)
+    monkeypatch.setattr(__main__, "_download", dispatch)
+    assert main(arguments[mode]) == 0
+    assert calls == ["migration", mode]
+
+
 def test_main_usage_error_returns_2(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--convert", "input.png"]) == 2
     assert "usage:" in capsys.readouterr().err

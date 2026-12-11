@@ -19,6 +19,7 @@ from .settings import (
     OutputFormat,
     app_dirs,
     is_model_id,
+    migrate_app_dirs,
 )
 from .source_info import MAX_SOURCES, Source
 
@@ -120,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     """
     multiprocessing.freeze_support()
     _ensure_std_streams()
+    migrate_app_dirs()
     arguments = sys.argv[1:] if argv is None else argv
     if not arguments:
         enable_offline_mode()

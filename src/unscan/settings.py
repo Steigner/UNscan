@@ -1,6 +1,7 @@
 """Define preferences and compute platform-specific application paths."""
 
 import json
+import logging
 import os
 import re
 import sys
@@ -11,6 +12,8 @@ from typing import Final, Literal, cast
 
 from . import APP_NAME
 from .fast_options import FastOptions, clean_options
+
+LOG = logging.getLogger(__name__)
 
 Speed = Literal["hare", "turtle"]
 Language = Literal["en", "cs", "de", "es", "fr", "it", "pl", "pt-BR", "zh-CN", "ja"]
@@ -75,8 +78,29 @@ def app_dirs() -> AppDirs:
         config = library / "Application Support" / APP_NAME
         return AppDirs(config=config, models=config / "models", logs=library / "Logs" / APP_NAME)
 
+    # Linux has used this lowercase directory since v0.1.0.
     root = Path.home() / ".local" / "share" / "unscan"
     return AppDirs(config=root / "config", models=root / "models", logs=root / "logs")
+
+
+def migrate_app_dirs() -> None:
+    """Keep the original settings, models and logs when the app name changes case."""
+    if "UNSCAN_HOME" in os.environ:
+        return
+    try:
+        dirs = app_dirs()
+    except (OSError, RuntimeError) as exc:
+        LOG.warning("Could not locate application folders for migration: %s", exc)
+        return
+    for path in dict.fromkeys((dirs.config, dirs.models.parent, dirs.logs)):
+        if path.name != APP_NAME:
+            continue
+        old = path.with_name("Unscan")
+        try:
+            if not path.exists() and old.is_dir():
+                old.rename(path)
+        except OSError as exc:
+            LOG.warning("Could not migrate %s to %s: %s", old, path, exc)
 
 
 def ensure_dirs(dirs: AppDirs) -> None:
