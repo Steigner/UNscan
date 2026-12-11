@@ -5,10 +5,19 @@ version into the GitHub Release.
 
 ## 0.2.1 (2026-12-11)
 
+### New
+
+- **Built-in browser.** For pages behind a sign-in or drawn only by JavaScript, choose "Open in
+  the UNscan browser" under the link field, sign in, capture the whole page and check the preview
+  before adding it. Pictures, tables and formulas come along, and formulas become editable
+  equations. Your sign-ins stay on your computer, and you can remove them in Settings.
+
 ### Fixed
 
 - **Windows:** an update now removes the old program files first. Before, UNscan could keep
   showing the old version number and offer the same update again.
+- List items that contain a link, bold text or a formula no longer get an empty bullet in Word
+  and OpenDocument files.
 
 ## 0.2.0 (2026-12-11)
 
