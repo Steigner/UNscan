@@ -432,3 +432,22 @@ def test_non_ascii_path(sample_document: DoclingDocument, tmp_path: Path) -> Non
     path = tmp_path / "Počet–osob.docx"
     export_docx(sample_document, path)
     assert Document(path).paragraphs[0].text == "Příliš žluťoučký kůň"
+
+
+@pytest.mark.parametrize("enumerated", [False, True])
+def test_a_list_item_made_of_pieces_keeps_its_marker(tmp_path: Path, enumerated: bool) -> None:
+    """Docling leaves such an item empty and puts its words and formulas in a group below it."""
+    document = DoclingDocument(name="Pieces")
+    items = document.add_list_group()
+    item = document.add_list_item("", parent=items, enumerated=enumerated)
+    group = document.add_inline_group(parent=item)
+    document.add_formula("g", parent=group)
+    document.add_text(DocItemLabel.TEXT, " je zrychlení.", parent=group)
+    document.add_list_item("Druhý", parent=items, enumerated=enumerated)
+    path = tmp_path / "pieces.docx"
+
+    export_docx(document, path)
+
+    first, second = Document(path).paragraphs
+    assert first.style.name == second.style.name == ("List Number" if enumerated else "List Bullet")
+    assert first.text == " je zrychlení." and _math(first) == ["oMath"]

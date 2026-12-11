@@ -29,6 +29,7 @@ from docx.table import _Cell
 from docx.text.paragraph import Paragraph
 
 from .equations import omml
+from .export_other import item_pieces
 
 TEMPLATE_PATH = Path(__file__).with_name("assets") / "template.docx"
 _TEXT_STYLES = {
@@ -70,7 +71,9 @@ def _write_items(
             continue
         floating_depth = None
         if isinstance(item, ListItem):
-            _write_list_item(output, document, item, number_sequences)
+            paragraph = _write_list_item(output, document, item, number_sequences)
+            if group := item_pieces(document, item):
+                inline_paragraphs[group] = paragraph
         elif isinstance(item, TextItem):
             _write_text(output, document, item, inline_paragraphs)
         elif isinstance(item, TableItem | PictureItem):
@@ -131,7 +134,7 @@ def _write_list_item(
     document: DoclingDocument,
     item: ListItem,
     number_sequences: dict[tuple[str, str], tuple[int, int, str]],
-) -> None:
+) -> Paragraph:
     depth = 0
     parent_ref = item.parent
     while parent_ref is not None:
@@ -148,6 +151,7 @@ def _write_list_item(
     if item.enumerated:
         _set_ordered_number(paragraph, item, number_sequences)
     _add_text_run(paragraph, item)
+    return paragraph
 
 
 def _set_ordered_number(

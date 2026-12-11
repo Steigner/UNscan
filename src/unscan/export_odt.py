@@ -25,6 +25,7 @@ from docling_core.types.doc import (
 )
 
 from .equations import formula_object
+from .export_other import item_pieces
 from .odf import add_text, document_root, node, write_package, xml_safe
 from .odt_styles import (
     BOLD,
@@ -128,7 +129,9 @@ class _Writer:
                 self._open_list(open_items, container, depth, item)
                 continue
             if isinstance(item, ListItem) and not self._is_literal(item):
-                self._write_list_item(open_items, container, depth, item)
+                paragraph = self._write_list_item(open_items, container, depth, item)
+                if group := item_pieces(self.document, item):
+                    inline[group] = paragraph
                 continue
             while open_items and open_items[-1].is_list:  # only list items may stand in a list
                 open_items.pop()
@@ -180,7 +183,7 @@ class _Writer:
 
     def _write_list_item(
         self, open_items: list[_Open], container: Element, depth: int, item: ListItem
-    ) -> None:
+    ) -> Element:
         if not open_items or not open_items[-1].is_list:  # an item that lost its list
             parent = open_items[-1].element if open_items else container
             lost = node(parent, "text:list", {"text:style-name": BULLETS})
@@ -198,6 +201,7 @@ class _Writer:
         paragraph = node(entry, "text:p", {"text:style-name": LIST_TEXT})
         _add_runs(paragraph, item)
         open_items.append(_Open(depth, entry, False))
+        return paragraph
 
     def _write_text(
         self,
@@ -219,8 +223,11 @@ class _Writer:
             paragraph = self._new_paragraph(target, item, style)
             if in_line:
                 inline[parent.self_ref] = paragraph
-        if isinstance(item, ListItem) and (marker := item.marker.strip()):
-            add_text(paragraph, f"{marker} ")
+        if isinstance(item, ListItem):
+            if marker := item.marker.strip():
+                add_text(paragraph, f"{marker} ")
+            if group := item_pieces(self.document, item):
+                inline[group] = paragraph
         if formula is not None:
             self._write_formula(paragraph, item.text, *formula)
         else:

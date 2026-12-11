@@ -16,7 +16,7 @@ from .odf import xml_safe
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from docling_core.types.doc import DoclingDocument, TableData
+    from docling_core.types.doc import DoclingDocument, ListItem, TableCell, TableData
     from openpyxl.worksheet.worksheet import Worksheet
 
 _DOTTED_DATE = re.compile(r"([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{4})")
@@ -142,10 +142,41 @@ def merged_ranges(data: TableData) -> list[tuple[int, int, int, int]]:
     return ranges
 
 
+def item_pieces(document: DoclingDocument, item: ListItem) -> str | None:
+    """Return the group holding the text of a list item that Docling left empty.
+
+    An item with a formula, a link or other formatting comes as pieces in a group below it.
+    """
+    from docling_core.types.doc import InlineGroup
+
+    if item.text.strip() or not item.children:
+        return None
+    first = item.children[0].resolve(document)
+    return first.self_ref if isinstance(first, InlineGroup) else None
+
+
+def cell_text(cell: TableCell, document: DoclingDocument) -> str:
+    """Return the text of a table cell for a spreadsheet.
+
+    A cell with structure is written as Markdown, which puts a formula between dollar signs;
+    a spreadsheet gets the formula's LaTeX alone.
+    """
+    from docling_core.types.doc import FormulaItem, RichTableCell
+
+    text = cell._get_text(doc=document)
+    if isinstance(cell, RichTableCell):
+        root = cell.ref.resolve(document)
+        for item, _ in document.iterate_items(root=root, with_groups=True):
+            if isinstance(item, FormulaItem):
+                for mark in ("$$", "$"):
+                    text = text.replace(f"{mark}{item.text}{mark}", item.text)
+    return text
+
+
 def _write_table(sheet: Worksheet, data: TableData, document: DoclingDocument) -> None:
     for row, cells in enumerate(data.grid, start=1):
         for col, cell in enumerate(cells, start=1):
-            _write_cell(sheet, row, col, cell._get_text(doc=document))
+            _write_cell(sheet, row, col, cell_text(cell, document))
 
     for start_row, start_col, end_row, end_col in merged_ranges(data):
         # Docling's exclusive zero-based ends are Excel's inclusive one-based ends.

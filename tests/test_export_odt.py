@@ -294,3 +294,19 @@ def test_export_odt_parts_are_well_formed(
     export_odt(sample_document, destination)
     with zipfile.ZipFile(destination) as package:
         ET.fromstring(package.read(name))
+
+
+def test_a_list_item_made_of_pieces_keeps_its_marker(tmp_path: Path) -> None:
+    """Docling leaves such an item empty and puts its words and formulas in a group below it."""
+    document = DoclingDocument(name="Pieces")
+    items = document.add_list_group()
+    item = document.add_list_item("", parent=items)
+    group = document.add_inline_group(parent=item)
+    document.add_text(DocItemLabel.TEXT, "viz ", parent=group)
+    document.add_text(DocItemLabel.TEXT, "odkaz", parent=group)
+    document.add_list_item("Druhý", parent=items)
+
+    body = _export(document, tmp_path)
+
+    entries = body.findall(f".//{_q('text:list-item')}")
+    assert [[_text(part) for part in entry] for entry in entries] == [["viz odkaz"], ["Druhý"]]

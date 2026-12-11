@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from .export_other import NoTablesError, cell_value, merged_ranges
+from .export_other import NoTablesError, cell_text, cell_value, merged_ranges
 from .odf import add_text, document_root, node, write_package
 
 if TYPE_CHECKING:
@@ -110,7 +110,7 @@ def _write_table(
     document: DoclingDocument,
     column_style: Callable[[float], str],
 ) -> None:
-    texts = [[cell._get_text(doc=document) for cell in cells] for cells in data.grid]
+    texts = [[cell_text(cell, document) for cell in cells] for cells in data.grid]
     spans = {
         (row, col): (end_row - row, end_col - col)
         for row, col, end_row, end_col in merged_ranges(data)
