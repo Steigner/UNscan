@@ -146,6 +146,21 @@
     "alt_done": "UNscan showing the converted page: heading, text, list and table.",
     "guide": "See the [user guide](@guide) for setup, settings and the command line."
   },
+  "browser": {
+    "title": "Pages behind a sign-in, equations included",
+    "text": "Open the page in the built-in browser and sign in as you normally do. UNscan reads the page you see, not a screenshot, so a lesson or an article behind a login becomes an editable document.",
+    "items": [
+      "Sign in once. The sign-in stays on your computer, separately for each website.",
+      "Check the preview before you add anything. It shows exactly what goes into the document.",
+      "Equations become real Word and ODT equations that you can edit, not pictures."
+    ],
+    "shots": "Browser window",
+    "shot_page": "The page",
+    "shot_preview": "What UNscan reads",
+    "alt_page": "The UNscan browser window with a physics lesson, an equation and a bar with the buttons to capture the page and go back to UNscan",
+    "alt_preview": "The preview of the captured lesson, with the equation shown as a formula",
+    "guide": "The steps are in the [user guide](@guide#browser)."
+  },
   "use": {
     "title": "What people use it for",
     "items": [
@@ -459,7 +474,7 @@
         "title": "Pages behind a sign-in",
         "paragraphs": [
           "Some pages cannot be downloaded from a link: they need a sign-in or draw their content with JavaScript. Type the address in the link field and choose **{ui:browser.open}**. UNscan opens a small browser window.",
-          "Sign in if the site asks, open the page you need and press **{ui:web.capture}**. UNscan shows the whole page as it will read it, with pictures and formulas. Press **{ui:web.add}** to put it in your list. You can add more pages, then convert as usual.",
+          "Sign in if the site asks, open the page you need and press **{ui:web.capture}**. UNscan shows the whole page as it will read it, with pictures and formulas. Press **{ui:web.add}** to put it in your list. You can add more pages, then convert as usual. Then press **{ui:web.leave}** to close the browser and go back to UNscan.",
           "Your sign-in stays on your computer, in a separate folder for each site. To remove it, open **{ui:header.settings}**, choose **{ui:browser.signins}** and press **{ui:browser.signout}** next to the site. Some sign-in services, such as Google, may refuse an embedded browser."
         ]
       },

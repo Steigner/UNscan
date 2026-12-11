@@ -146,6 +146,21 @@
     "alt_done": "UNscan zeigt das Ergebnis mit Überschrift, Absatz, Liste und Tabelle.",
     "guide": "Die [Anleitung](@guide) erklärt Einrichtung, Einstellungen und Befehlszeile."
   },
+  "browser": {
+    "title": "Seiten hinter einer Anmeldung, auch mit Formeln",
+    "text": "Öffnen Sie die Seite im eingebauten Browser und melden Sie sich wie gewohnt an. UNscan liest die Seite, die Sie sehen, keinen Screenshot. So wird aus einer Lektion oder einem Artikel hinter einem Login ein bearbeitbares Dokument.",
+    "items": [
+      "Sie melden sich nur einmal an. Die Anmeldung bleibt auf Ihrem Computer, getrennt für jede Website.",
+      "Vor dem Hinzufügen sehen Sie die Vorschau. Sie zeigt genau, was ins Dokument kommt.",
+      "Formeln werden zu echten Word- und ODT-Formeln, die Sie bearbeiten können, nicht zu Bildern."
+    ],
+    "shots": "Browserfenster",
+    "shot_page": "Die Seite",
+    "shot_preview": "Was UNscan liest",
+    "alt_page": "Das Browserfenster von UNscan mit einer Physiklektion, einer Formel und einer Leiste mit den Schaltflächen zum Erfassen der Seite und zur Rückkehr zu UNscan",
+    "alt_preview": "Die Vorschau der erfassten Lektion, die Formel wird als Formel dargestellt",
+    "guide": "Die Schritte erklärt die [Anleitung](@guide#browser)."
+  },
   "use": {
     "title": "Typische Anwendungen",
     "items": [
@@ -454,7 +469,7 @@
         "title": "Seiten hinter einer Anmeldung",
         "paragraphs": [
           "Manche Seiten lassen sich nicht über einen Link laden: Sie verlangen eine Anmeldung oder zeichnen ihren Inhalt mit JavaScript. Geben Sie die Adresse in das Linkfeld ein und wählen Sie **{ui:browser.open}**. UNscan öffnet ein kleines Browserfenster.",
-          "Melden Sie sich an, wenn die Website es verlangt, öffnen Sie die gewünschte Seite und drücken Sie **{ui:web.capture}**. UNscan zeigt die ganze Seite so, wie es sie liest, mit Bildern und Formeln. Mit **{ui:web.add}** übernehmen Sie sie in die Liste. Sie können weitere Seiten hinzufügen und dann wie gewohnt umwandeln.",
+          "Melden Sie sich an, wenn die Website es verlangt, öffnen Sie die gewünschte Seite und drücken Sie **{ui:web.capture}**. UNscan zeigt die ganze Seite so, wie es sie liest, mit Bildern und Formeln. Mit **{ui:web.add}** übernehmen Sie sie in die Liste. Sie können weitere Seiten hinzufügen und dann wie gewohnt umwandeln. Mit **{ui:web.leave}** schließen Sie den Browser und kehren zu UNscan zurück.",
           "Ihre Anmeldung bleibt auf Ihrem Computer, für jede Website in einem eigenen Ordner. Zum Entfernen öffnen Sie **{ui:header.settings}**, wählen **{ui:browser.signins}** und drücken neben der Website auf **{ui:browser.signout}**. Manche Anmeldedienste, etwa Google, lehnen eingebettete Browser möglicherweise ab."
         ]
       },

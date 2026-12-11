@@ -97,13 +97,12 @@
     });
   }
 
-  const shots = document.querySelector('[data-shots]');
-  if (shots) {
-    shots.querySelectorAll('[data-shot]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-shots]').forEach((shots) => {
+    shots.querySelectorAll('button[data-shot]').forEach((button) => button.addEventListener('click', () => {
       shots.dataset.shot = button.dataset.shot;
       shots.querySelectorAll('button[data-shot]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
     }));
-  }
+  });
 
   /* ----- 4. language picker ----- */
   const picker = document.querySelector('.language-picker');

@@ -164,6 +164,42 @@ def how(page: Page, texts: Texts) -> str:
     )
 
 
+def _browser_shot(page: Page, texts: Texts, state: str) -> str:
+    """Return one picture of the built-in browser window (the page, or its preview)."""
+    src = asset_url(page, f"img/browser-{state}-{page.lang}.webp")
+    return (
+        f'<figure class="shot shot-{state}"><img src="{src}" width="1200" height="760" '
+        f'loading="lazy" alt="{plain(texts(f"browser.alt_{state}"))}"></figure>'
+    )
+
+
+def browser(page: Page, texts: Texts) -> str:
+    """Return the section about pages behind a sign-in, with the browser window."""
+    items = "".join(
+        f"<li>{icon('checkmark', 20)}<span>{inline(item, page)}</span></li>"
+        for item in texts.raw("browser.items")
+    )
+    switch = (
+        '<div class="switch shots-switch" role="group" '
+        f'aria-label="{plain(texts("browser.shots"))}">'
+        f'<button type="button" data-shot="page" aria-pressed="true">{texts("browser.shot_page")}'
+        "</button>"
+        f'<button type="button" data-shot="preview" aria-pressed="false">'
+        f"{texts('browser.shot_preview')}</button></div>"
+    )
+    return (
+        '<section class="band" id="browser" aria-labelledby="browser-title">'
+        '<div class="wrap split split-wide">'
+        f'<div><h2 id="browser-title">{texts("browser.title")}</h2>'
+        f'<p class="intro">{inline(texts("browser.text"), page)}</p>'
+        f'<ul class="checks">{items}</ul>'
+        f'<p class="small">{inline(texts("browser.guide"), page)}</p></div>'
+        f'<div class="shots" data-shots data-shot="page">{switch}'
+        f"{_browser_shot(page, texts, 'page')}{_browser_shot(page, texts, 'preview')}</div>"
+        "</div></section>"
+    )
+
+
 def use_cases(page: Page, texts: Texts) -> str:
     """Return the section with typical uses (the searches people make)."""
     cards = "".join(
@@ -171,7 +207,7 @@ def use_cases(page: Page, texts: Texts) -> str:
         for item in texts.raw("use.items")
     )
     return (
-        '<section class="band" id="use-cases" aria-labelledby="use-title">'
+        '<section class="band band-follow" id="use-cases" aria-labelledby="use-title">'
         f'<div class="wrap"><h2 id="use-title">{texts("use.title")}</h2>'
         f'<ul class="uses">{cards}</ul></div></section>'
     )
@@ -289,7 +325,19 @@ def render(page: Page, texts: Texts) -> str:
     image = f"img/social-{page.lang}.png"
     body = "".join(
         section(page, texts)
-        for section in (hero, why, features, how, use_cases, models, privacy, faq, safe, final_call)
+        for section in (
+            hero,
+            why,
+            features,
+            how,
+            browser,
+            use_cases,
+            models,
+            privacy,
+            faq,
+            safe,
+            final_call,
+        )
     )
     ld = seo.graph(
         seo.website(page, texts),

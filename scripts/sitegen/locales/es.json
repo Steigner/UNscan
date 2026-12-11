@@ -146,6 +146,21 @@
     "alt_done": "UNscan muestra el resultado con un título, un párrafo, una lista y una tabla.",
     "guide": "Consulta la [guía de uso](@guide) para instalar la aplicación, configurarla y usar la línea de comandos."
   },
+  "browser": {
+    "title": "Páginas tras un inicio de sesión, con ecuaciones incluidas",
+    "text": "Abre la página en el navegador integrado e inicia sesión como siempre. UNscan lee la página que ves, no una captura de pantalla, así que una lección o un artículo protegido con contraseña se convierte en un documento editable.",
+    "items": [
+      "Inicias sesión una sola vez. El inicio de sesión se queda en tu equipo, por separado para cada sitio.",
+      "Revisa la vista previa antes de añadir nada. Muestra exactamente lo que irá al documento.",
+      "Las ecuaciones se convierten en ecuaciones reales de Word y ODT que puedes editar, no en imágenes."
+    ],
+    "shots": "Ventana del navegador",
+    "shot_page": "La página",
+    "shot_preview": "Lo que lee UNscan",
+    "alt_page": "La ventana del navegador de UNscan con una lección de física, una ecuación y una barra con los botones para capturar la página y volver a UNscan",
+    "alt_preview": "La vista previa de la lección capturada, con la ecuación mostrada como fórmula",
+    "guide": "Los pasos están explicados en la [guía de uso](@guide#browser)."
+  },
   "use": {
     "title": "Ejemplos de uso",
     "items": [
@@ -454,7 +469,7 @@
         "title": "Páginas con inicio de sesión",
         "paragraphs": [
           "Algunas páginas no se pueden descargar desde un enlace: exigen iniciar sesión o dibujan su contenido con JavaScript. Escribe la dirección en el campo del enlace y elige **{ui:browser.open}**. UNscan abre una pequeña ventana de navegador.",
-          "Inicia sesión si el sitio lo pide, abre la página que necesitas y pulsa **{ui:web.capture}**. UNscan muestra la página completa tal como la leerá, con imágenes y fórmulas. Pulsa **{ui:web.add}** para ponerla en la lista. Puedes añadir más páginas y convertir como de costumbre.",
+          "Inicia sesión si el sitio lo pide, abre la página que necesitas y pulsa **{ui:web.capture}**. UNscan muestra la página completa tal como la leerá, con imágenes y fórmulas. Pulsa **{ui:web.add}** para ponerla en la lista. Puedes añadir más páginas y convertir como de costumbre. Pulsa **{ui:web.leave}** para cerrar el navegador y volver a UNscan.",
           "Tu sesión se queda en tu equipo, en una carpeta distinta para cada sitio. Para borrarla, abre **{ui:header.settings}**, elige **{ui:browser.signins}** y pulsa **{ui:browser.signout}** junto al sitio. Algunos servicios de inicio de sesión, como Google, pueden rechazar un navegador integrado."
         ]
       },

@@ -114,6 +114,7 @@
 .shots-switch { display: none; }
 .js .shots-switch { display: flex; }
 .js .shots[data-shot="ready"] .shot-done, .js .shots[data-shot="done"] .shot-ready { display: none; }
+.js .shots[data-shot="page"] .shot-preview, .js .shots[data-shot="preview"] .shot-page { display: none; }
 .shot img { display: block; width: 100%; border: 1px solid var(--strong); box-shadow: var(--shadow); }
 
 /* ----- privacy, speed, call to action ----- */

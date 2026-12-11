@@ -146,6 +146,21 @@
     "alt_done": "UNscan mostra il risultato con titolo, paragrafo, elenco e tabella.",
     "guide": "La [guida all’uso](@guide) spiega l’installazione, le impostazioni e la riga di comando."
   },
+  "browser": {
+    "title": "Pagine dietro un accesso, equazioni comprese",
+    "text": "Apri la pagina nel browser integrato e accedi come fai di solito. UNscan legge la pagina che vedi, non una schermata, così una lezione o un articolo protetto da accesso diventa un documento modificabile.",
+    "items": [
+      "Accedi una sola volta. L’accesso resta sul tuo computer, separato per ogni sito.",
+      "Controlla l’anteprima prima di aggiungere qualsiasi cosa. Mostra esattamente ciò che finirà nel documento.",
+      "Le equazioni diventano vere equazioni di Word e ODT che puoi modificare, non immagini."
+    ],
+    "shots": "Finestra del browser",
+    "shot_page": "La pagina",
+    "shot_preview": "Ciò che legge UNscan",
+    "alt_page": "La finestra del browser di UNscan con una lezione di fisica, un’equazione e una barra con i pulsanti per acquisire la pagina e tornare a UNscan",
+    "alt_preview": "L’anteprima della lezione acquisita, con l’equazione mostrata come formula",
+    "guide": "I passaggi sono spiegati nella [guida all’uso](@guide#browser)."
+  },
   "use": {
     "title": "Esempi di utilizzo",
     "items": [
@@ -454,7 +469,7 @@
         "title": "Pagine dietro un accesso",
         "paragraphs": [
           "Alcune pagine non si possono scaricare da un link: richiedono un accesso o disegnano il contenuto con JavaScript. Scrivi l’indirizzo nel campo del link e scegli **{ui:browser.open}**. UNscan apre una piccola finestra del browser.",
-          "Accedi se il sito lo chiede, apri la pagina che ti serve e premi **{ui:web.capture}**. UNscan mostra l’intera pagina così come la leggerà, con immagini e formule. Premi **{ui:web.add}** per inserirla nell’elenco. Puoi aggiungere altre pagine e poi convertire come al solito.",
+          "Accedi se il sito lo chiede, apri la pagina che ti serve e premi **{ui:web.capture}**. UNscan mostra l’intera pagina così come la leggerà, con immagini e formule. Premi **{ui:web.add}** per inserirla nell’elenco. Puoi aggiungere altre pagine e poi convertire come al solito. Premi **{ui:web.leave}** per chiudere il browser e tornare a UNscan.",
           "Il tuo accesso resta sul tuo computer, in una cartella separata per ogni sito. Per rimuoverlo apri **{ui:header.settings}**, scegli **{ui:browser.signins}** e premi **{ui:browser.signout}** accanto al sito. Alcuni servizi di accesso, come Google, possono rifiutare un browser integrato."
         ]
       },

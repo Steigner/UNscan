@@ -146,6 +146,21 @@
     "alt_done": "UNscan affiche la page convertie avec un titre, un paragraphe, une liste et un tableau.",
     "guide": "Le [guide d’utilisation](@guide) explique l’installation, les paramètres et la ligne de commande."
   },
+  "browser": {
+    "title": "Pages derrière une connexion, équations comprises",
+    "text": "Ouvrez la page dans le navigateur intégré et connectez-vous comme d’habitude. UNscan lit la page que vous voyez, pas une capture d’écran : une leçon ou un article protégé par un compte devient un document modifiable.",
+    "items": [
+      "Vous vous connectez une seule fois. La connexion reste sur votre ordinateur, séparément pour chaque site.",
+      "Vérifiez l’aperçu avant d’ajouter quoi que ce soit. Il montre exactement ce qui ira dans le document.",
+      "Les équations deviennent de vraies équations Word et ODT que vous pouvez modifier, pas des images."
+    ],
+    "shots": "Fenêtre du navigateur",
+    "shot_page": "La page",
+    "shot_preview": "Ce que lit UNscan",
+    "alt_page": "La fenêtre du navigateur d’UNscan avec une leçon de physique, une équation et une barre avec les boutons pour capturer la page et revenir à UNscan",
+    "alt_preview": "L’aperçu de la leçon capturée, avec l’équation affichée comme une formule",
+    "guide": "Les étapes sont détaillées dans le [guide d’utilisation](@guide#browser)."
+  },
   "use": {
     "title": "Exemples d’utilisation",
     "items": [
@@ -454,7 +469,7 @@
         "title": "Pages derrière une connexion",
         "paragraphs": [
           "Certaines pages ne se téléchargent pas à partir d’un lien : elles exigent une connexion ou dessinent leur contenu avec JavaScript. Saisissez l’adresse dans le champ du lien et choisissez **{ui:browser.open}**. UNscan ouvre une petite fenêtre de navigateur.",
-          "Connectez-vous si le site le demande, ouvrez la page voulue et appuyez sur **{ui:web.capture}**. UNscan affiche la page entière telle qu’il va la lire, avec les images et les formules. Appuyez sur **{ui:web.add}** pour l’ajouter à la liste. Vous pouvez ajouter d’autres pages, puis convertir comme d’habitude.",
+          "Connectez-vous si le site le demande, ouvrez la page voulue et appuyez sur **{ui:web.capture}**. UNscan affiche la page entière telle qu’il va la lire, avec les images et les formules. Appuyez sur **{ui:web.add}** pour l’ajouter à la liste. Vous pouvez ajouter d’autres pages, puis convertir comme d’habitude. Avec **{ui:web.leave}**, fermez le navigateur et revenez à UNscan.",
           "Votre connexion reste sur votre ordinateur, dans un dossier distinct pour chaque site. Pour la supprimer, ouvrez **{ui:header.settings}**, choisissez **{ui:browser.signins}** et appuyez sur **{ui:browser.signout}** à côté du site. Certains services de connexion, comme Google, peuvent refuser un navigateur intégré."
         ]
       },

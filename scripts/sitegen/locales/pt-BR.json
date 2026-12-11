@@ -146,6 +146,21 @@
     "alt_done": "UNscan mostra a página convertida com título, parágrafo, lista e tabela.",
     "guide": "Consulte o [guia de uso](@guide) para instalar, configurar e usar a linha de comando."
   },
+  "browser": {
+    "title": "Páginas atrás de um login, com equações",
+    "text": "Abra a página no navegador integrado e entre como de costume. O UNscan lê a página que você vê, não uma captura de tela, então uma aula ou um artigo protegido por login vira um documento editável.",
+    "items": [
+      "Você entra uma única vez. O login fica no seu computador, separado para cada site.",
+      "Confira a prévia antes de adicionar. Ela mostra exatamente o que vai para o documento.",
+      "As equações viram equações reais do Word e do ODT, que você pode editar, não imagens."
+    ],
+    "shots": "Janela do navegador",
+    "shot_page": "A página",
+    "shot_preview": "O que o UNscan lê",
+    "alt_page": "A janela do navegador do UNscan com uma aula de física, uma equação e uma barra com os botões para capturar a página e voltar ao UNscan",
+    "alt_preview": "A prévia da aula capturada, com a equação mostrada como fórmula",
+    "guide": "Os passos estão no [guia de uso](@guide#browser)."
+  },
   "use": {
     "title": "Exemplos de uso",
     "items": [
@@ -454,7 +469,7 @@
         "title": "Páginas protegidas por login",
         "paragraphs": [
           "Algumas páginas não podem ser baixadas por um link: exigem login ou desenham o conteúdo com JavaScript. Digite o endereço no campo do link e escolha **{ui:browser.open}**. O UNscan abre uma pequena janela de navegador.",
-          "Entre, se o site pedir, abra a página de que precisa e clique em **{ui:web.capture}**. O UNscan mostra a página inteira como vai lê-la, com imagens e fórmulas. Clique em **{ui:web.add}** para colocá-la na lista. Você pode adicionar mais páginas e depois converter como de costume.",
+          "Entre, se o site pedir, abra a página de que precisa e clique em **{ui:web.capture}**. O UNscan mostra a página inteira como vai lê-la, com imagens e fórmulas. Clique em **{ui:web.add}** para colocá-la na lista. Você pode adicionar mais páginas e depois converter como de costume. Clique em **{ui:web.leave}** para fechar o navegador e voltar ao UNscan.",
           "Seu login fica no seu computador, em uma pasta separada para cada site. Para removê-lo, abra **{ui:header.settings}**, escolha **{ui:browser.signins}** e clique em **{ui:browser.signout}** ao lado do site. Alguns serviços de login, como o Google, podem recusar um navegador integrado."
         ]
       },

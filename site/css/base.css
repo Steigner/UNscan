@@ -83,6 +83,8 @@ h3 { font-weight: 600; font-size: 1.125rem; line-height: 1.35; }
 .wrap { max-width: 99rem; margin-inline: auto; padding-inline: 1rem; }
 .band { background: var(--bg); padding-block: clamp(3rem, 7vw, 6rem); }
 .band-white { background: var(--layer); }
+/* a section of the same colour as the one before it is part of it: no second gap */
+.band-follow { padding-top: 0; }
 .band-blue { background: #0f62fe; color: #fff; --focus: #fff; --text2: #fff; --link: #fff; --tert: #fff; }
 .band-blue a:not(.btn) { color: #fff; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }

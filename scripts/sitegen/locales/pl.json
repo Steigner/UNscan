@@ -146,6 +146,21 @@
     "alt_done": "UNscan pokazuje wynik konwersji z nagłówkiem, akapitem, listą i tabelą.",
     "guide": "Zobacz [instrukcję](@guide), aby dowiedzieć się więcej o instalacji, ustawieniach i wierszu poleceń."
   },
+  "browser": {
+    "title": "Strony za logowaniem, także ze wzorami",
+    "text": "Otwórz stronę we wbudowanej przeglądarce i zaloguj się jak zwykle. UNscan czyta stronę, którą widzisz, a nie zrzut ekranu, więc lekcja lub artykuł za logowaniem staje się edytowalnym dokumentem.",
+    "items": [
+      "Logujesz się tylko raz. Logowanie zostaje na Twoim komputerze, osobno dla każdej witryny.",
+      "Przed dodaniem sprawdź podgląd. Pokazuje dokładnie to, co trafi do dokumentu.",
+      "Wzory stają się prawdziwymi równaniami Worda i ODT, które możesz edytować, a nie obrazkami."
+    ],
+    "shots": "Okno przeglądarki",
+    "shot_page": "Strona",
+    "shot_preview": "Co czyta UNscan",
+    "alt_page": "Okno przeglądarki UNscan z lekcją fizyki, wzorem i paskiem z przyciskami do przechwycenia strony i powrotu do UNscan",
+    "alt_preview": "Podgląd przechwyconej lekcji, wzór jest pokazany jako wzór",
+    "guide": "Kroki opisuje [instrukcja](@guide#browser)."
+  },
   "use": {
     "title": "Przykłady zastosowań",
     "items": [
@@ -454,7 +469,7 @@
         "title": "Strony za logowaniem",
         "paragraphs": [
           "Niektórych stron nie da się pobrać z linku: wymagają logowania albo rysują swoją treść za pomocą JavaScriptu. Wpisz adres w polu linku i wybierz **{ui:browser.open}**. UNscan otworzy małe okno przeglądarki.",
-          "Zaloguj się, jeśli strona tego wymaga, otwórz potrzebną stronę i naciśnij **{ui:web.capture}**. UNscan pokaże całą stronę tak, jak ją odczyta, z obrazami i wzorami. Naciśnij **{ui:web.add}**, aby dodać ją do listy. Możesz dodać kolejne strony, a potem konwertować jak zwykle.",
+          "Zaloguj się, jeśli strona tego wymaga, otwórz potrzebną stronę i naciśnij **{ui:web.capture}**. UNscan pokaże całą stronę tak, jak ją odczyta, z obrazami i wzorami. Naciśnij **{ui:web.add}**, aby dodać ją do listy. Możesz dodać kolejne strony, a potem konwertować jak zwykle. Naciśnij **{ui:web.leave}**, aby zamknąć przeglądarkę i wrócić do UNscan.",
           "Logowanie zostaje na Twoim komputerze, w osobnym folderze dla każdej strony. Aby je usunąć, otwórz **{ui:header.settings}**, wybierz **{ui:browser.signins}** i naciśnij **{ui:browser.signout}** obok strony. Niektóre usługi logowania, na przykład Google, mogą odrzucić wbudowaną przeglądarkę."
         ]
       },
