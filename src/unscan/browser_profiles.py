@@ -19,13 +19,16 @@ from .settings import app_dirs
 # A host name, or an IP address with ":" written as "_": safe as one folder name.
 _SITE = re.compile(r"[a-z0-9_-]+(\.[a-z0-9_-]+)*")
 _DELETE_TRIES = 10
+# Windows cannot create a folder named like one of its devices, also not before the first dot.
+_DEVICE = re.compile(r"(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?", re.IGNORECASE)
 
 
 def site_of(url: str) -> str:
     """Name the site of a web address: ``example.org`` for ``https://www.example.org/page``.
 
     Returns:
-        The host in ASCII without a leading "www.", or an empty string for anything else.
+        The host in ASCII without a leading "www.", or an empty string for anything else,
+        also for a name Windows keeps for its devices (``nul``, ``com1``).
     """
     if not is_web_url(url):
         return ""
@@ -34,7 +37,7 @@ def site_of(url: str) -> str:
     except UnicodeError:
         return ""
     site = host.lower().replace(":", "_").removeprefix("www.")
-    return site if _SITE.fullmatch(site) else ""
+    return site if _SITE.fullmatch(site) and not _DEVICE.fullmatch(site) else ""
 
 
 def profiles_dir() -> Path:

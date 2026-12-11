@@ -20,6 +20,9 @@ from unscan.texts import LANGUAGES
         ("https://háčky.cz/", "xn--hky-ela4t.cz"),
         ("http://[::1]/", "__1"),
         ("http://../", ""),
+        ("http://nul/", ""),  # Windows cannot name a folder like its devices
+        ("http://www.com1.example.org/", ""),
+        ("http://console/", "console"),
         ("file:///C:/x", ""),
         ("not a link", ""),
     ],
