@@ -73,6 +73,11 @@ PAGES = (
         for lang, directory in _HOME_DIRS.items()
         if lang not in {"en", "cs"}
     ),
+    *(
+        Page(key, lang, "/".join(filter(None, (directory, czech if lang == "cs" else key))))
+        for key, czech in (("guide", "navod"), ("changes", "novinky"))
+        for lang, directory in _HOME_DIRS.items()
+    ),
 )
 
 

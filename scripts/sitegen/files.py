@@ -46,7 +46,9 @@ def llms() -> str:
     home = find_page("home", "en")
     models = find_page("models", "en")
     licences = find_page("licences", "en")
-    assert home and models and licences
+    guide = find_page("guide", "en")
+    changes = find_page("changes", "en")
+    assert home and models and licences and guide and changes
     lines = [
         f"# {APP_NAME}",
         "",
@@ -54,18 +56,24 @@ def llms() -> str:
         "",
         "## Key facts",
         "",
-        "- Inputs: PNG, JPG, GIF, WEBP and PDF (digital or scanned), or a pasted screenshot",
+        "- Inputs: PNG, JPG, GIF, WEBP, PDF (digital or scanned), screenshots and HTTP(S) links",
+        "- Combine up to 50 inputs into one file in list order",
+        "- Web conversion keeps main content and fetches links only when you start conversion",
         "- Outputs: Word (.docx), Excel (.xlsx), OpenDocument text (.odt) and spreadsheet (.ods),",
         "  plain text and Markdown",
+        "- Fast options: choose a text reader or table mode, or enable editable equations in Word",
+        "  and ODT by turning on formula and code recognition",
         "- LibreOffice reads the OpenDocument files; Google Docs and Google Sheets open all",
         "  of them (no direct Google export)",
-        "- Systems: Windows 10 and 11 (64-bit), macOS on Apple silicon",
+        "- Systems: Windows 10 and 11 (64-bit), macOS on Apple silicon, Linux x86_64 (AppImage)",
         f"- Interface languages: {', '.join(LANGUAGES.values())}",
         *[f"- {fact}" for fact in facts],
         "",
         "## Links",
         "",
         f"- [Home]({home.url}): what it does, how it works and the FAQ",
+        f"- [User guide]({guide.url}): installation, conversion, settings and the command line",
+        f"- [What's new]({changes.url}): release notes by version",
         f"- [Download]({LATEST_URL}): the latest release on GitHub",
         f"- [Source code]({REPO_URL}): MIT licence",
         f"- [Model catalogue]({models.url}): optional extra models with size and licence",

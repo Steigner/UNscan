@@ -3,7 +3,7 @@
   "skip": "跳转到正文",
   "meta": {
     "title": "扫描件免费转 Word 和 Excel，离线 OCR | UNscan",
-    "description": "将扫描件、截图和 PDF 转为可编辑的 Word 和 Excel 文件。UNscan 是免费开源的 OCR 工具，支持 Windows 和搭载 Apple 芯片的 Mac。下载识别模型后即可离线转换。",
+    "description": "免费将扫描件、截图、PDF 和网页转换为可编辑的 Word 或 Excel 文件。UNscan 是开源 OCR 工具，可将多个文件、截图和网页链接合并到同一个文档，转换在本机完成。",
     "image_alt": "UNscan 将扫描页转换为可编辑的 Word 文档或 Excel 工作表。",
     "tagline": "适用于 Windows 和 macOS 的免费离线扫描件转换工具，支持 Word 和 Excel。",
     "card_title": "扫描件转 Word 和 Excel",
@@ -15,13 +15,14 @@
     "how": "使用方法",
     "models": "模型",
     "faq": "常见问题",
+    "guide": "使用指南",
     "download": "下载",
     "language": "网站语言",
     "breadcrumb": "页面路径"
   },
   "hero": {
     "title": "将扫描件、截图和 PDF 转为可编辑的 Word 和 Excel 文件",
-    "lead": "在 Word 里直接编辑标题、列表和表格，也可以将表格保存为 Excel 或 Google 表格可打开的文件。转换在本机完成。",
+    "lead": "添加扫描件、截图、PDF 或网页链接，合并为一个可编辑文件。在 Word 里继续编辑标题、列表和表格，也可以把表格保存为 Excel 文件。",
     "download_windows": "下载 Windows 版",
     "download_macos": "下载 macOS 版",
     "also_windows": "Windows 版",
@@ -29,14 +30,15 @@
     "source": "在 GitHub 查看源代码",
     "facts": [
       "免费开源，采用 MIT 许可证",
-      "离线转换，文件留在本机",
+      "完成设置后，可离线转换本地文件。转换不会上传文档。",
       "无需注册，无水印，无页数限制"
     ],
     "version": "版本 {v}",
     "downloads": "下载 {n} 次",
     "mobile": "请在 Windows 电脑或搭载 Apple 芯片的 Mac 上下载 UNscan。",
     "mobile_link": "将链接发到邮箱",
-    "mobile_subject": "UNscan，免费的扫描件转 Word 和 Excel 工具"
+    "mobile_subject": "UNscan，免费的扫描件转 Word 和 Excel 工具",
+    "whats_new": "0.2.0 新增网页转换，可将多项输入合并为一个文件。[查看更新](@changes)"
   },
   "demo": {
     "label": "扫描页转换为 Word 文档的示例",
@@ -86,9 +88,9 @@
         "text": "文档始终留在你的电脑上。应用无需账号，不收集使用数据，也没有广告。"
       },
       {
-        "icon": "paste",
-        "title": "粘贴截图",
-        "text": "复制截图，然后在应用窗口按 `Ctrl+V` 粘贴。也可以直接拖入文件。"
+        "icon": "launch",
+        "title": "网页和链接",
+        "text": "粘贴指向网页、图片或 PDF 的链接。UNscan 会保留网页的正文内容，也支持 Dropbox、Google 云端硬盘、GitHub 和 Wikimedia Commons 的分享链接。"
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "默认模型在普通笔记本电脑上通常每页需要 3–15 秒，使用 CPU 即可。"
       },
       {
-        "icon": "code",
-        "title": "开放源代码",
-        "text": "你可以按 MIT 许可证查看、构建或修改源代码。UNscan 基于 [Docling](https://github.com/docling-project/docling)。"
+        "icon": "paste",
+        "title": "多个文件合并为一个文档",
+        "text": "可以添加最多 50 个文件、截图或链接。用箭头调整顺序，再按列表顺序合并为一个文件。"
       },
       {
         "icon": "chip",
         "title": "选择识别模型",
-        "text": "建议先用快速模型。较难识别的扫描件可尝试精细模型，也可在[模型目录](@models)里了解其他模型。"
+        "text": "在 {ui:model.hare.name} 中，可以选择文字识别引擎和表格模式，或启用公式与代码识别，在 Word 和 ODT 中生成可编辑的公式。遇到较难识别的扫描件，可以试用 {ui:model.turtle.name}，或查看[模型目录](@models)。"
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "三步将截图转换为 Word 或 Excel",
     "steps": [
       {
-        "title": "添加文件",
-        "text": "将文件拖入窗口，点击“选择文件”，或用 `Ctrl+V` 粘贴截图（Mac 上用 `Cmd+V`）。支持 PNG、JPG、GIF、WEBP、电子 PDF 和扫描版 PDF。"
+        "title": "添加文件或链接",
+        "text": "点击 **{ui:drop.choose}** 或 **{ui:sources.add_files}**，也可将文件拖进窗口，或用 `Ctrl+V`（macOS 上用 `Cmd+V`）粘贴截图或链接。也可以在链接栏输入地址后点击 **{ui:link.add}**。用箭头调整顺序。"
       },
       {
         "title": "选择输出格式",
-        "text": "选择 Word、Excel、ODT、ODS、文本或 Markdown，然后开始转换。"
+        "text": "选择 Word、Excel、ODT、ODS、纯文本或 Markdown，然后点击对应格式的转换按钮。"
       },
       {
         "title": "打开转换结果",
-        "text": "UNscan 会在原文件所在的文件夹保存结果，并显示预览。可使用 Word、Excel 或 LibreOffice 打开，也可自行上传至 Google 云端硬盘。"
+        "text": "查看预览，用 Word、Excel 或 LibreOffice 打开文件，也可用 **{ui:done.save_more}** 保存为其他格式。"
       }
     ],
     "note_title": "首次使用",
     "note": "下载快速模型（562 MB）前，应用会征求你的同意。下载完成后就能离线转换。",
     "shots": "应用窗口",
-    "shot_ready": "已选择文件",
+    "shot_ready": "输入列表",
     "shot_done": "转换结果",
-    "alt_ready": "UNscan 中已选中一页扫描件，输出格式为 Word。",
-    "alt_done": "UNscan 显示转换结果，其中包含标题、段落、列表和表格。"
+    "alt_ready": "UNscan 在文件和链接列表中显示一张扫描页，并选中 Word 作为输出格式。",
+    "alt_done": "UNscan 显示转换结果，其中包含标题、段落、列表和表格。",
+    "guide": "查看[使用指南](@guide)，了解安装、设置和命令行用法。"
   },
   "use": {
     "title": "使用示例",
@@ -157,8 +160,8 @@
         "text": "将表格照片或扫描件转为电子表格。数字会保存为数值，可以在公式中使用。"
       },
       {
-        "title": "图片转文本或 Markdown",
-        "text": "从图片中复制文本，或将其保存为 Markdown 便于记笔记。"
+        "title": "网页转 Word",
+        "text": "将网页文章的正文、标题、列表、表格和图片保存到可编辑的 Word 文件。"
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "隐私与联网",
-    "intro": "UNscan 在你的电脑上处理文档。应用在以下四种情况下会联网。",
+    "intro": "UNscan 在本机处理文档，只在五种情况下使用网络。",
     "items": [
       "在你同意下载识别模型时。",
       "只有在设置中启用此选项后，应用才会在打开“添加模型”时从本网站加载模型列表。否则，应用仅提供两个默认模型。",
       "在设置中启用自动检查新版本时，应用会查询 GitHub。这个选项默认关闭。",
-      "打开项目支持窗口时，用于显示 Ko-fi 的捐助表单。"
+      "打开项目支持窗口时，用于显示 Ko-fi 的捐助表单。",
+      "开始转换时，UNscan 会下载你添加的链接以及网页正文中的图片。请求不发送 Cookie、登录凭据或来源页面地址。来自公开链接的跳转和图片请求绝不会访问你的局域网地址。使用系统代理时，UNscan 可以检查本地 DNS 查询结果，但无法核实代理实际连接的服务器。"
     ],
     "outro": "文档始终保留在本机。转换完成后会删除临时文件。应用不收集使用数据或崩溃报告。可查看[许可证和致谢](@licences)或阅读[源代码]({repo})。"
   },
@@ -253,7 +257,9 @@
     "models": "模型目录",
     "home": "首页",
     "no_tracking": "本网站不使用 Cookie 或访问统计工具。",
-    "disclaimer": "UNscan 是独立开源项目，与 IBM、Docling、Microsoft、Google、The Document Foundation 或 Apple 无隶属关系。Word 和 Excel 是 Microsoft 的商标。Google 文档和 Google 表格是 Google LLC 的商标。LibreOffice 是 The Document Foundation 的商标。网站采用 IBM Carbon 设计规范。"
+    "disclaimer": "UNscan 是独立开源项目，与 IBM、Docling、Microsoft、Google、The Document Foundation 或 Apple 无隶属关系。Word 和 Excel 是 Microsoft 的商标。Google 文档和 Google 表格是 Google LLC 的商标。LibreOffice 是 The Document Foundation 的商标。网站采用 IBM Carbon 设计规范。",
+    "guide": "使用指南",
+    "changes": "更新说明"
   },
   "faq": {
     "title": "常见问题",
@@ -268,11 +274,19 @@
       },
       {
         "q": "支持哪些电脑？",
-        "a": "支持 64 位 Windows 10 和 11，以及搭载 Apple 芯片（M1 或更新款）的 Mac。"
+        "a": "支持 64 位 Windows 10 和 11，以及搭载 Apple 芯片（M1 或更新款）的 Mac。Linux 可使用 AppImage（x86_64，glibc 2.35 或更新版本）。"
       },
       {
         "q": "能将扫描版 PDF 转成可编辑的 Word 文档吗？",
         "a": "可以。UNscan 会识别扫描页中的文字，并在处理电子 PDF 时保留原有文字。"
+      },
+      {
+        "q": "可以转换网页吗？",
+        "a": "可以。UNscan 保留正文中的标题、文字、列表、表格和图片。如果网页只能通过 JavaScript 显示内容、阻止自动下载或先要求同意，请在浏览器中将网页保存为 PDF，再转换该 PDF。"
+      },
+      {
+        "q": "可以把多个文件合并成一个文档吗？",
+        "a": "可以。添加最多 50 个文件、截图或链接，用箭头调整次序，然后按列表顺序转换成一个文件。"
       },
       {
         "q": "可以将图片中的表格保存为 Excel 文件吗？",
@@ -356,7 +370,11 @@
       "noto": "野兔、乌龟和咖啡插图",
       "codeformula": "读取公式和代码（可选下载）",
       "latex2mathml": "把公式转换为 Word 和 ODT 中的公式",
-      "ocrmac": "使用 macOS 的文字识别（仅限 Mac）"
+      "ocrmac": "使用 macOS 的文字识别（仅限 Mac）",
+      "beautifulsoup4": "解析 HTML，用于转换网页",
+      "soupsieve": "为 Beautiful Soup 选择 HTML 元素",
+      "easyocr_library": "支持 EasyOCR 识别文字",
+      "pyobjc": "将文字识别引擎连接到 macOS 的 Apple 框架"
     },
     "terms": {
       "pytorch": "BSD-3-Clause 等",
@@ -392,5 +410,123 @@
       "newer": "需要更新版本的应用"
     },
     "generated": "本目录于 {date} 根据 Docling {version} 生成。"
+  },
+  "guide": {
+    "title": "UNscan 使用指南",
+    "meta_title": "UNscan 使用指南：安装、转换、设置与命令行",
+    "intro": "了解如何安装并使用 UNscan，将文件、截图和网页链接合并为一个可编辑的文档。本指南还介绍识别模型和输出格式的设置、转换技巧、命令行示例和常见问题的解决方法。",
+    "contents": "本页目录",
+    "sections": {
+      "install": {
+        "title": "安装",
+        "paragraphs": [
+          "从 [GitHub 发布页]({repo}/releases/latest)下载对应系统的文件。在 Windows 上运行 UNscan-Setup.exe。在搭载 Apple 芯片的 Mac 上打开 UNscan.dmg，再将 UNscan 拖入“应用程序”。",
+          "在 glibc 2.35 或更新版本的 x86_64 Linux 上，下载 UNscan-x86_64.AppImage，用 `chmod +x UNscan-x86_64.AppImage` 添加执行权限后运行。Windows 和 macOS 的[首次启动提示](@home#safe)见首页。"
+        ]
+      },
+      "first-start": {
+        "title": "首次启动",
+        "paragraphs": [
+          "出现下载 {ui:model.hare.name} 模型（562 MB）的提示时，点击 **{ui:models.download}**。模型存放在本机，下载后即可离线转换本地文件。如果暂时跳过，可稍后在 **{ui:header.settings}** 中下载。"
+        ]
+      },
+      "inputs": {
+        "title": "添加要转换的内容",
+        "paragraphs": [
+          "在 **{ui:step.file}** 中点击 **{ui:drop.choose}** 或 **{ui:sources.add_files}**，也可将 PNG、JPG、GIF、WEBP 或 PDF 拖进窗口。用 `Ctrl+V`（macOS 上用 `Cmd+V`）粘贴截图或链接，也可在链接栏输入 HTTP(S) 地址，再点击 **{ui:link.add}**。",
+          "用上下箭头调整顺序，用移除按钮从列表中移除一项。最多可将 50 项按列表顺序合并为一个文件。"
+        ]
+      },
+      "output": {
+        "title": "选择输出",
+        "paragraphs": [
+          "可选 **{ui:format.docx}**（.docx）、**{ui:format.xlsx}**（.xlsx）、**{ui:format.odt}**、**{ui:format.ods}**、**{ui:format.txt}**（.txt）或 **{ui:format.md}**（.md）。填写 **{ui:out.name}**，在 **{ui:out.label}** 旁点击 **{ui:out.change}** 选择文件夹。使用 **{ui:format.preview}** 可先查看结果，稍后再保存。"
+        ]
+      },
+      "convert": {
+        "title": "转换并查看结果",
+        "paragraphs": [
+          "点击对应格式的转换按钮，例如 **{ui:format.convert.docx}**，或点击 **{ui:format.convert.preview}**。查看预览后，可通过 **{ui:done.copy}** 将文字复制到剪贴板。",
+          "文件保存后，可点击 **{ui:done.open}** 或 **{ui:done.show_in_folder}**。用 **{ui:done.save_more}** 保存预览或保存为其他格式，无需再次转换。"
+        ]
+      },
+      "settings": {
+        "title": "设置",
+        "paragraphs": [
+          "在 **{ui:settings.models}** 中先用 **{ui:model.hare.name}**，难以识别的扫描件可以试试 **{ui:model.turtle.name}**。点击 **{ui:settings.edit_model}** 更改模型名称和图片，或点击 **{ui:settings.delete}** 释放空间。开启 **{ui:settings.online_catalog}** 后会显示 **{ui:settings.add_model}**。",
+          "打开 **{ui:model.hare.name} → {ui:settings.fast_options}**，可设置 **{ui:fast.reader}**（标准版或较大的 RapidOCR、EasyOCR，或 Mac 上的 Apple Vision）、**{ui:fast.tables}**（**{ui:fast.tables_accurate}** 或 **{ui:fast.tables_fast}**）和 **{ui:fast.formulas}**。某些选项首次使用时要下载额外组件。",
+          "在 **{ui:settings.appearance}** 中选择 **{ui:settings.theme_system}**、**{ui:settings.theme_light}** 或 **{ui:settings.theme_dark}**。**{ui:settings.auto_update}** 和在线模型列表默认关闭。"
+        ]
+      },
+      "tips": {
+        "title": "提高转换效果",
+        "paragraphs": [
+          "使用清晰、端正的扫描件或截图，并裁掉多余内容。转换表格时选 Excel。启用 **{ui:fast.formulas_on}** 后，Word 和 ODT 中的公式可以编辑，预览也会显示公式。",
+          "网页转换会保留正文、标题、列表、表格和图片。如果网页需要 JavaScript、阻止下载或要求先同意，请用浏览器将网页保存为 PDF，再转换该文件。"
+        ]
+      },
+      "command-line": {
+        "title": "命令行",
+        "paragraphs": [
+          "在源码目录中使用 `--convert`，先写输入路径或链接，最后写输出路径。扩展名决定格式。`--speed hare` 选择快速模型，`--speed turtle` 选择精细模型。`--language` 接受语言代码，例如 `zh-CN`。最后一条示例为快速模型设置文字识别引擎、表格模式和公式识别。"
+        ]
+      },
+      "troubleshooting": {
+        "title": "常见问题",
+        "paragraphs": [
+          "**{ui:error.unreadable}** 试着用能打开该文件的程序重新导出一份。",
+          "**{ui:error.link_refused}** 如果网站阻止下载或要求先同意，请在浏览器中保存为 PDF，再转换该文件。",
+          "**{ui:error.models_missing}** 打开 **{ui:header.settings}** 下载所选模型。如果快速模型的某个组件缺失，请重新下载该组件或换一个选项。",
+          "**{ui:result.no_tables}** 无表格的页面适合用文本文档格式。",
+          "**{ui:error.save_failed}** 在其他程序中关闭该文件，或换一个文件名或可写入的文件夹。"
+        ]
+      },
+      "privacy": {
+        "title": "隐私",
+        "paragraphs": [
+          "本地文件在你的电脑上处理。请查看[应用何时使用网络](@home#privacy)。"
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "更新说明",
+    "meta_title": "UNscan 更新说明：新版功能、改进与问题修复",
+    "intro": "查看 UNscan 各版本的发布说明，了解网页转换、多项输入合并为一个文档、快速模型设置以及在 Word 和 LibreOffice 中编辑公式等功能。",
+    "releases": "在 GitHub 上查看所有版本",
+    "groups": {
+      "new": "新增",
+      "changed": "调整",
+      "fixed": "修复"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**网页和链接。** 粘贴或输入网页、图片或 PDF 的链接。UNscan 在开始转换时下载，保留网页正文的标题、文字、列表、表格和图片，略过导航菜单等内容。支持 Dropbox、Google 云端硬盘、GitHub 和 Wikimedia Commons 的分享链接。",
+            "**多项输入合并为一个文档。** 添加最多 50 个文件、截图和链接，可调整顺序，并合并为 Word、Excel、OpenDocument、纯文本或 Markdown 文件。命令行也支持多个输入：`--convert first.png second.pdf result.docx`。",
+            "**快速模型的选项。** 在 **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}** 中选择标准版或较大的 RapidOCR、EasyOCR 或 Mac 上的 Apple Vision，设置快速或精确的表格模式，并选择是否识别公式和代码。",
+            "**可编辑的公式。** 识别出的公式会转换为 Word 和 LibreOffice 文档中可编辑的公式，预览也会按公式显示。"
+          ],
+          "changed": [
+            "如果网站阻止自动下载或先显示同意页面，UNscan 会提示在浏览器中将网页保存为 PDF。",
+            "开始转换时才下载链接。来自公开网页的图片和跳转绝不会访问你的局域网地址。",
+            "设置中，每个模型的重命名、选项、删除和下载命令在同一行显示。",
+            "名称统一写作 UNscan。"
+          ],
+          "fixed": [
+            "精细模型会保留公式的文字。",
+            "应用随附 EasyOCR 所需库的许可证。"
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "首个版本可将扫描件、截图和 PDF 转换为 Word、Excel、OpenDocument、纯文本或 Markdown，提供快速和精细两种模型以及十种界面语言。",
+        "groups": {}
+      }
+    }
   }
 }

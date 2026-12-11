@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar UNscan | Guía de uso</title>
+<meta name="description" content="Instala UNscan y combina archivos y enlaces en un documento editable. Consulta los ajustes, los consejos y los ejemplos para la línea de comandos.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://steigner.github.io/UNscan/es/guide/">
+<link rel="alternate" hreflang="en" href="https://steigner.github.io/UNscan/guide/">
+<link rel="alternate" hreflang="cs" href="https://steigner.github.io/UNscan/cs/navod/">
+<link rel="alternate" hreflang="de" href="https://steigner.github.io/UNscan/de/guide/">
+<link rel="alternate" hreflang="es" href="https://steigner.github.io/UNscan/es/guide/">
+<link rel="alternate" hreflang="fr" href="https://steigner.github.io/UNscan/fr/guide/">
+<link rel="alternate" hreflang="it" href="https://steigner.github.io/UNscan/it/guide/">
+<link rel="alternate" hreflang="pl" href="https://steigner.github.io/UNscan/pl/guide/">
+<link rel="alternate" hreflang="pt-BR" href="https://steigner.github.io/UNscan/pt-br/guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://steigner.github.io/UNscan/zh-cn/guide/">
+<link rel="alternate" hreflang="ja" href="https://steigner.github.io/UNscan/ja/guide/">
+<link rel="alternate" hreflang="x-default" href="https://steigner.github.io/UNscan/guide/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#161616">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'self'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNscan">
+<meta property="og:title" content="Cómo usar UNscan | Guía de uso">
+<meta property="og:description" content="Instala UNscan y combina archivos y enlaces en un documento editable. Consulta los ajustes, los consejos y los ejemplos para la línea de comandos.">
+<meta property="og:url" content="https://steigner.github.io/UNscan/es/guide/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://steigner.github.io/UNscan/img/social-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UNscan convierte una página escaneada en un documento de Word o una hoja de Excel que puedes editar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<link rel="preload" href="../../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/sections.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://steigner.github.io/UNscan/#website",
+   "url": "https://steigner.github.io/UNscan/",
+   "name": "UNscan",
+   "description": "Conversor gratuito de escaneos a Word y Excel sin conexión para Windows y macOS",
+   "inLanguage": "es"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "UNscan",
+     "item": "https://steigner.github.io/UNscan/es/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cómo usar UNscan",
+     "item": "https://steigner.github.io/UNscan/es/guide/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-repo="Steigner/UNscan" data-windows="UNscan-Setup.exe" data-macos="UNscan.dmg" data-min="100">
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-checkmark" viewBox="0 0 32 32"><path d="M13 24 4 15 5.414 13.586 13 21.171 26.586 7.586 28 9 13 24z"/></symbol><symbol id="i-chevron--down" viewBox="0 0 32 32"><path d="M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z"/></symbol><symbol id="i-logo--github" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16,2a14,14,0,0,0-4.43,27.28c.7.13,1-.3,1-.67s0-1.21,0-2.38c-3.89.84-4.71-1.88-4.71-1.88A3.71,3.71,0,0,0,6.24,22.3c-1.27-.86.1-.85.1-.85A2.94,2.94,0,0,1,8.48,22.9a3,3,0,0,0,4.08,1.16,2.93,2.93,0,0,1,.88-1.87c-3.1-.36-6.37-1.56-6.37-6.92a5.4,5.4,0,0,1,1.44-3.76,5,5,0,0,1,.14-3.7s1.17-.38,3.85,1.43a13.3,13.3,0,0,1,7,0c2.67-1.81,3.84-1.43,3.84-1.43a5,5,0,0,1,.14,3.7,5.4,5.4,0,0,1,1.44,3.76c0,5.38-3.27,6.56-6.39,6.91a3.33,3.33,0,0,1,.95,2.59c0,1.87,0,3.38,0,3.84s.25.81,1,.67A14,14,0,0,0,16,2Z"/></symbol><symbol id="i-translate" viewBox="0 0 32 32"><path d="M27.85,29H30L24,14H21.65l-6,15H17.8l1.6-4h6.85ZM20.2,23l2.62-6.56L25.45,23Z"/><path d="M18,7V5H11V2H9V5H2V7H12.74a14.71,14.71,0,0,1-3.19,6.18A13.5,13.5,0,0,1,7.26,9H5.16a16.47,16.47,0,0,0,3,5.58A16.84,16.84,0,0,1,3,18l.75,1.86A18.47,18.47,0,0,0,9.53,16a16.92,16.92,0,0,0,5.76,3.84L16,18a14.48,14.48,0,0,1-5.12-3.37A17.64,17.64,0,0,0,14.8,7Z"/></symbol></svg>
+<a class="skip" href="#main">Ir al contenido</a><header class="shell"><div class="shell-in"><a class="brand" href="../"><img src="../../favicon.svg" width="24" height="24" alt=""><span>UNscan</span></a><nav class="shell-nav" aria-label="Navegación principal"><a href="../#features">Funciones</a><a href="../#how-it-works">Cómo funciona</a><a href="../models/">Modelos</a><a href="../#faq">Preguntas</a><a href="./">Guía</a></nav><div class="shell-end"><details class="language-picker"><summary class="language-trigger" aria-label="Idioma del sitio web (Español)" title="Idioma del sitio web"><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-translate"/></svg><span class="language-name" lang="es">Español</span><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-chevron--down"/></svg></summary><ul class="language-menu" aria-label="Idioma del sitio web"><li><a href="../../guide/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../cs/navod/" hreflang="cs" lang="cs"><span>Čeština</span></a></li><li><a href="../../de/guide/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="./" hreflang="es" lang="es" aria-current="true"><span>Español</span><svg class="i" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-checkmark"/></svg></a></li><li><a href="../../fr/guide/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../it/guide/" hreflang="it" lang="it"><span>Italiano</span></a></li><li><a href="../../pl/guide/" hreflang="pl" lang="pl"><span>Polski</span></a></li><li><a href="../../pt-br/guide/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../zh-cn/guide/" hreflang="zh-CN" lang="zh-CN"><span>简体中文</span></a></li><li><a href="../../ja/guide/" hreflang="ja" lang="ja"><span>日本語</span></a></li></ul></details><a class="shell-icon" href="https://github.com/Steigner/UNscan" rel="noopener" aria-label="GitHub"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-logo--github"/></svg></a><a class="btn btn-primary btn-sm" href="../#download">Descargar</a></div></div></header><main id="main"><section class="band band-white page-head"><div class="wrap article"><nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="../">UNscan</a></li><li aria-current="page">Cómo usar UNscan</li></ol></nav><h1>Cómo usar UNscan</h1><p class="intro">Instala UNscan y combina archivos y enlaces en un documento editable. Consulta los ajustes, los consejos y los ejemplos para la línea de comandos.</p></div></section><div class="band"><div class="wrap prose article"><nav class="guide-contents" aria-label="En esta página"><h2>En esta página</h2><ul><li><a href="#install">Instalación</a></li><li><a href="#first-start">Primer inicio</a></li><li><a href="#inputs">Añade lo que quieras convertir</a></li><li><a href="#output">Elige la salida</a></li><li><a href="#convert">Convierte y revisa</a></li><li><a href="#settings">Ajustes</a></li><li><a href="#tips">Consejos para obtener buenos resultados</a></li><li><a href="#command-line">Línea de comandos</a></li><li><a href="#troubleshooting">Solución de problemas</a></li><li><a href="#privacy">Privacidad</a></li></ul></nav><section><h2 id="install">Instalación</h2><p>Descarga el archivo correspondiente desde <a href="https://github.com/Steigner/UNscan/releases/latest" rel="noopener">GitHub Releases</a>. En Windows, ejecuta UNscan-Setup.exe. En un Mac con chip de Apple, abre UNscan.dmg y arrastra UNscan a Aplicaciones.</p><p>En Linux x86_64 con glibc 2.35 o posterior, descarga UNscan-x86_64.AppImage, dale permiso de ejecución con <kbd>chmod +x UNscan-x86_64.AppImage</kbd> y ábrelo. Consulta los <a href="../#safe">avisos del primer inicio</a> en Windows y macOS.</p></section><section><h2 id="first-start">Primer inicio</h2><p>Cuando se solicite el modelo Rápido (562 MB), pulsa <strong>Descargar</strong>. El modelo se guarda en tu equipo. Después podrás convertir archivos locales sin conexión. Si pospones la descarga, puedes hacerla más tarde en <strong>Configuración</strong>.</p></section><section><h2 id="inputs">Añade lo que quieras convertir</h2><p>En <strong>Archivos y enlaces</strong>, pulsa <strong>Seleccionar archivos</strong> o <strong>Añadir archivos</strong>, o arrastra archivos PNG, JPG, GIF, WEBP o PDF a la ventana. Pega una captura o enlaces con <kbd>Ctrl+V</kbd> (<kbd>Cmd+V</kbd> en macOS), o escribe una dirección HTTP(S) en el campo y pulsa <strong>Añadir</strong>.</p><p>Usa las flechas para ordenar los elementos y el botón de quitar para borrarlos de la lista. Puedes combinar hasta 50 entradas en un solo archivo en el orden indicado.</p></section><section><h2 id="output">Elige la salida</h2><p>Selecciona <strong>Word</strong> (.docx), <strong>Excel</strong> (.xlsx), <strong>ODT</strong>, <strong>ODS</strong>, <strong>Texto</strong> (.txt) o <strong>Markdown</strong> (.md). Indica el <strong>Nombre del archivo</strong> y usa <strong>Cambiar…</strong> junto a <strong>Guardar en</strong> para elegir la carpeta. Con <strong>Vista previa</strong> puedes ver el resultado y guardarlo después.</p></section><section><h2 id="convert">Convierte y revisa</h2><p>Pulsa el botón para tu formato, por ejemplo <strong>Convertir a Word</strong>, o <strong>Mostrar vista previa</strong>. Revisa la vista previa y pulsa <strong>Copiar texto</strong> para copiar el texto al portapapeles.</p><p>Si ya guardaste el archivo, usa <strong>Abrir archivo</strong> o <strong>Mostrar en la carpeta</strong>. Con <strong>Guardar también como…</strong> puedes guardar la vista previa o añadir otro formato sin repetir la conversión.</p></section><section><h2 id="settings">Ajustes</h2><p>En <strong>Modelos</strong>, empieza con <strong>Rápido</strong>. Para escaneos difíciles prueba <strong>Minucioso (experimental)</strong>. Pulsa <strong>Editar</strong> para cambiar el nombre o la imagen, y <strong>Eliminar</strong> para liberar espacio. Activa <strong>Cargar la lista de modelos más reciente desde el sitio web</strong> para ver <strong>Añadir un modelo…</strong>.</p><p>En <strong>Rápido → Opciones</strong>, elige <strong>Lector de texto</strong> – <strong>Estándar</strong> (RapidOCR), <strong>RapidOCR más grande</strong>, <strong>EasyOCR</strong>, <strong>Reconocimiento de texto de macOS</strong> (Apple Vision) –, <strong>Tablas</strong> (<strong>Preciso</strong> o <strong>Más rápido</strong>) y <strong>Fórmulas y código</strong>. Puede que necesites descargar componentes adicionales una vez.</p><p>En <strong>Apariencia</strong>, elige <strong>Usar tema del sistema</strong>, <strong>Claro</strong> o <strong>Oscuro</strong>. <strong>Buscar nuevas versiones automáticamente</strong> y la descarga de la lista de modelos vienen desactivadas.</p></section><section><h2 id="tips">Consejos para obtener buenos resultados</h2><p>Usa escaneos o capturas nítidos y rectos, y recorta lo que no necesites. Elige Excel para las tablas. Activa <strong>Leer fórmulas y código</strong> para obtener ecuaciones editables en Word y ODT y ver las fórmulas en la vista previa.</p><p>De las páginas web se conservan el texto principal, los títulos, las listas, las tablas y las imágenes. Si la página necesita JavaScript, bloquea la descarga o pide consentimiento, guárdala como PDF en el navegador y convierte el PDF.</p></section><section><h2 id="command-line">Línea de comandos</h2><p>Desde la copia del código fuente, usa <kbd>--convert</kbd> seguido de rutas o enlaces y, al final, la ruta de salida. La extensión indica el formato. <kbd>--speed hare</kbd> elige el modelo rápido y <kbd>--speed turtle</kbd> el minucioso. <kbd>--language</kbd> acepta un código como <kbd>es</kbd>. El último ejemplo ajusta el lector, las tablas y las fórmulas del modelo rápido.</p><pre><code>uv run python -m unscan --convert a.png b.pdf out.docx
+
+uv run python -m unscan --convert https://example.com/ article.odt
+
+uv run python -m unscan --convert scan.png result.docx --speed hare --language es --reader rapidocr_small --tables accurate --formulas</code></pre></section><section><h2 id="troubleshooting">Solución de problemas</h2><p><strong>No se pudo leer el archivo. Intenta abrirlo o selecciona otra imagen u otro PDF.</strong> Exporta una copia nueva desde un programa que pueda abrirlo.</p><p><strong>El sitio web no permitió que UNscan descargara la página. Bloquea las descargas automáticas o solicita tu consentimiento primero. Abre el enlace en el navegador, guarda la página como PDF y convierte ese archivo.</strong> Si la página bloquea las descargas o pide consentimiento, guárdala como PDF en el navegador y convierte el archivo.</p><p><strong>Descarga los modelos necesarios antes de convertir.</strong> Abre <strong>Configuración</strong> y descarga el modelo elegido. Si falta un componente del modelo rápido, vuelve a descargarlo o elige otro.</p><p><strong>No se encontraron tablas. Elige Word para guardar el documento.</strong> Elige un formato de documento de texto para las páginas sin tablas.</p><p><strong>No se pudo guardar el archivo. Ciérralo si está abierto en otra aplicación y vuelve a intentarlo.</strong> Cierra el archivo en el otro programa o elige otro nombre o una carpeta con permiso de escritura.</p></section><section><h2 id="privacy">Privacidad</h2><p>Los archivos locales se procesan en tu equipo. Consulta <a href="../#privacy">cuándo usa internet la aplicación</a>.</p></section></div></div></main><footer class="foot"><div class="wrap foot-grid"><div class="foot-about"><p class="foot-brand">UNscan</p><p>UNscan es un proyecto independiente de código abierto, sin afiliación con IBM, Docling, Microsoft, Google, The Document Foundation ni Apple. Word y Excel son marcas de Microsoft. Documentos y Hojas de cálculo de Google son marcas de Google LLC. LibreOffice es una marca de The Document Foundation. El sitio sigue el sistema de diseño IBM Carbon.</p><p>Este sitio funciona sin cookies ni herramientas de análisis.</p></div><div class="foot-col"><h2>Producto</h2><ul><li><a href="../">Inicio</a></li><li><a href="./">Guía de uso</a></li><li><a href="../changes/">Novedades</a></li><li><a href="../#features">Funciones</a></li><li><a href="../#how-it-works">Cómo funciona</a></li><li><a href="../#faq">Preguntas</a></li><li><a href="../models/">Catálogo de modelos</a></li></ul></div><div class="foot-col"><h2>Proyecto</h2><ul><li><a href="https://github.com/Steigner/UNscan">GitHub</a></li><li><a href="https://github.com/Steigner/UNscan/releases">Versiones</a></li><li><a href="https://github.com/Steigner/UNscan/issues">Informar de un problema</a></li><li><a href="https://github.com/Steigner/UNscan/blob/main/LICENSE">Licencia MIT</a></li><li><a href="../licences/">Licencias y créditos</a></li></ul></div></div></footer>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

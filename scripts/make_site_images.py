@@ -129,9 +129,12 @@ def app_screens(language: str, document: object, scan: Path, sample: Sample, wor
     data = mock_data(language, document, named)
     data["name"] = sample.result_name
     data["folder"] = sample.folder
-    states = [f"{step},{theme}" for step in ("ready", "done") for theme in ("light", "dark")]
+    # The result preview starts folded in the app; the picture shows it open.
+    steps = ("ready", "done,open")
+    states = [f"{step},{theme}" for step in steps for theme in ("light", "dark")]
     for path in take_snapshots(work / "shots", ["1200x760"], states, language, "1.5", data):
-        step, theme = path.name.split("_")[0].split("+")
+        parts = path.name.split("_")[0].split("+")
+        step, theme = parts[0], parts[-1]
         save_web(path, SITE_IMG / f"app-{step}-{theme}-{language}.webp", 1200, 80)
 
 

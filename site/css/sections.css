@@ -16,6 +16,7 @@
 .stats span { padding: 0.125rem 0.625rem; border-radius: 1rem; background: var(--tag-bg); color: var(--tag-text); font-size: 0.8125rem; }
 .stats span:empty { display: none; }
 .hero .textlink { margin-top: 1.5rem; }
+.hero-copy h1, .hero-copy .lead { text-wrap: pretty; }
 @media (min-width: 66rem) {
   .hero { padding-block: 4rem 5rem; }
   .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 9fr); gap: 3.5rem; align-items: center; }
@@ -139,4 +140,21 @@
 @media (min-width: 66rem) {
   .safe { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 4rem; }
   .safe-windows { grid-row: span 2; }
+}
+
+/* ----- guide and release notes ----- */
+.wrap.article { max-width: 56rem; }
+.article section + section, .guide-contents + section, .article > p + section { margin-top: 3rem; }
+.article p + p { margin-top: 0.75rem; }
+.article h3 { margin-top: 1.5rem; }
+.article section ul { list-style: disc; padding-inline-start: 1.25rem; margin-top: 0.5rem; }
+.article li + li { margin-top: 0.5rem; }
+.article h2 time { display: inline-block; font-size: 0.875rem; color: var(--text2); }
+.guide-contents { padding: 1rem 1.25rem; background: var(--layer); border-inline-start: 2px solid var(--link); }
+.guide-contents ul { columns: 2 8.5rem; }
+.guide-contents li { break-inside: avoid; }
+.article kbd { white-space: normal; overflow-wrap: anywhere; }
+.article pre {
+  margin: 1rem 0 0; padding: 1rem; background: var(--layer);
+  white-space: pre-wrap; overflow-wrap: anywhere;
 }

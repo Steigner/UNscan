@@ -2,8 +2,8 @@
 
 The project website is a static site in `site/`, published with GitHub Pages. Its job is to get
 the app downloaded: explain the promise in one screen, show the result, answer the doubts and rank
-in search engines. Home, licences and model catalogue pages are available in all 12 interface
-languages.
+in search engines. The home, user guide, release notes, licences and model catalogue are available
+in all 10 interface languages.
 
 ## What is in `site/`
 
@@ -12,6 +12,8 @@ languages.
 | `index.html`, `<locale>/index.html` | `scripts/build_site.py` | Home pages |
 | `licences/`, `cs/licence/`, `<locale>/licences/` | `scripts/build_site.py` | Component licences |
 | `models/`, `cs/modely/`, `<locale>/models/` | `scripts/build_site.py` | Model catalogue pages rendered from `models.json`. Notes use the page's language, with English as the fallback. |
+| `guide/`, `cs/navod/`, `<locale>/guide/` | `scripts/build_site.py` | User guide |
+| `changes/`, `cs/novinky/`, `<locale>/changes/` | `scripts/build_site.py` | What's new |
 | `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt` | `scripts/build_site.py` | Support files |
 | `css/`, `js/`, `fonts/` | by hand | IBM Carbon look, IBM Plex (OFL), a small script |
 | `img/`, `favicon.*` | `scripts/make_site_images.py` | Scans, app screenshots, social cards |
@@ -29,6 +31,11 @@ without JavaScript. Links to the model catalogue use the current page language.
 - **Website texts:** `scripts/sitegen/locales/<code>.json`, using locale codes such as `pt-BR`.
   A test checks that translations have the same keys. A string can use `**bold**`,
   `` `Ctrl+V` `` for a key or `[words](target)` with a web address, `@page` or `#anchor`.
+  Use `{ui:settings.fast_options}` for an exact app label in the page language.
+- **What's new:** Add the new version first in `changes.versions` in each locale, using
+  `CHANGELOG.md` for the text and ISO date. Use the `new`, `changed` and `fixed` groups as
+  applicable, and keep the same groups and item counts across locales. Update the home
+  `hero.whats_new` line and rebuild the site.
 - **App texts:** `src/unscan/texts/`. Match the English keys and keep named placeholders such as
   `{name}` and `{size}`. Translations can be submitted as ordinary pull requests.
 - **Layout and sections:** `scripts/sitegen/home.py`, `layout.py`, `demo.py`, `subpages.py`.
@@ -47,6 +54,10 @@ After rebuilding `models.json`, run `uv run python scripts/build_site.py` to reg
 `http://localhost:8000/`. Do not open the folder as `file:///.../site/`: a file address has no
 "index.html by default", so the browser lists the folder, and every link of the site
 (`./#features`, `cs/`, `models/`) is a folder address. On GitHub Pages they all work.
+
+Check English and Czech home, guide and release notes in both colour schemes at 390 and 1440 px.
+Headless Edge can clamp the window to about 500 px. Use viewport emulation or a same-origin
+390 px iframe and check the page viewport width when testing mobile.
 
 ## The domain and the name
 

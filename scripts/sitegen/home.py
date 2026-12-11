@@ -53,6 +53,7 @@ def hero(page: Page, texts: Texts) -> str:
         '<div class="hero-copy">'
         f'<h1 id="hero-title">{inline(texts("hero.title"), page)}</h1>'
         f'<p class="lead">{inline(texts("hero.lead"), page)}</p>'
+        f'<p class="small">{inline(texts("hero.whats_new"), page)}</p>'
         f"{download_buttons(texts, 'hero')}"
         f'<p class="dl-mobile" hidden>{texts("hero.mobile")} '
         f'<a href="{mail}">{texts("hero.mobile_link")}</a></p>'
@@ -127,6 +128,7 @@ def how(page: Page, texts: Texts) -> str:
         f'<div><h2 id="how-title">{texts("how.title")}</h2><ol class="steps">{steps}</ol>'
         f'<div class="note" role="note">{icon("information", 20)}<p>'
         f"<strong>{texts('how.note_title')}</strong> {inline(texts('how.note'), page)}</p></div>"
+        f'<p class="small">{inline(texts("how.guide"), page)}</p>'
         f'</div><div class="shots" data-shots data-shot="ready">{switch}'
         f"{_shot(page, texts, 'ready')}{_shot(page, texts, 'done')}</div></div></section>"
     )

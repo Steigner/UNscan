@@ -1,4 +1,4 @@
-"""The smaller pages: licences and credits, the model catalogue and the 404 page."""
+"""The guide, release notes, licences, model catalogue and 404 page."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import json
 from unscan.catalog import CatalogModel, note_for, parse_catalog
 
 from . import seo
-from .config import APP_NAME, SITE_DIR, Page, base_path
+from .config import APP_NAME, RELEASES_URL, SITE_DIR, Page, base_path
 from .layout import CSP, language_picker, shell
 from .licences import COMPONENTS
 from .markup import inline, page_link, plain, sprite
@@ -24,10 +24,12 @@ def _crumbs(page: Page, texts: Texts, label: str) -> str:
     )
 
 
-def _page_head(page: Page, texts: Texts, label: str, title: str, intro: str) -> str:
+def _page_head(
+    page: Page, texts: Texts, label: str, title: str, intro: str, *, wrap: str = "wrap"
+) -> str:
     """Return the top of a sub page: breadcrumbs, the one h1 and an intro."""
     return (
-        '<section class="band band-white page-head"><div class="wrap">'
+        f'<section class="band band-white page-head"><div class="{wrap}">'
         f"{_crumbs(page, texts, label)}<h1>{html.escape(title)}</h1>"
         f'<p class="intro">{inline(intro, page)}</p></div></section>'
     )
@@ -80,6 +82,71 @@ def licences(page: Page, texts: Texts) -> str:
         body=content,
         label=texts("licences.breadcrumb"),
     )
+
+
+_CLI_EXAMPLES = (
+    "uv run python -m unscan --convert a.png b.pdf out.docx",
+    "uv run python -m unscan --convert https://example.com/ article.odt",
+    "uv run python -m unscan --convert scan.png result.docx "
+    "--speed hare --language {language} --reader rapidocr_small --tables accurate --formulas",
+)
+
+
+def _article(page: Page, texts: Texts, content: str) -> str:
+    """Build the shared heading and narrow reading column of a text page."""
+    key = page.key
+    title = texts(f"{key}.title")
+    head = _page_head(page, texts, title, title, texts(f"{key}.intro"), wrap="wrap article")
+    body = head + f'<div class="band"><div class="wrap prose article">{content}</div></div>'
+    return _sub_page(
+        page,
+        texts,
+        title=texts(f"{key}.meta_title"),
+        description=texts(f"{key}.intro"),
+        body=body,
+        label=title,
+    )
+
+
+def guide(page: Page, texts: Texts) -> str:
+    """Build the user guide and its linked table of contents."""
+    sections = texts.raw("guide.sections")
+    links = "".join(
+        f'<li><a href="#{key}">{plain(section["title"])}</a></li>'
+        for key, section in sections.items()
+    )
+    label = plain(texts("guide.contents"))
+    contents = (
+        f'<nav class="guide-contents" aria-label="{label}"><h2>{label}</h2><ul>{links}</ul></nav>'
+    )
+    commands = html.escape("\n\n".join(_CLI_EXAMPLES).format(language=page.lang))
+    examples = f"<pre><code>{commands}</code></pre>"
+    body = []
+    for key, section in sections.items():
+        paragraphs = "".join(f"<p>{inline(text, page)}</p>" for text in section["paragraphs"])
+        example = examples if key == "command-line" else ""
+        body.append(
+            f'<section><h2 id="{key}">{plain(section["title"])}</h2>{paragraphs}{example}</section>'
+        )
+    return _article(page, texts, contents + "".join(body))
+
+
+def changes(page: Page, texts: Texts) -> str:
+    """Build translated release notes, most recent release first."""
+    versions = []
+    for version, release in texts.raw("changes.versions").items():
+        date = plain(release["date"])
+        sections = []
+        for key, entries in release["groups"].items():
+            items = "".join(f"<li>{inline(entry, page)}</li>" for entry in entries)
+            sections.append(f"<h3>{plain(texts(f'changes.groups.{key}'))}</h3><ul>{items}</ul>")
+        summary = f"<p>{inline(release['summary'], page)}</p>" if release["summary"] else ""
+        versions.append(
+            f'<section><h2 id="v{version}">{plain(version)} <time datetime="{date}">'
+            f"{date}</time></h2>{summary}{''.join(sections)}</section>"
+        )
+    link = f'<a href="{RELEASES_URL}" rel="noopener">{plain(texts("changes.releases"))}</a>'
+    return _article(page, texts, f"<p>{link}</p>" + "".join(versions))
 
 
 def runs_in_app(model: CatalogModel) -> str:

@@ -3,7 +3,7 @@
   "skip": "Ir al contenido",
   "meta": {
     "title": "Convertir escaneos a Word y Excel gratis | UNscan",
-    "description": "Convierte escaneos, capturas y PDF en archivos editables de Word y Excel. OCR gratuito y de código abierto para Windows y Mac. Funciona sin conexión.",
+    "description": "Convierte escaneos, capturas, PDF y páginas web en archivos editables de Word y Excel. Combina archivos y enlaces en un documento con OCR gratuito.",
     "image_alt": "UNscan convierte una página escaneada en un documento de Word o una hoja de Excel que puedes editar.",
     "tagline": "Conversor gratuito de escaneos a Word y Excel sin conexión para Windows y macOS",
     "card_title": "Escaneos a Word y Excel",
@@ -15,13 +15,14 @@
     "how": "Cómo funciona",
     "models": "Modelos",
     "faq": "Preguntas",
+    "guide": "Guía",
     "download": "Descargar",
     "language": "Idioma del sitio web",
     "breadcrumb": "Ruta de navegación"
   },
   "hero": {
     "title": "Convierte escaneos, capturas y PDF en archivos editables de Word y Excel",
-    "lead": "Conserva los títulos, las listas y las tablas editables en Word. Guarda las tablas en hojas de cálculo para Excel o Google. Todo se convierte en tu equipo.",
+    "lead": "Añade escaneos, capturas, PDF o enlaces y combínalos en un archivo editable. Conserva los títulos, las listas y las tablas en Word o guarda las tablas en Excel.",
     "download_windows": "Descargar para Windows",
     "download_macos": "Descargar para macOS",
     "also_windows": "También para Windows",
@@ -29,14 +30,15 @@
     "source": "Ver el código en GitHub",
     "facts": [
       "Gratis y de código abierto (licencia MIT)",
-      "Conversión sin conexión, con tus archivos en el equipo",
+      "Convierte archivos locales sin conexión tras la configuración. No se sube nada.",
       "Sin cuenta, marca de agua ni límite de páginas"
     ],
     "version": "Versión {v}",
     "downloads": "{n} descargas",
     "mobile": "Descarga UNscan en un equipo con Windows o en un Mac con chip de Apple.",
     "mobile_link": "Enviarme el enlace por correo",
-    "mobile_subject": "UNscan: conversor gratuito de escaneos a Word y Excel"
+    "mobile_subject": "UNscan: conversor gratuito de escaneos a Word y Excel",
+    "whats_new": "Nuevo en 0.2.0: páginas web y varias entradas en un archivo. [Novedades](@changes)"
   },
   "demo": {
     "label": "Ejemplo de una página escaneada y su conversión a Word",
@@ -86,9 +88,9 @@
         "text": "Tus documentos se quedan en tu equipo. La aplicación funciona sin cuenta, telemetría ni anuncios."
       },
       {
-        "icon": "paste",
-        "title": "Pegar una captura de pantalla",
-        "text": "Copia una captura y pulsa `Ctrl+V` en la ventana. También puedes arrastrar el archivo."
+        "icon": "launch",
+        "title": "Páginas web y enlaces",
+        "text": "Pega un enlace a una página, una imagen o un PDF. UNscan conserva el contenido principal de la página. Admite enlaces compartidos de Dropbox, Google Drive, GitHub y Wikimedia Commons."
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "El modelo predeterminado suele tardar entre 3 y 15 segundos por página. Puedes usarlo sin tarjeta gráfica dedicada."
       },
       {
-        "icon": "code",
-        "title": "Consultar el código fuente",
-        "text": "El código tiene licencia MIT. Puedes revisarlo, compilarlo y modificarlo. UNscan usa [Docling](https://github.com/docling-project/docling)."
+        "icon": "paste",
+        "title": "Varios archivos, un documento",
+        "text": "Combina hasta 50 archivos, capturas y enlaces. Ordénalos con las flechas y conviértelos en un solo archivo."
       },
       {
         "icon": "chip",
         "title": "Elegir un modelo de reconocimiento",
-        "text": "Empieza con Rápido. Prueba Minucioso con escaneos difíciles o elige otro modelo del [catálogo de modelos](@models)."
+        "text": "Con {ui:model.hare.name} puedes elegir el lector de texto y el modo de tablas o activar el reconocimiento de fórmulas y código para obtener ecuaciones editables en Word y ODT. Para escaneos difíciles, prueba {ui:model.turtle.name} o consulta el [catálogo de modelos](@models)."
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "De una captura a Word o Excel en tres pasos",
     "steps": [
       {
-        "title": "Añade el archivo",
-        "text": "Arrástralo a la ventana, pulsa «Seleccionar archivo» o pega una captura con `Ctrl+V` (`Cmd+V` en macOS). Puedes usar PNG, JPG, GIF, WEBP y PDF digitales o escaneados."
+        "title": "Añade archivos o enlaces",
+        "text": "Pulsa **{ui:drop.choose}** o **{ui:sources.add_files}**, arrastra archivos a la ventana o pega una captura o un enlace con `Ctrl+V` (`Cmd+V` en macOS). También puedes escribir la dirección en el campo del enlace y pulsar **{ui:link.add}**. Usa las flechas para cambiar el orden."
       },
       {
         "title": "Elige el formato",
-        "text": "Selecciona Word, Excel, ODT, ODS, texto o Markdown e inicia la conversión."
+        "text": "Elige Word, Excel, ODT, ODS, texto o Markdown y pulsa el botón de conversión para ese formato."
       },
       {
         "title": "Abre el resultado",
-        "text": "UNscan lo guarda junto al original y muestra una vista previa. Ábrelo en Word, Excel o LibreOffice, o súbelo a Google Drive para usar Documentos u Hojas de cálculo de Google."
+        "text": "Revisa la vista previa, abre el archivo en Word, Excel o LibreOffice o usa **{ui:done.save_more}** para guardarlo en otro formato."
       }
     ],
     "note_title": "Primer uso",
     "note": "La aplicación te pide permiso para descargar el modelo Rápido (562 MB). Después puedes convertir archivos sin conexión.",
     "shots": "Ventana de la aplicación",
-    "shot_ready": "Archivo seleccionado",
+    "shot_ready": "Lista de entradas",
     "shot_done": "Resultado",
-    "alt_ready": "UNscan con una página escaneada y Word como formato de salida.",
-    "alt_done": "UNscan muestra el resultado con un título, un párrafo, una lista y una tabla."
+    "alt_ready": "UNscan muestra un escaneo en la lista de archivos y enlaces con Word como formato de salida.",
+    "alt_done": "UNscan muestra el resultado con un título, un párrafo, una lista y una tabla.",
+    "guide": "Consulta la [guía de uso](@guide) para instalar la aplicación, configurarla y usar la línea de comandos."
   },
   "use": {
     "title": "Ejemplos de uso",
@@ -157,8 +160,8 @@
         "text": "Convierte una foto o un escaneo de una tabla en una hoja de cálculo. Los números se guardan como valores numéricos."
       },
       {
-        "title": "Imagen a texto o Markdown",
-        "text": "Copia el texto de una imagen o guárdalo en Markdown para tus notas."
+        "title": "Página web a Word",
+        "text": "Guarda el texto, los títulos, las listas, las tablas y las imágenes de un artículo web en un archivo de Word editable."
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "Privacidad y acceso a Internet",
-    "intro": "UNscan procesa los documentos en tu equipo. Utiliza Internet en cuatro situaciones.",
+    "intro": "UNscan procesa los documentos en tu equipo. Solo usa internet en cinco casos.",
     "items": [
       "Cuando autorizas la descarga de un modelo de reconocimiento.",
       "Solo si activas la opción en Configuración: al abrir «Añadir un modelo», la aplicación carga la lista de modelos desde este sitio web. Si la opción está desactivada, la aplicación solo ofrece sus dos modelos predeterminados.",
       "Cuando activas en Configuración la comprobación de versiones en GitHub. Está desactivada de forma predeterminada.",
-      "Mientras está abierta la ventana de apoyo al proyecto, para mostrar el formulario de Ko-fi."
+      "Mientras está abierta la ventana de apoyo al proyecto, para mostrar el formulario de Ko-fi.",
+      "Al iniciar la conversión, UNscan descarga los enlaces que añadiste y las imágenes del contenido principal. No envía cookies, datos de inicio de sesión ni la dirección de la página de origen. Las redirecciones y las peticiones de imágenes desde un enlace público nunca acceden a direcciones de tu red. Con un proxy del sistema, UNscan puede comprobar los resultados del DNS local, pero no verificar a qué servidor se conecta el proxy."
     ],
     "outro": "Tus documentos se quedan en tu equipo y los archivos temporales se eliminan tras cada conversión. La aplicación funciona sin telemetría ni informes de fallos. Consulta las [licencias y créditos](@licences) o el [código fuente]({repo})."
   },
@@ -253,7 +257,9 @@
     "models": "Catálogo de modelos",
     "home": "Inicio",
     "no_tracking": "Este sitio funciona sin cookies ni herramientas de análisis.",
-    "disclaimer": "UNscan es un proyecto independiente de código abierto, sin afiliación con IBM, Docling, Microsoft, Google, The Document Foundation ni Apple. Word y Excel son marcas de Microsoft. Documentos y Hojas de cálculo de Google son marcas de Google LLC. LibreOffice es una marca de The Document Foundation. El sitio sigue el sistema de diseño IBM Carbon."
+    "disclaimer": "UNscan es un proyecto independiente de código abierto, sin afiliación con IBM, Docling, Microsoft, Google, The Document Foundation ni Apple. Word y Excel son marcas de Microsoft. Documentos y Hojas de cálculo de Google son marcas de Google LLC. LibreOffice es una marca de The Document Foundation. El sitio sigue el sistema de diseño IBM Carbon.",
+    "guide": "Guía de uso",
+    "changes": "Novedades"
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -268,11 +274,19 @@
       },
       {
         "q": "¿En qué equipos funciona?",
-        "a": "En Windows 10 y 11 de 64 bits y en Mac con chip de Apple (M1 o posterior)."
+        "a": "En Windows 10 y 11 de 64 bits y en Mac con chip de Apple (M1 o posterior). En Linux, usa el AppImage (x86_64, glibc 2.35 o posterior)."
       },
       {
         "q": "¿Puedo convertir un PDF escaneado en un Word editable?",
         "a": "Sí. UNscan reconoce el texto de las páginas escaneadas y conserva el texto original de los PDF digitales."
+      },
+      {
+        "q": "¿Puede convertir una página web?",
+        "a": "Sí. Conserva los títulos, el texto, las listas, las tablas y las imágenes del contenido principal. Si la página solo muestra el contenido mediante JavaScript, bloquea las descargas automáticas o pide permiso, guárdala como PDF en el navegador y convierte ese PDF."
+      },
+      {
+        "q": "¿Puedo combinar varios archivos en un documento?",
+        "a": "Sí. Añade hasta 50 archivos, capturas o enlaces. Usa las flechas para ordenarlos y conviértelos en un archivo en ese orden."
       },
       {
         "q": "¿Puedo pasar una tabla de una imagen a Excel?",
@@ -356,7 +370,11 @@
       "noto": "Ilustraciones de liebre, tortuga y café",
       "codeformula": "Lee fórmulas y código (descarga opcional)",
       "latex2mathml": "Convierte fórmulas en ecuaciones para Word y ODT",
-      "ocrmac": "Usa el reconocimiento de texto de macOS (solo Mac)"
+      "ocrmac": "Usa el reconocimiento de texto de macOS (solo Mac)",
+      "beautifulsoup4": "Lee el HTML para convertir páginas web",
+      "soupsieve": "Selecciona elementos HTML para Beautiful Soup",
+      "easyocr_library": "Ayuda al reconocimiento de texto de EasyOCR",
+      "pyobjc": "Conecta el lector de texto con los componentes de Apple en macOS"
     },
     "terms": {
       "pytorch": "BSD-3-Clause y otras",
@@ -392,5 +410,123 @@
       "newer": "Requiere una versión más reciente de la aplicación"
     },
     "generated": "Catálogo generado el {date} a partir de Docling {version}."
+  },
+  "guide": {
+    "title": "Cómo usar UNscan",
+    "meta_title": "Cómo usar UNscan | Guía de uso",
+    "intro": "Instala UNscan y combina archivos y enlaces en un documento editable. Consulta los ajustes, los consejos y los ejemplos para la línea de comandos.",
+    "contents": "En esta página",
+    "sections": {
+      "install": {
+        "title": "Instalación",
+        "paragraphs": [
+          "Descarga el archivo correspondiente desde [GitHub Releases]({repo}/releases/latest). En Windows, ejecuta UNscan-Setup.exe. En un Mac con chip de Apple, abre UNscan.dmg y arrastra UNscan a Aplicaciones.",
+          "En Linux x86_64 con glibc 2.35 o posterior, descarga UNscan-x86_64.AppImage, dale permiso de ejecución con `chmod +x UNscan-x86_64.AppImage` y ábrelo. Consulta los [avisos del primer inicio](@home#safe) en Windows y macOS."
+        ]
+      },
+      "first-start": {
+        "title": "Primer inicio",
+        "paragraphs": [
+          "Cuando se solicite el modelo {ui:model.hare.name} (562 MB), pulsa **{ui:models.download}**. El modelo se guarda en tu equipo. Después podrás convertir archivos locales sin conexión. Si pospones la descarga, puedes hacerla más tarde en **{ui:header.settings}**."
+        ]
+      },
+      "inputs": {
+        "title": "Añade lo que quieras convertir",
+        "paragraphs": [
+          "En **{ui:step.file}**, pulsa **{ui:drop.choose}** o **{ui:sources.add_files}**, o arrastra archivos PNG, JPG, GIF, WEBP o PDF a la ventana. Pega una captura o enlaces con `Ctrl+V` (`Cmd+V` en macOS), o escribe una dirección HTTP(S) en el campo y pulsa **{ui:link.add}**.",
+          "Usa las flechas para ordenar los elementos y el botón de quitar para borrarlos de la lista. Puedes combinar hasta 50 entradas en un solo archivo en el orden indicado."
+        ]
+      },
+      "output": {
+        "title": "Elige la salida",
+        "paragraphs": [
+          "Selecciona **{ui:format.docx}** (.docx), **{ui:format.xlsx}** (.xlsx), **{ui:format.odt}**, **{ui:format.ods}**, **{ui:format.txt}** (.txt) o **{ui:format.md}** (.md). Indica el **{ui:out.name}** y usa **{ui:out.change}** junto a **{ui:out.label}** para elegir la carpeta. Con **{ui:format.preview}** puedes ver el resultado y guardarlo después."
+        ]
+      },
+      "convert": {
+        "title": "Convierte y revisa",
+        "paragraphs": [
+          "Pulsa el botón para tu formato, por ejemplo **{ui:format.convert.docx}**, o **{ui:format.convert.preview}**. Revisa la vista previa y pulsa **{ui:done.copy}** para copiar el texto al portapapeles.",
+          "Si ya guardaste el archivo, usa **{ui:done.open}** o **{ui:done.show_in_folder}**. Con **{ui:done.save_more}** puedes guardar la vista previa o añadir otro formato sin repetir la conversión."
+        ]
+      },
+      "settings": {
+        "title": "Ajustes",
+        "paragraphs": [
+          "En **{ui:settings.models}**, empieza con **{ui:model.hare.name}**. Para escaneos difíciles prueba **{ui:model.turtle.name}**. Pulsa **{ui:settings.edit_model}** para cambiar el nombre o la imagen, y **{ui:settings.delete}** para liberar espacio. Activa **{ui:settings.online_catalog}** para ver **{ui:settings.add_model}**.",
+          "En **{ui:model.hare.name} → {ui:settings.fast_options}**, elige **{ui:fast.reader}** – **{ui:fast.reader_small}** (RapidOCR), **{ui:fast.reader_medium}**, **{ui:fast.reader_easyocr}**, **{ui:fast.reader_vision}** (Apple Vision) –, **{ui:fast.tables}** (**{ui:fast.tables_accurate}** o **{ui:fast.tables_fast}**) y **{ui:fast.formulas}**. Puede que necesites descargar componentes adicionales una vez.",
+          "En **{ui:settings.appearance}**, elige **{ui:settings.theme_system}**, **{ui:settings.theme_light}** o **{ui:settings.theme_dark}**. **{ui:settings.auto_update}** y la descarga de la lista de modelos vienen desactivadas."
+        ]
+      },
+      "tips": {
+        "title": "Consejos para obtener buenos resultados",
+        "paragraphs": [
+          "Usa escaneos o capturas nítidos y rectos, y recorta lo que no necesites. Elige Excel para las tablas. Activa **{ui:fast.formulas_on}** para obtener ecuaciones editables en Word y ODT y ver las fórmulas en la vista previa.",
+          "De las páginas web se conservan el texto principal, los títulos, las listas, las tablas y las imágenes. Si la página necesita JavaScript, bloquea la descarga o pide consentimiento, guárdala como PDF en el navegador y convierte el PDF."
+        ]
+      },
+      "command-line": {
+        "title": "Línea de comandos",
+        "paragraphs": [
+          "Desde la copia del código fuente, usa `--convert` seguido de rutas o enlaces y, al final, la ruta de salida. La extensión indica el formato. `--speed hare` elige el modelo rápido y `--speed turtle` el minucioso. `--language` acepta un código como `es`. El último ejemplo ajusta el lector, las tablas y las fórmulas del modelo rápido."
+        ]
+      },
+      "troubleshooting": {
+        "title": "Solución de problemas",
+        "paragraphs": [
+          "**{ui:error.unreadable}** Exporta una copia nueva desde un programa que pueda abrirlo.",
+          "**{ui:error.link_refused}** Si la página bloquea las descargas o pide consentimiento, guárdala como PDF en el navegador y convierte el archivo.",
+          "**{ui:error.models_missing}** Abre **{ui:header.settings}** y descarga el modelo elegido. Si falta un componente del modelo rápido, vuelve a descargarlo o elige otro.",
+          "**{ui:result.no_tables}** Elige un formato de documento de texto para las páginas sin tablas.",
+          "**{ui:error.save_failed}** Cierra el archivo en el otro programa o elige otro nombre o una carpeta con permiso de escritura."
+        ]
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "paragraphs": [
+          "Los archivos locales se procesan en tu equipo. Consulta [cuándo usa internet la aplicación](@home#privacy)."
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "Novedades",
+    "meta_title": "Novedades de UNscan | Notas de la versión",
+    "intro": "Consulta las versiones de UNscan con conversión de páginas web, varias entradas en un documento, opciones del modelo rápido y ecuaciones editables.",
+    "releases": "Todas las versiones en GitHub",
+    "groups": {
+      "new": "Novedades",
+      "changed": "Cambios",
+      "fixed": "Correcciones"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**Páginas web y enlaces.** Pega o escribe un enlace a una página, una imagen o un PDF. UNscan lo descarga al iniciar la conversión. De una página conserva los títulos, el texto, las listas, las tablas y las imágenes del contenido principal. Omite los menús. Admite enlaces compartidos de Dropbox, Google Drive, GitHub y Wikimedia Commons.",
+            "**Varias entradas, un documento.** Ordena hasta 50 archivos, capturas y enlaces y combínalos en un archivo de Word, Excel, OpenDocument, texto o Markdown. La línea de comandos también admite varias entradas: `--convert first.png second.pdf result.docx`.",
+            "**Opciones del modelo rápido.** En **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}** puedes elegir RapidOCR estándar o más grande, EasyOCR o Apple Vision en Mac, tablas rápidas o precisas y reconocimiento de fórmulas y código.",
+            "**Ecuaciones editables.** Las fórmulas reconocidas pasan a ser ecuaciones editables en Word y LibreOffice. También se muestran como fórmulas en la vista previa."
+          ],
+          "changed": [
+            "Si el sitio bloquea las descargas automáticas o muestra primero una página de consentimiento, UNscan sugiere guardar la página como PDF en el navegador.",
+            "Los enlaces se descargan al iniciar la conversión. Las imágenes y las redirecciones desde una página pública nunca acceden a direcciones de tu red.",
+            "Los ajustes muestran en una fila las acciones de cada modelo: cambiar el nombre, las opciones, eliminar y descargar.",
+            "El nombre se escribe UNscan en todas partes."
+          ],
+          "fixed": [
+            "El modelo minucioso conserva el texto de las fórmulas.",
+            "La aplicación incluye las licencias de las bibliotecas necesarias para EasyOCR."
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "La primera versión convertía escaneos, capturas y PDF a Word, Excel, OpenDocument, texto y Markdown, con dos modelos y una interfaz en diez idiomas.",
+        "groups": {}
+      }
+    }
   }
 }

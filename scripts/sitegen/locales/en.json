@@ -3,7 +3,7 @@
   "skip": "Skip to content",
   "meta": {
     "title": "Free Scan to Word and Excel Converter | UNscan",
-    "description": "Convert scans, screenshots and PDFs to editable Word and Excel files. Free, open-source OCR for Windows and macOS. Convert offline after setup.",
+    "description": "Convert scans, screenshots, PDFs and web pages to editable Word and Excel files. Combine several files and links into one document with free, open-source OCR.",
     "image_alt": "UNscan turns a scanned page into an editable Word document or Excel sheet.",
     "tagline": "Free, offline scan to Word and Excel converter for Windows and macOS",
     "card_title": "Scan to Word and Excel",
@@ -15,13 +15,14 @@
     "how": "How it works",
     "models": "Models",
     "faq": "FAQ",
+    "guide": "Guide",
     "download": "Download",
     "language": "Website language",
     "breadcrumb": "Breadcrumb"
   },
   "hero": {
     "title": "Turn scans, screenshots and PDFs into editable Word and Excel files",
-    "lead": "Keep headings, lists and tables editable in Word. Save tables as spreadsheets for Excel or Google Sheets. Conversion runs on your computer.",
+    "lead": "Add scans, screenshots, PDFs or web links and combine them into one editable file. Keep headings, lists and tables in Word, or save tables as spreadsheets for Excel.",
     "download_windows": "Download for Windows",
     "download_macos": "Download for macOS",
     "also_windows": "Also for Windows",
@@ -29,14 +30,15 @@
     "source": "View the source on GitHub",
     "facts": [
       "Free and open source (MIT licence)",
-      "Works offline. Nothing is uploaded.",
+      "Local files work offline after setup. Nothing is uploaded.",
       "No account, no watermark, no page limit"
     ],
     "version": "Version {v}",
     "downloads": "Downloaded {n} times",
     "mobile": "Download UNscan on your Windows computer or Mac with Apple silicon.",
     "mobile_link": "Email yourself the link",
-    "mobile_subject": "UNscan: free scan to Word and Excel converter"
+    "mobile_subject": "UNscan: free scan to Word and Excel converter",
+    "whats_new": "New in 0.2.0: web pages and several inputs in one file. [What’s new](@changes)"
   },
   "demo": {
     "label": "Example: a scanned page and the Word document made from it",
@@ -86,9 +88,9 @@
         "text": "Your documents never leave your computer. No account, no telemetry, no ads."
       },
       {
-        "icon": "paste",
-        "title": "Paste a screenshot",
-        "text": "Copy a screenshot, press `Ctrl+V` in the window and convert. Files can be dropped on the window too."
+        "icon": "launch",
+        "title": "Web pages and links",
+        "text": "Paste a link to a page, picture or PDF. UNscan keeps the main content of web pages. Share links from Dropbox, Google Drive, GitHub and Wikimedia Commons work too."
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "The default model reads a page in about 3 to 15 seconds on a laptop processor. No graphics card needed."
       },
       {
-        "icon": "code",
-        "title": "Open source",
-        "text": "MIT licence. Read the code, build it yourself, fix it or fork it. It is built on [Docling](https://github.com/docling-project/docling)."
+        "icon": "paste",
+        "title": "Several files, one document",
+        "text": "Combine up to 50 files, screenshots and links. Use the arrows to set the order, then convert them into a single file."
       },
       {
         "icon": "chip",
         "title": "More models if you want them",
-        "text": "Start with Fast. Try Thorough on difficult scans or choose another model from [the model catalogue](@models)."
+        "text": "Start with {ui:model.hare.name}, choose a text reader or table mode, or turn on formula and code recognition for editable equations in Word and ODT. Try {ui:model.turtle.name} on difficult scans, or see [the model catalogue](@models)."
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "From screenshot to Word or Excel in three steps",
     "steps": [
       {
-        "title": "Add your file",
-        "text": "Drop it on the window, click Choose file, or paste a screenshot with `Ctrl+V` (`Cmd+V` on macOS). PNG, JPG, GIF, WEBP and PDF work, digital or scanned."
+        "title": "Add files or links",
+        "text": "Click **{ui:drop.choose}** or **{ui:sources.add_files}**, drop files onto the window, or paste a screenshot or link with `Ctrl+V` (`Cmd+V` on macOS). You can type a URL in the link field and click **{ui:link.add}**. Use the arrows to order the inputs."
       },
       {
         "title": "Choose the output",
-        "text": "Pick Word, Excel, ODT, ODS, Text or Markdown, then press Convert."
+        "text": "Choose Word, Excel, ODT, ODS, Text or Markdown, then press the conversion button for that format."
       },
       {
         "title": "Open the result",
-        "text": "It is saved next to your file and shown in a preview. Open it in Word, Excel or LibreOffice, upload it to Google Drive for Google Docs or Sheets, or use Also save as for another format."
+        "text": "Review the preview, open the file in Word, Excel or LibreOffice, or use **{ui:done.save_more}** to save another format."
       }
     ],
     "note_title": "First start:",
     "note": "The app asks before it downloads the Fast model (562 MB). After that it works offline.",
     "shots": "The app window",
-    "shot_ready": "File chosen",
+    "shot_ready": "Input list",
     "shot_done": "Result",
-    "alt_ready": "UNscan with a scanned page chosen and the Word output selected.",
-    "alt_done": "UNscan showing the converted page: heading, text, list and table."
+    "alt_ready": "UNscan showing a scanned page in the Files and links list with Word selected as the output format.",
+    "alt_done": "UNscan showing the converted page: heading, text, list and table.",
+    "guide": "See the [user guide](@guide) for setup, settings and the command line."
   },
   "use": {
     "title": "What people use it for",
@@ -157,8 +160,8 @@
         "text": "Convert a screenshot or scan of a table into a spreadsheet, with numbers as numbers."
       },
       {
-        "title": "Image to text or Markdown",
-        "text": "Copy the text out of a picture, or save it as Markdown for your notes."
+        "title": "Web page to Word",
+        "text": "Save the text, headings, lists, tables and pictures of a web article in a Word file you can edit."
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "Privacy and internet access",
-    "intro": "UNscan processes your documents on your computer. It uses the internet in four situations.",
+    "intro": "UNscan processes your documents on your computer. It uses the internet in five situations.",
     "items": [
       "When you click Download, to fetch a recognition model.",
       "Only if you switch it on in Settings: when you open Add a model, to load the model list from this website. Otherwise the app offers only its two default models.",
       "Only if you switch it on in Settings: a check for a newer version on GitHub. It is off by default.",
-      "Only while the Support pop-up is open: the Ko-fi donation form."
+      "Only while the Support pop-up is open: the Ko-fi donation form.",
+      "When you start a conversion, UNscan fetches the links you added and pictures in the page’s main content. It sends no cookies, login credentials or referrer. Redirects and picture requests from a public link never reach addresses in your own network. With a system proxy, UNscan can check local DNS results but cannot verify which server the proxy connects to."
     ],
     "outro": "Your documents never leave your computer, temporary files are deleted after each conversion and there is no telemetry or crash reporting. See [licences and credits](@licences) or read the [source code]({repo})."
   },
@@ -253,7 +257,9 @@
     "models": "Model catalogue",
     "home": "Home",
     "no_tracking": "This website sets no cookies and has no analytics.",
-    "disclaimer": "UNscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system."
+    "disclaimer": "UNscan is an independent open-source project. It is not affiliated with or endorsed by IBM, Docling, Microsoft, Google, The Document Foundation or Apple. Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Google Docs and Google Sheets are trademarks of Google LLC. LibreOffice is a trademark of The Document Foundation. The look of this site follows the IBM Carbon design system.",
+    "guide": "User guide",
+    "changes": "What’s new"
   },
   "faq": {
     "title": "Questions people ask",
@@ -268,11 +274,19 @@
       },
       {
         "q": "Which computers does it run on?",
-        "a": "Windows 10 and 11 (64-bit) and Macs with Apple silicon (M1 or newer). Intel Macs, Linux and phones are not supported at the moment."
+        "a": "Windows 10 and 11 (64-bit) and Macs with Apple silicon (M1 or newer). On Linux, use the AppImage (x86_64, glibc 2.35 or newer). Intel Macs and phones are not supported at the moment."
       },
       {
         "q": "Can it turn a scanned PDF into an editable Word file?",
         "a": "Yes. It reads digital and scanned PDFs. Scanned pages always go through text recognition, and digital PDFs keep their exact text."
+      },
+      {
+        "q": "Can it convert a web page?",
+        "a": "Yes. It keeps headings, text, lists, tables and pictures from the main content. If the site shows its content only with JavaScript, blocks automatic downloads or asks for consent first, save the page as a PDF in your browser and convert the PDF."
+      },
+      {
+        "q": "Can I combine several files into one document?",
+        "a": "Yes. Add up to 50 files, screenshots or links in any combination. Change their order with the arrows and convert them into one output file in that order."
       },
       {
         "q": "Can it turn a picture of a table into an Excel file?",
@@ -356,7 +370,11 @@
       "noto": "The hare, turtle and coffee pictures",
       "codeformula": "Reads formulas and code (optional download)",
       "latex2mathml": "Turns formulas into equations for Word and ODT",
-      "ocrmac": "Uses the text recognition of macOS (Mac only)"
+      "ocrmac": "Uses the text recognition of macOS (Mac only)",
+      "beautifulsoup4": "Parses HTML for web page conversion",
+      "soupsieve": "Selects elements in HTML for Beautiful Soup",
+      "easyocr_library": "Supports EasyOCR text recognition",
+      "pyobjc": "Connects the text reader to Apple’s frameworks on macOS"
     },
     "terms": {
       "pytorch": "BSD-3-Clause and others",
@@ -397,5 +415,123 @@
     "title": "Page not found",
     "text": "This page does not exist. Go to the home page to download UNscan.",
     "home": "Go to the home page"
+  },
+  "guide": {
+    "title": "How to use UNscan",
+    "meta_title": "How to use UNscan | User guide",
+    "intro": "Install UNscan, add files or web links, and turn them into one editable document. Find model settings, conversion tips, and command-line examples.",
+    "contents": "On this page",
+    "sections": {
+      "install": {
+        "title": "Install",
+        "paragraphs": [
+          "Get the installer from [GitHub Releases]({repo}/releases/latest). On Windows, run UNscan-Setup.exe. On Apple silicon Macs, open UNscan.dmg and drag UNscan to Applications.",
+          "On x86_64 Linux with glibc 2.35 or newer, download UNscan-x86_64.AppImage, make it executable with `chmod +x UNscan-x86_64.AppImage`, then run it. See [first-start warnings](@home#safe) for Windows and macOS."
+        ]
+      },
+      "first-start": {
+        "title": "First start",
+        "paragraphs": [
+          "Choose **{ui:models.download}** when asked to download the {ui:model.hare.name} model (562 MB). It is stored on your computer, so you can convert local files offline after setup. If you skip the download, you can start it later from **{ui:header.settings}**."
+        ]
+      },
+      "inputs": {
+        "title": "Add what to convert",
+        "paragraphs": [
+          "In **{ui:step.file}**, use **{ui:drop.choose}** or **{ui:sources.add_files}**, or drop PNG, JPG, GIF, WEBP or PDF files anywhere in the window. Paste a screenshot or links with `Ctrl+V` (`Cmd+V` on macOS), or type an HTTP(S) address in the link field and press **{ui:link.add}**.",
+          "Use the up and down arrows to reorder entries and the remove button to take one out. Up to 50 inputs are combined in list order into one file."
+        ]
+      },
+      "output": {
+        "title": "Choose the output",
+        "paragraphs": [
+          "Select **{ui:format.docx}** (.docx), **{ui:format.xlsx}** (.xlsx), **{ui:format.odt}**, **{ui:format.ods}**, **{ui:format.txt}** (.txt) or **{ui:format.md}** (.md). Set the **{ui:out.name}** and use **{ui:out.change}** next to **{ui:out.label}** to pick the folder. Choose **{ui:format.preview}** to read the result first and save it later."
+        ]
+      },
+      "convert": {
+        "title": "Convert and review",
+        "paragraphs": [
+          "Press the conversion button for your format, such as **{ui:format.convert.docx}**, or **{ui:format.convert.preview}**. Review the preview and use **{ui:done.copy}** to put the text on your clipboard.",
+          "For a saved file, choose **{ui:done.open}** or **{ui:done.show_in_folder}**. Use **{ui:done.save_more}** to save another format or save a preview without converting again."
+        ]
+      },
+      "settings": {
+        "title": "Settings",
+        "paragraphs": [
+          "Under **{ui:settings.models}**, start with **{ui:model.hare.name}**. Try **{ui:model.turtle.name}** on difficult scans. Use **{ui:settings.edit_model}** to change a model’s name and picture or **{ui:settings.delete}** to free space. Turn on **{ui:settings.online_catalog}** to see **{ui:settings.add_model}**.",
+          "Under **{ui:model.hare.name} → {ui:settings.fast_options}**, choose **{ui:fast.reader}** – **{ui:fast.reader_small}** (RapidOCR), **{ui:fast.reader_medium}**, **{ui:fast.reader_easyocr}**, **{ui:fast.reader_vision}** (Apple Vision) –, **{ui:fast.tables}** (**{ui:fast.tables_accurate}** or **{ui:fast.tables_fast}**), and **{ui:fast.formulas}**. Extra model parts may need a one-time download.",
+          "In **{ui:settings.appearance}**, choose **{ui:settings.theme_system}**, **{ui:settings.theme_light}** or **{ui:settings.theme_dark}**. **{ui:settings.auto_update}** and the model list switch are off by default."
+        ]
+      },
+      "tips": {
+        "title": "Tips for good results",
+        "paragraphs": [
+          "Use sharp, straight scans or screenshots and crop out the parts you do not need. Choose Excel for tables. Enable **{ui:fast.formulas_on}** for editable equations in Word and ODT and formulas in the preview.",
+          "For web pages, UNscan keeps the main text, headings, lists, tables and pictures. If the content requires JavaScript, the site blocks the download or a consent screen appears, save the page as a PDF in your browser and convert that file."
+        ]
+      },
+      "command-line": {
+        "title": "Command line",
+        "paragraphs": [
+          "From the source checkout, use `--convert` with paths or links followed by one output path. The file extension selects the format. `--speed hare` selects Fast and `--speed turtle` selects Thorough. `--language` takes a language code, such as `en`. The last example sets the Fast reader, table mode and formula recognition."
+        ]
+      },
+      "troubleshooting": {
+        "title": "Troubleshooting",
+        "paragraphs": [
+          "**{ui:error.unreadable}** For a damaged file, export a fresh copy from the app that opens it.",
+          "**{ui:error.link_refused}** If the site blocks automatic downloads or asks for consent, save the page as PDF in your browser and convert that file.",
+          "**{ui:error.models_missing}** Open **{ui:header.settings}** and download the selected model. If a Fast option is missing, download it again or select a different option.",
+          "**{ui:result.no_tables}** Use a text-document format for pages without tables.",
+          "**{ui:error.save_failed}** Close the file in the other program or choose a different name or a writable folder."
+        ]
+      },
+      "privacy": {
+        "title": "Privacy",
+        "paragraphs": [
+          "Local files are processed on your computer. Read [when the app uses the internet](@home#privacy)."
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "What’s new",
+    "meta_title": "What’s new in UNscan | Release notes",
+    "intro": "Read the release notes for UNscan, including web page conversion, multiple inputs in one document, Fast model options and editable equations.",
+    "releases": "All GitHub releases",
+    "groups": {
+      "new": "New",
+      "changed": "Changed",
+      "fixed": "Fixed"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**Web pages and links.** Paste or type a link to a web page, picture or PDF. UNscan downloads it when you start conversion. From a web page it keeps the main headings, text, lists, tables and pictures and leaves out menus. Share links from Dropbox, Google Drive, GitHub and Wikimedia Commons work too.",
+            "**Several inputs, one document.** Reorder up to 50 files, screenshots and links and combine them into one Word, Excel, OpenDocument, text or Markdown file. The command line also accepts several inputs: `--convert first.png second.pdf result.docx`.",
+            "**Options of the Fast model.** Under **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}**, choose standard or larger RapidOCR, EasyOCR or Apple Vision on a Mac, fast or accurate tables, and whether to recognise formulas and code.",
+            "**Real equations.** Recognised formulas become editable equations in Word and LibreOffice documents. The preview displays them as formulas."
+          ],
+          "changed": [
+            "If a website blocks automatic downloads or shows a consent page first, UNscan suggests saving the page as a PDF in your browser.",
+            "Links are downloaded only when you start conversion. Pictures and redirects from a public page never reach addresses in your own network.",
+            "Settings put each model’s commands in one row: edit its name, change options, delete or download.",
+            "The name is written UNscan everywhere."
+          ],
+          "fixed": [
+            "The Thorough model keeps the text of formulas.",
+            "The app ships with the licences of the libraries EasyOCR needs."
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "The first release converted scans, screenshots and PDFs to Word, Excel, OpenDocument, text and Markdown, with the Fast and Thorough models and an interface in 10 languages.",
+        "groups": {}
+      }
+    }
   }
 }

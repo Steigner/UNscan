@@ -3,7 +3,7 @@
   "skip": "本文へ移動",
   "meta": {
     "title": "スキャンを Word・Excel に変換する無料 OCR | UNscan",
-    "description": "スキャン、スクリーンショット、PDF を編集できる Word・Excel ファイルに変換。Windows と Mac 向けの無料オープンソース OCR。モデルの取得後はオフラインで使えます。",
+    "description": "スキャン、スクリーンショット、PDF、ウェブページを、編集できる Word や Excel ファイルに変換。無料のオープンソース OCR で、複数のファイルやリンクを一つの文書にまとめられます。",
     "image_alt": "UNscan でスキャンしたページを編集可能な Word 文書や Excel シートに変換できます。",
     "tagline": "Windows と macOS で使える、無料のオフライン Word・Excel 変換ツール",
     "card_title": "スキャンを Word・Excel に",
@@ -15,13 +15,14 @@
     "how": "使い方",
     "models": "モデル",
     "faq": "よくある質問",
+    "guide": "使い方",
     "download": "ダウンロード",
     "language": "サイトの言語",
     "breadcrumb": "パンくずリスト"
   },
   "hero": {
     "title": "スキャン、スクリーンショット、PDF を編集できる Word・Excel に変換",
-    "lead": "Word で見出し、リスト、表をそのまま編集できます。表は Excel や Google スプレッドシートで開ける形式で保存できます。処理はお使いのコンピューターで行われます。",
+    "lead": "スキャン、スクリーンショット、PDF やウェブリンクを追加して、一つの編集できるファイルにまとめられます。Word で見出し、リスト、表を編集したり、表を Excel 用に保存したりできます。",
     "download_windows": "Windows 版をダウンロード",
     "download_macos": "macOS 版をダウンロード",
     "also_windows": "Windows 版",
@@ -29,14 +30,15 @@
     "source": "GitHub でソースコードを見る",
     "facts": [
       "無料のオープンソース（MIT ライセンス）",
-      "オフラインで変換。ファイルは手元に残ります。",
+      "セットアップ後はローカルファイルをオフラインで変換できます。ファイルはアップロードされません。",
       "アカウント不要、透かしなし、ページ数の制限なし"
     ],
     "version": "バージョン {v}",
     "downloads": "ダウンロード {n} 回",
     "mobile": "Windows PC または Apple シリコン搭載の Mac で UNscan をダウンロードしてください。",
     "mobile_link": "リンクをメールで送る",
-    "mobile_subject": "UNscan、スキャンを Word・Excel に変換する無料ツール"
+    "mobile_subject": "UNscan、スキャンを Word・Excel に変換する無料ツール",
+    "whats_new": "0.2.0 では、ウェブページの変換と複数の入力の結合が可能になりました。[新機能を見る](@changes)"
   },
   "demo": {
     "label": "スキャンしたページと変換後の Word 文書の例",
@@ -86,9 +88,9 @@
         "text": "文書はお使いのコンピューターに保存されます。アカウント登録、利用状況の送信、広告はありません。"
       },
       {
-        "icon": "paste",
-        "title": "スクリーンショットを貼り付け",
-        "text": "スクリーンショットをコピーしてアプリのウィンドウで `Ctrl+V` を押します。ファイルをドラッグすることもできます。"
+        "icon": "launch",
+        "title": "ウェブページとリンク",
+        "text": "ウェブページ、画像、PDF のリンクを貼り付けると、ウェブページの主要な内容を取り込めます。Dropbox、Google ドライブ、GitHub、Wikimedia Commons の共有リンクにも対応します。"
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "標準モデルは一般的なノートパソコンで 1 ページあたり約 3～15 秒かかります。CPU だけで動作します。"
       },
       {
-        "icon": "code",
-        "title": "オープンソース",
-        "text": "MIT ライセンスのもとでコードを確認、ビルド、変更できます。UNscan は [Docling](https://github.com/docling-project/docling) を使用しています。"
+        "icon": "paste",
+        "title": "複数のファイルを一つの文書に",
+        "text": "ファイル、スクリーンショット、リンクを最大 50 件まで追加できます。矢印で順序を変え、リストの順に一つのファイルに変換します。"
       },
       {
         "icon": "chip",
         "title": "認識モデルを選べる",
-        "text": "まずは高速モデルをお使いください。読み取りにくいスキャンには詳細モデルを試したり、[モデル一覧](@models)から別のモデルを選んだりできます。"
+        "text": "{ui:model.hare.name}では文字認識エンジンや表の認識モードを選べます。数式とコードの認識を有効にすると、Word や ODT で編集できる数式を作れます。読み取りにくいスキャンは {ui:model.turtle.name} で試すか、[モデルカタログ](@models)をご覧ください。"
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "スクリーンショットを Word・Excel に変換する手順",
     "steps": [
       {
-        "title": "ファイルを追加",
-        "text": "ファイルをドロップするか「ファイルを選択」を押します。スクリーンショットは `Ctrl+V`（Mac では `Cmd+V`）で貼り付けできます。PNG、JPG、GIF、WEBP、デジタル PDF、スキャン PDF に対応しています。"
+        "title": "ファイルやリンクを追加",
+        "text": "**{ui:drop.choose}** または **{ui:sources.add_files}** を押すか、ファイルをウィンドウにドロップします。スクリーンショットやリンクは `Ctrl+V`（macOS は `Cmd+V`）で貼り付けられます。入力欄に URL を入力して **{ui:link.add}** を押すこともできます。矢印で順序を変更できます。"
       },
       {
         "title": "出力形式を選択",
-        "text": "Word、Excel、ODT、ODS、テキスト、Markdown のいずれかを選んで変換を開始します。"
+        "text": "Word、Excel、ODT、ODS、テキスト、Markdown から形式を選び、対応する変換ボタンを押します。"
       },
       {
         "title": "結果を開く",
-        "text": "プレビューが表示され、元のファイルと同じフォルダーに保存されます。Word、Excel、LibreOffice で開けます。Google ドキュメントなどで使う場合は Google ドライブにアップロードしてください。"
+        "text": "プレビューを確認し、Word、Excel、LibreOffice でファイルを開きます。別の形式で保存するには **{ui:done.save_more}** を使います。"
       }
     ],
     "note_title": "初回の起動",
     "note": "高速モデル（562 MB）のダウンロード前に確認画面が表示されます。取得後はオフラインで変換できます。",
     "shots": "アプリ画面",
-    "shot_ready": "ファイル選択後",
+    "shot_ready": "入力リスト",
     "shot_done": "変換結果",
-    "alt_ready": "スキャンしたページを選択し、出力形式を Word にした UNscan の画面。",
-    "alt_done": "見出し、段落、リスト、表を含む変換結果を表示した UNscan の画面。"
+    "alt_ready": "ファイルとリンクのリストにスキャンしたページがあり、出力形式に Word が選ばれている UNscan の画面。",
+    "alt_done": "見出し、段落、リスト、表を含む変換結果を表示した UNscan の画面。",
+    "guide": "インストール、設定、コマンドラインの使い方は[ユーザーガイド](@guide)をご覧ください。"
   },
   "use": {
     "title": "活用例",
@@ -157,8 +160,8 @@
         "text": "表の写真やスキャンを表計算ファイルに変換できます。数値は計算に使えます。"
       },
       {
-        "title": "画像をテキストや Markdown に",
-        "text": "画像の文字をコピーしたり、メモ用に Markdown で保存したりできます。"
+        "title": "ウェブページを Word に",
+        "text": "ウェブ記事の本文、見出し、リスト、表、画像を、編集できる Word ファイルに保存できます。"
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "プライバシーとインターネット接続",
-    "intro": "UNscan は文書をお使いのコンピューターで処理します。インターネット接続を使う場面は次の 4 つです。",
+    "intro": "UNscan はお使いのコンピューターで文書を処理します。インターネットに接続するのは次の 5 つの場合です。",
     "items": [
       "認識モデルのダウンロードを許可したとき。",
       "設定で有効にした場合のみ、「モデルを追加」を開くと、このウェブサイトからモデル一覧を読み込みます。それ以外の場合、アプリが提供するのは既定の2つのモデルだけです。",
       "設定で GitHub の新しいバージョンを確認する機能を有効にしたとき。初期設定では無効です。",
-      "プロジェクト支援のウィンドウを開いている間に、Ko-fi のフォームを表示するとき。"
+      "プロジェクト支援のウィンドウを開いている間に、Ko-fi のフォームを表示するとき。",
+      "変換を開始すると、追加したリンクとページの主要な内容に含まれる画像を取得します。Cookie、ログイン情報、参照元 URL は送信しません。公開リンクからのリダイレクトや画像の取得で、ローカルネットワーク内のアドレスにアクセスすることはありません。システムプロキシを使う場合、端末の DNS が返す結果は確認できますが、プロキシが実際に接続するサーバーは確認できません。"
     ],
     "outro": "文書は手元のコンピューターに残ります。一時ファイルは変換後に削除され、利用状況やクラッシュレポートは送信されません。[ライセンスとクレジット](@licences)や[ソースコード]({repo})をご覧ください。"
   },
@@ -253,7 +257,9 @@
     "models": "モデル一覧",
     "home": "ホーム",
     "no_tracking": "このサイトは Cookie やアクセス解析を使用しません。",
-    "disclaimer": "UNscan は独立したオープンソースプロジェクトです。IBM、Docling、Microsoft、Google、The Document Foundation、Apple との提携はありません。Word と Excel は Microsoft の商標です。Google ドキュメントとスプレッドシートは Google LLC の商標、LibreOffice は The Document Foundation の商標です。サイトのデザインは IBM Carbon に基づいています。"
+    "disclaimer": "UNscan は独立したオープンソースプロジェクトです。IBM、Docling、Microsoft、Google、The Document Foundation、Apple との提携はありません。Word と Excel は Microsoft の商標です。Google ドキュメントとスプレッドシートは Google LLC の商標、LibreOffice は The Document Foundation の商標です。サイトのデザインは IBM Carbon に基づいています。",
+    "guide": "ユーザーガイド",
+    "changes": "新機能"
   },
   "faq": {
     "title": "よくある質問",
@@ -268,11 +274,19 @@
       },
       {
         "q": "どのコンピューターで使えますか？",
-        "a": "Windows 10 と 11（64 ビット）、および Apple シリコン（M1 以降）搭載の Mac に対応しています。"
+        "a": "Windows 10 と 11（64 ビット）、および Apple シリコン（M1 以降）搭載の Mac に対応しています。Linux では AppImage を利用できます（x86_64、glibc 2.35 以降）。"
       },
       {
         "q": "スキャン PDF を編集できる Word 文書にできますか？",
         "a": "はい。スキャンしたページには文字認識を行います。デジタル PDF に含まれる既存のテキストは保持されます。"
+      },
+      {
+        "q": "ウェブページを変換できますか？",
+        "a": "はい。主要な内容の見出し、本文、リスト、表、画像を保持します。JavaScript がないと内容が表示されない場合や、自動ダウンロードが拒否されたり同意画面が表示されたりする場合は、ブラウザーでページを PDF として保存し、その PDF を変換してください。"
+      },
+      {
+        "q": "複数のファイルを一つの文書にまとめられますか？",
+        "a": "はい。ファイル、スクリーンショット、リンクを最大 50 件まで追加できます。矢印で順序を変え、リストの順に一つのファイルに変換できます。"
       },
       {
         "q": "画像に写った表を Excel に保存できますか？",
@@ -356,7 +370,11 @@
       "noto": "ウサギ、カメ、コーヒーの画像",
       "codeformula": "追加でダウンロードできる数式とコードの読み取り",
       "latex2mathml": "数式を Word と ODT の数式に変換する",
-      "ocrmac": "macOS の文字認識を使う（Mac のみ）"
+      "ocrmac": "macOS の文字認識を使う（Mac のみ）",
+      "beautifulsoup4": "ウェブページ変換のために HTML を解析",
+      "soupsieve": "Beautiful Soup で使う HTML の要素を選択",
+      "easyocr_library": "EasyOCR の文字認識を支援",
+      "pyobjc": "macOS で文字認識を Apple のフレームワークに接続"
     },
     "terms": {
       "pytorch": "BSD-3-Clause など",
@@ -392,5 +410,123 @@
       "newer": "新しいバージョンのアプリが必要"
     },
     "generated": "Docling {version} のデータをもとに {date} に作成。"
+  },
+  "guide": {
+    "title": "UNscan の使い方",
+    "meta_title": "UNscan の使い方 | ユーザーガイド",
+    "intro": "UNscan をインストールし、ファイルやウェブリンクを一つの編集できる文書にまとめる方法を紹介します。モデルの設定、変換のコツ、コマンドラインの例、トラブルへの対処も確認できます。",
+    "contents": "このページの目次",
+    "sections": {
+      "install": {
+        "title": "インストール",
+        "paragraphs": [
+          "[GitHub のリリース]({repo}/releases/latest)からお使いの OS 用のファイルをダウンロードします。Windows では UNscan-Setup.exe を実行します。Apple シリコン搭載の Mac では UNscan.dmg を開き、UNscan を「アプリケーション」にドラッグします。",
+          "glibc 2.35 以降の x86_64 Linux では、UNscan-x86_64.AppImage をダウンロードし、`chmod +x UNscan-x86_64.AppImage` で実行権限を付けて起動します。Windows と macOS の[初回起動時の警告](@home#safe)もご覧ください。"
+        ]
+      },
+      "first-start": {
+        "title": "初回起動",
+        "paragraphs": [
+          "{ui:model.hare.name}モデル（562 MB）の確認画面で **{ui:models.download}** を選びます。モデルはコンピューターに保存され、その後はローカルファイルをオフラインで変換できます。後でダウンロードする場合は **{ui:header.settings}** を開きます。"
+        ]
+      },
+      "inputs": {
+        "title": "変換するものを追加",
+        "paragraphs": [
+          "**{ui:step.file}** で **{ui:drop.choose}** または **{ui:sources.add_files}** を押すか、PNG、JPG、GIF、WEBP、PDF をウィンドウにドロップします。スクリーンショットやリンクを `Ctrl+V`（macOS は `Cmd+V`）で貼り付けるか、HTTP(S) アドレスを入力欄に入力して **{ui:link.add}** を押します。",
+          "上下の矢印で並べ替え、削除ボタンで項目を取り除けます。最大 50 件の入力を、リストの順に一つのファイルにまとめられます。"
+        ]
+      },
+      "output": {
+        "title": "出力を選ぶ",
+        "paragraphs": [
+          "**{ui:format.docx}**（.docx）、**{ui:format.xlsx}**（.xlsx）、**{ui:format.odt}**、**{ui:format.ods}**、**{ui:format.txt}**（.txt）、**{ui:format.md}**（.md）のいずれかを選びます。**{ui:out.name}** を指定し、**{ui:out.label}** の **{ui:out.change}** でフォルダーを選びます。**{ui:format.preview}** なら、結果を確認してから保存できます。"
+        ]
+      },
+      "convert": {
+        "title": "変換と結果の確認",
+        "paragraphs": [
+          "**{ui:format.convert.docx}** など、選んだ形式の変換ボタンを押します。保存せずに確認するなら **{ui:format.convert.preview}** を選びます。プレビューを確認し、**{ui:done.copy}** で文字をクリップボードにコピーできます。",
+          "保存済みのファイルには **{ui:done.open}** または **{ui:done.show_in_folder}** を使います。**{ui:done.save_more}** では、再変換せずにプレビューを保存したり別の形式で保存したりできます。"
+        ]
+      },
+      "settings": {
+        "title": "設定",
+        "paragraphs": [
+          "**{ui:settings.models}** では、まず **{ui:model.hare.name}** を使います。読み取りにくいスキャンには **{ui:model.turtle.name}** を試せます。**{ui:settings.edit_model}** でモデルの名前と画像を変更し、**{ui:settings.delete}** で空き容量を増やせます。**{ui:settings.online_catalog}** を有効にすると **{ui:settings.add_model}** が表示されます。",
+          "**{ui:model.hare.name} → {ui:settings.fast_options}** で **{ui:fast.reader}**（標準版または大型の RapidOCR、EasyOCR、Mac の Apple Vision）、**{ui:fast.tables}**（**{ui:fast.tables_accurate}** または **{ui:fast.tables_fast}**）、**{ui:fast.formulas}** を選べます。一部のオプションには初回ダウンロードが必要です。",
+          "**{ui:settings.appearance}** では **{ui:settings.theme_system}**、**{ui:settings.theme_light}**、**{ui:settings.theme_dark}** を選べます。**{ui:settings.auto_update}** とウェブサイトからのモデル一覧の取得は初期設定ではオフです。"
+        ]
+      },
+      "tips": {
+        "title": "きれいに変換するコツ",
+        "paragraphs": [
+          "鮮明で傾きのないスキャンやスクリーンショットを使い、不要な部分を切り取ります。表には Excel を選びます。**{ui:fast.formulas_on}** を有効にすると、Word や ODT で数式を編集でき、プレビューにも数式が表示されます。",
+          "ウェブページでは主要な本文、見出し、リスト、表、画像が保持されます。JavaScript が必要なページ、ダウンロードを拒否するサイト、同意画面が出るサイトは、ブラウザーで PDF として保存してから変換してください。"
+        ]
+      },
+      "command-line": {
+        "title": "コマンドライン",
+        "paragraphs": [
+          "ソースコードのフォルダーで `--convert` に入力のパスやリンクを並べ、最後に出力先のパスを指定します。出力形式は拡張子で決まります。`--speed hare` は高速モデル、`--speed turtle` は精密モデルです。`--language` には `ja` などの言語コードを指定します。最後の例では高速モデルの文字認識、表のモード、数式の認識を指定します。"
+        ]
+      },
+      "troubleshooting": {
+        "title": "トラブル対処",
+        "paragraphs": [
+          "**{ui:error.unreadable}** ファイルを開けるアプリで新しいコピーを書き出してください。",
+          "**{ui:error.link_refused}** サイトがダウンロードを拒否するか同意を求める場合は、ブラウザーでページを PDF として保存し、変換してください。",
+          "**{ui:error.models_missing}** **{ui:header.settings}** で選んだモデルをダウンロードしてください。高速モデルの追加部品が足りない場合は、入れ直すか別のオプションを選びます。",
+          "**{ui:result.no_tables}** 表がないページにはテキスト文書用の形式を選びます。",
+          "**{ui:error.save_failed}** 別のアプリで開いているファイルを閉じるか、別の名前や書き込み可能なフォルダーに保存します。"
+        ]
+      },
+      "privacy": {
+        "title": "プライバシー",
+        "paragraphs": [
+          "ローカルファイルはお使いのコンピューターで処理されます。[アプリがインターネットに接続する場合](@home#privacy)をご覧ください。"
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "新機能",
+    "meta_title": "UNscan の新機能 | リリースノート",
+    "intro": "UNscan のリリースノートをご覧ください。ウェブページの変換、複数の入力を一つの文書にまとめる方法、高速モデルのオプション、編集できる数式などの新機能を紹介します。",
+    "releases": "GitHub のすべてのリリース",
+    "groups": {
+      "new": "新機能",
+      "changed": "変更",
+      "fixed": "修正"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**ウェブページとリンク。** ページ、画像、PDF のリンクを貼り付けるか入力します。UNscan は変換を開始したときにダウンロードします。ウェブページでは、主要な見出し、本文、リスト、表、画像を残し、メニューなどを除きます。Dropbox、Google ドライブ、GitHub、Wikimedia Commons の共有リンクにも対応します。",
+            "**複数の入力を一つの文書に。** ファイル、スクリーンショット、リンクを最大 50 件まで並べ替え、Word、Excel、OpenDocument、テキスト、Markdown の一つのファイルにまとめられます。コマンドラインでも複数の入力を指定できます。`--convert first.png second.pdf result.docx`",
+            "**高速モデルのオプション。** **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}** で標準版または大型の RapidOCR、EasyOCR、Mac の Apple Vision を選べます。表の速度と精度の切り替えや、数式とコードの認識も設定できます。",
+            "**編集できる数式。** 認識された数式は Word と LibreOffice で編集できる数式になります。プレビューにも数式として表示されます。"
+          ],
+          "changed": [
+            "サイトが自動ダウンロードを拒否するか、先に同意画面を表示する場合は、ブラウザーでページを PDF として保存するよう案内します。",
+            "リンクは変換開始時にだけ取得します。公開ページの画像やリダイレクトからローカルネットワークのアドレスにアクセスすることはありません。",
+            "設定では、モデル名の変更、オプション、削除、ダウンロードの操作をモデルごとに一行で表示します。",
+            "名前の表記をすべて UNscan に統一しました。"
+          ],
+          "fixed": [
+            "精密モデルで数式の文字が保持されます。",
+            "EasyOCR に必要なライブラリのライセンスをアプリに同梱しました。"
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "最初のリリースはスキャン、スクリーンショット、PDF を Word、Excel、OpenDocument、テキスト、Markdown に変換でき、高速と精密の 2 種類のモデルと 10 言語の画面を備えていました。",
+        "groups": {}
+      }
+    }
   }
 }

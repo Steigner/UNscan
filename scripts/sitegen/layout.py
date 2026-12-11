@@ -130,6 +130,7 @@ def header(page: Page, texts: Texts) -> str:
         (texts("nav.how"), page_link(page, "home", "#how-it-works")),
         (texts("nav.models"), page_link(page, "models")),
         (texts("nav.faq"), page_link(page, "home", "#faq")),
+        (texts("nav.guide"), page_link(page, "guide")),
     ]
     links = "".join(f'<a href="{href}">{label}</a>' for label, href in nav)
     return (
@@ -152,6 +153,8 @@ def footer(page: Page, texts: Texts) -> str:
     """Return the page footer."""
     product = [
         (texts("footer.home"), page_link(page, "home")),
+        (texts("footer.guide"), page_link(page, "guide")),
+        (texts("footer.changes"), page_link(page, "changes")),
         (texts("nav.features"), page_link(page, "home", "#features")),
         (texts("nav.how"), page_link(page, "home", "#how-it-works")),
         (texts("nav.faq"), page_link(page, "home", "#faq")),

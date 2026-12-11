@@ -3,7 +3,7 @@
   "skip": "Zum Inhalt springen",
   "meta": {
     "title": "Scans kostenlos in Word und Excel umwandeln | UNscan",
-    "description": "Wandeln Sie Scans, Screenshots und PDFs in bearbeitbare Word- und Excel-Dateien um. Kostenlose Offline-Texterkennung für Windows und macOS.",
+    "description": "Scans, Screenshots, PDFs und Webseiten in bearbeitbare Word- und Excel-Dateien umwandeln. Mehrere Dateien und Links mit kostenloser OCR zusammenführen.",
     "image_alt": "UNscan wandelt eine gescannte Seite in ein bearbeitbares Word-Dokument oder eine Excel-Tabelle um.",
     "tagline": "Kostenlose Offline-Texterkennung für Word und Excel unter Windows und macOS",
     "card_title": "Scans in Word und Excel umwandeln",
@@ -15,13 +15,14 @@
     "how": "So geht’s",
     "models": "Modelle",
     "faq": "Fragen",
+    "guide": "Anleitung",
     "download": "Download",
     "language": "Sprache der Website",
     "breadcrumb": "Brotkrümelnavigation"
   },
   "hero": {
     "title": "Scans, Screenshots und PDFs in bearbeitbare Word- und Excel-Dateien umwandeln",
-    "lead": "Bearbeiten Sie Überschriften, Listen und Tabellen direkt in Word. Speichern Sie Tabellen für Excel oder Google Tabellen. Die Umwandlung läuft auf Ihrem Computer.",
+    "lead": "Fügen Sie Scans, Screenshots, PDFs oder Weblinks hinzu und fassen Sie sie in einer bearbeitbaren Datei zusammen. Überschriften, Listen und Tabellen bleiben in Word bearbeitbar. Tabellen lassen sich auch für Excel speichern.",
     "download_windows": "Für Windows herunterladen",
     "download_macos": "Für macOS herunterladen",
     "also_windows": "Auch für Windows",
@@ -29,14 +30,15 @@
     "source": "Quellcode auf GitHub ansehen",
     "facts": [
       "Kostenlos und quelloffen unter der MIT-Lizenz",
-      "Offline umwandeln. Ihre Dateien bleiben lokal.",
+      "Lokale Dateien lassen sich nach der Einrichtung offline umwandeln. Es wird nichts hochgeladen.",
       "Ohne Konto, Wasserzeichen oder Seitenlimit"
     ],
     "version": "Version {v}",
     "downloads": "{n} Downloads",
     "mobile": "Laden Sie UNscan auf Ihren Windows-PC oder Ihren Mac mit Apple-Chip herunter.",
     "mobile_link": "Link per E-Mail senden",
-    "mobile_subject": "UNscan: Scans kostenlos in Word und Excel umwandeln"
+    "mobile_subject": "UNscan: Scans kostenlos in Word und Excel umwandeln",
+    "whats_new": "Neu in 0.2.0: Webseiten und mehrere Eingaben in einer Datei. [Was ist neu?](@changes)"
   },
   "demo": {
     "label": "Beispiel für einen Scan und das daraus erstellte Word-Dokument",
@@ -86,9 +88,9 @@
         "text": "Die Verarbeitung läuft auf Ihrem Computer. UNscan braucht kein Benutzerkonto und enthält weder Telemetrie noch Werbung."
       },
       {
-        "icon": "paste",
-        "title": "Screenshots einfügen",
-        "text": "Kopieren Sie einen Screenshot und drücken Sie im Fenster `Strg+V`. Dateien können Sie auch hineinziehen."
+        "icon": "launch",
+        "title": "Webseiten und Links",
+        "text": "Fügen Sie einen Link zu einer Seite, einem Bild oder einer PDF-Datei ein. UNscan übernimmt den Hauptinhalt der Webseite. Freigabelinks von Dropbox, Google Drive, GitHub und Wikimedia Commons funktionieren ebenfalls."
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "Auf einem üblichen Laptop braucht das Standardmodell etwa 3 bis 15 Sekunden pro Seite. Eine separate Grafikkarte ist dafür nicht nötig."
       },
       {
-        "icon": "code",
-        "title": "Quelloffen",
-        "text": "Der Quellcode steht unter der MIT-Lizenz. Sie können ihn ansehen, ändern und selbst bauen. UNscan basiert auf [Docling](https://github.com/docling-project/docling)."
+        "icon": "paste",
+        "title": "Mehrere Dateien, ein Dokument",
+        "text": "Kombinieren Sie bis zu 50 Dateien, Screenshots und Links. Mit den Pfeilen legen Sie die Reihenfolge fest. Das Ergebnis ist eine einzige Datei."
       },
       {
         "icon": "chip",
         "title": "Wählbare Modelle",
-        "text": "Beginnen Sie mit Schnell. Probieren Sie Gründlich bei schwierigen Scans oder wählen Sie ein weiteres Modell aus dem [Modellkatalog](@models)."
+        "text": "Beim Modell {ui:model.hare.name} können Sie die Texterkennung und den Tabellenmodus wählen und Formeln und Code erkennen lassen. So erhalten Sie bearbeitbare Gleichungen in Word und ODT. Bei schwierigen Scans hilft eventuell {ui:model.turtle.name}. Weitere Modelle finden Sie im [Modellkatalog](@models)."
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "In drei Schritten zu Word oder Excel",
     "steps": [
       {
-        "title": "Datei hinzufügen",
-        "text": "Ziehen Sie die Datei ins Fenster, klicken Sie auf „Datei auswählen“ oder fügen Sie einen Screenshot mit `Strg+V` ein (`Cmd+V` auf dem Mac). Unterstützt werden PNG, JPG, GIF, WEBP sowie digitale und gescannte PDFs."
+        "title": "Dateien oder Links hinzufügen",
+        "text": "Klicken Sie auf **{ui:drop.choose}** oder **{ui:sources.add_files}**, ziehen Sie Dateien ins Fenster oder fügen Sie einen Screenshot oder Link mit `Strg+V` ein (macOS: `Cmd+V`). Sie können die Adresse auch ins Linkfeld eingeben und auf **{ui:link.add}** klicken. Die Pfeile ändern die Reihenfolge."
       },
       {
         "title": "Ausgabeformat wählen",
-        "text": "Wählen Sie Word, Excel, ODT, ODS, Text oder Markdown und starten Sie die Umwandlung."
+        "text": "Wählen Sie Word, Excel, ODT, ODS, Text oder Markdown und klicken Sie auf die Schaltfläche zum Umwandeln in das gewählte Format."
       },
       {
         "title": "Ergebnis öffnen",
-        "text": "Das Ergebnis erscheint in der Vorschau und wird neben der Quelldatei gespeichert. Öffnen Sie es in Word, Excel oder LibreOffice. Für Google Docs und Google Tabellen laden Sie es selbst in Google Drive hoch."
+        "text": "Prüfen Sie die Vorschau, öffnen Sie die Datei in Word, Excel oder LibreOffice oder speichern Sie mit **{ui:done.save_more}** ein weiteres Format."
       }
     ],
     "note_title": "Beim ersten Start",
     "note": "UNscan fragt vor dem Download des Modells Schnell (562 MB) nach. Danach können Sie Dateien offline umwandeln.",
     "shots": "App-Fenster",
-    "shot_ready": "Datei ausgewählt",
+    "shot_ready": "Eingabeliste",
     "shot_done": "Ergebnis",
-    "alt_ready": "UNscan mit einer ausgewählten gescannten Seite und dem Ausgabeformat Word.",
-    "alt_done": "UNscan zeigt das Ergebnis mit Überschrift, Absatz, Liste und Tabelle."
+    "alt_ready": "UNscan zeigt einen Scan in der Liste der Dateien und Links. Word ist als Ausgabeformat ausgewählt.",
+    "alt_done": "UNscan zeigt das Ergebnis mit Überschrift, Absatz, Liste und Tabelle.",
+    "guide": "Die [Anleitung](@guide) erklärt Einrichtung, Einstellungen und Befehlszeile."
   },
   "use": {
     "title": "Typische Anwendungen",
@@ -157,8 +160,8 @@
         "text": "Wandeln Sie ein Foto oder einen Scan einer Tabelle in eine Excel-Datei um. Zahlen bleiben Zahlen."
       },
       {
-        "title": "Text oder Markdown aus Bildern",
-        "text": "Kopieren Sie Text aus einem Bild oder speichern Sie ihn als Markdown für Ihre Notizen."
+        "title": "Webseite in Word umwandeln",
+        "text": "Übernehmen Sie Text, Überschriften, Listen, Tabellen und Bilder eines Webartikels in eine bearbeitbare Word-Datei."
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "Datenschutz und Internetzugriff",
-    "intro": "UNscan verarbeitet Dokumente auf Ihrem Computer. Die App greift in vier Fällen auf das Internet zu.",
+    "intro": "UNscan verarbeitet Ihre Dokumente auf Ihrem Computer. Die App nutzt das Internet in fünf Fällen.",
     "items": [
       "Wenn Sie einem Download des Erkennungsmodells zustimmen.",
       "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt UNscan die Modellliste von dieser Website. Sonst bietet die App nur ihre zwei Standardmodelle an.",
       "Wenn Sie in den Einstellungen die automatische Versionsprüfung auf GitHub aktivieren. Sie ist standardmäßig aus.",
-      "Solange das Fenster zur Unterstützung des Projekts geöffnet ist, um das Ko-fi-Formular anzuzeigen."
+      "Solange das Fenster zur Unterstützung des Projekts geöffnet ist, um das Ko-fi-Formular anzuzeigen.",
+      "Beim Start der Umwandlung lädt UNscan die hinzugefügten Links und die Bilder im Hauptinhalt der Seite. Dabei werden keine Cookies, Anmeldedaten oder Referrer gesendet. Weiterleitungen und Bildanfragen von öffentlichen Links erreichen keine Adressen in Ihrem eigenen Netzwerk. Mit einem Systemproxy kann UNscan lokale DNS-Ergebnisse prüfen, aber nicht verifizieren, mit welchem Server sich der Proxy verbindet."
     ],
     "outro": "Ihre Dokumente bleiben auf Ihrem Computer. Temporäre Dateien werden nach jeder Umwandlung gelöscht. UNscan sendet weder Telemetrie noch Absturzberichte. Lesen Sie die [Lizenzen und Danksagungen](@licences) oder den [Quellcode]({repo})."
   },
@@ -253,7 +257,9 @@
     "models": "Modellkatalog",
     "home": "Startseite",
     "no_tracking": "Diese Website verwendet keine Cookies und keine Webanalyse.",
-    "disclaimer": "UNscan ist ein unabhängiges Open-Source-Projekt. Es besteht keine Verbindung zu IBM, Docling, Microsoft, Google, The Document Foundation oder Apple. Word und Excel sind Marken von Microsoft. Google Docs und Google Tabellen sind Marken von Google LLC. LibreOffice ist eine Marke von The Document Foundation. Das Design folgt IBM Carbon."
+    "disclaimer": "UNscan ist ein unabhängiges Open-Source-Projekt. Es besteht keine Verbindung zu IBM, Docling, Microsoft, Google, The Document Foundation oder Apple. Word und Excel sind Marken von Microsoft. Google Docs und Google Tabellen sind Marken von Google LLC. LibreOffice ist eine Marke von The Document Foundation. Das Design folgt IBM Carbon.",
+    "guide": "Anleitung",
+    "changes": "Was ist neu?"
   },
   "faq": {
     "title": "Häufige Fragen",
@@ -268,11 +274,19 @@
       },
       {
         "q": "Auf welchen Computern läuft UNscan?",
-        "a": "Auf Windows 10 und 11 (64 Bit) und auf Macs mit Apple-Chip (M1 oder neuer)."
+        "a": "Auf Windows 10 und 11 (64 Bit) und auf Macs mit Apple-Chip (M1 oder neuer). Für Linux gibt es ein AppImage (x86_64, glibc ab 2.35)."
       },
       {
         "q": "Kann ich gescannte PDFs in Word bearbeiten?",
         "a": "Ja. UNscan verwendet Texterkennung für gescannte Seiten und übernimmt bei digitalen PDFs den vorhandenen Text."
+      },
+      {
+        "q": "Kann UNscan eine Webseite umwandeln?",
+        "a": "Ja. Aus dem Hauptinhalt bleiben Überschriften, Text, Listen, Tabellen und Bilder erhalten. Braucht die Seite JavaScript, blockiert sie automatische Downloads oder verlangt sie zuerst eine Einwilligung, speichern Sie sie im Browser als PDF und wandeln Sie die PDF um."
+      },
+      {
+        "q": "Kann ich mehrere Dateien zu einem Dokument zusammenfassen?",
+        "a": "Ja. Fügen Sie insgesamt bis zu 50 Dateien, Screenshots und Links hinzu. Ändern Sie die Reihenfolge mit den Pfeilen und wandeln Sie die Liste in dieser Reihenfolge in eine einzige Datei um."
       },
       {
         "q": "Kann ich eine Tabelle aus einem Bild als Excel-Datei speichern?",
@@ -356,7 +370,11 @@
       "noto": "Bilder von Hase, Schildkröte und Kaffee",
       "codeformula": "Liest Formeln und Code als optionaler Download",
       "latex2mathml": "Wandelt Formeln in Gleichungen für Word und ODT um",
-      "ocrmac": "Nutzt die Texterkennung von macOS (nur Mac)"
+      "ocrmac": "Nutzt die Texterkennung von macOS (nur Mac)",
+      "beautifulsoup4": "Liest HTML für die Webseitenumwandlung",
+      "soupsieve": "Wählt HTML-Elemente für Beautiful Soup aus",
+      "easyocr_library": "Unterstützt die Texterkennung mit EasyOCR",
+      "pyobjc": "Verbindet die Texterkennung mit Apples Frameworks unter macOS"
     },
     "terms": {
       "pytorch": "BSD-3-Clause und weitere",
@@ -392,5 +410,123 @@
       "newer": "Braucht eine neuere App-Version"
     },
     "generated": "Katalog erstellt am {date} aus Docling {version}."
+  },
+  "guide": {
+    "title": "Anleitung für UNscan",
+    "meta_title": "UNscan verwenden | Anleitung",
+    "intro": "Installieren Sie UNscan und fassen Sie Dateien und Weblinks zusammen. Mit Einstellungen, Tipps zur Umwandlung und Beispielen für die Befehlszeile.",
+    "contents": "Auf dieser Seite",
+    "sections": {
+      "install": {
+        "title": "Installation",
+        "paragraphs": [
+          "Laden Sie die passende Datei aus den [GitHub-Releases]({repo}/releases/latest) herunter. Starten Sie unter Windows UNscan-Setup.exe. Auf einem Mac mit Apple-Chip öffnen Sie UNscan.dmg und ziehen UNscan in Programme.",
+          "Unter Linux (x86_64, glibc ab 2.35) laden Sie UNscan-x86_64.AppImage, machen die Datei mit `chmod +x UNscan-x86_64.AppImage` ausführbar und starten sie. Beachten Sie die [Warnungen beim ersten Start](@home#safe) unter Windows und macOS."
+        ]
+      },
+      "first-start": {
+        "title": "Erster Start",
+        "paragraphs": [
+          "Wählen Sie **{ui:models.download}**, wenn UNscan das Modell {ui:model.hare.name} (562 MB) herunterladen möchte. Es bleibt auf Ihrem Computer. Danach können Sie lokale Dateien offline umwandeln. Einen übersprungenen Download holen Sie in **{ui:header.settings}** nach."
+        ]
+      },
+      "inputs": {
+        "title": "Dateien und Links hinzufügen",
+        "paragraphs": [
+          "Unter **{ui:step.file}** klicken Sie auf **{ui:drop.choose}** oder **{ui:sources.add_files}** oder ziehen PNG-, JPG-, GIF-, WEBP- oder PDF-Dateien ins Fenster. Mit `Strg+V` (macOS: `Cmd+V`) fügen Sie Screenshots und Links ein. Eine HTTP(S)-Adresse können Sie auch eingeben und mit **{ui:link.add}** übernehmen.",
+          "Mit den Pfeilen ordnen Sie die Einträge. Über die Schaltfläche zum Entfernen nehmen Sie einen Eintrag heraus. Bis zu 50 Eingaben ergeben in Listenreihenfolge eine Datei."
+        ]
+      },
+      "output": {
+        "title": "Ausgabe wählen",
+        "paragraphs": [
+          "Wählen Sie **{ui:format.docx}** (.docx), **{ui:format.xlsx}** (.xlsx), **{ui:format.odt}**, **{ui:format.ods}**, **{ui:format.txt}** (.txt) oder **{ui:format.md}** (.md). Legen Sie den **{ui:out.name}** fest und wählen Sie den Ordner über **{ui:out.change}** neben **{ui:out.label}**. Mit **{ui:format.preview}** prüfen Sie das Ergebnis vor dem Speichern."
+        ]
+      },
+      "convert": {
+        "title": "Umwandeln und Ergebnis prüfen",
+        "paragraphs": [
+          "Klicken Sie auf die Schaltfläche für Ihr Format, etwa **{ui:format.convert.docx}**, oder auf **{ui:format.convert.preview}**. Prüfen Sie die Vorschau und nutzen Sie **{ui:done.copy}** für die Zwischenablage.",
+          "Für gespeicherte Dateien gibt es **{ui:done.open}** und **{ui:done.show_in_folder}**. Mit **{ui:done.save_more}** speichern Sie die Vorschau oder ein weiteres Format ohne erneute Umwandlung."
+        ]
+      },
+      "settings": {
+        "title": "Einstellungen",
+        "paragraphs": [
+          "Unter **{ui:settings.models}** beginnen Sie mit **{ui:model.hare.name}**. Versuchen Sie bei schwierigen Scans **{ui:model.turtle.name}**. Über **{ui:settings.edit_model}** ändern Sie Name und Bild, über **{ui:settings.delete}** geben Sie Speicher frei. Aktivieren Sie **{ui:settings.online_catalog}**, um **{ui:settings.add_model}** zu sehen.",
+          "Unter **{ui:model.hare.name} → {ui:settings.fast_options}** finden Sie **{ui:fast.reader}** – **{ui:fast.reader_small}** (RapidOCR), **{ui:fast.reader_medium}**, **{ui:fast.reader_easyocr}**, **{ui:fast.reader_vision}** (Apple Vision) –, **{ui:fast.tables}** (**{ui:fast.tables_accurate}** oder **{ui:fast.tables_fast}**) und **{ui:fast.formulas}**. Zusätzliche Modellteile brauchen eventuell einen einmaligen Download.",
+          "Unter **{ui:settings.appearance}** wählen Sie **{ui:settings.theme_system}**, **{ui:settings.theme_light}** oder **{ui:settings.theme_dark}**. **{ui:settings.auto_update}** und das Laden der Modellliste sind standardmäßig aus."
+        ]
+      },
+      "tips": {
+        "title": "Tipps für gute Ergebnisse",
+        "paragraphs": [
+          "Verwenden Sie scharfe, gerade Scans oder Screenshots und schneiden Sie überflüssige Bereiche ab. Für Tabellen eignet sich Excel. Aktivieren Sie **{ui:fast.formulas_on}** für bearbeitbare Gleichungen in Word und ODT und Formeln in der Vorschau.",
+          "Bei Webseiten bleiben Haupttext, Überschriften, Listen, Tabellen und Bilder erhalten. Wenn JavaScript nötig ist, die Seite den Download blockiert oder zuerst um Einwilligung bittet, speichern Sie sie im Browser als PDF und wandeln Sie diese Datei um."
+        ]
+      },
+      "command-line": {
+        "title": "Befehlszeile",
+        "paragraphs": [
+          "Führen Sie die Befehle im lokalen Quellcode-Verzeichnis aus. Auf `--convert` folgen Pfade oder Links und am Ende ein Ausgabepfad. Die Endung bestimmt das Format. `--speed hare` wählt das schnelle Modell, `--speed turtle` das gründliche. `--language` erwartet einen Sprachcode wie `de`. Das letzte Beispiel stellt Texterkennung, Tabellenmodus und Formelerkennung ein."
+        ]
+      },
+      "troubleshooting": {
+        "title": "Probleme beheben",
+        "paragraphs": [
+          "**{ui:error.unreadable}** Exportieren Sie eine neue Kopie aus einem Programm, das die Datei öffnen kann.",
+          "**{ui:error.link_refused}** Blockiert die Webseite den Download oder verlangt eine Zustimmung, speichern Sie sie im Browser als PDF und wandeln Sie diese um.",
+          "**{ui:error.models_missing}** Öffnen Sie **{ui:header.settings}** und laden Sie das gewählte Modell. Fehlt ein Modellteil für eine Option, laden Sie ihn erneut oder wählen Sie eine andere Option.",
+          "**{ui:result.no_tables}** Verwenden Sie für Seiten ohne Tabellen ein Textdokumentformat.",
+          "**{ui:error.save_failed}** Schließen Sie die Datei im anderen Programm oder wählen Sie einen anderen Namen oder einen Ordner mit Schreibzugriff."
+        ]
+      },
+      "privacy": {
+        "title": "Datenschutz",
+        "paragraphs": [
+          "Lokale Dateien bleiben zur Verarbeitung auf Ihrem Computer. Lesen Sie nach, [wann die App das Internet nutzt](@home#privacy)."
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "Was ist neu?",
+    "meta_title": "Was ist neu in UNscan? | Versionshinweise",
+    "intro": "Die Versionshinweise zu UNscan: Webseiten umwandeln, mehrere Eingaben zusammenführen, das schnelle Modell einstellen und Gleichungen bearbeiten.",
+    "releases": "Alle Releases auf GitHub",
+    "groups": {
+      "new": "Neu",
+      "changed": "Geändert",
+      "fixed": "Behoben"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**Webseiten und Links.** Fügen Sie einen Link zu einer Seite, einem Bild oder einer PDF-Datei ein oder geben Sie ihn ein. UNscan lädt ihn beim Start der Umwandlung. Von Webseiten bleiben Überschriften, Text, Listen, Tabellen und Bilder des Hauptinhalts erhalten. Menüs entfallen. Freigabelinks von Dropbox, Google Drive, GitHub und Wikimedia Commons funktionieren ebenfalls.",
+            "**Mehrere Eingaben, ein Dokument.** Ordnen Sie bis zu 50 Dateien, Screenshots und Links und fassen Sie sie in einer Word-, Excel-, OpenDocument-, Text- oder Markdown-Datei zusammen. Das geht auch auf der Befehlszeile: `--convert first.png second.pdf result.docx`.",
+            "**Optionen des schnellen Modells.** Unter **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}** wählen Sie Standard- oder größeres RapidOCR, EasyOCR oder Apple Vision auf dem Mac, schnelle oder genaue Tabellen sowie Formel- und Codeerkennung.",
+            "**Echte Gleichungen.** Erkannte Formeln werden zu bearbeitbaren Gleichungen in Word und LibreOffice. Die Vorschau zeigt sie als Formeln."
+          ],
+          "changed": [
+            "Blockiert eine Website automatische Downloads oder zeigt zuerst eine Einwilligungsseite, schlägt UNscan vor, sie im Browser als PDF zu speichern.",
+            "Links werden erst beim Umwandeln geladen. Bilder und Weiterleitungen von öffentlichen Seiten erreichen keine Adressen in Ihrem eigenen Netzwerk.",
+            "Die Einstellungen zeigen die Aktionen eines Modells in einer Zeile: umbenennen, Optionen ändern, löschen und herunterladen.",
+            "Der Name wird überall UNscan geschrieben."
+          ],
+          "fixed": [
+            "Das gründliche Modell erhält den Text von Formeln.",
+            "Die App liefert die Lizenzen der Bibliotheken mit, die EasyOCR benötigt."
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "Die erste Version wandelte Scans, Screenshots und PDFs in Word, Excel, OpenDocument, Text und Markdown um. Sie enthielt zwei Modelle und eine Oberfläche in zehn Sprachen.",
+        "groups": {}
+      }
+    }
   }
 }

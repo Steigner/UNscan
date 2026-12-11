@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
+
+from unscan.texts import texts_for
 
 from .config import CATALOG_URL, LANGUAGES, REPO_URL
 
@@ -14,16 +17,18 @@ TRANSLATIONS = {
     for language in LANGUAGES
 }
 ENGLISH_ONLY = {"notfound"}
+_UI_LABEL = re.compile(r"\{ui:([\w.]+)\}")
 
 
-def _fill(value: Any) -> Any:
-    """Replace the address placeholders in every string of a nested structure."""
+def _fill(value: Any, ui: dict[str, str]) -> Any:
+    """Replace address and exact app label placeholders in nested translations."""
     if isinstance(value, str):
-        return value.replace("{repo}", REPO_URL).replace("{catalog}", CATALOG_URL)
+        value = value.replace("{repo}", REPO_URL).replace("{catalog}", CATALOG_URL)
+        return _UI_LABEL.sub(lambda match: ui[match[1]], value)
     if isinstance(value, list):
-        return [_fill(item) for item in value]
+        return [_fill(item, ui) for item in value]
     if isinstance(value, dict):
-        return {key: _fill(item) for key, item in value.items()}
+        return {key: _fill(item, ui) for key, item in value.items()}
     return value
 
 
@@ -33,7 +38,7 @@ class Texts:
     def __init__(self, language: str) -> None:
         """Load the texts for a supported website language."""
         self.language = language
-        self.data: dict[str, Any] = _fill(TRANSLATIONS[language])
+        self.data: dict[str, Any] = _fill(TRANSLATIONS[language], texts_for(language))
 
     def raw(self, path: str) -> Any:
         """Return the value at a dotted key: a string, a list or a nested dict."""

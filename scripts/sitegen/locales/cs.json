@@ -3,7 +3,7 @@
   "skip": "Přeskočit na obsah",
   "meta": {
     "title": "Převod skenů a PDF do Wordu a Excelu zdarma | UNscan",
-    "description": "Převeďte skeny, snímky obrazovky a PDF na upravitelné soubory pro Word a Excel. UNscan je zdarma, pracuje offline a funguje ve Windows i na Macu.",
+    "description": "Převeďte skeny, snímky obrazovky, PDF a webové stránky do Wordu a Excelu. Spojte více souborů a odkazů do jednoho dokumentu s bezplatným OCR.",
     "image_alt": "UNscan převádí naskenovanou stránku na upravitelný dokument Wordu nebo tabulku Excelu.",
     "tagline": "Bezplatný offline převod skenů do Wordu a Excelu pro Windows a macOS",
     "card_title": "Ze skenu do Wordu a Excelu",
@@ -15,13 +15,14 @@
     "how": "Jak to funguje",
     "models": "Modely",
     "faq": "Dotazy",
+    "guide": "Návod",
     "download": "Stáhnout",
     "language": "Jazyk webu",
     "breadcrumb": "Drobečková navigace"
   },
   "hero": {
     "title": "Převádějte skeny, snímky obrazovky a PDF do Wordu a Excelu",
-    "lead": "Nadpisy, seznamy i tabulky můžete ve Wordu rovnou upravovat. Tabulky lze uložit pro Excel nebo Tabulky Google. Převod probíhá ve vašem počítači.",
+    "lead": "Přidejte skeny, snímky obrazovky, PDF nebo webové odkazy a spojte je do jednoho souboru. Nadpisy, seznamy a tabulky můžete upravovat ve Wordu, tabulky lze uložit i do Excelu.",
     "download_windows": "Stáhnout pro Windows",
     "download_macos": "Stáhnout pro macOS",
     "also_windows": "Také pro Windows",
@@ -29,14 +30,15 @@
     "source": "Zdrojový kód na GitHubu",
     "facts": [
       "Zdarma a open source (licence MIT)",
-      "Funguje offline. Nic se nenahrává.",
+      "Místní soubory po instalaci modelu převedete offline. Nic se neodesílá.",
       "Bez účtu, bez vodoznaku, bez limitu stran"
     ],
     "version": "Verze {v}",
     "downloads": "Staženo {n}×",
     "mobile": "UNscan stáhnete do počítače s Windows nebo do Macu s čipem Apple.",
     "mobile_link": "Pošlete si odkaz e-mailem",
-    "mobile_subject": "UNscan: bezplatný převod skenů do Wordu a Excelu"
+    "mobile_subject": "UNscan: bezplatný převod skenů do Wordu a Excelu",
+    "whats_new": "Nové ve verzi 0.2.0: webové stránky a více vstupů v jednom souboru. [Co je nového](@changes)"
   },
   "demo": {
     "label": "Ukázka: naskenovaná stránka a dokument Wordu, který z ní vznikne",
@@ -86,9 +88,9 @@
         "text": "Vaše dokumenty neopustí počítač. Bez účtu, bez telemetrie, bez reklam."
       },
       {
-        "icon": "paste",
-        "title": "Vložte screenshot",
-        "text": "Zkopírujte screenshot, v okně stiskněte `Ctrl+V` a převeďte. Soubor můžete do okna i přetáhnout."
+        "icon": "launch",
+        "title": "Webové stránky a odkazy",
+        "text": "Vložte odkaz na stránku, obrázek nebo PDF. Z webové stránky UNscan převezme hlavní obsah. Fungují i odkazy pro sdílení z Dropboxu, Disku Google, GitHubu a Wikimedia Commons."
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "Výchozí model přečte stránku asi za 3 až 15 sekund na procesoru notebooku. Grafická karta není potřeba."
       },
       {
-        "icon": "code",
-        "title": "Open source",
-        "text": "Licence MIT. Kód si můžete přečíst, sestavit, opravit i rozvětvit. Vychází z knihovny [Docling](https://github.com/docling-project/docling)."
+        "icon": "paste",
+        "title": "Více souborů, jeden dokument",
+        "text": "Přidejte až 50 souborů, snímků obrazovky nebo odkazů. Šipkami nastavte jejich pořadí a převeďte je do jediného souboru."
       },
       {
         "icon": "chip",
         "title": "Další modely, když chcete",
-        "text": "Začněte s Rychlým modelem. Na obtížné skeny zkuste Důkladný nebo vyberte další model z [katalogu modelů](@models)."
+        "text": "U modelu {ui:model.hare.name} můžete zvolit čtečku textu, režim tabulek nebo zapnout rozpoznávání vzorců a kódu pro upravitelné rovnice ve Wordu a ODT. Na obtížné skeny zkuste {ui:model.turtle.name} nebo si prohlédněte [katalog modelů](@models)."
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "Od screenshotu k Wordu nebo Excelu ve třech krocích",
     "steps": [
       {
-        "title": "Přidejte soubor",
-        "text": "Přetáhněte ho do okna, klikněte na Vybrat soubor, nebo vložte screenshot pomocí `Ctrl+V` (na macOS `Cmd+V`). Funguje PNG, JPG, GIF, WEBP a PDF, digitální i naskenované."
+        "title": "Přidejte soubory nebo odkazy",
+        "text": "Klikněte na **{ui:drop.choose}** nebo **{ui:sources.add_files}**, přetáhněte soubory do okna nebo vložte snímek obrazovky či odkaz pomocí `Ctrl+V` (na macOS `Cmd+V`). Odkaz můžete také napsat do pole a kliknout na **{ui:link.add}**. Pořadí upravíte šipkami."
       },
       {
         "title": "Vyberte výstup",
-        "text": "Zvolte Word, Excel, ODT, ODS, Text nebo Markdown a stiskněte Převést."
+        "text": "Vyberte Word, Excel, ODT, ODS, prostý text nebo Markdown a stiskněte tlačítko převodu pro daný formát."
       },
       {
         "title": "Otevřete výsledek",
-        "text": "Uloží se vedle vašeho souboru a zobrazí se v náhledu. Otevřete ho ve Wordu, Excelu nebo LibreOffice, nahrajte ho na Disk Google pro Dokumenty nebo Tabulky Google, nebo přes Uložit také jako získáte jiný formát."
+        "text": "Zkontrolujte náhled, otevřete soubor ve Wordu, Excelu nebo LibreOffice, případně ho pomocí **{ui:done.save_more}** uložte v dalším formátu."
       }
     ],
     "note_title": "První spuštění:",
     "note": "Aplikace se zeptá, než stáhne Rychlý model (562 MB). Pak můžete převádět soubory offline.",
     "shots": "Okno aplikace",
-    "shot_ready": "Soubor vybrán",
+    "shot_ready": "Seznam vstupů",
     "shot_done": "Výsledek",
-    "alt_ready": "UNscan s vybranou naskenovanou stránkou a výstupem Word.",
-    "alt_done": "UNscan ukazuje převedenou stránku: nadpis, text, seznam a tabulku."
+    "alt_ready": "UNscan se skenem v seznamu souborů a odkazů a s vybraným výstupem do Wordu.",
+    "alt_done": "UNscan ukazuje převedenou stránku: nadpis, text, seznam a tabulku.",
+    "guide": "Instalaci, nastavení i příkazový řádek popisuje [návod](@guide)."
   },
   "use": {
     "title": "K čemu to lidé používají",
@@ -157,8 +160,8 @@
         "text": "Screenshot nebo sken tabulky se změní v tabulku Excelu, kde jsou čísla opravdu čísla."
       },
       {
-        "title": "Obrázek na text nebo Markdown",
-        "text": "Vyberte text z obrázku, nebo ho uložte jako Markdown do svých poznámek."
+        "title": "Webová stránka do Wordu",
+        "text": "Uložte text, nadpisy, seznamy, tabulky a obrázky z webového článku do upravitelného souboru Wordu."
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "Soukromí a přístup k internetu",
-    "intro": "UNscan zpracovává dokumenty ve vašem počítači. Internet používá ve čtyřech situacích.",
+    "intro": "UNscan zpracovává dokumenty na vašem počítači. Internet používá v pěti případech.",
     "items": [
       "Když kliknete na Stáhnout, aby si vzal rozpoznávací model.",
       "Jen když to zapnete v Nastavení: při otevření Přidat model načte seznam modelů z tohoto webu. Jinak aplikace nabízí jen své dva výchozí modely.",
       "Jen když to zapnete v Nastavení: kontrola nové verze na GitHubu. Ve výchozím stavu je vypnutá.",
-      "Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi."
+      "Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi.",
+      "Po spuštění převodu UNscan stáhne přidané odkazy a obrázky z hlavního obsahu stránky. Neposílá cookies, přihlašovací údaje ani adresu odkazující stránky. Přesměrování a požadavky na obrázky z veřejného odkazu nikdy nesměřují na adresy ve vaší vlastní síti. Při použití systémové proxy může UNscan zkontrolovat výsledky místního DNS, ale neověří, ke kterému serveru se proxy připojí."
     ],
     "outro": "Vaše dokumenty neopustí počítač, dočasné soubory se po každém převodu smažou a neexistuje žádná telemetrie ani hlášení pádů. Viz [licence a poděkování](@licences) nebo [zdrojový kód]({repo})."
   },
@@ -253,7 +257,9 @@
     "models": "Katalog modelů",
     "home": "Úvod",
     "no_tracking": "Tento web nenastavuje cookies a nemá žádnou analytiku.",
-    "disclaimer": "UNscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon."
+    "disclaimer": "UNscan je nezávislý open source projekt. Nesouvisí s IBM, Doclingem, Microsoftem, Googlem, The Document Foundation ani Applem a tyto firmy ho nedoporučují. Microsoft, Word a Excel jsou ochranné známky skupiny společností Microsoft. Dokumenty Google a Tabulky Google jsou ochranné známky společnosti Google LLC. LibreOffice je ochranná známka The Document Foundation. Vzhled webu vychází z designového systému IBM Carbon.",
+    "guide": "Návod",
+    "changes": "Co je nového"
   },
   "faq": {
     "title": "Na co se lidé ptají",
@@ -268,11 +274,19 @@
       },
       {
         "q": "Na kterých počítačích funguje?",
-        "a": "Na Windows 10 a 11 (64bitových) a na Macích s čipem Apple (M1 a novější). Macy s Intelem, Linux a telefony zatím nejsou podporované."
+        "a": "Na Windows 10 a 11 (64bitových) a na Macích s čipem Apple (M1 a novější). Pro Linux je k dispozici AppImage (x86_64, glibc 2.35 nebo novější). Macy s Intelem a telefony zatím nejsou podporované."
       },
       {
         "q": "Převede naskenované PDF na upravitelný Word?",
         "a": "Ano. Čte digitální i naskenovaná PDF. Naskenované stránky vždy projdou rozpoznáváním textu a digitální PDF si ponechají přesný text."
+      },
+      {
+        "q": "Umí převést webovou stránku?",
+        "a": "Ano. Z hlavního obsahu zachová nadpisy, text, seznamy, tabulky a obrázky. Pokud web zobrazuje obsah jen pomocí JavaScriptu, blokuje automatické stahování nebo nejdřív žádá souhlas, uložte stránku v prohlížeči jako PDF a převeďte toto PDF."
+      },
+      {
+        "q": "Mohu spojit více souborů do jednoho dokumentu?",
+        "a": "Ano. Přidejte až 50 souborů, snímků obrazovky či odkazů v libovolné kombinaci. Šipkami upravte pořadí a převeďte je v tomto pořadí do jediného souboru."
       },
       {
         "q": "Udělá z obrázku tabulky soubor Excelu?",
@@ -356,7 +370,11 @@
       "noto": "Obrázky zajíce, želvy a kávy",
       "codeformula": "Čte vzorce a kód, můžete si ho stáhnout",
       "latex2mathml": "Převádí vzorce na rovnice pro Word a ODT",
-      "ocrmac": "Využívá rozpoznávání textu v macOS (jen Mac)"
+      "ocrmac": "Využívá rozpoznávání textu v macOS (jen Mac)",
+      "beautifulsoup4": "Zpracovává HTML při převodu webových stránek",
+      "soupsieve": "Vyhledává v HTML prvky pro Beautiful Soup",
+      "easyocr_library": "Pomáhá čtečce textu EasyOCR",
+      "pyobjc": "Propojuje čtečku textu s knihovnami Apple na macOS"
     },
     "terms": {
       "pytorch": "BSD-3-Clause a další",
@@ -392,5 +410,123 @@
       "newer": "Vyžaduje novější verzi aplikace"
     },
     "generated": "Katalog sestaven {date} z Doclingu {version}."
+  },
+  "guide": {
+    "title": "Návod k UNscan",
+    "meta_title": "Jak používat UNscan | Návod",
+    "intro": "Nainstalujte UNscan a převeďte soubory a webové odkazy do jednoho upravitelného dokumentu. Nastavení modelů, tipy a příklady pro příkazový řádek.",
+    "contents": "Obsah",
+    "sections": {
+      "install": {
+        "title": "Instalace",
+        "paragraphs": [
+          "Stáhněte instalační soubor z [GitHub Releases]({repo}/releases/latest). Ve Windows spusťte UNscan-Setup.exe. Na Macu s čipem Apple otevřete UNscan.dmg a přetáhněte UNscan do složky Aplikace.",
+          "Na Linuxu x86_64 s glibc 2.35 nebo novější stáhněte UNscan-x86_64.AppImage, povolte spuštění příkazem `chmod +x UNscan-x86_64.AppImage` a soubor spusťte. Pro Windows a macOS viz [upozornění při prvním spuštění](@home#safe)."
+        ]
+      },
+      "first-start": {
+        "title": "První spuštění",
+        "paragraphs": [
+          "Až se UNscan zeptá, zvolte **{ui:models.download}** a stáhněte model {ui:model.hare.name} (562 MB). Uloží se na vašem počítači, takže místní soubory pak převedete offline. Pokud stahování odložíte, spustíte ho později v nabídce **{ui:header.settings}**."
+        ]
+      },
+      "inputs": {
+        "title": "Co chcete převést",
+        "paragraphs": [
+          "V části **{ui:step.file}** klikněte na **{ui:drop.choose}** nebo **{ui:sources.add_files}**, případně přetáhněte PNG, JPG, GIF, WEBP či PDF do okna. Snímek obrazovky nebo odkazy vložte pomocí `Ctrl+V` (na macOS `Cmd+V`). Adresu HTTP(S) můžete napsat i do pole pro odkaz a kliknout na **{ui:link.add}**.",
+          "Šipkami nahoru a dolů změňte pořadí a tlačítkem pro odebrání položku vyřaďte. Až 50 vstupů se spojí do jednoho souboru v pořadí seznamu."
+        ]
+      },
+      "output": {
+        "title": "Výběr výstupu",
+        "paragraphs": [
+          "Vyberte **{ui:format.docx}** (.docx), **{ui:format.xlsx}** (.xlsx), **{ui:format.odt}**, **{ui:format.ods}**, **{ui:format.txt}** (.txt) nebo **{ui:format.md}** (.md). Zadejte **{ui:out.name}** a pomocí **{ui:out.change}** u položky **{ui:out.label}** vyberte složku. S volbou **{ui:format.preview}** si výsledek prohlédnete a uložíte až později."
+        ]
+      },
+      "convert": {
+        "title": "Převod a výsledek",
+        "paragraphs": [
+          "Klikněte na tlačítko převodu pro vybraný formát, například **{ui:format.convert.docx}**, nebo na **{ui:format.convert.preview}**. Prohlédněte si náhled a pomocí **{ui:done.copy}** zkopírujte text do schránky.",
+          "U uloženého souboru použijte **{ui:done.open}** nebo **{ui:done.show_in_folder}**. Volba **{ui:done.save_more}** uloží náhled nebo další formát bez opakování převodu."
+        ]
+      },
+      "settings": {
+        "title": "Nastavení",
+        "paragraphs": [
+          "V části **{ui:settings.models}** začněte modelem **{ui:model.hare.name}**. Na obtížné skeny zkuste **{ui:model.turtle.name}**. Tlačítko **{ui:settings.edit_model}** změní název a obrázek modelu a **{ui:settings.delete}** uvolní místo. Zapněte **{ui:settings.online_catalog}**, aby se zobrazila volba **{ui:settings.add_model}**.",
+          "V nabídce **{ui:model.hare.name} → {ui:settings.fast_options}** vyberte **{ui:fast.reader}** – **{ui:fast.reader_small}** (RapidOCR), **{ui:fast.reader_medium}**, **{ui:fast.reader_easyocr}**, **{ui:fast.reader_vision}** (Apple Vision) –, režim **{ui:fast.tables}** (**{ui:fast.tables_accurate}** nebo **{ui:fast.tables_fast}**) a **{ui:fast.formulas}**. Některé části modelu je třeba jednou stáhnout.",
+          "V části **{ui:settings.appearance}** zvolte **{ui:settings.theme_system}**, **{ui:settings.theme_light}** nebo **{ui:settings.theme_dark}**. Volba **{ui:settings.auto_update}** i načítání seznamu modelů jsou ve výchozím stavu vypnuté."
+        ]
+      },
+      "tips": {
+        "title": "Tipy pro dobrý výsledek",
+        "paragraphs": [
+          "Používejte ostré a rovné skeny nebo snímky obrazovky a ořízněte nepotřebné části. Pro tabulky vyberte Excel. Volba **{ui:fast.formulas_on}** vytvoří upravitelné rovnice ve Wordu a ODT a zobrazí vzorce v náhledu.",
+          "Z webové stránky zůstane hlavní text, nadpisy, seznamy, tabulky a obrázky. Pokud stránka potřebuje JavaScript, blokuje stahování nebo žádá souhlas, uložte ji v prohlížeči jako PDF a převeďte tento soubor."
+        ]
+      },
+      "command-line": {
+        "title": "Příkazový řádek",
+        "paragraphs": [
+          "V pracovní kopii zdrojového kódu použijte `--convert` následované cestami nebo odkazy a cestou k výstupu. Formát určuje přípona. `--speed hare` vybere rychlý model a `--speed turtle` důkladný. Parametr `--language` očekává kód jazyka, například `cs`. Poslední příklad nastavuje čtečku rychlého modelu, režim tabulek a rozpoznávání vzorců."
+        ]
+      },
+      "troubleshooting": {
+        "title": "Řešení potíží",
+        "paragraphs": [
+          "**{ui:error.unreadable}** Pokud je soubor poškozený, vyexportujte novou kopii z programu, který jej otevře.",
+          "**{ui:error.link_refused}** Pokud web stahování blokuje nebo žádá souhlas, uložte stránku v prohlížeči jako PDF a převeďte ji.",
+          "**{ui:error.models_missing}** Otevřete **{ui:header.settings}** a stáhněte vybraný model. Pokud chybí součást z možností rychlého modelu, stáhněte ji znovu nebo zvolte jinou.",
+          "**{ui:result.no_tables}** U stránek bez tabulek použijte formát pro textové dokumenty.",
+          "**{ui:error.save_failed}** Zavřete soubor v jiném programu nebo zvolte jiný název či složku s právem zápisu."
+        ]
+      },
+      "privacy": {
+        "title": "Soukromí",
+        "paragraphs": [
+          "Místní soubory se zpracovávají na vašem počítači. Přečtěte si, [kdy aplikace používá internet](@home#privacy)."
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "Co je nového",
+    "meta_title": "Co je nového v UNscan | Poznámky k vydání",
+    "intro": "Přehled vydání UNscan: převod webových stránek, více vstupů v jednom dokumentu, možnosti rychlého modelu a upravitelné rovnice.",
+    "releases": "Všechna vydání na GitHubu",
+    "groups": {
+      "new": "Novinky",
+      "changed": "Změny",
+      "fixed": "Opravy"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**Webové stránky a odkazy.** Vložte nebo napište odkaz na stránku, obrázek či PDF. UNscan ho stáhne až při převodu. Z webu zachová hlavní nadpisy, text, seznamy, tabulky a obrázky a vynechá nabídky. Fungují také odkazy pro sdílení z Dropboxu, Disku Google, GitHubu a Wikimedia Commons.",
+            "**Více vstupů, jeden dokument.** Uspořádejte až 50 souborů, snímků obrazovky a odkazů a spojte je do jediného souboru Wordu, Excelu, OpenDocument, prostého textu nebo Markdownu. Více vstupů bere i příkazový řádek: `--convert first.png second.pdf result.docx`.",
+            "**Možnosti rychlého modelu.** V nabídce **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}** zvolte standardní či větší RapidOCR, EasyOCR nebo Apple Vision na Macu, rychlé či přesné tabulky a rozpoznávání vzorců a kódu.",
+            "**Skutečné rovnice.** Rozpoznané vzorce se ve Wordu a LibreOffice převedou na upravitelné rovnice. Náhled je zobrazuje jako vzorce."
+          ],
+          "changed": [
+            "Pokud web blokuje automatické stahování nebo nejdříve zobrazí žádost o souhlas, UNscan navrhne uložit stránku v prohlížeči jako PDF.",
+            "Odkazy se stahují až při převodu. Obrázky a přesměrování z veřejné stránky nikdy nesměřují na adresy ve vaší vlastní síti.",
+            "Nastavení zobrazuje příkazy každého modelu na jednom řádku: úpravu názvu, možnosti, smazání a stažení.",
+            "Název se všude píše UNscan."
+          ],
+          "fixed": [
+            "Důkladný model zachovává text vzorců.",
+            "Aplikace přibaluje licence knihoven, které využívá EasyOCR."
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "První vydání převádělo skeny, snímky obrazovky a PDF do Wordu, Excelu, OpenDocument, prostého textu a Markdownu. Obsahovalo rychlý a důkladný model a rozhraní v deseti jazycích.",
+        "groups": {}
+      }
+    }
   }
 }

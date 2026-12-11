@@ -143,6 +143,30 @@ def test_every_language_has_one_model_catalogue_page() -> None:
     assert config.find_page("models", "cs") == Page("models", "cs", "cs/modely")
 
 
+@pytest.mark.parametrize(("key", "czech_slug"), [("guide", "navod"), ("changes", "novinky")])
+def test_every_language_links_to_the_new_pages(key: str, czech_slug: str) -> None:
+    """Every home page links to the new pages in its own language at the expected addresses."""
+    assert sorted(page.lang for page in PAGES if page.key == key) == sorted(LANGUAGES)
+    for lang in LANGUAGES:
+        directory = "" if lang == "en" else f"{lang.lower()}/"
+        slug = czech_slug if lang == "cs" else key
+        page = config.find_page(key, lang)
+        assert page == Page(key, lang, directory + slug)
+        assert page.file.is_file()
+        home = config.find_page("home", lang)
+        assert relative_url(home, page) in facts(home.file).links
+
+
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_guide_contents_links_to_each_section(lang: str) -> None:
+    """The guide's table of contents links to every section heading."""
+    page = config.find_page("guide", lang)
+    found = facts(page.file)
+    for section in Texts(lang).raw("guide.sections"):
+        assert section in found.ids
+        assert f"#{section}" in found.links
+
+
 def test_czech_catalogue_shows_the_translated_model_note() -> None:
     """The Czech Granite-Docling row uses the note from the catalogue data."""
     data = json.loads((SITE_DIR / "models.json").read_text(encoding="utf-8"))

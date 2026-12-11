@@ -3,7 +3,7 @@
   "skip": "Vai al contenuto",
   "meta": {
     "title": "Convertire scansioni in Word ed Excel gratis | UNscan",
-    "description": "Converti scansioni, screenshot e PDF in file Word ed Excel modificabili. OCR gratuito e open source per Windows e macOS. Funziona offline.",
+    "description": "Converti scansioni, screenshot, PDF e pagine web in file Word ed Excel modificabili. Unisci più file e link in un solo documento con l’OCR gratuito.",
     "image_alt": "UNscan converte una pagina scansionata in un documento Word o in un foglio Excel modificabile.",
     "tagline": "Convertitore gratuito e offline da scansioni a Word ed Excel per Windows e macOS",
     "card_title": "Dalle scansioni a Word ed Excel",
@@ -15,13 +15,14 @@
     "how": "Come funziona",
     "models": "Modelli",
     "faq": "Domande",
+    "guide": "Guida",
     "download": "Scarica",
     "language": "Lingua del sito",
     "breadcrumb": "Percorso di navigazione"
   },
   "hero": {
     "title": "Converti scansioni, screenshot e PDF in file Word ed Excel modificabili",
-    "lead": "Modifica titoli, elenchi e tabelle direttamente in Word. Salva le tabelle per Excel o Fogli Google. La conversione avviene sul tuo computer.",
+    "lead": "Aggiungi scansioni, screenshot, PDF o link e uniscili in un file modificabile. Modifica titoli, elenchi e tabelle in Word oppure salva le tabelle per Excel.",
     "download_windows": "Scarica per Windows",
     "download_macos": "Scarica per macOS",
     "also_windows": "Anche per Windows",
@@ -29,14 +30,15 @@
     "source": "Vedi il codice sorgente su GitHub",
     "facts": [
       "Gratuito e open source con licenza MIT",
-      "Conversione offline, con i file sul tuo computer",
+      "Dopo la configurazione, i file locali si convertono offline. Nessun caricamento.",
       "Senza account, filigrana o limiti di pagine"
     ],
     "version": "Versione {v}",
     "downloads": "{n} download",
     "mobile": "Scarica UNscan sul tuo PC Windows o sul tuo Mac con chip Apple.",
     "mobile_link": "Inviati il link via e-mail",
-    "mobile_subject": "UNscan, convertitore gratuito da scansioni a Word ed Excel"
+    "mobile_subject": "UNscan, convertitore gratuito da scansioni a Word ed Excel",
+    "whats_new": "Novità nella versione 0.2.0: pagine web e più sorgenti in un file. [Scopri le novità](@changes)"
   },
   "demo": {
     "label": "Esempio di una pagina scansionata e del documento Word ottenuto",
@@ -86,9 +88,9 @@
         "text": "I tuoi documenti restano sul computer. L’app funziona senza account, telemetria o pubblicità."
       },
       {
-        "icon": "paste",
-        "title": "Incollare uno screenshot",
-        "text": "Copia uno screenshot e premi `Ctrl+V` nella finestra. Puoi anche trascinarvi un file."
+        "icon": "launch",
+        "title": "Pagine web e link",
+        "text": "Incolla il link a una pagina, un’immagine o un PDF. UNscan conserva il contenuto principale delle pagine web. Funzionano anche i link di condivisione di Dropbox, Google Drive, GitHub e Wikimedia Commons."
       },
       {
         "icon": "table",
@@ -106,14 +108,14 @@
         "text": "Su un portatile comune, il modello predefinito impiega circa 3–15 secondi per pagina. Non serve una scheda video dedicata."
       },
       {
-        "icon": "code",
-        "title": "Consultare il codice sorgente",
-        "text": "Puoi leggere, compilare e modificare il codice con licenza MIT. UNscan si basa su [Docling](https://github.com/docling-project/docling)."
+        "icon": "paste",
+        "title": "Più file, un documento",
+        "text": "Combina fino a 50 file, screenshot e link. Riordinali con le frecce e convertili in un unico file."
       },
       {
         "icon": "chip",
         "title": "Scegliere il modello",
-        "text": "Inizia da Rapido. Per scansioni difficili prova Accurato o scegli un altro modello dal [catalogo dei modelli](@models)."
+        "text": "Con {ui:model.hare.name} puoi scegliere il lettore di testo e la modalità per le tabelle oppure attivare il riconoscimento di formule e codice per avere equazioni modificabili in Word e ODT. Per le scansioni difficili prova {ui:model.turtle.name} o consulta il [catalogo dei modelli](@models)."
       }
     ]
   },
@@ -121,25 +123,26 @@
     "title": "Dallo screenshot a Word o Excel in tre passaggi",
     "steps": [
       {
-        "title": "Aggiungi il file",
-        "text": "Trascinalo nella finestra, fai clic su «Scegli file» o incolla uno screenshot con `Ctrl+V` (`Cmd+V` su Mac). Puoi usare PNG, JPG, GIF, WEBP e PDF digitali o scansionati."
+        "title": "Aggiungi file o link",
+        "text": "Fai clic su **{ui:drop.choose}** o **{ui:sources.add_files}**, trascina i file nella finestra o incolla uno screenshot o un link con `Ctrl+V` (`Cmd+V` su macOS). Puoi anche digitare l’indirizzo nel campo e fare clic su **{ui:link.add}**. Usa le frecce per cambiare l’ordine."
       },
       {
         "title": "Scegli il formato",
-        "text": "Seleziona Word, Excel, ODT, ODS, testo o Markdown e avvia la conversione."
+        "text": "Scegli Word, Excel, ODT, ODS, testo o Markdown e premi il pulsante di conversione per il formato scelto."
       },
       {
         "title": "Apri il risultato",
-        "text": "UNscan salva il file accanto all’originale e mostra un’anteprima. Aprilo in Word, Excel o LibreOffice, o caricalo in Google Drive per aprirlo con Documenti o Fogli Google."
+        "text": "Controlla l’anteprima, apri il file in Word, Excel o LibreOffice oppure usa **{ui:done.save_more}** per salvarlo in un altro formato."
       }
     ],
     "note_title": "Al primo avvio",
     "note": "L’app chiede conferma prima di scaricare il modello Rapido (562 MB). Poi puoi convertire i file offline.",
     "shots": "Finestra dell’app",
-    "shot_ready": "File selezionato",
+    "shot_ready": "Elenco delle sorgenti",
     "shot_done": "Risultato",
-    "alt_ready": "UNscan con una pagina scansionata e Word come formato di uscita.",
-    "alt_done": "UNscan mostra il risultato con titolo, paragrafo, elenco e tabella."
+    "alt_ready": "UNscan mostra una scansione nell’elenco di file e link. Il formato di uscita selezionato è Word.",
+    "alt_done": "UNscan mostra il risultato con titolo, paragrafo, elenco e tabella.",
+    "guide": "La [guida all’uso](@guide) spiega l’installazione, le impostazioni e la riga di comando."
   },
   "use": {
     "title": "Esempi di utilizzo",
@@ -157,8 +160,8 @@
         "text": "Converti foto o scansioni di tabelle in fogli di calcolo. I valori numerici sono utilizzabili nelle formule."
       },
       {
-        "title": "Da immagine a testo o Markdown",
-        "text": "Copia il testo di un’immagine oppure salvalo in Markdown per i tuoi appunti."
+        "title": "Da pagina web a Word",
+        "text": "Salva testo, titoli, elenchi, tabelle e immagini di un articolo online in un file Word modificabile."
       }
     ]
   },
@@ -198,12 +201,13 @@
   },
   "privacy": {
     "title": "Riservatezza e accesso a Internet",
-    "intro": "UNscan elabora i documenti sul tuo computer. L’app usa Internet in quattro situazioni.",
+    "intro": "UNscan elabora i documenti sul tuo computer. Usa Internet in cinque situazioni.",
     "items": [
       "Quando autorizzi il download di un modello di riconoscimento.",
       "Solo se attivi l’opzione nelle Impostazioni: quando apri «Aggiungi un modello», l’app carica l’elenco dei modelli da questo sito web. Altrimenti offre solo i suoi due modelli predefiniti.",
       "Quando attivi nelle impostazioni il controllo delle nuove versioni su GitHub. L’opzione è disattivata all’inizio.",
-      "Finché la finestra di supporto è aperta, per mostrare il modulo Ko-fi."
+      "Finché la finestra di supporto è aperta, per mostrare il modulo Ko-fi.",
+      "Quando avvii la conversione, UNscan scarica i link che hai aggiunto e le immagini del contenuto principale. Non invia cookie, credenziali né l’indirizzo della pagina di provenienza. I reindirizzamenti e le richieste di immagini da link pubblici non raggiungono mai gli indirizzi della tua rete. Con un proxy di sistema, UNscan può controllare i risultati DNS locali, ma non verificare a quale server si collega il proxy."
     ],
     "outro": "I documenti rimangono sul tuo computer. I file temporanei vengono eliminati dopo la conversione. L’app funziona senza telemetria o rapporti sugli arresti anomali. Consulta [licenze e crediti](@licences) oppure il [codice sorgente]({repo})."
   },
@@ -253,7 +257,9 @@
     "models": "Catalogo dei modelli",
     "home": "Pagina iniziale",
     "no_tracking": "Questo sito funziona senza cookie e senza analisi del traffico.",
-    "disclaimer": "UNscan è un progetto open source indipendente da IBM, Docling, Microsoft, Google, The Document Foundation e Apple. Word ed Excel sono marchi di Microsoft. Documenti e Fogli Google sono marchi di Google LLC. LibreOffice è un marchio di The Document Foundation. Il sito segue il sistema di progettazione IBM Carbon."
+    "disclaimer": "UNscan è un progetto open source indipendente da IBM, Docling, Microsoft, Google, The Document Foundation e Apple. Word ed Excel sono marchi di Microsoft. Documenti e Fogli Google sono marchi di Google LLC. LibreOffice è un marchio di The Document Foundation. Il sito segue il sistema di progettazione IBM Carbon.",
+    "guide": "Guida all’uso",
+    "changes": "Novità"
   },
   "faq": {
     "title": "Domande frequenti",
@@ -268,11 +274,19 @@
       },
       {
         "q": "Su quali computer funziona?",
-        "a": "Su Windows 10 e 11 a 64 bit e su Mac con chip Apple (M1 o successivo)."
+        "a": "Su Windows 10 e 11 a 64 bit e su Mac con chip Apple (M1 o successivo). Su Linux usa l’AppImage (x86_64, glibc 2.35 o successiva)."
       },
       {
         "q": "Posso convertire un PDF scansionato in un file Word modificabile?",
         "a": "Sì. UNscan legge il testo delle pagine scansionate tramite OCR e conserva il testo originale dei PDF digitali."
+      },
+      {
+        "q": "Può convertire una pagina web?",
+        "a": "Sì. Conserva titoli, testo, elenchi, tabelle e immagini del contenuto principale. Se il sito richiede JavaScript, blocca i download automatici o chiede prima il consenso, salva la pagina come PDF nel browser e converti il PDF."
+      },
+      {
+        "q": "Posso unire più file in un solo documento?",
+        "a": "Sì. Aggiungi fino a 50 file, screenshot o link. Usa le frecce per riordinarli e convertili in un unico file nell’ordine della lista."
       },
       {
         "q": "Posso trasferire in Excel una tabella in un’immagine?",
@@ -356,7 +370,11 @@
       "noto": "Illustrazioni di lepre, tartaruga e caffè",
       "codeformula": "Legge formule e codice (download facoltativo)",
       "latex2mathml": "Trasforma le formule in equazioni per Word e ODT",
-      "ocrmac": "Usa il riconoscimento del testo di macOS (solo Mac)"
+      "ocrmac": "Usa il riconoscimento del testo di macOS (solo Mac)",
+      "beautifulsoup4": "Legge l’HTML per convertire le pagine web",
+      "soupsieve": "Seleziona gli elementi HTML per Beautiful Soup",
+      "easyocr_library": "Supporta il riconoscimento del testo di EasyOCR",
+      "pyobjc": "Collega il lettore di testo ai componenti Apple su macOS"
     },
     "terms": {
       "pytorch": "BSD-3-Clause e altre",
@@ -392,5 +410,123 @@
       "newer": "Richiede una versione più recente dell’app"
     },
     "generated": "Catalogo generato il {date} a partire da Docling {version}."
+  },
+  "guide": {
+    "title": "Come usare UNscan",
+    "meta_title": "Come usare UNscan | Guida all’uso",
+    "intro": "Installa UNscan e unisci file e link in un documento modificabile. Consulta le impostazioni, i consigli e gli esempi per la riga di comando.",
+    "contents": "In questa pagina",
+    "sections": {
+      "install": {
+        "title": "Installazione",
+        "paragraphs": [
+          "Scarica il file per il tuo sistema dalle [versioni su GitHub]({repo}/releases/latest). Su Windows esegui UNscan-Setup.exe. Su un Mac con chip Apple apri UNscan.dmg e trascina UNscan in Applicazioni.",
+          "Su Linux x86_64 con glibc 2.35 o successiva, scarica UNscan-x86_64.AppImage, rendilo eseguibile con `chmod +x UNscan-x86_64.AppImage` e avvialo. Per Windows e macOS vedi gli [avvisi al primo avvio](@home#safe)."
+        ]
+      },
+      "first-start": {
+        "title": "Primo avvio",
+        "paragraphs": [
+          "Quando l’app propone il modello {ui:model.hare.name} (562 MB), scegli **{ui:models.download}**. Il modello resta sul tuo computer e puoi convertire i file locali offline. Se rimandi il download, puoi avviarlo in seguito da **{ui:header.settings}**."
+        ]
+      },
+      "inputs": {
+        "title": "Aggiungi ciò che vuoi convertire",
+        "paragraphs": [
+          "In **{ui:step.file}**, usa **{ui:drop.choose}** o **{ui:sources.add_files}**, oppure trascina file PNG, JPG, GIF, WEBP o PDF nella finestra. Incolla uno screenshot o più link con `Ctrl+V` (`Cmd+V` su macOS), oppure scrivi un indirizzo HTTP(S) e premi **{ui:link.add}**.",
+          "Usa le frecce per riordinare gli elementi e il pulsante di rimozione per toglierli. Fino a 50 sorgenti si uniscono in un file nell’ordine dell’elenco."
+        ]
+      },
+      "output": {
+        "title": "Scegli il formato di uscita",
+        "paragraphs": [
+          "Seleziona **{ui:format.docx}** (.docx), **{ui:format.xlsx}** (.xlsx), **{ui:format.odt}**, **{ui:format.ods}**, **{ui:format.txt}** (.txt) o **{ui:format.md}** (.md). Imposta **{ui:out.name}** e usa **{ui:out.change}** accanto a **{ui:out.label}** per scegliere la cartella. Con **{ui:format.preview}** vedi il risultato e puoi salvarlo in seguito."
+        ]
+      },
+      "convert": {
+        "title": "Converti e controlla il risultato",
+        "paragraphs": [
+          "Premi il pulsante per il formato scelto, ad esempio **{ui:format.convert.docx}**, oppure **{ui:format.convert.preview}**. Controlla l’anteprima e usa **{ui:done.copy}** per copiare il testo negli appunti.",
+          "Per un file già salvato usa **{ui:done.open}** o **{ui:done.show_in_folder}**. Con **{ui:done.save_more}** puoi salvare l’anteprima o un altro formato senza ripetere la conversione."
+        ]
+      },
+      "settings": {
+        "title": "Impostazioni",
+        "paragraphs": [
+          "In **{ui:settings.models}** inizia con **{ui:model.hare.name}**. Per scansioni difficili prova **{ui:model.turtle.name}**. Usa **{ui:settings.edit_model}** per cambiare nome e immagine e **{ui:settings.delete}** per liberare spazio. Attiva **{ui:settings.online_catalog}** per mostrare **{ui:settings.add_model}**.",
+          "In **{ui:model.hare.name} → {ui:settings.fast_options}**, scegli **{ui:fast.reader}** – **{ui:fast.reader_small}** (RapidOCR), **{ui:fast.reader_medium}**, **{ui:fast.reader_easyocr}**, **{ui:fast.reader_vision}** (Apple Vision) –, **{ui:fast.tables}** (**{ui:fast.tables_accurate}** o **{ui:fast.tables_fast}**) e **{ui:fast.formulas}**. Alcune opzioni possono richiedere un download iniziale.",
+          "In **{ui:settings.appearance}**, scegli **{ui:settings.theme_system}**, **{ui:settings.theme_light}** o **{ui:settings.theme_dark}**. **{ui:settings.auto_update}** e l’elenco dei modelli online sono disattivati inizialmente."
+        ]
+      },
+      "tips": {
+        "title": "Consigli per buoni risultati",
+        "paragraphs": [
+          "Usa scansioni o screenshot nitidi e dritti e ritaglia le parti superflue. Per le tabelle scegli Excel. Attiva **{ui:fast.formulas_on}** per avere equazioni modificabili in Word e ODT e formule nell’anteprima.",
+          "Delle pagine web si conservano testo principale, titoli, elenchi, tabelle e immagini. Se la pagina richiede JavaScript, blocca i download o chiede il consenso, salvala come PDF nel browser e converti quel file."
+        ]
+      },
+      "command-line": {
+        "title": "Riga di comando",
+        "paragraphs": [
+          "Dalla cartella del codice sorgente, usa `--convert` seguito da percorsi o link e infine dal percorso di uscita. L’estensione determina il formato. `--speed hare` sceglie il modello veloce e `--speed turtle` quello approfondito. `--language` accetta un codice lingua come `it`. L’ultimo esempio imposta lettore, tabelle e formule per il modello veloce."
+        ]
+      },
+      "troubleshooting": {
+        "title": "Risoluzione dei problemi",
+        "paragraphs": [
+          "**{ui:error.unreadable}** Esporta una nuova copia da un programma che riesce ad aprire il file.",
+          "**{ui:error.link_refused}** Se il sito blocca i download o chiede il consenso, salva la pagina come PDF nel browser e converti quel file.",
+          "**{ui:error.models_missing}** Apri **{ui:header.settings}** e scarica il modello scelto. Se manca un componente del modello veloce, scaricalo di nuovo o scegli un’altra opzione.",
+          "**{ui:result.no_tables}** Per le pagine senza tabelle scegli un formato per documenti di testo.",
+          "**{ui:error.save_failed}** Chiudi il file nell’altro programma oppure scegli un altro nome o una cartella in cui puoi scrivere."
+        ]
+      },
+      "privacy": {
+        "title": "Privacy",
+        "paragraphs": [
+          "I file locali vengono elaborati sul tuo computer. Scopri [quando l’app usa Internet](@home#privacy)."
+        ]
+      }
+    }
+  },
+  "changes": {
+    "title": "Novità",
+    "meta_title": "Novità di UNscan | Note di rilascio",
+    "intro": "Leggi le novità di UNscan: come convertire pagine web, unire più sorgenti in un documento, configurare il modello veloce e ottenere equazioni modificabili.",
+    "releases": "Tutte le versioni su GitHub",
+    "groups": {
+      "new": "Novità",
+      "changed": "Modifiche",
+      "fixed": "Correzioni"
+    },
+    "versions": {
+      "0.2.0": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "new": [
+            "**Pagine web e link.** Incolla o digita il link a una pagina, un’immagine o un PDF. UNscan lo scarica quando avvii la conversione. Dalle pagine web conserva titoli, testo, elenchi, tabelle e immagini del contenuto principale, lasciando fuori i menu. Funzionano anche i link condivisi di Dropbox, Google Drive, GitHub e Wikimedia Commons.",
+            "**Più sorgenti, un documento.** Riordina fino a 50 file, screenshot e link e uniscili in un file Word, Excel, OpenDocument, di testo o Markdown. Puoi usare più sorgenti anche dalla riga di comando: `--convert first.png second.pdf result.docx`.",
+            "**Opzioni del modello veloce.** In **{ui:header.settings} → {ui:model.hare.name} → {ui:settings.fast_options}**, scegli RapidOCR standard o più grande, EasyOCR o Apple Vision su Mac, tabelle veloci o accurate e il riconoscimento di formule e codice.",
+            "**Equazioni effettive.** Le formule riconosciute diventano equazioni modificabili in Word e LibreOffice. L’anteprima le mostra come formule."
+          ],
+          "changed": [
+            "Se un sito blocca i download automatici o mostra prima una richiesta di consenso, UNscan suggerisce di salvare la pagina come PDF nel browser.",
+            "I link si scaricano solo all’avvio della conversione. Immagini e reindirizzamenti da una pagina pubblica non raggiungono indirizzi della tua rete.",
+            "Le impostazioni mostrano su una riga i comandi di ogni modello: rinomina, opzioni, eliminazione e download.",
+            "Il nome si scrive UNscan ovunque."
+          ],
+          "fixed": [
+            "Il modello approfondito conserva il testo delle formule.",
+            "L’app include le licenze delle librerie necessarie a EasyOCR."
+          ]
+        }
+      },
+      "0.1.0": {
+        "date": "2026-12-08",
+        "summary": "La prima versione convertiva scansioni, screenshot e PDF in Word, Excel, OpenDocument, testo e Markdown, con due modelli e l’interfaccia in dieci lingue.",
+        "groups": {}
+      }
+    }
   }
 }

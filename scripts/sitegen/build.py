@@ -18,6 +18,10 @@ def render_page(page: Page) -> str:
         return subpages.licences(page, texts)
     if page.key == "models":
         return subpages.catalog(page, texts)
+    if page.key == "guide":
+        return subpages.guide(page, texts)
+    if page.key == "changes":
+        return subpages.changes(page, texts)
     raise KeyError(f"unknown page {page.key!r}")
 
 
