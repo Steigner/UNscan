@@ -19,6 +19,7 @@
     if (/Android|iPhone|iPad|iPod|CrOS/i.test(text) || (/Macintosh/i.test(agent) && navigator.maxTouchPoints > 1)) return 'mobile';
     if (/Win/i.test(text)) return 'windows';
     if (/Mac/i.test(text)) return 'macos';
+    if (/Linux|X11/i.test(text)) return 'linux';
     return 'other';
   }
 
@@ -33,7 +34,7 @@
   const system = detectSystem();
   document.querySelectorAll('[data-dl]').forEach((group) => {
     group.querySelectorAll('[data-os]').forEach((button) => {
-      if (system === 'macos') label(button, button.dataset.os === 'macos');
+      if (system === 'macos' || system === 'linux') label(button, button.dataset.os === system);
       else if (system !== 'mobile') label(button, button.dataset.os === 'windows');
     });
   });
@@ -53,7 +54,7 @@
   function summarize(releases) {
     const published = releases.filter((item) => !item.draft);
     const latest = published.find((item) => !item.prerelease) || published[0];
-    const files = [body.dataset.windows, body.dataset.macos];
+    const files = [body.dataset.windows, body.dataset.macos, body.dataset.linux];
     let total = 0;
     published.forEach((item) => item.assets.forEach((asset) => {
       if (files.includes(asset.name)) total += asset.download_count;

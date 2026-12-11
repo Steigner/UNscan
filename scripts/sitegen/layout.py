@@ -7,6 +7,7 @@ from unscan.settings import LANGUAGES
 from .config import (
     APP_NAME,
     BING_TOKEN,
+    LINUX_FILE,
     MACOS_FILE,
     MIN_DOWNLOADS_SHOWN,
     RELEASES_URL,
@@ -187,6 +188,7 @@ def download_attrs() -> str:
     """Return the data attributes the script reads (repository, files, counter threshold)."""
     return (
         f'data-repo="{REPO}" data-windows="{WINDOWS_FILE}" data-macos="{MACOS_FILE}" '
+        f'data-linux="{LINUX_FILE}" '
         f'data-min="{MIN_DOWNLOADS_SHOWN}"'
     )
 

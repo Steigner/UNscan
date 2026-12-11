@@ -4,10 +4,11 @@
 .hero { background: var(--bg); padding-block: 2.5rem 4rem; }
 .hero-grid { display: grid; gap: 3rem; }
 .hero-copy h1 { max-width: 14em; }
-.dl { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-.dl .btn { min-width: 16rem; }
+.dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 34rem; margin-top: 2rem; }
+.dl .btn { gap: 1rem; }
+.dl .btn-primary { grid-column: 1 / -1; }
 .dl .btn-tertiary { order: 2; }
-@media (max-width: 41.99rem) { .dl .btn { width: 100%; } }
+@media (max-width: 41.99rem) { .dl { grid-template-columns: minmax(0, 1fr); } }
 .dl-mobile { margin-top: 1rem; max-width: 30rem; color: var(--text2); }
 .facts { margin-top: 1.75rem; display: grid; gap: 0.5rem; }
 .facts li, .checks li { display: flex; gap: 0.625rem; align-items: flex-start; }

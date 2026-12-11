@@ -27,9 +27,10 @@ SMARTSCREEN = (("smartscreen-more-info", 664, 607), ("smartscreen-run-anyway", 6
 
 
 def download_buttons(texts: Texts, where: str) -> str:
-    """Return the two download buttons. The script puts the visitor's system first."""
+    """Return the three download buttons. The script puts the visitor's system first."""
     windows = texts("hero.download_windows")
     macos = texts("hero.download_macos")
+    linux = texts("hero.download_linux")
     return (
         f'<div class="dl" data-dl="{where}">'
         f'<a class="btn btn-primary" data-os="windows" href="{DIRECT}{WINDOWS_FILE}" '
@@ -37,7 +38,10 @@ def download_buttons(texts: Texts, where: str) -> str:
         f"<span>{windows}</span>{icon('download')}</a>"
         f'<a class="btn btn-tertiary" data-os="macos" href="{DIRECT}{MACOS_FILE}" '
         f'data-primary="{plain(macos)}" data-secondary="{plain(texts("hero.also_macos"))}">'
-        f"<span>{texts('hero.also_macos')}</span>{icon('download')}</a></div>"
+        f"<span>{texts('hero.also_macos')}</span>{icon('download')}</a>"
+        f'<a class="btn btn-tertiary" data-os="linux" href="{DIRECT}{LINUX_FILE}" '
+        f'data-primary="{plain(linux)}" data-secondary="{plain(texts("hero.also_linux"))}">'
+        f"<span>{texts('hero.also_linux')}</span>{icon('download')}</a></div>"
     )
 
 

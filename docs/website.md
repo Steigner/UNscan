@@ -89,10 +89,10 @@ repository Settings, Pages, Source: GitHub Actions.
 ## Downloads and the counter
 
 - The buttons link to `releases/latest/download/<file>` (`UNscan-Setup.exe`,
-  `UNscan.dmg`). These addresses work without any script as soon as a release is published.
-- `site/js/site.js` puts the visitor's system first. On a phone it offers to email the link.
+  `UNscan.dmg`, `UNscan-x86_64.AppImage`). These addresses work without any script as soon as a release is published.
+- `site/js/site.js` puts the visitor's system (Windows, macOS or Linux) first. On a phone it offers to email the link.
 - It also reads the public GitHub releases API once per hour per visitor, shows the version and
-  adds up `download_count` of the two files. The count appears only above `MIN_DOWNLOADS_SHOWN`
+  adds up `download_count` of the three files. The count appears only above `MIN_DOWNLOADS_SHOWN`
   (100), so a small number does not put people off. If the request fails, nothing is shown.
 - The site sets no cookies and has no analytics, so there is no banner. The browser contacts
   `api.github.com` for the counter; the CSP allows only that address.

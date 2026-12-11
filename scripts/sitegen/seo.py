@@ -45,7 +45,7 @@ def software(page: Page, texts: Texts, image: str) -> dict[str, Any]:
         "name": APP_NAME,
         "description": texts("meta.description"),
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
         "softwareVersion": app_version(),
         "inLanguage": list(LANGUAGES),
         "isAccessibleForFree": True,
