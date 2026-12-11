@@ -21,6 +21,37 @@ TEXTS: dict[str, str] = {
     "link.label": "Link do strony internetowej, obrazu lub pliku PDF",
     "link.add": "Dodaj",
     "link.help": "Wklej jeden lub kilka linków: do strony internetowej, obrazu lub pliku PDF.",
+    "browser.open": "Otwórz w przeglądarce UNscan",
+    "browser.need_link": "Najpierw wklej adres strony w polu linku.",
+    "browser.already_open": "Okno przeglądarki jest już otwarte.",
+    "browser.failed": "Nie udało się otworzyć okna przeglądarki.",
+    "browser.added": "Strony dodane z przeglądarki: {count}",
+    "browser.captured": "Strona z przeglądarki",
+    "browser.signins": "Logowania na stronach",
+    "browser.signins_note": (
+        "Strony otwarte w przeglądarce UNscan pamiętają logowanie na tym komputerze."
+    ),
+    "browser.signins_empty": "W przeglądarce UNscan nie otwarto jeszcze żadnej strony.",
+    "browser.signout": "Wyloguj",
+    "browser.forget_failed": (
+        "Nie udało się wylogować. Zamknij okno przeglądarki i spróbuj ponownie."
+    ),
+    "web.title": "Przeglądarka UNscan",
+    "web.back": "Wstecz",
+    "web.reload": "Odśwież",
+    "web.address": "Adres strony",
+    "web.capture": "Przechwyć stronę",
+    "web.reading": "Odczytywanie strony…",
+    "web.preview": "To właśnie odczyta UNscan",
+    "web.preview_note": (
+        "Cała strona bez ukrytych części i pływających menu. Zwinięte sekcje najpierw rozwiń."
+    ),
+    "web.add": "Dodaj do UNscan",
+    "web.cancel": "Wróć do strony",
+    "web.added": "Dodano do UNscan: {count}",
+    "web.empty": "Na tej stronie nie ma nic do odczytania.",
+    "web.failed": "Nie udało się odczytać strony.",
+    "web.hide": "Ukryj ten pasek",
     "sources.list": "Elementy",
     "sources.add_files": "Dodaj pliki",
     "sources.remove": "Usuń {name}",
@@ -125,9 +156,8 @@ TEXTS: dict[str, str] = {
         "jako plik PDF i przekonwertuj ten plik."
     ),
     "error.link_empty": (
-        "Ta strona nie zawiera tekstu, który UNscan potrafi odczytać. "
-        "Niektóre strony pokazują tekst tylko za pomocą JavaScriptu; "
-        "zapisz taką stronę w przeglądarce jako PDF i przekonwertuj ten PDF."
+        "Ta strona nie ma tekstu, który UNscan mógłby odczytać. Może wymagać logowania "
+        "albo pokazuje tekst tylko z JavaScriptem. Otwórz ją w przeglądarce UNscan."
     ),
     "error.in_source": "Element {number}: {name}",
     "error.models_missing": "Przed konwersją pobierz potrzebne modele.",

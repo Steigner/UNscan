@@ -21,6 +21,35 @@ TEXTS: dict[str, str] = {
     "link.label": "Link a una pagina web, a un’immagine o a un PDF",
     "link.add": "Aggiungi",
     "link.help": "Incolli uno o più link: una pagina web, un’immagine o un PDF.",
+    "browser.open": "Apri nel browser di UNscan",
+    "browser.need_link": "Prima incolla l’indirizzo della pagina nel campo del link.",
+    "browser.already_open": "La finestra del browser è già aperta.",
+    "browser.failed": "Impossibile aprire la finestra del browser.",
+    "browser.added": "Pagine aggiunte dal browser: {count}",
+    "browser.captured": "Pagina dal browser",
+    "browser.signins": "Accessi ai siti web",
+    "browser.signins_note": (
+        "Nei siti aperti nel browser di UNscan l’accesso resta attivo su questo computer."
+    ),
+    "browser.signins_empty": "Nel browser di UNscan non è ancora stato aperto nessun sito.",
+    "browser.signout": "Esci",
+    "browser.forget_failed": "Impossibile uscire. Chiudi la finestra del browser e riprova.",
+    "web.title": "Browser di UNscan",
+    "web.back": "Indietro",
+    "web.reload": "Ricarica",
+    "web.address": "Indirizzo della pagina",
+    "web.capture": "Acquisisci pagina",
+    "web.reading": "Lettura della pagina…",
+    "web.preview": "Questo è ciò che UNscan leggerà",
+    "web.preview_note": (
+        "La pagina intera, senza parti nascoste né menu mobili. Apri prima le sezioni chiuse."
+    ),
+    "web.add": "Aggiungi a UNscan",
+    "web.cancel": "Torna alla pagina",
+    "web.added": "Aggiunto a UNscan: {count}",
+    "web.empty": "In questa pagina non c’è nulla da leggere.",
+    "web.failed": "Impossibile leggere la pagina.",
+    "web.hide": "Nascondi questa barra",
     "sources.list": "Elementi",
     "sources.add_files": "Aggiungi file",
     "sources.remove": "Rimuovi {name}",
@@ -128,9 +157,8 @@ TEXTS: dict[str, str] = {
         "pagina come PDF e converti quel file."
     ),
     "error.link_empty": (
-        "Questa pagina non contiene testo che UNscan possa leggere. "
-        "Alcune pagine mostrano il testo solo con JavaScript; "
-        "salva la pagina come PDF nel browser e converti il PDF."
+        "Questa pagina non ha testo che UNscan possa leggere. Forse richiede l’accesso, "
+        "oppure mostra il testo solo con JavaScript. Aprila nel browser di UNscan."
     ),
     "error.in_source": "Elemento {number}: {name}",
     "error.models_missing": "I modelli per questa modalità non sono ancora stati scaricati.",

@@ -20,6 +20,35 @@ TEXTS: dict[str, str] = {
     "link.label": "Link to a web page, image or PDF",
     "link.add": "Add",
     "link.help": "Paste one or more links: a web page, an image or a PDF.",
+    "browser.open": "Open in the UNscan browser",
+    "browser.need_link": "Paste the address of the page into the link field first.",
+    "browser.already_open": "The browser window is already open.",
+    "browser.failed": "The browser window could not be opened.",
+    "browser.added": "Pages added from the browser: {count}",
+    "browser.captured": "Page from the browser",
+    "browser.signins": "Website sign-ins",
+    "browser.signins_note": (
+        "Websites opened in the UNscan browser keep you signed in on this computer."
+    ),
+    "browser.signins_empty": "No website has been opened in the UNscan browser yet.",
+    "browser.signout": "Sign out",
+    "browser.forget_failed": "Could not sign out. Close the browser window and try again.",
+    "web.title": "UNscan browser",
+    "web.back": "Back",
+    "web.reload": "Reload",
+    "web.address": "Page address",
+    "web.capture": "Capture page",
+    "web.reading": "Reading the page…",
+    "web.preview": "This is what UNscan will read",
+    "web.preview_note": (
+        "The whole page, without hidden parts and floating menus. Open folded sections first."
+    ),
+    "web.add": "Add to UNscan",
+    "web.cancel": "Back to the page",
+    "web.added": "Added to UNscan: {count}",
+    "web.empty": "There is nothing to read on this page.",
+    "web.failed": "The page could not be read.",
+    "web.hide": "Hide this bar",
     "sources.list": "Inputs",
     "sources.add_files": "Add files",
     "sources.remove": "Remove {name}",
@@ -115,9 +144,8 @@ TEXTS: dict[str, str] = {
         "convert that PDF."
     ),
     "error.link_empty": (
-        "This page has no text UNscan can read. "
-        "Some pages show their text only with JavaScript; "
-        "save such a page as a PDF in your browser and convert the PDF."
+        "This page has no text UNscan can read. It may need you to sign in, or it shows "
+        "its text only with JavaScript. Open it in the UNscan browser."
     ),
     "error.in_source": "Input {number}: {name}",
     "error.models_missing": "The models for this mode are not downloaded yet.",

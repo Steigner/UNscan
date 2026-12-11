@@ -18,6 +18,31 @@ TEXTS: dict[str, str] = {
     "link.label": "网页、图片或 PDF 的链接",
     "link.add": "添加",
     "link.help": "可粘贴一个或多个链接：网页、图片或 PDF。",
+    "browser.open": "在 UNscan 浏览器中打开",
+    "browser.need_link": "请先将页面地址粘贴到链接栏。",
+    "browser.already_open": "浏览器窗口已经打开。",
+    "browser.failed": "无法打开浏览器窗口。",
+    "browser.added": "从浏览器添加的页面：{count}",
+    "browser.captured": "来自浏览器的页面",
+    "browser.signins": "网站登录",
+    "browser.signins_note": "在 UNscan 浏览器中打开过的网站会在本机保持登录状态。",
+    "browser.signins_empty": "还没有在 UNscan 浏览器中打开过任何网站。",
+    "browser.signout": "退出登录",
+    "browser.forget_failed": "无法退出登录。请关闭浏览器窗口后重试。",
+    "web.title": "UNscan 浏览器",
+    "web.back": "后退",
+    "web.reload": "重新加载",
+    "web.address": "页面地址",
+    "web.capture": "抓取页面",
+    "web.reading": "正在读取页面…",
+    "web.preview": "UNscan 将读取以下内容",
+    "web.preview_note": "整个页面，不含隐藏部分和浮动菜单。请先展开折叠的内容。",
+    "web.add": "添加到 UNscan",
+    "web.cancel": "返回页面",
+    "web.added": "已添加到 UNscan：{count}",
+    "web.empty": "此页面没有可读取的内容。",
+    "web.failed": "无法读取此页面。",
+    "web.hide": "隐藏此栏",
     "sources.list": "输入项",
     "sources.add_files": "添加文件",
     "sources.remove": "移除 {name}",
@@ -109,8 +134,8 @@ TEXTS: dict[str, str] = {
         "请在浏览器中打开链接，将页面保存为 PDF，然后转换该 PDF 文件。"
     ),
     "error.link_empty": (
-        "此网页没有 UNscan 能读取的文字。"
-        "有些网页只用 JavaScript 显示文字；请在浏览器中将该网页另存为 PDF，再转换这个 PDF。"
+        "此页面没有 UNscan 可读取的文字。可能需要先登录，或者文字只能通过 JavaScript "
+        "显示。请在 UNscan 浏览器中打开。"
     ),
     "error.in_source": "第 {number} 项：{name}",
     "error.models_missing": "请先下载转换所需的模型。",

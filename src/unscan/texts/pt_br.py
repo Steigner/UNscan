@@ -21,6 +21,38 @@ TEXTS: dict[str, str] = {
     "link.label": "Link para uma página da web, uma imagem ou um PDF",
     "link.add": "Adicionar",
     "link.help": "Cole um ou mais links: uma página da web, uma imagem ou um PDF.",
+    "browser.open": "Abrir no navegador do UNscan",
+    "browser.need_link": "Primeiro cole o endereço da página no campo do link.",
+    "browser.already_open": "A janela do navegador já está aberta.",
+    "browser.failed": "Não foi possível abrir a janela do navegador.",
+    "browser.added": "Páginas adicionadas pelo navegador: {count}",
+    "browser.captured": "Página do navegador",
+    "browser.signins": "Logins em sites",
+    "browser.signins_note": (
+        "Nos sites abertos no navegador do UNscan, você continua conectado neste computador."
+    ),
+    "browser.signins_empty": "Nenhum site foi aberto no navegador do UNscan ainda.",
+    "browser.signout": "Sair",
+    "browser.forget_failed": (
+        "Não foi possível sair. Feche a janela do navegador e tente novamente."
+    ),
+    "web.title": "Navegador do UNscan",
+    "web.back": "Voltar",
+    "web.reload": "Recarregar",
+    "web.address": "Endereço da página",
+    "web.capture": "Capturar página",
+    "web.reading": "Lendo a página…",
+    "web.preview": "É isto que o UNscan vai ler",
+    "web.preview_note": (
+        "A página inteira, sem partes ocultas nem menus flutuantes. Abra antes as seções "
+        "recolhidas."
+    ),
+    "web.add": "Adicionar ao UNscan",
+    "web.cancel": "Voltar à página",
+    "web.added": "Adicionado ao UNscan: {count}",
+    "web.empty": "Não há nada para ler nesta página.",
+    "web.failed": "Não foi possível ler a página.",
+    "web.hide": "Ocultar esta barra",
     "sources.list": "Entradas",
     "sources.add_files": "Adicionar arquivos",
     "sources.remove": "Remover {name}",
@@ -131,9 +163,8 @@ TEXTS: dict[str, str] = {
         "salve a página como PDF e converta esse arquivo."
     ),
     "error.link_empty": (
-        "Esta página não tem texto que o UNscan consiga ler. "
-        "Algumas páginas mostram o texto só com JavaScript; "
-        "salve essa página como PDF no navegador e converta o PDF."
+        "Esta página não tem texto que o UNscan consiga ler. Talvez exija login ou só "
+        "mostre o texto com JavaScript. Abra-a no navegador do UNscan."
     ),
     "error.in_source": "Entrada {number}: {name}",
     "error.models_missing": "Baixe os modelos necessários antes de converter.",

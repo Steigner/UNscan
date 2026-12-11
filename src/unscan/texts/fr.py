@@ -21,6 +21,38 @@ TEXTS: dict[str, str] = {
     "link.label": "Lien vers une page web, une image ou un PDF",
     "link.add": "Ajouter",
     "link.help": "Collez un ou plusieurs liens : une page web, une image ou un PDF.",
+    "browser.open": "Ouvrir dans le navigateur UNscan",
+    "browser.need_link": "Collez d’abord l’adresse de la page dans le champ du lien.",
+    "browser.already_open": "La fenêtre du navigateur est déjà ouverte.",
+    "browser.failed": "Impossible d’ouvrir la fenêtre du navigateur.",
+    "browser.added": "Pages ajoutées depuis le navigateur : {count}",
+    "browser.captured": "Page du navigateur",
+    "browser.signins": "Connexions aux sites web",
+    "browser.signins_note": (
+        "Sur les sites ouverts dans le navigateur UNscan, vous restez connecté sur cet ordinateur."
+    ),
+    "browser.signins_empty": "Aucun site n’a encore été ouvert dans le navigateur UNscan.",
+    "browser.signout": "Se déconnecter",
+    "browser.forget_failed": (
+        "La déconnexion a échoué. Fermez la fenêtre du navigateur et réessayez."
+    ),
+    "web.title": "Navigateur UNscan",
+    "web.back": "Retour",
+    "web.reload": "Actualiser",
+    "web.address": "Adresse de la page",
+    "web.capture": "Capturer la page",
+    "web.reading": "Lecture de la page…",
+    "web.preview": "Voici ce qu’UNscan va lire",
+    "web.preview_note": (
+        "La page entière, sans les parties masquées ni les menus flottants. Dépliez "
+        "d’abord les sections repliées."
+    ),
+    "web.add": "Ajouter à UNscan",
+    "web.cancel": "Revenir à la page",
+    "web.added": "Ajouté à UNscan : {count}",
+    "web.empty": "Il n’y a rien à lire sur cette page.",
+    "web.failed": "Impossible de lire la page.",
+    "web.hide": "Masquer cette barre",
     "sources.list": "Éléments",
     "sources.add_files": "Ajouter des fichiers",
     "sources.remove": "Retirer {name}",
@@ -133,9 +165,9 @@ TEXTS: dict[str, str] = {
         "navigateur, enregistrez la page en PDF et convertissez ce fichier."
     ),
     "error.link_empty": (
-        "Cette page ne contient aucun texte que UNscan puisse lire. "
-        "Certaines pages n’affichent leur texte qu’avec JavaScript ; "
-        "enregistrez-la en PDF depuis votre navigateur, puis convertissez le PDF."
+        "Cette page ne contient aucun texte qu’UNscan puisse lire. Elle demande "
+        "peut-être une connexion, ou n’affiche son texte qu’avec JavaScript. Ouvrez-la "
+        "dans le navigateur UNscan."
     ),
     "error.in_source": "Élément {number} : {name}",
     "error.models_missing": "Les modèles de ce mode n’ont pas encore été téléchargés.",

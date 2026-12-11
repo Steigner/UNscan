@@ -21,6 +21,35 @@ TEXTS: dict[str, str] = {
     "link.label": "Odkaz na webovou stránku, obrázek nebo PDF",
     "link.add": "Přidat",
     "link.help": "Vložte jeden nebo více odkazů: na webovou stránku, obrázek nebo PDF.",
+    "browser.open": "Otevřít v prohlížeči UNscan",
+    "browser.need_link": "Nejdřív vložte adresu stránky do pole pro odkaz.",
+    "browser.already_open": "Okno prohlížeče už je otevřené.",
+    "browser.failed": "Okno prohlížeče se nepodařilo otevřít.",
+    "browser.added": "Stránek přidaných z prohlížeče: {count}",
+    "browser.captured": "Stránka z prohlížeče",
+    "browser.signins": "Přihlášení na webech",
+    "browser.signins_note": (
+        "Weby otevřené v prohlížeči UNscan si na tomto počítači pamatují vaše přihlášení."
+    ),
+    "browser.signins_empty": "V prohlížeči UNscan zatím nebyl otevřen žádný web.",
+    "browser.signout": "Odhlásit",
+    "browser.forget_failed": "Odhlášení se nezdařilo. Zavřete okno prohlížeče a zkuste to znovu.",
+    "web.title": "Prohlížeč UNscan",
+    "web.back": "Zpět",
+    "web.reload": "Načíst znovu",
+    "web.address": "Adresa stránky",
+    "web.capture": "Zachytit stránku",
+    "web.reading": "Čtu stránku…",
+    "web.preview": "Tohle UNscan přečte",
+    "web.preview_note": (
+        "Celá stránka bez skrytých částí a plovoucích nabídek. Sbalené oddíly nejdřív rozbalte."
+    ),
+    "web.add": "Přidat do UNscan",
+    "web.cancel": "Zpět na stránku",
+    "web.added": "Přidáno do UNscan: {count}",
+    "web.empty": "Na této stránce není co číst.",
+    "web.failed": "Stránku se nepodařilo přečíst.",
+    "web.hide": "Skrýt lištu",
     "sources.list": "Vstupy",
     "sources.add_files": "Přidat soubory",
     "sources.remove": "Odebrat {name}",
@@ -125,9 +154,8 @@ TEXTS: dict[str, str] = {
         "převeďte tento soubor."
     ),
     "error.link_empty": (
-        "Tato stránka neobsahuje text, který UNscan umí přečíst. "
-        "Některé stránky zobrazují text jen pomocí JavaScriptu; "
-        "takovou stránku uložte v prohlížeči jako PDF a převeďte PDF."
+        "Na této stránce není text, který by UNscan přečetl. Možná vyžaduje přihlášení, "
+        "nebo text zobrazuje jen pomocí JavaScriptu. Otevřete ji v prohlížeči UNscan."
     ),
     "error.in_source": "Vstup {number}: {name}",
     "error.models_missing": "Modely pro tento režim ještě nejsou stažené.",

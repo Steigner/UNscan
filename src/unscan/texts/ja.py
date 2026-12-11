@@ -21,6 +21,37 @@ TEXTS: dict[str, str] = {
     "link.label": "Web ページ、画像、PDF へのリンク",
     "link.add": "追加",
     "link.help": "リンクを 1 つまたは複数貼り付けられます（Web ページ、画像、PDF）。",
+    "browser.open": "UNscan ブラウザーで開く",
+    "browser.need_link": "先にページのアドレスをリンク欄に貼り付けてください。",
+    "browser.already_open": "ブラウザーのウィンドウはすでに開いています。",
+    "browser.failed": "ブラウザーのウィンドウを開けませんでした。",
+    "browser.added": "ブラウザーから追加したページ: {count}",
+    "browser.captured": "ブラウザーから取り込んだページ",
+    "browser.signins": "ウェブサイトのログイン",
+    "browser.signins_note": (
+        "UNscan ブラウザーで開いたサイトは、このコンピューターでログインしたままになります。"
+    ),
+    "browser.signins_empty": "UNscan ブラウザーで開いたサイトはまだありません。",
+    "browser.signout": "ログアウト",
+    "browser.forget_failed": (
+        "ログアウトできませんでした。ブラウザーのウィンドウを閉じて、もう一度お試しください。"
+    ),
+    "web.title": "UNscan ブラウザー",
+    "web.back": "戻る",
+    "web.reload": "再読み込み",
+    "web.address": "ページのアドレス",
+    "web.capture": "ページを取り込む",
+    "web.reading": "ページを読み取っています…",
+    "web.preview": "UNscan が読み取る内容",
+    "web.preview_note": (
+        "非表示の部分と浮動メニューを除くページ全体です。折りたたまれた項目は先に開いてください。"
+    ),
+    "web.add": "UNscan に追加",
+    "web.cancel": "ページに戻る",
+    "web.added": "UNscan に追加しました: {count}",
+    "web.empty": "このページには読み取る内容がありません。",
+    "web.failed": "ページを読み取れませんでした。",
+    "web.hide": "このバーを隠す",
     "sources.list": "入力",
     "sources.add_files": "ファイルを追加",
     "sources.remove": "{name} を取り除く",
@@ -131,9 +162,9 @@ TEXTS: dict[str, str] = {
         "ブラウザーでリンクを開き、ページを PDF として保存してから、その PDF を変換してください。"
     ),
     "error.link_empty": (
-        "このページには UNscan が読み取れるテキストがありません。"
-        "JavaScript でしかテキストを表示しないページもあります。"
-        "そのページをブラウザで PDF として保存し、PDF を変換してください。"
+        "このページには UNscan が読み取れるテキストがありません。ログインが必要か、JavaSc"
+        "ript でのみテキストが表示される可能性があります。UNscan ブラウザーで開いてくださ"
+        "い。"
     ),
     "error.in_source": "入力 {number}：{name}",
     "error.models_missing": "変換に必要なモデルをダウンロードしてください。",

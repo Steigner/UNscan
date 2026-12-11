@@ -21,6 +21,39 @@ TEXTS: dict[str, str] = {
     "link.label": "Link zu einer Webseite, einem Bild oder einer PDF-Datei",
     "link.add": "Hinzufügen",
     "link.help": "Fügen Sie einen oder mehrere Links ein: Webseite, Bild oder PDF-Datei.",
+    "browser.open": "Im UNscan-Browser öffnen",
+    "browser.need_link": "Fügen Sie zuerst die Adresse der Seite in das Linkfeld ein.",
+    "browser.already_open": "Das Browserfenster ist bereits geöffnet.",
+    "browser.failed": "Das Browserfenster konnte nicht geöffnet werden.",
+    "browser.added": "Aus dem Browser hinzugefügte Seiten: {count}",
+    "browser.captured": "Seite aus dem Browser",
+    "browser.signins": "Anmeldungen bei Websites",
+    "browser.signins_note": (
+        "Bei Websites, die im UNscan-Browser geöffnet wurden, bleiben Sie auf diesem "
+        "Computer angemeldet."
+    ),
+    "browser.signins_empty": "Im UNscan-Browser wurde noch keine Website geöffnet.",
+    "browser.signout": "Abmelden",
+    "browser.forget_failed": (
+        "Abmelden nicht möglich. Schließen Sie das Browserfenster und versuchen Sie es erneut."
+    ),
+    "web.title": "UNscan-Browser",
+    "web.back": "Zurück",
+    "web.reload": "Neu laden",
+    "web.address": "Adresse der Seite",
+    "web.capture": "Seite erfassen",
+    "web.reading": "Seite wird gelesen…",
+    "web.preview": "Das wird UNscan lesen",
+    "web.preview_note": (
+        "Die ganze Seite ohne ausgeblendete Teile und schwebende Menüs. Klappen Sie "
+        "Abschnitte vorher auf."
+    ),
+    "web.add": "Zu UNscan hinzufügen",
+    "web.cancel": "Zurück zur Seite",
+    "web.added": "Zu UNscan hinzugefügt: {count}",
+    "web.empty": "Auf dieser Seite gibt es nichts zu lesen.",
+    "web.failed": "Die Seite konnte nicht gelesen werden.",
+    "web.hide": "Leiste ausblenden",
     "sources.list": "Eingaben",
     "sources.add_files": "Dateien hinzufügen",
     "sources.remove": "{name} entfernen",
@@ -137,9 +170,9 @@ TEXTS: dict[str, str] = {
         "speichern Sie die Seite als PDF und wandeln Sie diese Datei um."
     ),
     "error.link_empty": (
-        "Diese Seite enthält keinen Text, den UNscan lesen kann. "
-        "Manche Seiten zeigen ihren Text nur mit JavaScript an; "
-        "speichere eine solche Seite im Browser als PDF und wandle das PDF um."
+        "Diese Seite enthält keinen Text, den UNscan lesen kann. Vielleicht ist eine "
+        "Anmeldung nötig, oder der Text erscheint nur mit JavaScript. Öffnen Sie die "
+        "Seite im UNscan-Browser."
     ),
     "error.in_source": "Eingabe {number}: {name}",
     "error.models_missing": "Die Modelle für diesen Modus sind noch nicht geladen.",
