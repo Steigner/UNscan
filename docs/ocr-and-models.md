@@ -70,7 +70,8 @@ Windows. docling-core has no Word export, so the app writes Word itself (`export
   Either pipeline writes its `<speed>.ready` marker only after every artifact is verified on disk.
 - The main app process sets `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` before Docling is imported and loads
   every model from `models/`. Model downloads, the opt-in version check, the opt-in latest model
-  list and the Ko-fi pop-up ([rules.md](rules.md#offline-and-privacy)) are the only network operations.
+  list, the Ko-fi pop-up and the links the user adds, fetched when a conversion starts
+  ([rules.md](rules.md#offline-and-privacy)), are the only network operations.
 
 ## Extra models from the catalogue
 

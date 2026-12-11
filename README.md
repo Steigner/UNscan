@@ -3,6 +3,8 @@
 Turn a screenshot, web clipping, scan, photo or PDF into a Word document you can actually edit.
 A small, free, open-source desktop app for Windows, macOS and Linux. Local files work offline.
 
+[User guide](https://steigner.github.io/UNscan/guide/) · [What's new](CHANGELOG.md)
+
 Free converters often give you Word files full of text boxes, broken tables and wrong
 diacritics. UNscan builds real Word headings, paragraphs, lists and tables instead. It is
 built on [Docling](https://github.com/docling-project/docling).
@@ -100,14 +102,15 @@ uv run pyinstaller packaging/app.spec --noconfirm
 This writes `dist/UNscan/` (Windows, Linux) or `dist/UNscan.app` (macOS). On Linux,
 `bash packaging/appimage.sh` then makes `dist/UNscan-x86_64.AppImage`. On Windows,
 [Inno Setup](https://jrsoftware.org/isinfo.php) then turns the folder into an installer:
-`iscc /DAppVersion=0.1.0 packaging\windows.iss`. PyInstaller cannot build for another system,
+`iscc /DAppVersion=0.2.0 packaging\windows.iss`. PyInstaller cannot build for another system,
 so each system builds its own installer.
 
 ### Make a release
 
-1. Set `version` in `pyproject.toml`. It is the only place with the version number.
-2. Commit, then `git tag v0.1.0` and `git push origin v0.1.0`. The tag must equal the
-   `pyproject.toml` version with a `v` in front, otherwise the workflow stops.
+1. Set `version` in `pyproject.toml` (the only place with it) and run `uv lock`. Add the
+   version to [CHANGELOG.md](CHANGELOG.md) and to the website's "What's new" page.
+2. Commit, then tag it, for example `git tag v0.2.0` and `git push origin v0.2.0`. The tag must
+   equal the `pyproject.toml` version with a `v` in front, otherwise the workflow stops.
 3. The release workflow builds the Windows installer, the macOS disk image and the Linux
    AppImage and attaches them, with their SHA-256 sums, to a new **draft** GitHub Release. Try them
    on real machines, then publish the draft. Details: [docs/build-and-release.md](docs/build-and-release.md).
