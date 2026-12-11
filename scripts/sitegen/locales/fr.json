@@ -40,7 +40,7 @@
     "mobile": "Téléchargez UNscan sur votre PC Windows ou Linux, ou sur votre Mac à puce Apple.",
     "mobile_link": "Envoyer le lien par e-mail",
     "mobile_subject": "UNscan, convertisseur gratuit de scans en Word et Excel",
-    "whats_new": "Nouveau dans la version 0.2.0 : pages web et plusieurs sources dans un seul fichier. [Nouveautés](@changes)"
+    "whats_new": "Nouveau dans la version 0.2.1 : un navigateur intégré pour les pages protégées par une connexion. [Nouveautés](@changes)"
   },
   "demo": {
     "label": "Exemple d’une page numérisée et de sa conversion en Word",
@@ -91,8 +91,8 @@
       },
       {
         "icon": "launch",
-        "title": "Pages web et liens",
-        "text": "Collez un lien vers une page, une image ou un PDF. UNscan conserve le contenu principal des pages web. Les liens de partage de Dropbox, Google Drive, GitHub et Wikimedia Commons sont aussi pris en charge."
+        "title": "Pages web, même derrière une connexion",
+        "text": "Collez un lien vers une page, une image ou un PDF. Pour une page protégée par une connexion, connectez-vous dans le navigateur intégré, vérifiez l’aperçu et ajoutez la page entière. Les liens de partage de Dropbox, Google Drive et GitHub fonctionnent aussi."
       },
       {
         "icon": "table",
@@ -203,13 +203,14 @@
   },
   "privacy": {
     "title": "Confidentialité et accès à Internet",
-    "intro": "UNscan traite vos documents sur votre ordinateur. L’application utilise Internet dans cinq situations.",
+    "intro": "UNscan traite vos documents sur votre ordinateur. L’application utilise Internet dans six situations.",
     "items": [
       "Lorsque vous autorisez le téléchargement d’un modèle de reconnaissance.",
       "Seulement si vous activez l’option dans les Paramètres : quand vous ouvrez « Ajouter un modèle », l’app charge la liste des modèles depuis ce site. Sinon, elle propose uniquement ses deux modèles par défaut.",
       "Lorsque vous activez dans les paramètres la recherche de versions sur GitHub. Cette option est désactivée par défaut.",
       "Tant que la fenêtre de soutien est ouverte, pour afficher le formulaire Ko-fi.",
-      "Au lancement de la conversion, UNscan télécharge les liens que vous avez ajoutés et les images du contenu principal. Il n’envoie ni cookies, ni identifiants, ni adresse de provenance. Les redirections et les demandes d’images depuis un lien public n’atteignent jamais les adresses de votre réseau. Avec un proxy système, UNscan peut contrôler les résultats DNS locaux, mais ne peut pas vérifier à quel serveur le proxy se connecte."
+      "Au lancement de la conversion, UNscan télécharge les liens que vous avez ajoutés et les images du contenu principal. Il n’envoie ni cookies, ni identifiants, ni adresse de provenance. Les redirections et les demandes d’images depuis un lien public n’atteignent jamais les adresses de votre réseau. Avec un proxy système, UNscan peut contrôler les résultats DNS locaux, mais ne peut pas vérifier à quel serveur le proxy se connecte.",
+      "Uniquement quand vous ouvrez le navigateur intégré : il charge le site que vous ouvrez, comme tout navigateur. Ses cookies restent dans un dossier de votre ordinateur, un par site, et vous pouvez vous déconnecter d’un site dans les Paramètres. UNscan ne lit que la page que vous capturez et ajoutez."
     ],
     "outro": "Vos documents restent sur votre ordinateur. Les fichiers temporaires sont supprimés après chaque conversion. UNscan fonctionne sans télémétrie ni rapport de plantage. Consultez les [licences et crédits](@licences) ou le [code source]({repo})."
   },
@@ -284,7 +285,11 @@
       },
       {
         "q": "UNscan peut-il convertir une page web ?",
-        "a": "Oui. Il conserve les titres, le texte, les listes, les tableaux et les images du contenu principal. Si la page dépend de JavaScript, bloque les téléchargements automatiques ou demande votre consentement, enregistrez-la au format PDF dans votre navigateur, puis convertissez ce PDF."
+        "a": "Oui. Il conserve les titres, le texte, les listes, les tableaux et les images du contenu principal. Si la page exige une connexion, dépend de JavaScript, bloque les téléchargements automatiques ou demande votre consentement, ouvrez-la dans le navigateur intégré. Vous pouvez aussi l’enregistrer au format PDF dans votre navigateur, puis convertir ce PDF."
+      },
+      {
+        "q": "UNscan peut-il convertir une page qui exige une connexion ?",
+        "a": "Oui. Ouvrez la page dans le navigateur intégré d’UNscan avec le bouton sous le champ du lien, connectez-vous comme d’habitude et capturez la page. Un aperçu montre ce qu’UNscan va lire, et vous ajoutez à la liste la page entière, images et formules comprises. Le navigateur utilise le moteur web déjà présent sur votre ordinateur : il n’y a rien de plus à télécharger. Votre connexion reste sur votre ordinateur et vous pouvez la supprimer dans les Paramètres."
       },
       {
         "q": "Puis-je regrouper plusieurs fichiers dans un seul document ?",
@@ -439,6 +444,14 @@
           "Les flèches servent à déplacer les éléments. Le bouton de retrait les enlève de la liste. Jusqu’à 50 sources sont regroupées dans un seul fichier, dans l’ordre de la liste."
         ]
       },
+      "browser": {
+        "title": "Pages derrière une connexion",
+        "paragraphs": [
+          "Certaines pages ne se téléchargent pas à partir d’un lien : elles exigent une connexion ou dessinent leur contenu avec JavaScript. Saisissez l’adresse dans le champ du lien et choisissez **{ui:browser.open}**. UNscan ouvre une petite fenêtre de navigateur.",
+          "Connectez-vous si le site le demande, ouvrez la page voulue et appuyez sur **{ui:web.capture}**. UNscan affiche la page entière telle qu’il va la lire, avec les images et les formules. Appuyez sur **{ui:web.add}** pour l’ajouter à la liste. Vous pouvez ajouter d’autres pages, puis convertir comme d’habitude.",
+          "Votre connexion reste sur votre ordinateur, dans un dossier distinct pour chaque site. Pour la supprimer, ouvrez **{ui:header.settings}**, choisissez **{ui:browser.signins}** et appuyez sur **{ui:browser.signout}** à côté du site. Certains services de connexion, comme Google, peuvent refuser un navigateur intégré."
+        ]
+      },
       "output": {
         "title": "Choisir la sortie",
         "paragraphs": [
@@ -464,7 +477,7 @@
         "title": "Conseils pour de bons résultats",
         "paragraphs": [
           "Utilisez des scans ou captures nets et droits. Rognez les parties inutiles. Pour les tableaux, choisissez Excel. Activez **{ui:fast.formulas_on}** pour obtenir des équations modifiables dans Word et ODT et des formules dans l’aperçu.",
-          "UNscan conserve le texte, les titres, les listes, les tableaux et les images du contenu principal. Si la page exige JavaScript, bloque le téléchargement ou affiche une demande de consentement, enregistrez-la en PDF dans le navigateur, puis convertissez le fichier."
+          "UNscan conserve le texte, les titres, les listes, les tableaux et les images du contenu principal. Si la page exige une connexion ou JavaScript, utilisez **{ui:browser.open}**. Si elle bloque le téléchargement ou affiche une demande de consentement, vous pouvez aussi l’enregistrer en PDF dans le navigateur, puis convertir le fichier."
         ]
       },
       "command-line": {
@@ -477,7 +490,7 @@
         "title": "Dépannage",
         "paragraphs": [
           "**{ui:error.unreadable}** Exportez une nouvelle copie depuis un logiciel qui sait ouvrir le fichier.",
-          "**{ui:error.link_refused}** Si le site bloque les téléchargements ou demande un consentement, enregistrez la page en PDF dans le navigateur et convertissez ce fichier.",
+          "**{ui:error.link_refused}** Si le site bloque les téléchargements automatiques ou demande un consentement, ouvrez-le avec **{ui:browser.open}** ou enregistrez la page en PDF dans le navigateur et convertissez ce fichier.",
           "**{ui:error.models_missing}** Ouvrez **{ui:header.settings}** et téléchargez le modèle choisi. Si un composant du modèle rapide manque, téléchargez-le à nouveau ou choisissez une autre option.",
           "**{ui:result.no_tables}** Pour des pages sans tableaux, choisissez un format de document texte.",
           "**{ui:error.save_failed}** Fermez le fichier dans l’autre logiciel ou choisissez un autre nom ou un dossier accessible en écriture."
@@ -494,7 +507,7 @@
   "changes": {
     "title": "Nouveautés",
     "meta_title": "Nouveautés d’UNscan | Notes de version",
-    "intro": "Suivez les versions d’UNscan : conversion de pages web, plusieurs sources dans un document, options du modèle rapide et équations modifiables.",
+    "intro": "Versions d’UNscan : navigateur intégré, conversion de pages web, plusieurs sources dans un document, options du modèle rapide et équations modifiables.",
     "releases": "Toutes les versions sur GitHub",
     "groups": {
       "new": "Nouveautés",
@@ -506,8 +519,12 @@
         "date": "2026-12-11",
         "summary": "",
         "groups": {
+          "new": [
+            "**Navigateur intégré.** Pour les pages protégées par une connexion ou dessinées seulement par JavaScript, choisissez **{ui:browser.open}**, connectez-vous, capturez la page entière et vérifiez l’aperçu avant de l’ajouter. Les images, les tableaux et les formules sont repris, et les formules deviennent des équations modifiables. Vos connexions restent sur votre ordinateur et vous pouvez les supprimer dans **{ui:header.settings}**."
+          ],
           "fixed": [
-            "**Windows :** une mise à jour supprime désormais d’abord les anciens fichiers du programme. Auparavant, UNscan pouvait continuer à afficher l’ancien numéro de version et proposer de nouveau la même mise à jour."
+            "**Windows :** une mise à jour supprime désormais d’abord les anciens fichiers du programme. Auparavant, UNscan pouvait continuer à afficher l’ancien numéro de version et proposer de nouveau la même mise à jour.",
+            "Les éléments de liste contenant un lien, du texte en gras ou une formule n’ont plus de puce vide dans les fichiers Word et OpenDocument."
           ]
         }
       },

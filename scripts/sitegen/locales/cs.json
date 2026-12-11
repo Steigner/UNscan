@@ -40,7 +40,7 @@
     "mobile": "UNscan stáhnete do počítače s Windows nebo Linuxem, nebo do Macu s čipem Apple.",
     "mobile_link": "Pošlete si odkaz e-mailem",
     "mobile_subject": "UNscan: bezplatný převod skenů do Wordu a Excelu",
-    "whats_new": "Nové ve verzi 0.2.0: webové stránky a více vstupů v jednom souboru. [Co je nového](@changes)"
+    "whats_new": "Nové ve verzi 0.2.1: vestavěný prohlížeč pro stránky za přihlášením. [Co je nového](@changes)"
   },
   "demo": {
     "label": "Ukázka: naskenovaná stránka a dokument Wordu, který z ní vznikne",
@@ -91,8 +91,8 @@
       },
       {
         "icon": "launch",
-        "title": "Webové stránky a odkazy",
-        "text": "Vložte odkaz na stránku, obrázek nebo PDF. Z webové stránky UNscan převezme hlavní obsah. Fungují i odkazy pro sdílení z Dropboxu, Disku Google, GitHubu a Wikimedia Commons."
+        "title": "Weby, i za přihlášením",
+        "text": "Vložte odkaz na stránku, obrázek nebo PDF. U stránky za přihlášením se přihlaste ve vestavěném prohlížeči, zkontrolujte náhled a přidejte celou stránku. Fungují i odkazy pro sdílení z Dropboxu, Disku Google a GitHubu."
       },
       {
         "icon": "table",
@@ -203,13 +203,14 @@
   },
   "privacy": {
     "title": "Soukromí a přístup k internetu",
-    "intro": "UNscan zpracovává dokumenty na vašem počítači. Internet používá v pěti případech.",
+    "intro": "UNscan zpracovává dokumenty na vašem počítači. Internet používá v šesti případech.",
     "items": [
       "Když kliknete na Stáhnout, aby si vzal rozpoznávací model.",
       "Jen když to zapnete v Nastavení: při otevření Přidat model načte seznam modelů z tohoto webu. Jinak aplikace nabízí jen své dva výchozí modely.",
       "Jen když to zapnete v Nastavení: kontrola nové verze na GitHubu. Ve výchozím stavu je vypnutá.",
       "Jen dokud je otevřené okno Podpořit: formulář pro dar na Ko-fi.",
-      "Po spuštění převodu UNscan stáhne přidané odkazy a obrázky z hlavního obsahu stránky. Neposílá cookies, přihlašovací údaje ani adresu odkazující stránky. Přesměrování a požadavky na obrázky z veřejného odkazu nikdy nesměřují na adresy ve vaší vlastní síti. Při použití systémové proxy může UNscan zkontrolovat výsledky místního DNS, ale neověří, ke kterému serveru se proxy připojí."
+      "Po spuštění převodu UNscan stáhne přidané odkazy a obrázky z hlavního obsahu stránky. Neposílá cookies, přihlašovací údaje ani adresu odkazující stránky. Přesměrování a požadavky na obrázky z veřejného odkazu nikdy nesměřují na adresy ve vaší vlastní síti. Při použití systémové proxy může UNscan zkontrolovat výsledky místního DNS, ale neověří, ke kterému serveru se proxy připojí.",
+      "Jen když otevřete vestavěný prohlížeč: načte web, který otevřete, jako každý prohlížeč. Jeho cookies zůstávají ve složce na vašem počítači, pro každý web zvlášť, a z webu se můžete v Nastavení odhlásit. UNscan přečte jen stránku, kterou zachytíte a přidáte."
     ],
     "outro": "Vaše dokumenty neopustí počítač, dočasné soubory se po každém převodu smažou a neexistuje žádná telemetrie ani hlášení pádů. Viz [licence a poděkování](@licences) nebo [zdrojový kód]({repo})."
   },
@@ -284,7 +285,11 @@
       },
       {
         "q": "Umí převést webovou stránku?",
-        "a": "Ano. Z hlavního obsahu zachová nadpisy, text, seznamy, tabulky a obrázky. Pokud web zobrazuje obsah jen pomocí JavaScriptu, blokuje automatické stahování nebo nejdřív žádá souhlas, uložte stránku v prohlížeči jako PDF a převeďte toto PDF."
+        "a": "Ano. Z hlavního obsahu zachová nadpisy, text, seznamy, tabulky a obrázky. Pokud web vyžaduje přihlášení, zobrazuje obsah jen pomocí JavaScriptu, blokuje automatické stahování nebo nejdřív žádá souhlas, otevřete ho ve vestavěném prohlížeči. Stránku můžete také uložit v prohlížeči jako PDF a převést toto PDF."
+      },
+      {
+        "q": "Umí převést stránku, která vyžaduje přihlášení?",
+        "a": "Ano. Otevřete stránku ve vestavěném prohlížeči UNscan tlačítkem pod polem pro odkaz, přihlaste se jako obvykle a stránku zachyťte. Náhled ukáže, co UNscan přečte, a celou stránku s obrázky i vzorci přidáte do seznamu. Prohlížeč používá webový engine, který už v počítači je, takže se nic dalšího nestahuje. Přihlášení zůstane ve vašem počítači a v Nastavení ho můžete odstranit."
       },
       {
         "q": "Mohu spojit více souborů do jednoho dokumentu?",
@@ -439,6 +444,14 @@
           "Šipkami nahoru a dolů změňte pořadí a tlačítkem pro odebrání položku vyřaďte. Až 50 vstupů se spojí do jednoho souboru v pořadí seznamu."
         ]
       },
+      "browser": {
+        "title": "Stránky za přihlášením",
+        "paragraphs": [
+          "Některé stránky nejde stáhnout z odkazu: vyžadují přihlášení nebo svůj obsah vykreslují JavaScriptem. Zadejte adresu do pole pro odkaz a zvolte **{ui:browser.open}**. UNscan otevře malé okno prohlížeče.",
+          "Přihlaste se, pokud to web žádá, otevřete potřebnou stránku a stiskněte **{ui:web.capture}**. UNscan ukáže celou stránku tak, jak ji přečte, včetně obrázků a vzorců. Tlačítkem **{ui:web.add}** ji vložíte do seznamu. Můžete přidat další stránky a pak převádět jako obvykle.",
+          "Přihlášení zůstává ve vašem počítači, pro každý web ve vlastní složce. Odstraníte ho v **{ui:header.settings}**: zvolte **{ui:browser.signins}** a vedle webu stiskněte **{ui:browser.signout}**. Některé přihlašovací služby, například Google, mohou vestavěný prohlížeč odmítnout."
+        ]
+      },
       "output": {
         "title": "Výběr výstupu",
         "paragraphs": [
@@ -464,7 +477,7 @@
         "title": "Tipy pro dobrý výsledek",
         "paragraphs": [
           "Používejte ostré a rovné skeny nebo snímky obrazovky a ořízněte nepotřebné části. Pro tabulky vyberte Excel. Volba **{ui:fast.formulas_on}** vytvoří upravitelné rovnice ve Wordu a ODT a zobrazí vzorce v náhledu.",
-          "Z webové stránky zůstane hlavní text, nadpisy, seznamy, tabulky a obrázky. Pokud stránka potřebuje JavaScript, blokuje stahování nebo žádá souhlas, uložte ji v prohlížeči jako PDF a převeďte tento soubor."
+          "Z webové stránky zůstane hlavní text, nadpisy, seznamy, tabulky a obrázky. Pokud stránka potřebuje přihlášení nebo JavaScript, použijte **{ui:browser.open}**. Pokud web blokuje stahování nebo žádá souhlas, můžete ji také uložit v prohlížeči jako PDF a převést tento soubor."
         ]
       },
       "command-line": {
@@ -477,7 +490,7 @@
         "title": "Řešení potíží",
         "paragraphs": [
           "**{ui:error.unreadable}** Pokud je soubor poškozený, vyexportujte novou kopii z programu, který jej otevře.",
-          "**{ui:error.link_refused}** Pokud web stahování blokuje nebo žádá souhlas, uložte stránku v prohlížeči jako PDF a převeďte ji.",
+          "**{ui:error.link_refused}** Pokud web automatické stahování blokuje nebo žádá souhlas, otevřete ho přes **{ui:browser.open}** nebo stránku uložte v prohlížeči jako PDF a převeďte ji.",
           "**{ui:error.models_missing}** Otevřete **{ui:header.settings}** a stáhněte vybraný model. Pokud chybí součást z možností rychlého modelu, stáhněte ji znovu nebo zvolte jinou.",
           "**{ui:result.no_tables}** U stránek bez tabulek použijte formát pro textové dokumenty.",
           "**{ui:error.save_failed}** Zavřete soubor v jiném programu nebo zvolte jiný název či složku s právem zápisu."
@@ -494,7 +507,7 @@
   "changes": {
     "title": "Co je nového",
     "meta_title": "Co je nového v UNscan | Poznámky k vydání",
-    "intro": "Přehled vydání UNscan: převod webových stránek, více vstupů v jednom dokumentu, možnosti rychlého modelu a upravitelné rovnice.",
+    "intro": "Přehled vydání UNscan: vestavěný prohlížeč, převod webových stránek, více vstupů v jednom dokumentu, možnosti rychlého modelu a upravitelné rovnice.",
     "releases": "Všechna vydání na GitHubu",
     "groups": {
       "new": "Novinky",
@@ -506,8 +519,12 @@
         "date": "2026-12-11",
         "summary": "",
         "groups": {
+          "new": [
+            "**Vestavěný prohlížeč.** U stránek za přihlášením nebo vykreslovaných jen JavaScriptem zvolte **{ui:browser.open}**, přihlaste se, zachyťte celou stránku a před přidáním zkontrolujte náhled. Obrázky, tabulky i vzorce se přenesou a vzorce se stanou upravitelnými rovnicemi. Přihlášení zůstávají ve vašem počítači a odstraníte je v **{ui:header.settings}**."
+          ],
           "fixed": [
-            "**Windows:** aktualizace teď nejdřív odstraní staré soubory programu. Dřív mohl UNscan dál ukazovat staré číslo verze a nabízet tutéž aktualizaci znovu."
+            "**Windows:** aktualizace teď nejdřív odstraní staré soubory programu. Dřív mohl UNscan dál ukazovat staré číslo verze a nabízet tutéž aktualizaci znovu.",
+            "Body seznamu s odkazem, tučným textem nebo vzorcem už ve Wordu a v souborech OpenDocument nemají prázdnou odrážku."
           ]
         }
       },

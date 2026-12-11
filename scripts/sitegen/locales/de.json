@@ -40,7 +40,7 @@
     "mobile": "Laden Sie UNscan auf Ihren Windows- oder Linux-PC oder Ihren Mac mit Apple-Chip herunter.",
     "mobile_link": "Link per E-Mail senden",
     "mobile_subject": "UNscan: Scans kostenlos in Word und Excel umwandeln",
-    "whats_new": "Neu in 0.2.0: Webseiten und mehrere Eingaben in einer Datei. [Was ist neu?](@changes)"
+    "whats_new": "Neu in 0.2.1: ein eingebauter Browser für Seiten hinter einer Anmeldung. [Was ist neu?](@changes)"
   },
   "demo": {
     "label": "Beispiel für einen Scan und das daraus erstellte Word-Dokument",
@@ -91,8 +91,8 @@
       },
       {
         "icon": "launch",
-        "title": "Webseiten und Links",
-        "text": "Fügen Sie einen Link zu einer Seite, einem Bild oder einer PDF-Datei ein. UNscan übernimmt den Hauptinhalt der Webseite. Freigabelinks von Dropbox, Google Drive, GitHub und Wikimedia Commons funktionieren ebenfalls."
+        "title": "Webseiten, auch hinter einer Anmeldung",
+        "text": "Fügen Sie einen Link zu einer Seite, einem Bild oder einer PDF-Datei ein. Bei einer Seite hinter einer Anmeldung melden Sie sich im eingebauten Browser an, prüfen die Vorschau und fügen die ganze Seite hinzu. Freigabelinks von Dropbox, Google Drive und GitHub funktionieren ebenfalls."
       },
       {
         "icon": "table",
@@ -203,13 +203,14 @@
   },
   "privacy": {
     "title": "Datenschutz und Internetzugriff",
-    "intro": "UNscan verarbeitet Ihre Dokumente auf Ihrem Computer. Die App nutzt das Internet in fünf Fällen.",
+    "intro": "UNscan verarbeitet Ihre Dokumente auf Ihrem Computer. Die App nutzt das Internet in sechs Fällen.",
     "items": [
       "Wenn Sie einem Download des Erkennungsmodells zustimmen.",
       "Nur wenn Sie die Option in den Einstellungen aktivieren: Beim Öffnen von „Modell hinzufügen“ lädt UNscan die Modellliste von dieser Website. Sonst bietet die App nur ihre zwei Standardmodelle an.",
       "Wenn Sie in den Einstellungen die automatische Versionsprüfung auf GitHub aktivieren. Sie ist standardmäßig aus.",
       "Solange das Fenster zur Unterstützung des Projekts geöffnet ist, um das Ko-fi-Formular anzuzeigen.",
-      "Beim Start der Umwandlung lädt UNscan die hinzugefügten Links und die Bilder im Hauptinhalt der Seite. Dabei werden keine Cookies, Anmeldedaten oder Referrer gesendet. Weiterleitungen und Bildanfragen von öffentlichen Links erreichen keine Adressen in Ihrem eigenen Netzwerk. Mit einem Systemproxy kann UNscan lokale DNS-Ergebnisse prüfen, aber nicht verifizieren, mit welchem Server sich der Proxy verbindet."
+      "Beim Start der Umwandlung lädt UNscan die hinzugefügten Links und die Bilder im Hauptinhalt der Seite. Dabei werden keine Cookies, Anmeldedaten oder Referrer gesendet. Weiterleitungen und Bildanfragen von öffentlichen Links erreichen keine Adressen in Ihrem eigenen Netzwerk. Mit einem Systemproxy kann UNscan lokale DNS-Ergebnisse prüfen, aber nicht verifizieren, mit welchem Server sich der Proxy verbindet.",
+      "Nur wenn Sie den eingebauten Browser öffnen: Er lädt die Website, die Sie öffnen, wie jeder Browser. Seine Cookies bleiben in einem Ordner auf Ihrem Computer, je einer pro Website, und Sie können sich in den Einstellungen von einer Website abmelden. UNscan liest nur die Seite, die Sie erfassen und hinzufügen."
     ],
     "outro": "Ihre Dokumente bleiben auf Ihrem Computer. Temporäre Dateien werden nach jeder Umwandlung gelöscht. UNscan sendet weder Telemetrie noch Absturzberichte. Lesen Sie die [Lizenzen und Danksagungen](@licences) oder den [Quellcode]({repo})."
   },
@@ -284,7 +285,11 @@
       },
       {
         "q": "Kann UNscan eine Webseite umwandeln?",
-        "a": "Ja. Aus dem Hauptinhalt bleiben Überschriften, Text, Listen, Tabellen und Bilder erhalten. Braucht die Seite JavaScript, blockiert sie automatische Downloads oder verlangt sie zuerst eine Einwilligung, speichern Sie sie im Browser als PDF und wandeln Sie die PDF um."
+        "a": "Ja. Aus dem Hauptinhalt bleiben Überschriften, Text, Listen, Tabellen und Bilder erhalten. Verlangt die Seite eine Anmeldung, zeigt sie ihren Inhalt nur mit JavaScript, blockiert sie automatische Downloads oder verlangt sie zuerst eine Einwilligung, öffnen Sie sie im eingebauten Browser. Sie können die Seite auch im Browser als PDF speichern und die PDF umwandeln."
+      },
+      {
+        "q": "Kann UNscan eine Seite umwandeln, für die man sich anmelden muss?",
+        "a": "Ja. Öffnen Sie die Seite über die Schaltfläche unter dem Linkfeld im eingebauten Browser von UNscan, melden Sie sich wie gewohnt an und erfassen Sie die Seite. Eine Vorschau zeigt, was UNscan liest, und Sie fügen die ganze Seite samt Bildern und Formeln zur Liste hinzu. Der Browser nutzt die Web-Engine, die schon auf Ihrem Computer ist, also muss nichts zusätzlich heruntergeladen werden. Ihre Anmeldung bleibt auf Ihrem Computer, und Sie können sie in den Einstellungen entfernen."
       },
       {
         "q": "Kann ich mehrere Dateien zu einem Dokument zusammenfassen?",
@@ -439,6 +444,14 @@
           "Mit den Pfeilen ordnen Sie die Einträge. Über die Schaltfläche zum Entfernen nehmen Sie einen Eintrag heraus. Bis zu 50 Eingaben ergeben in Listenreihenfolge eine Datei."
         ]
       },
+      "browser": {
+        "title": "Seiten hinter einer Anmeldung",
+        "paragraphs": [
+          "Manche Seiten lassen sich nicht über einen Link laden: Sie verlangen eine Anmeldung oder zeichnen ihren Inhalt mit JavaScript. Geben Sie die Adresse in das Linkfeld ein und wählen Sie **{ui:browser.open}**. UNscan öffnet ein kleines Browserfenster.",
+          "Melden Sie sich an, wenn die Website es verlangt, öffnen Sie die gewünschte Seite und drücken Sie **{ui:web.capture}**. UNscan zeigt die ganze Seite so, wie es sie liest, mit Bildern und Formeln. Mit **{ui:web.add}** übernehmen Sie sie in die Liste. Sie können weitere Seiten hinzufügen und dann wie gewohnt umwandeln.",
+          "Ihre Anmeldung bleibt auf Ihrem Computer, für jede Website in einem eigenen Ordner. Zum Entfernen öffnen Sie **{ui:header.settings}**, wählen **{ui:browser.signins}** und drücken neben der Website auf **{ui:browser.signout}**. Manche Anmeldedienste, etwa Google, lehnen eingebettete Browser möglicherweise ab."
+        ]
+      },
       "output": {
         "title": "Ausgabe wählen",
         "paragraphs": [
@@ -464,7 +477,7 @@
         "title": "Tipps für gute Ergebnisse",
         "paragraphs": [
           "Verwenden Sie scharfe, gerade Scans oder Screenshots und schneiden Sie überflüssige Bereiche ab. Für Tabellen eignet sich Excel. Aktivieren Sie **{ui:fast.formulas_on}** für bearbeitbare Gleichungen in Word und ODT und Formeln in der Vorschau.",
-          "Bei Webseiten bleiben Haupttext, Überschriften, Listen, Tabellen und Bilder erhalten. Wenn JavaScript nötig ist, die Seite den Download blockiert oder zuerst um Einwilligung bittet, speichern Sie sie im Browser als PDF und wandeln Sie diese Datei um."
+          "Bei Webseiten bleiben Haupttext, Überschriften, Listen, Tabellen und Bilder erhalten. Braucht die Seite eine Anmeldung oder JavaScript, nutzen Sie **{ui:browser.open}**. Blockiert die Seite den Download oder bittet sie zuerst um Einwilligung, können Sie sie auch im Browser als PDF speichern und diese Datei umwandeln."
         ]
       },
       "command-line": {
@@ -477,7 +490,7 @@
         "title": "Probleme beheben",
         "paragraphs": [
           "**{ui:error.unreadable}** Exportieren Sie eine neue Kopie aus einem Programm, das die Datei öffnen kann.",
-          "**{ui:error.link_refused}** Blockiert die Webseite den Download oder verlangt eine Zustimmung, speichern Sie sie im Browser als PDF und wandeln Sie diese um.",
+          "**{ui:error.link_refused}** Blockiert die Webseite automatische Downloads oder verlangt sie eine Zustimmung, öffnen Sie sie mit **{ui:browser.open}** oder speichern Sie sie im Browser als PDF und wandeln Sie diese um.",
           "**{ui:error.models_missing}** Öffnen Sie **{ui:header.settings}** und laden Sie das gewählte Modell. Fehlt ein Modellteil für eine Option, laden Sie ihn erneut oder wählen Sie eine andere Option.",
           "**{ui:result.no_tables}** Verwenden Sie für Seiten ohne Tabellen ein Textdokumentformat.",
           "**{ui:error.save_failed}** Schließen Sie die Datei im anderen Programm oder wählen Sie einen anderen Namen oder einen Ordner mit Schreibzugriff."
@@ -494,7 +507,7 @@
   "changes": {
     "title": "Was ist neu?",
     "meta_title": "Was ist neu in UNscan? | Versionshinweise",
-    "intro": "Die Versionshinweise zu UNscan: Webseiten umwandeln, mehrere Eingaben zusammenführen, das schnelle Modell einstellen und Gleichungen bearbeiten.",
+    "intro": "Versionshinweise zu UNscan: eingebauter Browser, Webseiten umwandeln, mehrere Eingaben zusammenführen, schnelles Modell einstellen, Gleichungen bearbeiten.",
     "releases": "Alle Releases auf GitHub",
     "groups": {
       "new": "Neu",
@@ -506,8 +519,12 @@
         "date": "2026-12-11",
         "summary": "",
         "groups": {
+          "new": [
+            "**Eingebauter Browser.** Für Seiten hinter einer Anmeldung oder Seiten, die nur JavaScript zeichnet, wählen Sie **{ui:browser.open}**, melden sich an, erfassen die ganze Seite und prüfen vor dem Hinzufügen die Vorschau. Bilder, Tabellen und Formeln werden übernommen, Formeln als bearbeitbare Gleichungen. Ihre Anmeldungen bleiben auf Ihrem Computer und lassen sich in **{ui:header.settings}** entfernen."
+          ],
           "fixed": [
-            "**Windows:** Ein Update entfernt jetzt zuerst die alten Programmdateien. Vorher konnte UNscan weiterhin die alte Versionsnummer anzeigen und dasselbe Update erneut anbieten."
+            "**Windows:** Ein Update entfernt jetzt zuerst die alten Programmdateien. Vorher konnte UNscan weiterhin die alte Versionsnummer anzeigen und dasselbe Update erneut anbieten.",
+            "Listenpunkte mit Link, fettem Text oder Formel erhalten in Word- und OpenDocument-Dateien kein leeres Aufzählungszeichen mehr."
           ]
         }
       },

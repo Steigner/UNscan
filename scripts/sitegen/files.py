@@ -59,6 +59,7 @@ def llms() -> str:
         "- Inputs: PNG, JPG, GIF, WEBP, PDF (digital or scanned), screenshots and HTTP(S) links",
         "- Combine up to 50 inputs into one file in list order",
         "- Web conversion keeps main content and fetches links only when you start conversion",
+        "- A built-in browser captures pages behind a sign-in; sign-ins stay on the computer",
         "- Outputs: Word (.docx), Excel (.xlsx), OpenDocument text (.odt) and spreadsheet (.ods),",
         "  plain text and Markdown",
         "- Fast options: choose a text reader or table mode, or enable editable equations in Word",

@@ -40,7 +40,7 @@
     "mobile": "Download UNscan on your Windows or Linux computer, or on a Mac with Apple silicon.",
     "mobile_link": "Email yourself the link",
     "mobile_subject": "UNscan: free scan to Word and Excel converter",
-    "whats_new": "New in 0.2.0: web pages and several inputs in one file. [What’s new](@changes)"
+    "whats_new": "New in 0.2.1: a built-in browser for pages behind a sign-in. [What’s new](@changes)"
   },
   "demo": {
     "label": "Example: a scanned page and the Word document made from it",
@@ -91,8 +91,8 @@
       },
       {
         "icon": "launch",
-        "title": "Web pages and links",
-        "text": "Paste a link to a page, picture or PDF. UNscan keeps the main content of web pages. Share links from Dropbox, Google Drive, GitHub and Wikimedia Commons work too."
+        "title": "Web pages, even behind a sign-in",
+        "text": "Paste a link to a page, picture or PDF. For a page behind a sign-in, sign in inside the built-in browser, check the preview and add the whole page. Share links from Dropbox, Google Drive and GitHub work too."
       },
       {
         "icon": "table",
@@ -203,13 +203,14 @@
   },
   "privacy": {
     "title": "Privacy and internet access",
-    "intro": "UNscan processes your documents on your computer. It uses the internet in five situations.",
+    "intro": "UNscan processes your documents on your computer. It uses the internet in six situations.",
     "items": [
       "When you click Download, to fetch a recognition model.",
       "Only if you switch it on in Settings: when you open Add a model, to load the model list from this website. Otherwise the app offers only its two default models.",
       "Only if you switch it on in Settings: a check for a newer version on GitHub. It is off by default.",
       "Only while the Support pop-up is open: the Ko-fi donation form.",
-      "When you start a conversion, UNscan fetches the links you added and pictures in the page’s main content. It sends no cookies, login credentials or referrer. Redirects and picture requests from a public link never reach addresses in your own network. With a system proxy, UNscan can check local DNS results but cannot verify which server the proxy connects to."
+      "When you start a conversion, UNscan fetches the links you added and pictures in the page’s main content. It sends no cookies, login credentials or referrer. Redirects and picture requests from a public link never reach addresses in your own network. With a system proxy, UNscan can check local DNS results but cannot verify which server the proxy connects to.",
+      "Only when you open the built-in browser: it loads the website you open, like any browser. Its cookies stay in a folder on your computer, one for each site, and you can sign out of a site in Settings. UNscan reads only the page you capture and add."
     ],
     "outro": "Your documents never leave your computer, temporary files are deleted after each conversion and there is no telemetry or crash reporting. See [licences and credits](@licences) or read the [source code]({repo})."
   },
@@ -284,7 +285,11 @@
       },
       {
         "q": "Can it convert a web page?",
-        "a": "Yes. It keeps headings, text, lists, tables and pictures from the main content. If the site shows its content only with JavaScript, blocks automatic downloads or asks for consent first, save the page as a PDF in your browser and convert the PDF."
+        "a": "Yes. It keeps headings, text, lists, tables and pictures from the main content. If the site needs a sign-in, shows its content only with JavaScript, blocks automatic downloads or asks for consent first, open it in the built-in browser. You can also save the page as a PDF in your browser and convert the PDF."
+      },
+      {
+        "q": "Can it convert a page that needs a sign-in?",
+        "a": "Yes. Open the page in UNscan’s built-in browser from the button under the link field, sign in as usual and capture the page. A preview shows what UNscan will read, and you add the whole page, pictures and formulas included, to your list. The browser uses the web engine already on your computer, so there is nothing extra to download. Your sign-in stays on your computer, and you can remove it in Settings."
       },
       {
         "q": "Can I combine several files into one document?",
@@ -444,6 +449,14 @@
           "Use the up and down arrows to reorder entries and the remove button to take one out. Up to 50 inputs are combined in list order into one file."
         ]
       },
+      "browser": {
+        "title": "Pages behind a sign-in",
+        "paragraphs": [
+          "Some pages cannot be downloaded from a link: they need a sign-in or draw their content with JavaScript. Type the address in the link field and choose **{ui:browser.open}**. UNscan opens a small browser window.",
+          "Sign in if the site asks, open the page you need and press **{ui:web.capture}**. UNscan shows the whole page as it will read it, with pictures and formulas. Press **{ui:web.add}** to put it in your list. You can add more pages, then convert as usual.",
+          "Your sign-in stays on your computer, in a separate folder for each site. To remove it, open **{ui:header.settings}**, choose **{ui:browser.signins}** and press **{ui:browser.signout}** next to the site. Some sign-in services, such as Google, may refuse an embedded browser."
+        ]
+      },
       "output": {
         "title": "Choose the output",
         "paragraphs": [
@@ -469,7 +482,7 @@
         "title": "Tips for good results",
         "paragraphs": [
           "Use sharp, straight scans or screenshots and crop out the parts you do not need. Choose Excel for tables. Enable **{ui:fast.formulas_on}** for editable equations in Word and ODT and formulas in the preview.",
-          "For web pages, UNscan keeps the main text, headings, lists, tables and pictures. If the content requires JavaScript, the site blocks the download or a consent screen appears, save the page as a PDF in your browser and convert that file."
+          "For web pages, UNscan keeps the main text, headings, lists, tables and pictures. If the page needs a sign-in or JavaScript, use **{ui:browser.open}**. If the site blocks the download or a consent screen appears, you can also save the page as a PDF in your browser and convert that file."
         ]
       },
       "command-line": {
@@ -482,7 +495,7 @@
         "title": "Troubleshooting",
         "paragraphs": [
           "**{ui:error.unreadable}** For a damaged file, export a fresh copy from the app that opens it.",
-          "**{ui:error.link_refused}** If the site blocks automatic downloads or asks for consent, save the page as PDF in your browser and convert that file.",
+          "**{ui:error.link_refused}** If the site blocks automatic downloads or asks for consent, open it with **{ui:browser.open}**, or save the page as PDF in your browser and convert that file.",
           "**{ui:error.models_missing}** Open **{ui:header.settings}** and download the selected model. If a Fast option is missing, download it again or select a different option.",
           "**{ui:result.no_tables}** Use a text-document format for pages without tables.",
           "**{ui:error.save_failed}** Close the file in the other program or choose a different name or a writable folder."
@@ -499,7 +512,7 @@
   "changes": {
     "title": "What’s new",
     "meta_title": "What’s new in UNscan | Release notes",
-    "intro": "Read the release notes for UNscan, including web page conversion, multiple inputs in one document, Fast model options and editable equations.",
+    "intro": "Release notes for UNscan: the built-in browser, web page conversion, several inputs in one document, Fast model options and editable equations.",
     "releases": "All GitHub releases",
     "groups": {
       "new": "New",
@@ -511,8 +524,12 @@
         "date": "2026-12-11",
         "summary": "",
         "groups": {
+          "new": [
+            "**Built-in browser.** For pages behind a sign-in or drawn only by JavaScript, choose **{ui:browser.open}**, sign in, capture the whole page and check the preview before adding it. Pictures, tables and formulas come along, and formulas become editable equations. Your sign-ins stay on your computer, and you can remove them in **{ui:header.settings}**."
+          ],
           "fixed": [
-            "**Windows:** an update now removes the old program files first. Before, UNscan could keep showing the old version number and offer the same update again."
+            "**Windows:** an update now removes the old program files first. Before, UNscan could keep showing the old version number and offer the same update again.",
+            "List items that contain a link, bold text or a formula no longer get an empty bullet in Word and OpenDocument files."
           ]
         }
       },

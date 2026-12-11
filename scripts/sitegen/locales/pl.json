@@ -40,7 +40,7 @@
     "mobile": "Pobierz UNscan na komputer z Windows lub Linuksem albo na Maca z układem Apple.",
     "mobile_link": "Wyślij sobie link e-mailem",
     "mobile_subject": "UNscan, darmowa konwersja skanów do Worda i Excela",
-    "whats_new": "Nowość w 0.2.0: strony WWW i wiele źródeł w jednym pliku. [Co nowego](@changes)"
+    "whats_new": "Nowość w 0.2.1: wbudowana przeglądarka do stron za logowaniem. [Co nowego](@changes)"
   },
   "demo": {
     "label": "Przykład zeskanowanej strony i utworzonego z niej dokumentu Worda",
@@ -91,8 +91,8 @@
       },
       {
         "icon": "launch",
-        "title": "Strony WWW i linki",
-        "text": "Wklej link do strony, obrazu lub PDF-u. UNscan zachowa główną treść strony. Obsługuje też linki udostępniania z Dropboxa, Dysku Google, GitHuba i Wikimedia Commons."
+        "title": "Strony WWW, także za logowaniem",
+        "text": "Wklej link do strony, obrazu lub PDF-u. Dla strony za logowaniem zaloguj się we wbudowanej przeglądarce, sprawdź podgląd i dodaj całą stronę. Działają też linki udostępniania z Dropboxa, Dysku Google i GitHuba."
       },
       {
         "icon": "table",
@@ -203,13 +203,14 @@
   },
   "privacy": {
     "title": "Prywatność i dostęp do internetu",
-    "intro": "UNscan przetwarza dokumenty na Twoim komputerze. Korzysta z internetu w pięciu sytuacjach.",
+    "intro": "UNscan przetwarza dokumenty na Twoim komputerze. Korzysta z internetu w sześciu sytuacjach.",
     "items": [
       "Gdy zezwolisz na pobranie modelu rozpoznawania.",
       "Tylko jeśli włączysz tę opcję w Ustawieniach: po otwarciu „Dodaj model” aplikacja wczyta listę modeli z tej witryny. W przeciwnym razie aplikacja oferuje tylko dwa domyślne modele.",
       "Gdy w ustawieniach włączysz sprawdzanie nowych wersji na GitHubie. Opcja jest domyślnie wyłączona.",
       "Gdy otwarte jest okno wsparcia projektu, aby pokazać formularz Ko-fi.",
-      "Po uruchomieniu konwersji UNscan pobiera dodane linki i obrazy z głównej treści strony. Nie wysyła ciasteczek, danych logowania ani adresu strony odsyłającej. Przekierowania i żądania obrazów z publicznego linku nigdy nie trafiają pod adresy w Twojej sieci. W przypadku systemowego serwera proxy UNscan może sprawdzić wyniki lokalnego DNS, ale nie może zweryfikować, z którym serwerem łączy się proxy."
+      "Po uruchomieniu konwersji UNscan pobiera dodane linki i obrazy z głównej treści strony. Nie wysyła ciasteczek, danych logowania ani adresu strony odsyłającej. Przekierowania i żądania obrazów z publicznego linku nigdy nie trafiają pod adresy w Twojej sieci. W przypadku systemowego serwera proxy UNscan może sprawdzić wyniki lokalnego DNS, ale nie może zweryfikować, z którym serwerem łączy się proxy.",
+      "Tylko gdy otwierasz wbudowaną przeglądarkę: ładuje ona stronę, którą otwierasz, jak każda przeglądarka. Jej ciasteczka zostają w folderze na Twoim komputerze, osobnym dla każdej strony, a w Ustawieniach możesz się z danej strony wylogować. UNscan odczytuje tylko stronę, którą przechwycisz i dodasz."
     ],
     "outro": "Dokumenty pozostają na Twoim komputerze. Pliki tymczasowe są usuwane po konwersji. Aplikacja działa bez telemetrii i raportów o awariach. Zobacz [licencje i podziękowania](@licences) lub [kod źródłowy]({repo})."
   },
@@ -284,7 +285,11 @@
       },
       {
         "q": "Czy UNscan konwertuje strony WWW?",
-        "a": "Tak. Zachowuje nagłówki, tekst, listy, tabele i obrazy z głównej treści. Jeśli strona wymaga JavaScriptu, blokuje automatyczne pobieranie lub prosi o zgodę, zapisz ją w przeglądarce jako PDF i przekonwertuj ten PDF."
+        "a": "Tak. Zachowuje nagłówki, tekst, listy, tabele i obrazy z głównej treści. Jeśli strona wymaga logowania lub JavaScriptu, blokuje automatyczne pobieranie albo prosi o zgodę, otwórz ją we wbudowanej przeglądarce. Możesz też zapisać stronę w przeglądarce jako PDF i przekonwertować ten PDF."
+      },
+      {
+        "q": "Czy UNscan konwertuje strony, które wymagają logowania?",
+        "a": "Tak. Otwórz stronę we wbudowanej przeglądarce UNscan przyciskiem pod polem linku, zaloguj się jak zwykle i przechwyć stronę. Podgląd pokazuje, co UNscan odczyta, a całą stronę wraz z obrazami i wzorami dodajesz do listy. Przeglądarka korzysta z silnika WWW, który już jest na Twoim komputerze, więc nie trzeba pobierać nic więcej. Logowanie zostaje na Twoim komputerze i możesz je usunąć w Ustawieniach."
       },
       {
         "q": "Czy mogę połączyć kilka plików w jeden dokument?",
@@ -439,6 +444,14 @@
           "Przesuwaj pozycje strzałkami lub usuń je z listy przyciskiem usuwania. Możesz połączyć do 50 źródeł w jeden plik w kolejności z listy."
         ]
       },
+      "browser": {
+        "title": "Strony za logowaniem",
+        "paragraphs": [
+          "Niektórych stron nie da się pobrać z linku: wymagają logowania albo rysują swoją treść za pomocą JavaScriptu. Wpisz adres w polu linku i wybierz **{ui:browser.open}**. UNscan otworzy małe okno przeglądarki.",
+          "Zaloguj się, jeśli strona tego wymaga, otwórz potrzebną stronę i naciśnij **{ui:web.capture}**. UNscan pokaże całą stronę tak, jak ją odczyta, z obrazami i wzorami. Naciśnij **{ui:web.add}**, aby dodać ją do listy. Możesz dodać kolejne strony, a potem konwertować jak zwykle.",
+          "Logowanie zostaje na Twoim komputerze, w osobnym folderze dla każdej strony. Aby je usunąć, otwórz **{ui:header.settings}**, wybierz **{ui:browser.signins}** i naciśnij **{ui:browser.signout}** obok strony. Niektóre usługi logowania, na przykład Google, mogą odrzucić wbudowaną przeglądarkę."
+        ]
+      },
       "output": {
         "title": "Wybór formatu i miejsca zapisu",
         "paragraphs": [
@@ -464,7 +477,7 @@
         "title": "Jak uzyskać lepsze wyniki",
         "paragraphs": [
           "Używaj ostrych, prostych skanów lub zrzutów ekranu i przycinaj zbędne części. Dla tabel wybierz Excel. Włącz **{ui:fast.formulas_on}**, aby otrzymać edytowalne równania w Wordzie i ODT oraz zobaczyć wzory w podglądzie.",
-          "Ze stron WWW pozostają główny tekst, nagłówki, listy, tabele i obrazy. Gdy strona wymaga JavaScriptu, blokuje pobieranie lub prosi o zgodę, zapisz ją w przeglądarce jako PDF i przekonwertuj ten plik."
+          "Ze stron WWW pozostają główny tekst, nagłówki, listy, tabele i obrazy. Gdy strona wymaga logowania lub JavaScriptu, użyj **{ui:browser.open}**. Gdy blokuje pobieranie lub prosi o zgodę, możesz też zapisać ją w przeglądarce jako PDF i przekonwertować ten plik."
         ]
       },
       "command-line": {
@@ -477,7 +490,7 @@
         "title": "Rozwiązywanie problemów",
         "paragraphs": [
           "**{ui:error.unreadable}** Wyeksportuj nową kopię z programu, który otwiera plik.",
-          "**{ui:error.link_refused}** Jeśli strona blokuje pobieranie lub prosi o zgodę, zapisz ją jako PDF w przeglądarce i przekonwertuj ten plik.",
+          "**{ui:error.link_refused}** Jeśli strona blokuje automatyczne pobieranie lub prosi o zgodę, otwórz ją przez **{ui:browser.open}** albo zapisz w przeglądarce jako PDF i przekonwertuj ten plik.",
           "**{ui:error.models_missing}** Otwórz **{ui:header.settings}** i pobierz wybrany model. Jeśli brakuje składnika szybkiego modelu, pobierz go ponownie lub wybierz inną opcję.",
           "**{ui:result.no_tables}** Dla stron bez tabel wybierz format dokumentu tekstowego.",
           "**{ui:error.save_failed}** Zamknij plik w innym programie albo wybierz inną nazwę lub folder z prawem zapisu."
@@ -494,7 +507,7 @@
   "changes": {
     "title": "Co nowego",
     "meta_title": "Co nowego w UNscan | Informacje o wydaniach",
-    "intro": "Sprawdź zmiany w UNscan: konwersja stron WWW, wiele źródeł w jednym dokumencie, opcje szybkiego modelu i edytowalne równania.",
+    "intro": "Sprawdź zmiany w UNscan: wbudowana przeglądarka, konwersja stron WWW, wiele źródeł w jednym dokumencie, opcje szybkiego modelu i edytowalne równania.",
     "releases": "Wszystkie wydania na GitHubie",
     "groups": {
       "new": "Nowości",
@@ -506,8 +519,12 @@
         "date": "2026-12-11",
         "summary": "",
         "groups": {
+          "new": [
+            "**Wbudowana przeglądarka.** Dla stron za logowaniem lub rysowanych tylko przez JavaScript wybierz **{ui:browser.open}**, zaloguj się, przechwyć całą stronę i przed dodaniem sprawdź podgląd. Obrazy, tabele i wzory trafiają do dokumentu, a wzory stają się edytowalnymi równaniami. Logowania zostają na Twoim komputerze i możesz je usunąć w **{ui:header.settings}**."
+          ],
           "fixed": [
-            "**Windows:** aktualizacja najpierw usuwa teraz stare pliki programu. Wcześniej UNscan mógł nadal pokazywać stary numer wersji i ponownie proponować tę samą aktualizację."
+            "**Windows:** aktualizacja najpierw usuwa teraz stare pliki programu. Wcześniej UNscan mógł nadal pokazywać stary numer wersji i ponownie proponować tę samą aktualizację.",
+            "Elementy listy z linkiem, pogrubionym tekstem lub wzorem nie mają już pustego punktora w plikach Word i OpenDocument."
           ]
         }
       },

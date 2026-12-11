@@ -40,7 +40,7 @@
     "mobile": "Scarica UNscan sul tuo PC Windows o Linux, o sul tuo Mac con chip Apple.",
     "mobile_link": "Inviati il link via e-mail",
     "mobile_subject": "UNscan, convertitore gratuito da scansioni a Word ed Excel",
-    "whats_new": "Novità nella versione 0.2.0: pagine web e più sorgenti in un file. [Scopri le novità](@changes)"
+    "whats_new": "Novità nella versione 0.2.1: un browser integrato per le pagine dietro un accesso. [Scopri le novità](@changes)"
   },
   "demo": {
     "label": "Esempio di una pagina scansionata e del documento Word ottenuto",
@@ -91,8 +91,8 @@
       },
       {
         "icon": "launch",
-        "title": "Pagine web e link",
-        "text": "Incolla il link a una pagina, un’immagine o un PDF. UNscan conserva il contenuto principale delle pagine web. Funzionano anche i link di condivisione di Dropbox, Google Drive, GitHub e Wikimedia Commons."
+        "title": "Pagine web, anche dietro un accesso",
+        "text": "Incolla il link a una pagina, un’immagine o un PDF. Per una pagina dietro un accesso, accedi nel browser integrato, controlla l’anteprima e aggiungi la pagina intera. Funzionano anche i link di condivisione di Dropbox, Google Drive e GitHub."
       },
       {
         "icon": "table",
@@ -203,13 +203,14 @@
   },
   "privacy": {
     "title": "Riservatezza e accesso a Internet",
-    "intro": "UNscan elabora i documenti sul tuo computer. Usa Internet in cinque situazioni.",
+    "intro": "UNscan elabora i documenti sul tuo computer. Usa Internet in sei situazioni.",
     "items": [
       "Quando autorizzi il download di un modello di riconoscimento.",
       "Solo se attivi l’opzione nelle Impostazioni: quando apri «Aggiungi un modello», l’app carica l’elenco dei modelli da questo sito web. Altrimenti offre solo i suoi due modelli predefiniti.",
       "Quando attivi nelle impostazioni il controllo delle nuove versioni su GitHub. L’opzione è disattivata all’inizio.",
       "Finché la finestra di supporto è aperta, per mostrare il modulo Ko-fi.",
-      "Quando avvii la conversione, UNscan scarica i link che hai aggiunto e le immagini del contenuto principale. Non invia cookie, credenziali né l’indirizzo della pagina di provenienza. I reindirizzamenti e le richieste di immagini da link pubblici non raggiungono mai gli indirizzi della tua rete. Con un proxy di sistema, UNscan può controllare i risultati DNS locali, ma non verificare a quale server si collega il proxy."
+      "Quando avvii la conversione, UNscan scarica i link che hai aggiunto e le immagini del contenuto principale. Non invia cookie, credenziali né l’indirizzo della pagina di provenienza. I reindirizzamenti e le richieste di immagini da link pubblici non raggiungono mai gli indirizzi della tua rete. Con un proxy di sistema, UNscan può controllare i risultati DNS locali, ma non verificare a quale server si collega il proxy.",
+      "Solo quando apri il browser integrato: carica il sito che apri, come qualsiasi browser. I suoi cookie restano in una cartella del tuo computer, una per sito, e puoi uscire da un sito nelle Impostazioni. UNscan legge solo la pagina che acquisisci e aggiungi."
     ],
     "outro": "I documenti rimangono sul tuo computer. I file temporanei vengono eliminati dopo la conversione. L’app funziona senza telemetria o rapporti sugli arresti anomali. Consulta [licenze e crediti](@licences) oppure il [codice sorgente]({repo})."
   },
@@ -284,7 +285,11 @@
       },
       {
         "q": "Può convertire una pagina web?",
-        "a": "Sì. Conserva titoli, testo, elenchi, tabelle e immagini del contenuto principale. Se il sito richiede JavaScript, blocca i download automatici o chiede prima il consenso, salva la pagina come PDF nel browser e converti il PDF."
+        "a": "Sì. Conserva titoli, testo, elenchi, tabelle e immagini del contenuto principale. Se il sito richiede l’accesso, mostra il contenuto solo con JavaScript, blocca i download automatici o chiede prima il consenso, aprilo nel browser integrato. Puoi anche salvare la pagina come PDF nel browser e convertire il PDF."
+      },
+      {
+        "q": "Può convertire una pagina che richiede l’accesso?",
+        "a": "Sì. Apri la pagina nel browser integrato di UNscan con il pulsante sotto il campo del link, accedi come al solito e acquisisci la pagina. Un’anteprima mostra ciò che UNscan leggerà e aggiungi all’elenco la pagina intera, con immagini e formule. Il browser usa il motore web già presente sul tuo computer, quindi non serve scaricare altro. Il tuo accesso resta sul tuo computer e puoi rimuoverlo nelle Impostazioni."
       },
       {
         "q": "Posso unire più file in un solo documento?",
@@ -439,6 +444,14 @@
           "Usa le frecce per riordinare gli elementi e il pulsante di rimozione per toglierli. Fino a 50 sorgenti si uniscono in un file nell’ordine dell’elenco."
         ]
       },
+      "browser": {
+        "title": "Pagine dietro un accesso",
+        "paragraphs": [
+          "Alcune pagine non si possono scaricare da un link: richiedono un accesso o disegnano il contenuto con JavaScript. Scrivi l’indirizzo nel campo del link e scegli **{ui:browser.open}**. UNscan apre una piccola finestra del browser.",
+          "Accedi se il sito lo chiede, apri la pagina che ti serve e premi **{ui:web.capture}**. UNscan mostra l’intera pagina così come la leggerà, con immagini e formule. Premi **{ui:web.add}** per inserirla nell’elenco. Puoi aggiungere altre pagine e poi convertire come al solito.",
+          "Il tuo accesso resta sul tuo computer, in una cartella separata per ogni sito. Per rimuoverlo apri **{ui:header.settings}**, scegli **{ui:browser.signins}** e premi **{ui:browser.signout}** accanto al sito. Alcuni servizi di accesso, come Google, possono rifiutare un browser integrato."
+        ]
+      },
       "output": {
         "title": "Scegli il formato di uscita",
         "paragraphs": [
@@ -464,7 +477,7 @@
         "title": "Consigli per buoni risultati",
         "paragraphs": [
           "Usa scansioni o screenshot nitidi e dritti e ritaglia le parti superflue. Per le tabelle scegli Excel. Attiva **{ui:fast.formulas_on}** per avere equazioni modificabili in Word e ODT e formule nell’anteprima.",
-          "Delle pagine web si conservano testo principale, titoli, elenchi, tabelle e immagini. Se la pagina richiede JavaScript, blocca i download o chiede il consenso, salvala come PDF nel browser e converti quel file."
+          "Delle pagine web si conservano testo principale, titoli, elenchi, tabelle e immagini. Se la pagina richiede un accesso o JavaScript, usa **{ui:browser.open}**. Se blocca il download o chiede il consenso, puoi anche salvarla come PDF nel browser e convertire quel file."
         ]
       },
       "command-line": {
@@ -477,7 +490,7 @@
         "title": "Risoluzione dei problemi",
         "paragraphs": [
           "**{ui:error.unreadable}** Esporta una nuova copia da un programma che riesce ad aprire il file.",
-          "**{ui:error.link_refused}** Se il sito blocca i download o chiede il consenso, salva la pagina come PDF nel browser e converti quel file.",
+          "**{ui:error.link_refused}** Se il sito blocca i download automatici o chiede il consenso, aprilo con **{ui:browser.open}** oppure salva la pagina come PDF nel browser e converti quel file.",
           "**{ui:error.models_missing}** Apri **{ui:header.settings}** e scarica il modello scelto. Se manca un componente del modello veloce, scaricalo di nuovo o scegli un’altra opzione.",
           "**{ui:result.no_tables}** Per le pagine senza tabelle scegli un formato per documenti di testo.",
           "**{ui:error.save_failed}** Chiudi il file nell’altro programma oppure scegli un altro nome o una cartella in cui puoi scrivere."
@@ -494,7 +507,7 @@
   "changes": {
     "title": "Novità",
     "meta_title": "Novità di UNscan | Note di rilascio",
-    "intro": "Leggi le novità di UNscan: come convertire pagine web, unire più sorgenti in un documento, configurare il modello veloce e ottenere equazioni modificabili.",
+    "intro": "Novità di UNscan: browser integrato, conversione di pagine web, più sorgenti in un documento, modello veloce configurabile ed equazioni modificabili.",
     "releases": "Tutte le versioni su GitHub",
     "groups": {
       "new": "Novità",
@@ -506,8 +519,12 @@
         "date": "2026-12-11",
         "summary": "",
         "groups": {
+          "new": [
+            "**Browser integrato.** Per le pagine dietro un accesso o disegnate solo da JavaScript, scegli **{ui:browser.open}**, accedi, acquisisci l’intera pagina e controlla l’anteprima prima di aggiungerla. Immagini, tabelle e formule vengono incluse, e le formule diventano equazioni modificabili. I tuoi accessi restano sul tuo computer e puoi rimuoverli in **{ui:header.settings}**."
+          ],
           "fixed": [
-            "**Windows:** ora un aggiornamento rimuove prima i vecchi file del programma. In precedenza UNscan poteva continuare a mostrare il vecchio numero di versione e proporre di nuovo lo stesso aggiornamento."
+            "**Windows:** ora un aggiornamento rimuove prima i vecchi file del programma. In precedenza UNscan poteva continuare a mostrare il vecchio numero di versione e proporre di nuovo lo stesso aggiornamento.",
+            "Le voci di elenco con un link, un testo in grassetto o una formula non hanno più un punto elenco vuoto nei file Word e OpenDocument."
           ]
         }
       },
