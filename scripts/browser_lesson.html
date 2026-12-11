@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>The mathematical pendulum</title>
+<style>
+body { margin: 0; font: 16px/1.55 "Segoe UI", system-ui, sans-serif; color: #1b2733; background: #eef2f6; }
+header { display: flex; gap: 24px; align-items: center; padding: 14px 32px; background: #12355b; color: #fff; }
+header b { font-size: 18px; }
+header span { font-size: 14px; opacity: 0.85; }
+main { max-width: 760px; margin: 24px auto; padding: 28px 44px 36px; background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.crumbs { margin: 0 0 8px; font-size: 13px; color: #5b6b7b; }
+h1 { margin: 0 0 8px; font-size: 28px; }
+h2 { margin: 26px 0 8px; font-size: 20px; }
+math[display="block"] { display: block; margin: 14px 0; font-size: 26px; text-align: center; }
+table { border-collapse: collapse; margin: 12px 0; }
+td, th { padding: 6px 16px; border: 1px solid #c5ced8; }
+th { background: #e8eef4; }
+</style>
+<header><b>Online Physics Course</b><span>Lesson 12 of 24</span>
+<span style="margin-left: auto">Signed in as a student</span></header>
+<main>
+<div class="crumbs">My courses › Physics 10 › Mechanical oscillation</div>
+<h1>The mathematical pendulum</h1>
+<p>A small mass on a light string swings to and fro. The most important quantity is the period
+<math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+the time of one full swing. For small angles it depends only on the length of the string:</p>
+<math display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi>
+<msqrt><mfrac><mi>l</mi><mi>g</mi></mfrac></msqrt></mrow>
+<annotation encoding="application/x-tex">T = 2 \pi \sqrt{\frac{l}{g}}</annotation></semantics></math>
+<p>where:</p>
+<ul>
+<li><math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+ is the period in seconds,</li>
+<li><math><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+ is the length of the string in metres,</li>
+<li><math><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+ is the gravitational acceleration, 9.81 m/s².</li>
+</ul>
+<h2>Angular frequency</h2>
+<p>The number of swings in a time of <math><semantics><mrow><mn>2</mn><mi>π</mi></mrow>
+<annotation encoding="application/x-tex">2\pi</annotation></semantics></math> seconds follows from the period:</p>
+<math display="block"><semantics><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>T</mi></mfrac>
+<mo>=</mo><msqrt><mfrac><mi>g</mi><mi>l</mi></mfrac></msqrt></mrow>
+<annotation encoding="application/x-tex">\omega = \frac{2\pi}{T} = \sqrt{\frac{g}{l}}</annotation></semantics></math>
+<table><tr><th>Length l (m)</th><th>Period T (s)</th></tr>
+<tr><td>0.25</td><td>1.00</td></tr><tr><td>1.00</td><td>2.01</td></tr><tr><td>2.50</td><td>3.17</td></tr></table>
+</main></html>
