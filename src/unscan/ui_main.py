@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import socket
 import subprocess
 import sys
 from logging.handlers import RotatingFileHandler
@@ -62,6 +63,15 @@ def window_is_dark(theme: str) -> bool:
     return theme == "dark" or (theme == "system" and system_is_dark())
 
 
+def window_icon() -> str | None:
+    """Return the icon file for a window; macOS takes the icon from the app bundle."""
+    if sys.platform == "darwin":
+        return None
+    return str(
+        Path(__file__).with_name("assets") / ("icon.ico" if sys.platform == "win32" else "icon.png")
+    )
+
+
 def initial_window(screen_width: int, screen_height: int) -> tuple[int, int, int, int]:
     """Choose the first window size and position for a screen, in logical pixels.
 
@@ -84,20 +94,40 @@ def initial_window(screen_width: int, screen_height: int) -> tuple[int, int, int
     return width, height, x, y
 
 
-def _setup_logging() -> tuple[logging.Handler, Path]:
+def setup_logging(file_name: str = "app.log") -> tuple[logging.Handler, Path]:
+    """Send the app's log messages to a rotating file in the logs folder.
+
+    Returns:
+        The handler, to remove and close at the end, and the logs folder.
+    """
     folder = app_dirs().logs
     folder.mkdir(parents=True, exist_ok=True)
     handler = RotatingFileHandler(
-        folder / "app.log", maxBytes=1024 * 1024, backupCount=3, encoding="utf-8"
+        folder / file_name, maxBytes=1024 * 1024, backupCount=3, encoding="utf-8"
     )
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
     LOG.addHandler(handler)
     return handler, folder
 
 
+def _storage_options() -> dict[str, object]:
+    """Keep website data on macOS, where all web views share one store.
+
+    A private window would erase that store at every start, and with it the sign-ins of the
+    built-in browser. A private window is the default elsewhere.
+    """
+    if sys.platform != "darwin":
+        return {}
+    with socket.socket() as free:
+        free.bind(("127.0.0.1", 0))
+        port = free.getsockname()[1]
+    # Without a port of its own, a window that is not private always takes the same one.
+    return {"private_mode": False, "http_port": port}
+
+
 def run_app() -> None:
     """Set up rotating file logs, open the window and run until it closes."""
-    handler, _ = _setup_logging()
+    handler, _ = setup_logging()
     if sys.platform.startswith("linux"):
         # The Qt window ships inside the app; GTK would need the system's WebKitGTK. Set before
         # webview.screens, which already picks the window backend.
@@ -125,13 +155,10 @@ def run_app() -> None:
             text_select=True,
         )
         window.events.closing += api.shutdown
-        # macOS takes the icon from the app bundle.
-        icon = Path(__file__).with_name("assets") / (
-            "icon.ico" if sys.platform == "win32" else "icon.png"
-        )
         webview.start(
             debug=bool(os.environ.get("UNSCAN_DEBUG")),
-            icon=str(icon) if sys.platform != "darwin" else None,
+            icon=window_icon(),
+            **_storage_options(),
         )
     finally:
         LOG.removeHandler(handler)

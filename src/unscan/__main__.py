@@ -1,4 +1,4 @@
-"""Launch the desktop app or run a local conversion or model download."""
+"""Launch the desktop app, its browser window, a local conversion or a model download."""
 
 from __future__ import annotations
 
@@ -95,6 +95,15 @@ def _conversion_paths(
     return [value if "://" in value else Path(value) for value in inputs], output
 
 
+def _browse(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
+    """Run the built-in browser; the app starts this as its own process."""
+    if args.capture_dir is None:
+        parser.error("--browser requires --capture-dir")
+    from .ui_browser import run_browser
+
+    return run_browser(args.browser, args.capture_dir, args.language or "en")
+
+
 def _model_argument(text: str) -> str:
     """Accept ``hare``, ``turtle`` or the id of an extra model."""
     if not is_model_id(text):
@@ -111,7 +120,7 @@ def _ensure_std_streams() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Dispatch the app, offline conversion, or online download child.
+    """Dispatch the app, offline conversion, or a child: the browser window or a download.
 
     Args:
         argv: Arguments to parse, defaulting to the process arguments.
@@ -139,6 +148,9 @@ def main(argv: list[str] | None = None) -> int:
         metavar="PATH_OR_URL",
         help="convert INPUT [INPUT ...] OUTPUT, with file paths or HTTP(S) links as inputs",
     )
+    # The app starts its browser window with these; they are not for people.
+    mode.add_argument("--browser", metavar="URL", help=argparse.SUPPRESS)
+    parser.add_argument("--capture-dir", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--status-file", type=Path)
     parser.add_argument("--speed", metavar="MODEL", type=_model_argument)
     parser.add_argument("--language", choices=LANGUAGE_CODES)
@@ -148,6 +160,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--formulas", action="store_true")
     try:
         args = parser.parse_args(arguments)
+        if args.browser is not None:
+            return _browse(parser, args)
         conversion_options = (args.speed, args.language, args.reader, args.tables)
         if args.download is not None:
             if args.status_file is None or args.formulas or any(conversion_options):
