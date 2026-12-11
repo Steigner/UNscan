@@ -74,6 +74,7 @@ A module docstring says in 1–3 lines what the module is for and what it must n
   picture addresses from `<img>` in the retained main content, including lazy-loading attributes
   when the primary address is missing or a placeholder.
   Redirects and picture requests can reach non-public addresses only if the input link is non-public.
+  Through a proxy, UNscan can check local DNS results but cannot verify the proxy's destination peer.
   At most 40 pictures are tried, with limits of 10 MiB and 40 million pixels per picture
   and 60 MiB and 150 million pixels per page. UNscan
   checks PNG, JPEG, GIF and WEBP by their bytes and passes them to Docling as inline data.

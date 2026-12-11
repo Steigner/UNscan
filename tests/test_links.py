@@ -16,6 +16,7 @@ from unscan import link_addresses, links
 from unscan.convert import ConversionCancelled, ConversionError, convert_html
 
 PROXIED = "http://proxied.invalid"
+CONSENT = "http://consent.google.com"
 
 
 @pytest.fixture
@@ -23,7 +24,7 @@ def server() -> Iterator[str]:
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
             # A request sent through a proxy names the whole address; this server is that proxy.
-            self.path = self.path.removeprefix(PROXIED)
+            self.path = self.path.removeprefix(PROXIED).removeprefix(CONSENT)
             loopback = f"http://127.0.0.1:{self.server.server_port}"
             if self.path in {"/drip", "/pause"}:
                 self._slow_body()
@@ -35,7 +36,9 @@ def server() -> Iterator[str]:
                     "/redirect-loop": "/redirect-loop",
                     "/redirect-private": loopback + "/valid-picture",
                     "/redirect-wall": "/nastaveni-Souhlasu",
-                    "/redirect-cookie-policy": "/nastaveni-Souhlasu",
+                    "/redirect-cookie-consent": "/nastaveni-Souhlasu",
+                    "/redirect-host-wall": CONSENT + "/page",
+                    "/redirect-recipe": "/recipes/chocolate-chip-cookies/",
                 }.get(self.path, "/image")
                 self.send_header("Location", target)
                 self.end_headers()
@@ -50,6 +53,7 @@ def server() -> Iterator[str]:
                 "/sniff": (200, "text/plain", b"\xef\xbb\xbf  <!DOCTYPE HTML><p>Hi</p>"),
                 "/other": (200, "text/plain", b"not a document"),
                 "/nastaveni-Souhlasu": (200, "text/html", b"<p>Consent settings</p>"),
+                "/recipes/chocolate-chip-cookies/": (200, "text/html", b"<p>Recipe</p>"),
                 **{
                     f"/refused/{status}": (status, "text/html", b"Private body")
                     for status in (401, 403, 429, 451)
@@ -272,6 +276,26 @@ def test_public_redirect_cannot_reach_loopback(tmp_path: Path, public_via_proxy:
     assert not list(tmp_path.iterdir())
 
 
+@pytest.mark.parametrize("scheme", ["http", "https"])
+def test_direct_connection_checks_peer_after_dns_precheck(
+    scheme: str, server: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NO_PROXY", "*")
+    monkeypatch.setattr(links, "is_non_public", lambda url: False)
+    resolve = socket.getaddrinfo
+
+    def loopback(host: str, port: int, *args: int, **kwargs: int) -> list:
+        assert host == "proxied.invalid"
+        return resolve("127.0.0.1", port, *args, **kwargs)
+
+    monkeypatch.setattr(socket, "getaddrinfo", loopback)
+    port = server.rsplit(":", 1)[1]
+    with pytest.raises(ConversionError, match="non-public address") as failure:
+        links.fetch(f"{scheme}://proxied.invalid:{port}/valid-picture", tmp_path)
+    assert failure.value.text_key == "error.link_failed"
+    assert not list(tmp_path.iterdir())
+
+
 def test_public_page_skips_loopback_pictures_and_picture_redirects(
     tmp_path: Path, public_via_proxy: list[str]
 ) -> None:
@@ -334,9 +358,21 @@ def test_redirect_to_consent_wall_is_refused(server: str, tmp_path: Path) -> Non
     assert not list(tmp_path.iterdir())
 
 
-def test_explicit_cookie_link_can_redirect_to_consent(server: str, tmp_path: Path) -> None:
-    result = links.fetch(server + "/redirect-cookie-policy", tmp_path)
+def test_explicit_consent_link_can_redirect_to_consent(server: str, tmp_path: Path) -> None:
+    result = links.fetch(server + "/redirect-cookie-consent", tmp_path)
     assert result.final_url == server + "/nastaveni-Souhlasu"
+
+
+def test_redirect_to_consent_host_is_refused(tmp_path: Path, public_via_proxy: list[str]) -> None:
+    with pytest.raises(ConversionError, match="consent page") as failure:
+        links.fetch(PROXIED + "/redirect-host-wall", tmp_path)
+    assert failure.value.text_key == "error.link_refused"
+    assert public_via_proxy == [PROXIED + "/redirect-host-wall", CONSENT + "/page"]
+
+
+def test_redirect_to_cookie_recipe_is_allowed(server: str, tmp_path: Path) -> None:
+    result = links.fetch(server + "/redirect-recipe", tmp_path)
+    assert result.final_url == server + "/recipes/chocolate-chip-cookies/"
 
 
 def test_rewritten_link_must_not_return_html(

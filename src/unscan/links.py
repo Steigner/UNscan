@@ -14,7 +14,7 @@ from threading import Event
 from time import monotonic
 from typing import IO
 from urllib.error import HTTPError
-from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import (
     HTTPHandler,
     HTTPRedirectHandler,
@@ -25,7 +25,7 @@ from urllib.request import (
 
 from . import __version__
 from .convert import ConversionCancelled, ConversionError
-from .link_addresses import is_non_public
+from .link_addresses import connect_public, is_consent, is_non_public, non_public_error
 from .link_addresses import request_url as _request_url
 from .tls import tls_context
 
@@ -37,7 +37,6 @@ _CHUNK = 64 * 1024
 _HTML_TYPES = {"text/html", "application/xhtml+xml"}
 _REDIRECTS = {301, 302, 303, 307, 308}
 _REFUSALS = {401, 403, 429, 451}
-_CONSENT_MARKERS = ("consent", "cookie", "gdpr", "souhlas")
 _MAX_REDIRECTS = 10
 _SOCKET_TIMEOUT = 2
 _CONNECT_TIMEOUT = 30
@@ -71,11 +70,12 @@ class PictureBudget:
 
 @dataclass
 class _Transfer:
-    """Cancellation and deadline shared across redirect hops."""
+    """Cancellation, deadline and address permission shared across redirect hops."""
 
     cancel: Event | None
     started: float = field(default_factory=monotonic)
     seconds: float = _PAGE_SECONDS
+    allow_private: bool = False
 
     def check(self) -> None:
         """Stop a cancelled transfer or one past its overall deadline."""
@@ -259,7 +259,7 @@ class _HTTPHandler(HTTPHandler):
 
     def http_open(self, req: Request) -> http.client.HTTPResponse:
         """Open the request on a short-read connection."""
-        return self.do_open(_connection(_HTTPConnection, self.transfer), req)
+        return self.do_open(_connection(_HTTPConnection, self.transfer, req), req)
 
 
 class _HTTPSHandler(HTTPSHandler):
@@ -272,14 +272,19 @@ class _HTTPSHandler(HTTPSHandler):
 
     def https_open(self, req: Request) -> http.client.HTTPResponse:
         """Open the request on a short-read connection."""
-        connection = _connection(_HTTPSConnection, self.transfer)
+        connection = _connection(_HTTPSConnection, self.transfer, req)
         return self.do_open(connection, req, context=self._context)
 
 
-def _connection(kind: type[_ShortReads], transfer: _Transfer) -> Callable[..., _ShortReads]:
+def _connection(
+    kind: type[_ShortReads], transfer: _Transfer, req: Request
+) -> Callable[..., _ShortReads]:
     def build(*args: object, **kwargs: object) -> _ShortReads:
         connection = kind(*args, **kwargs)
         connection.transfer = transfer
+        if not (transfer.allow_private or req.has_proxy() or req._tunnel_host):
+            # Check the TCP peer before HTTPSConnection starts the TLS handshake.
+            connection._create_connection = connect_public
         return connection
 
     return build
@@ -346,7 +351,6 @@ def _store(
     transfer: _Transfer,
     share_link: bool,
     budget: PictureBudget | None,
-    allow_private: bool,
 ) -> Fetched:
     transfer.check()
     headers = response.headers
@@ -370,7 +374,9 @@ def _store(
     if expected is not None and expected > limit:
         raise ConversionError("error.link_too_big", f"Download exceeds {limit:,} bytes.")
     path = _save_body(response, folder, kind, transfer, budget, head, limit, expected)
-    return Fetched(path, kind, url, content_type, headers.get_content_charset(), allow_private)
+    return Fetched(
+        path, kind, url, content_type, headers.get_content_charset(), transfer.allow_private
+    )
 
 
 def _save_body(
@@ -409,17 +415,12 @@ def _save_body(
 
 def _check_destination(url: str, allow_private: bool) -> None:
     if not allow_private and is_non_public(url):
-        raise ConversionError("error.link_failed", "Blocked a request to a non-public address.")
+        raise non_public_error()
 
 
 def _check_consent_redirect(source: str | None, target: str) -> None:
     if source is None or source == target:
         return
-
-    def is_consent(url: str) -> bool:
-        parts = urlsplit(url)
-        host, path = unquote(parts.hostname or "").lower(), unquote(parts.path).lower()
-        return any(marker in host or marker in path for marker in _CONSENT_MARKERS)
 
     if is_consent(target) and not is_consent(source):
         raise ConversionError("error.link_refused", "The website redirected to a consent page.")
@@ -464,6 +465,7 @@ def fetch(
     try:
         if allow_private is None:
             allow_private = pictures is None and is_non_public(url)
+        transfer.allow_private = allow_private
         if pictures is not None or target != url:
             _check_destination(target, allow_private)
         for _ in range(_MAX_REDIRECTS + 1):
@@ -473,9 +475,7 @@ def fetch(
                     if not 200 <= response.status < 300:
                         raise _response_error(response.status, response.reason)
                     _check_consent_redirect(consent_source, target)
-                    return _store(
-                        response, target, folder, transfer, share_link, pictures, allow_private
-                    )
+                    return _store(response, target, folder, transfer, share_link, pictures)
                 location = response.headers.get("Location")
             if not location or not is_web_url(target := urljoin(target, location)):
                 raise OSError("Redirect destination must be an HTTP(S) address.")
