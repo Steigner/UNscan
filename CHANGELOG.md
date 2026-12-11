@@ -3,6 +3,13 @@
 What changed in each version of UNscan. The release workflow copies the section of the tagged
 version into the GitHub Release.
 
+## 0.2.1 (2026-12-11)
+
+### Fixed
+
+- **Windows:** an update now removes the old program files first. Before, UNscan could keep
+  showing the old version number and offer the same update again.
+
 ## 0.2.0 (2026-12-11)
 
 ### New

@@ -500,6 +500,15 @@
       "fixed": "Correções"
     },
     "versions": {
+      "0.2.1": {
+        "date": "2026-12-11",
+        "summary": "",
+        "groups": {
+          "fixed": [
+            "**Windows:** agora uma atualização remove primeiro os arquivos antigos do programa. Antes, o UNscan podia continuar mostrando o número da versão anterior e oferecer a mesma atualização outra vez."
+          ]
+        }
+      },
       "0.2.0": {
         "date": "2026-12-11",
         "summary": "",

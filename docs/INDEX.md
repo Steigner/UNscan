@@ -15,8 +15,8 @@ Start here. Every document covers one topic and stays under 150 lines.
 
 ## Status
 
-- Phase: public releases. Version 0.1.0 came out on 2026-12-08; 0.2.0 is prepared (see
-  [CHANGELOG.md](../CHANGELOG.md)).
+- Phase: public releases. Version 0.1.0 came out on 2026-12-08 and 0.2.0 on 2026-12-11; 0.2.1 is
+  prepared (see [CHANGELOG.md](../CHANGELOG.md)).
 - Name: **UNscan** (see [product.md](product.md#name-and-icon)). `<App>` in these docs stands for it.
 
 ## Terms
