@@ -373,7 +373,9 @@ def _store(
     elif kind != "HTML":
         transfer.seconds = _DOCUMENT_SECONDS
     length = headers.get("Content-Length", "")
-    expected = int(length) if length.isascii() and length.isdecimal() else None
+    # A chunked body ends by itself; a stray Content-Length next to it says nothing.
+    sized = length.isascii() and length.isdecimal() and not response.chunked
+    expected = int(length) if sized else None
     if expected is not None and expected > limit:
         raise ConversionError("error.link_too_big", f"Download exceeds {limit:,} bytes.")
     path = _save_body(response, folder, kind, transfer, budget, head, limit, expected)

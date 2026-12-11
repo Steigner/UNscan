@@ -4,6 +4,7 @@ import socket
 import threading
 import time
 from collections.abc import Iterator
+from functools import partial
 from http.client import HTTPResponse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -19,6 +20,14 @@ PROXIED = "http://proxied.invalid"
 CONSENT = "http://consent.google.com"
 
 
+def _chunked_response(handler: BaseHTTPRequestHandler) -> None:
+    body = b"%PDF-1.7\n" + b"x" * 50
+    # The Content-Length is wrong on purpose: the chunks decide.
+    head = b"HTTP/1.1 200 OK\r\nContent-Type: application/pdf\r\nContent-Length: 10\r\n"
+    chunk = f"{len(body):x}\r\n".encode() + body + b"\r\n0\r\n\r\n"
+    handler.wfile.write(head + b"Transfer-Encoding: chunked\r\n\r\n" + chunk)
+
+
 @pytest.fixture
 def server() -> Iterator[str]:
     class Handler(BaseHTTPRequestHandler):
@@ -26,8 +35,10 @@ def server() -> Iterator[str]:
             # A request sent through a proxy names the whole address; this server is that proxy.
             self.path = self.path.removeprefix(PROXIED).removeprefix(CONSENT)
             loopback = f"http://127.0.0.1:{self.server.server_port}"
-            if self.path in {"/drip", "/pause"}:
-                self._slow_body()
+            streams = {"/drip": self._slow_body, "/pause": self._slow_body}
+            streams["/chunked"] = partial(_chunked_response, self)
+            if self.path in streams:
+                streams[self.path]()
                 return
             if self.path.startswith("/redirect"):
                 self.send_response(302)
@@ -375,6 +386,11 @@ def test_redirect_to_consent_host_is_refused(tmp_path: Path, public_via_proxy: l
 def test_redirect_to_cookie_recipe_is_allowed(server: str, tmp_path: Path) -> None:
     result = links.fetch(server + "/redirect-recipe", tmp_path)
     assert result.final_url == server + "/recipes/chocolate-chip-cookies/"
+
+
+def test_chunked_body_ignores_a_stray_content_length(server: str, tmp_path: Path) -> None:
+    result = links.fetch(server + "/chunked", tmp_path)
+    assert result.kind == "PDF" and result.path.read_bytes().endswith(b"x" * 50)
 
 
 def test_redirect_to_a_gdpr_pdf_is_allowed(server: str, tmp_path: Path) -> None:
