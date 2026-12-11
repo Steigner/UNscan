@@ -68,7 +68,7 @@ def _step(window: webview.Window, folder: Path, script: str, count: int) -> int:
         The number of pages added so far.
     """
     message = window.run_js(_TAKE)
-    if not message:
+    if not isinstance(message, str):  # no bar yet: JavaScript null may come back as NSNull
         window.run_js(script)
         return count
     page = json.loads(message)

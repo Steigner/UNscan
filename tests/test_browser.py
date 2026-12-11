@@ -147,6 +147,16 @@ def test_step_adds_the_bar_to_a_page_without_it(tmp_path: Path) -> None:
     assert view.scripts == [ui_browser._TAKE, "BAR"]
 
 
+def test_step_adds_the_bar_when_the_window_answers_with_a_null_object(tmp_path: Path) -> None:
+    class NullObject:  # what macOS may give for JavaScript null: an object that is not False
+        pass
+
+    view = _View(None)
+    view.message = NullObject()
+    assert ui_browser._step(view, tmp_path, "BAR", 0) == 0
+    assert view.scripts == [ui_browser._TAKE, "BAR"]
+
+
 def test_step_takes_a_page_with_the_address_of_the_window(tmp_path: Path) -> None:
     message = json.dumps({"html": "<p>x</p>", "title": "T", "url": "https://claimed.test"})
     view = _View(message)
