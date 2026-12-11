@@ -351,6 +351,7 @@ def _store(
     transfer: _Transfer,
     share_link: bool,
     budget: PictureBudget | None,
+    consent_source: str | None = None,
 ) -> Fetched:
     transfer.check()
     headers = response.headers
@@ -360,6 +361,8 @@ def _store(
     mime = headers.get_content_type() if "Content-Type" in headers else content_type
     picture_limit = min(PICTURE_LIMIT, budget.remaining) if budget else 0
     head, kind = _sniff(response, mime, transfer, budget)
+    if kind == "HTML":  # a PDF or picture may well have "gdpr" in its address
+        _check_consent_redirect(consent_source, url)
     if share_link and kind == "HTML":
         raise ConversionError("error.link_unsupported", f"The download link returned {mime} HTML.")
     if budget is not None and kind not in _PICTURE_KINDS:
@@ -474,8 +477,9 @@ def fetch(
                 if response.status not in _REDIRECTS:
                     if not 200 <= response.status < 300:
                         raise _response_error(response.status, response.reason)
-                    _check_consent_redirect(consent_source, target)
-                    return _store(response, target, folder, transfer, share_link, pictures)
+                    return _store(
+                        response, target, folder, transfer, share_link, pictures, consent_source
+                    )
                 location = response.headers.get("Location")
             if not location or not is_web_url(target := urljoin(target, location)):
                 raise OSError("Redirect destination must be an HTTP(S) address.")

@@ -39,6 +39,7 @@ def server() -> Iterator[str]:
                     "/redirect-cookie-consent": "/nastaveni-Souhlasu",
                     "/redirect-host-wall": CONSENT + "/page",
                     "/redirect-recipe": "/recipes/chocolate-chip-cookies/",
+                    "/redirect-policy-pdf": "/files/GDPR-policy.pdf",
                 }.get(self.path, "/image")
                 self.send_header("Location", target)
                 self.end_headers()
@@ -54,6 +55,7 @@ def server() -> Iterator[str]:
                 "/other": (200, "text/plain", b"not a document"),
                 "/nastaveni-Souhlasu": (200, "text/html", b"<p>Consent settings</p>"),
                 "/recipes/chocolate-chip-cookies/": (200, "text/html", b"<p>Recipe</p>"),
+                "/files/GDPR-policy.pdf": (200, "application/pdf", b"%PDF-1.7\nFake PDF"),
                 **{
                     f"/refused/{status}": (status, "text/html", b"Private body")
                     for status in (401, 403, 429, 451)
@@ -373,6 +375,11 @@ def test_redirect_to_consent_host_is_refused(tmp_path: Path, public_via_proxy: l
 def test_redirect_to_cookie_recipe_is_allowed(server: str, tmp_path: Path) -> None:
     result = links.fetch(server + "/redirect-recipe", tmp_path)
     assert result.final_url == server + "/recipes/chocolate-chip-cookies/"
+
+
+def test_redirect_to_a_gdpr_pdf_is_allowed(server: str, tmp_path: Path) -> None:
+    result = links.fetch(server + "/redirect-policy-pdf", tmp_path)
+    assert result.kind == "PDF" and result.final_url == server + "/files/GDPR-policy.pdf"
 
 
 def test_rewritten_link_must_not_return_html(
