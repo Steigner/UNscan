@@ -39,6 +39,11 @@ def test_unreadable_latex_gives_none(latex: str) -> None:
     assert omml(latex) is None
 
 
+def test_formula_nested_too_deep_gives_none() -> None:
+    """Hundreds of nested brackets must not crash the export; the caller keeps the text."""
+    assert omml("(" * 500 + "x" + ")" * 500) is None
+
+
 def test_mathml_reads_latex() -> None:
     """MathML is the shared step, and ODF documents can hold it as it is."""
     math = mathml(r"\frac{a}{b}")

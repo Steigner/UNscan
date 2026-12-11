@@ -67,7 +67,11 @@ def omml(latex: str, display: bool = True) -> etree._Element | None:
     math = mathml(latex, display)
     if math is None or not len(math):
         return None
-    equation = _m("oMath", *_sequence(math))
+    try:
+        equation = _m("oMath", *_sequence(math))
+    except RecursionError:  # brackets hundreds of levels deep: keep the LaTeX as text
+        _log.info("Keeping a deeply nested formula as text: %r", latex[:200])
+        return None
     return _m("oMathPara", equation) if display else equation
 
 
