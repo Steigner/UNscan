@@ -373,6 +373,26 @@ def _space(node: etree._Element) -> list[etree._Element]:
     return [_run(text)] if text else []
 
 
+_STRIKES = {
+    "horizontalstrike": "strikeH",
+    "verticalstrike": "strikeV",
+    "updiagonalstrike": "strikeBLTR",
+    "downdiagonalstrike": "strikeTLBR",
+}
+
+
+def _enclosure(node: etree._Element) -> list[etree._Element]:
+    """Draw the requested strike lines and keep the border for an explicit box."""
+    notation = set((node.get("notation") or "box").split())
+    strikes = {prop: "1" for name, prop in _STRIKES.items() if name in notation}
+    sides = (
+        dict.fromkeys(("hideTop", "hideBot", "hideLeft", "hideRight"), "1")
+        if strikes and "box" not in notation
+        else {}
+    )
+    return [_m("borderBox", _m("e", *_sequence(node)), **sides, **strikes)]
+
+
 _SCRIPTS = ("msub", "msup", "msubsup", "munder", "mover", "munderover")
 _TRANSPARENT = {"math", "mstyle", "mpadded", "semantics", "mrow"}
 _HANDLERS: dict[str, Callable[[etree._Element], list[etree._Element]]] = {
@@ -392,6 +412,6 @@ _HANDLERS: dict[str, Callable[[etree._Element], list[etree._Element]]] = {
     "mtable": _table,
     "mspace": _space,
     "mphantom": lambda node: [_m("phant", _m("e", *_sequence(node)))],
-    "menclose": lambda node: [_m("borderBox", _m("e", *_sequence(node)))],
+    "menclose": _enclosure,
     "annotation": lambda node: [],
 }

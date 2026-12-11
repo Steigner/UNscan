@@ -59,6 +59,32 @@ def test_formula_object_guesses_a_size() -> None:
     assert formula_object(r"\frac{") is None
 
 
+@pytest.mark.parametrize(
+    ("latex", "notation", "strikes"),
+    [
+        (r"\cancel{x}", "updiagonalstrike", ("strikeBLTR",)),
+        (r"\bcancel{x}", "downdiagonalstrike", ("strikeTLBR",)),
+        (r"\xcancel{x}", "updiagonalstrike downdiagonalstrike", ("strikeBLTR", "strikeTLBR")),
+        (r"\boxed{x}", "box", ()),
+    ],
+)
+def test_word_strikes_and_boxes_preserve_mathml_notation(
+    latex: str, notation: str, strikes: tuple[str, ...]
+) -> None:
+    (box,) = _equation(latex).findall(".//m:borderBox", M)
+    assert _texts(box) == "x"
+    expected = (*strikes, "hideTop", "hideBot", "hideLeft", "hideRight") if strikes else ()
+    assert {
+        etree.QName(prop).localname: prop.get(f"{{{OMML}}}val")
+        for prop in box.findall("m:borderBoxPr/*", M)
+    } == dict.fromkeys(expected, "1")
+
+    formula = formula_object(latex)
+    assert formula is not None
+    math = etree.fromstring(formula[0])
+    assert math.find(".//{*}menclose").get("notation") == notation
+
+
 def test_fraction_and_binomial() -> None:
     """A fraction has a numerator and a denominator; a binomial has no bar and grows brackets."""
     fraction = _equation(r"\frac{a}{b}").find(".//m:f", M)
