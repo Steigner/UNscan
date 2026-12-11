@@ -22,8 +22,8 @@ _CHROME = (
     'aside:not([role="doc-footnote"], [role="doc-endnotes"], [role="doc-note"], '
     ':has(> [role="doc-footnote"])), '
     "head, title, [hidden], "
-    '[role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"], '
-    '[role="search"]'
+    '[role="navigation"], [role="banner"]:not(header), [role="contentinfo"], '
+    '[role="complementary"], [role="search"]'
 )
 _PAGE_PARTS = "header, footer"
 _HEADER_CONTENT = ["h1", "h2", "h3", "h4", "h5", "h6", "p", "figure", "time", "address"]
@@ -115,25 +115,39 @@ def _reveal_tab_panels(soup: BeautifulSoup) -> None:
             panel.insert(0, paragraph)
 
 
-def _clean_page_parts(soup: BeautifulSoup) -> None:
+def _keep_header_content(header: Tag) -> None:
+    for widget in header.select(_HEADER_CHROME):
+        if not widget.decomposed:
+            widget.decompose()
+    # Extracting an outer element keeps all of its descendants in place.
+    kept = [
+        part.extract()
+        for part in header.find_all(_HEADER_CONTENT)
+        if any(parent is header for parent in part.parents)
+    ]
+    header.replace_with(*kept)
+
+
+def _clean_page_parts(soup: BeautifulSoup) -> Tag | None:
+    """Strip page furniture, saving a lone heading from a page-level header."""
+    heading = None
     for tag in soup.select(_PAGE_PARTS):
         if tag.decomposed:
             continue
         if tag.find_parent(_is_content) is None:
+            if tag.name == "header" and heading is None:
+                headings = tag.find_all("h1", limit=2)
+                if len(headings) == 1:
+                    heading = headings[0].extract()
+            tag.decompose()
+        elif tag.get("role") == "banner":
             tag.decompose()
         elif tag.name == "header":
-            for widget in tag.select(_HEADER_CHROME):
-                if not widget.decomposed:
-                    widget.decompose()
-            kept = []
-            for part in tag.find_all(_HEADER_CONTENT):
-                # Extracting an outer element keeps all of its descendants in place.
-                if any(parent is tag for parent in part.parents):
-                    kept.append(part.extract())
-            tag.replace_with(*kept)
+            _keep_header_content(tag)
         else:
             # Docling excludes footer furniture from the default exports.
             tag.name = "div"
+    return heading
 
 
 def _article(soup: BeautifulSoup) -> Tag:
@@ -339,8 +353,10 @@ def clean_page(fetched: Fetched, cancel: Event | None = None) -> str:
     for tag in soup.select(_CHROME):
         if not tag.decomposed:
             tag.decompose()
-    _clean_page_parts(soup)
+    heading = _clean_page_parts(soup)
     article = _article(soup)
+    if heading is not None and article.find("h1") is None:
+        article.insert(0, heading)
     _bound_tables(article)
     _absolute_links(article, base)
     _prepare_images(article, base, fetched, cancel)

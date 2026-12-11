@@ -113,6 +113,30 @@ def test_page_wide_form_keeps_content(tmp_path: Path, content: str) -> None:
     assert not any(piece in html for piece in ("<form", "<input", "Search", "Newsletter"))
 
 
+@pytest.mark.parametrize(
+    ("header", "main_heading", "expected"),
+    [
+        ("<header><h1>Title</h1>", "", "<h1>Title</h1>"),
+        ('<header role="banner"><h1>Title</h1>', "", "<h1>Title</h1>"),
+        ("<header><h1>Title</h1>", "<h1>Story</h1>", "<h1>Story</h1>"),
+        ("<header><h1>Title</h1><h1>Other</h1>", "", ""),
+    ],
+)
+def test_page_header_supplies_a_missing_content_title(
+    tmp_path: Path, header: str, main_heading: str, expected: str
+) -> None:
+    path = tmp_path / "page.html"
+    path.write_text(
+        f"<body>{header}<ul><li>Menu</li></ul></header>"
+        f"<main>{main_heading}<p>Article text</p></main></body>",
+        encoding="utf-8",
+    )
+    clean_page(Fetched(path, "HTML", "https://example.test/page", "text/html"))
+    body = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").body
+    assert body is not None
+    assert body.decode_contents() == f"{expected}<p>Article text</p>"
+
+
 def test_article_header_keeps_outermost_content_in_order(tmp_path: Path) -> None:
     path = tmp_path / "page.html"
     path.write_text(
