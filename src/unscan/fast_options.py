@@ -106,7 +106,11 @@ def is_reserved(model_id: object) -> bool:
 
 def addon_ready(addon: str, root: Path) -> bool:
     """Tell whether an add-on was downloaded completely."""
-    return addon in ADDONS and (root / f"{download_target(addon)}.ready").is_file()
+    return (
+        addon in ADDONS
+        and (root / f"{download_target(addon)}.ready").is_file()
+        and not _missing_files(addon, root / _FOLDERS[addon])
+    )
 
 
 def reader_available(reader: str) -> bool:
@@ -163,6 +167,11 @@ _FETCH = {
 }
 
 
+def _missing_files(addon: str, folder: Path) -> list[str]:
+    """List the expected files an add-on is missing."""
+    return [name for name in _EXPECTED[addon] if not (folder / name).is_file()]
+
+
 def download_addon(addon: str, root: Path) -> None:
     """Fetch the files of an add-on (runs in the online child).
 
@@ -188,7 +197,7 @@ def download_addon(addon: str, root: Path) -> None:
         for path in Path(staging).iterdir():
             if not path.name.startswith("."):  # the downloader's own bookkeeping stays behind
                 path.replace(target / path.name)
-    lacking = [name for name in _EXPECTED[addon] if not (target / name).is_file()]
+    lacking = _missing_files(addon, target)
     if lacking:
         raise RuntimeError(f"Download incomplete, missing: {_FOLDERS[addon]}/{', '.join(lacking)}")
 

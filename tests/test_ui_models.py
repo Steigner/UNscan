@@ -15,6 +15,11 @@ def _ready(*markers: str) -> None:
     root.mkdir(parents=True, exist_ok=True)
     for marker in markers:
         (root / f"{marker}.ready").write_text("", encoding="utf-8")
+        if addon := fast_options.addon_of(marker):
+            folder = root / fast_options._FOLDERS[addon]
+            folder.mkdir(exist_ok=True)
+            for name in fast_options._EXPECTED[addon]:
+                (folder / name).touch()
 
 
 @pytest.fixture(autouse=True)

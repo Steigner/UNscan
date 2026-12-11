@@ -17,6 +17,7 @@ from docling_core.types.doc import (
 from PIL import Image
 
 from unscan import convert as convert_module
+from unscan import fast_options
 from unscan.convert import (
     ConversionCancelled,
     ConversionError,
@@ -320,6 +321,10 @@ def test_the_fast_model_reads_with_the_chosen_options(
     root.mkdir(parents=True)
     for marker in ("hare", "fast_easyocr"):
         (root / f"{marker}.ready").write_text("", encoding="utf-8")
+    easyocr = root / "EasyOcr"
+    easyocr.mkdir()
+    for name in fast_options._EXPECTED["easyocr"]:
+        (easyocr / name).touch()
     png_file = tmp_path / "in.png"
     Image.new("RGB", (20, 10), "white").save(png_file)
     seen: list[tuple[str, FastOptions]] = []

@@ -15,7 +15,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .extra_models import delete_extra, download_extra, expected_bytes, read_snapshot
-from .fast_options import ADDON_SIZES_MB, ADDONS, addon_of, delete_addon, download_addon
+from .fast_options import (
+    ADDON_SIZES_MB,
+    ADDONS,
+    addon_of,
+    addon_ready,
+    delete_addon,
+    download_addon,
+)
 from .settings import SPEEDS, Speed, app_dirs, is_model_id
 
 FAST_OCR_LANGUAGE = "cs"
@@ -52,6 +59,8 @@ def models_ready(model: str, root: Path | None = None) -> bool:
     if not is_model_id(model):
         return False
     model_root = app_dirs().models if root is None else root
+    if addon := addon_of(model):
+        return addon_ready(addon, model_root)
     return (model_root / f"{model}.ready").is_file()
 
 
@@ -227,7 +236,11 @@ def run_download(speed: str, root: Path, report: Callable[[float | None], None])
         report(None)
         os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
         root.mkdir(parents=True, exist_ok=True)
-        builtin = speed in SPEEDS or addon_of(speed) is not None
+        marker = root / f"{speed}.ready"
+        addon = addon_of(speed)
+        if addon is not None:
+            marker.unlink(missing_ok=True)
+        builtin = speed in SPEEDS or addon is not None
         expected = download_size_mb(speed) * 1_000_000 if builtin else expected_bytes(speed, root)
         lock, stop = threading.Lock(), threading.Event()
 
@@ -262,7 +275,7 @@ def run_download(speed: str, root: Path, report: Callable[[float | None], None])
         if missing:
             names = ", ".join(str(path.relative_to(root)) for path in missing)
             raise RuntimeError(f"Download incomplete, missing: {names}")
-        (root / f"{speed}.ready").write_text(marker_text, encoding="utf-8")
+        marker.write_text(marker_text, encoding="utf-8")
     report(1.0)
 
 

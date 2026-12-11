@@ -1,8 +1,10 @@
 """Test the download and delete guard with a fake download child."""
 
+from pathlib import Path
+
 import pytest
 
-from unscan import model_manager
+from unscan import fast_options, model_manager
 from unscan.model_manager import ModelBusyError, ModelManager
 from unscan.models import DownloadStatus
 from unscan.settings import app_dirs
@@ -90,11 +92,15 @@ def test_delete_calls_the_model_store(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_the_options_of_the_fast_model_say_what_is_downloaded(
-    app_home: object, monkeypatch: pytest.MonkeyPatch
+    app_home: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = app_dirs().models
-    root.mkdir(parents=True)
+    easyocr = root / "EasyOcr"
+    easyocr.mkdir(parents=True)
+    for name in fast_options._EXPECTED["easyocr"]:
+        (easyocr / name).touch()
     (root / "fast_easyocr.ready").touch()
+    (root / "fast_codeformula.ready").touch()
     monkeypatch.setattr(model_manager, "reader_available", lambda reader: reader != "macos_vision")
     state = ModelManager.fast_addons()
     assert state["addons"]["easyocr"] == {"installed": True, "size_mb": 153}

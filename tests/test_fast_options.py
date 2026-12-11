@@ -199,7 +199,10 @@ def test_an_unknown_add_on_is_not_downloaded(tmp_path: Path) -> None:
 
 def test_deleting_an_add_on_removes_its_marker_and_folder_only(tmp_path: Path) -> None:
     for addon in ("easyocr", "codeformula"):
-        (tmp_path / fast_options._FOLDERS[addon]).mkdir()
+        folder = tmp_path / fast_options._FOLDERS[addon]
+        folder.mkdir()
+        for name in fast_options._EXPECTED[addon]:
+            (folder / name).touch()
         (tmp_path / f"{download_target(addon)}.ready").write_text("", encoding="utf-8")
     assert addon_ready("easyocr", tmp_path)
     delete_addon("easyocr", tmp_path)
@@ -223,6 +226,11 @@ def test_missing_names_what_the_options_lack(
 ) -> None:
     monkeypatch.setattr(fast_options.sys, "platform", "win32")
     (tmp_path / f"{download_target('rapidocr_medium')}.ready").write_text("", encoding="utf-8")
+    assert missing(FastOptions("rapidocr_medium", "fast"), tmp_path) == ["rapidocr_medium"]
+    folder = tmp_path / "RapidOcr-medium"
+    folder.mkdir()
+    for name in fast_options._EXPECTED["rapidocr_medium"]:
+        (folder / name).touch()
     assert missing(FastOptions(), tmp_path) == []
     assert missing(FastOptions("rapidocr_medium", "fast"), tmp_path) == []
     assert missing(FastOptions("easyocr", "fast", True), tmp_path) == [

@@ -203,10 +203,24 @@ def test_an_option_of_the_fast_model_downloads_sizes_and_deletes_on_its_own(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     fetched: list[str] = []
-    monkeypatch.setattr(models, "download_addon", lambda addon, root: fetched.append(addon))
+
+    def download(addon: str, root: Path) -> None:
+        fetched.append(addon)
+        folder = root / "docling-project--CodeFormulaV2"
+        folder.mkdir(exist_ok=True)
+        for name in ("config.json", "model.safetensors", "tokenizer.json"):
+            (folder / name).touch()
+
+    monkeypatch.setattr(models, "download_addon", download)
     assert models.download_size_mb("fast_codeformula") == 640
     models.run_download("fast_codeformula", tmp_path, lambda progress: None)
     assert fetched == ["codeformula"] and models_ready("fast_codeformula", tmp_path)
+    weights = tmp_path / "docling-project--CodeFormulaV2" / "model.safetensors"
+    weights.unlink()
+    assert not models_ready("fast_codeformula", tmp_path)
+    models.run_download("fast_codeformula", tmp_path, lambda progress: None)
+    assert fetched == ["codeformula", "codeformula"] and weights.is_file()
+    assert models_ready("fast_codeformula", tmp_path)
     (tmp_path / "hare.ready").touch()
     delete_models("fast_codeformula", tmp_path)
     assert not models_ready("fast_codeformula", tmp_path) and models_ready("hare", tmp_path)
