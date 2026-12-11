@@ -13,7 +13,10 @@ refused or cannot be downloaded. It takes the first address in that field.
 1. `ui_browser_api.py` starts `unscan --browser <address> --capture-dir <folder> --language <code>`
    as a separate process (`browser_session.py`). One browser is open at a time.
 2. `ui_browser.py` shows the page. Every 0.3 s Python adds the bar (`web/browser/bar.js`, in a
-   closed shadow root) to a page that lacks it, or takes a page the user added.
+   closed shadow root) to a page that lacks it, or takes a page the user added. The bar has back,
+   reload, the address, "Capture page", "Back to UNscan" and a fold button. "Back to UNscan" asks
+   Python to close the window; the pages added so far are already saved, and the app window is
+   still there.
 3. `web/browser/capture.js` copies the live page into plain HTML. The preview in the browser window
    shows exactly that copy.
 4. An added page goes as HTML and JSON files into a temporary folder. The app asks every 500 ms and
