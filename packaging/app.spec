@@ -249,5 +249,7 @@ if sys.platform == "darwin":
             "CFBundleDisplayName": APP_NAME,
             "CFBundleShortVersionString": VERSION,
             "NSHighResolutionCapable": True,
+            # The browser also opens http:// pages, which App Transport Security refuses.
+            "NSAppTransportSecurity": {"NSAllowsArbitraryLoadsInWebContent": True},
         },
     )
