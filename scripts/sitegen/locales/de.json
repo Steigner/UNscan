@@ -248,7 +248,13 @@
     "warning": "Frühe Versionen sind noch nicht signiert. Windows SmartScreen oder macOS können eine Bestätigung der Installation verlangen. [Weitere Informationen](#safe)",
     "support": "Wenn UNscan Ihnen hilft, können Sie die Entwicklung mit einem Kaffee unterstützen.",
     "support_button": "Einen Kaffee spendieren",
-    "all_downloads": "Alle Versionen auf GitHub"
+    "all_downloads": "Alle Versionen auf GitHub",
+    "detail_windows": "Windows 10 oder 11, 64 Bit",
+    "detail_macos": "Mac mit Apple Silicon (M1 oder neuer)",
+    "detail_linux": "x86_64, glibc 2.35 oder neuer",
+    "get": "Herunterladen",
+    "yours": "Ihr System",
+    "direct": "Die Links laden das Installationsprogramm direkt herunter. Ein GitHub-Konto brauchen Sie nicht."
   },
   "footer": {
     "product": "Produkt",

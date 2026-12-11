@@ -248,7 +248,13 @@
     "warning": "早期版本尚未签名。Windows SmartScreen 或 macOS 可能会在安装前要求确认。[了解详情](#safe)",
     "support": "如果 UNscan 对你有帮助，可以请开发者喝杯咖啡。",
     "support_button": "请开发者喝咖啡",
-    "all_downloads": "在 GitHub 查看所有版本"
+    "all_downloads": "在 GitHub 查看所有版本",
+    "detail_windows": "64 位 Windows 10 或 11",
+    "detail_macos": "搭载 Apple 芯片（M1 或更新款）的 Mac",
+    "detail_linux": "x86_64，glibc 2.35 或更新版本",
+    "get": "下载",
+    "yours": "你的系统",
+    "direct": "这些链接会直接下载安装程序，无需 GitHub 账号。"
   },
   "footer": {
     "product": "应用",

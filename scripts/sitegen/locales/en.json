@@ -248,7 +248,13 @@
     "warning": "Early builds are not code-signed, so Windows SmartScreen or macOS may ask you to confirm the installation. [Why?](#safe)",
     "support": "Like it? You can buy the author a coffee. It is entirely optional.",
     "support_button": "Buy me a coffee",
-    "all_downloads": "All versions on GitHub"
+    "all_downloads": "All versions on GitHub",
+    "detail_windows": "Windows 10 or 11, 64-bit",
+    "detail_macos": "Mac with Apple silicon (M1 or newer)",
+    "detail_linux": "x86_64, glibc 2.35 or newer",
+    "get": "Download",
+    "yours": "Your system",
+    "direct": "These links download the installer directly. You do not need a GitHub account."
   },
   "footer": {
     "product": "Product",

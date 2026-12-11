@@ -248,7 +248,13 @@
     "warning": "První verze nejsou podepsané certifikátem, takže vás Windows SmartScreen nebo macOS mohou požádat o potvrzení instalace. [Proč?](#safe)",
     "support": "Líbí se vám? Autorovi můžete koupit kávu. Je to zcela dobrovolné.",
     "support_button": "Koupit kávu",
-    "all_downloads": "Všechny verze na GitHubu"
+    "all_downloads": "Všechny verze na GitHubu",
+    "detail_windows": "Windows 10 nebo 11, 64bitový",
+    "detail_macos": "Mac s čipem Apple (M1 nebo novější)",
+    "detail_linux": "x86_64, glibc 2.35 nebo novější",
+    "get": "Stáhnout",
+    "yours": "Váš systém",
+    "direct": "Odkazy stáhnou instalační soubor přímo. Účet na GitHubu nepotřebujete."
   },
   "footer": {
     "product": "Produkt",

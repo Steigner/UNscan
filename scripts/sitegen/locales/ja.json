@@ -248,7 +248,13 @@
     "warning": "初期バージョンにはコード署名がありません。Windows SmartScreen や macOS でインストールの確認が表示される場合があります。[詳しく見る](#safe)",
     "support": "UNscan が役に立ったら、コーヒーを贈って開発を支援できます。",
     "support_button": "コーヒーを贈る",
-    "all_downloads": "GitHub ですべてのバージョンを見る"
+    "all_downloads": "GitHub ですべてのバージョンを見る",
+    "detail_windows": "Windows 10 または 11（64 ビット）",
+    "detail_macos": "Apple シリコン（M1 以降）搭載の Mac",
+    "detail_linux": "x86_64、glibc 2.35 以降",
+    "get": "ダウンロード",
+    "yours": "お使いのシステム",
+    "direct": "リンクからインストーラーを直接ダウンロードできます。GitHub アカウントは不要です。"
   },
   "footer": {
     "product": "アプリ",

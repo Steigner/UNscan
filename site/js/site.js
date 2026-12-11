@@ -1,5 +1,5 @@
 /* UNscan website. Small progressive enhancements; the page works without this file.
- *   1. puts the visitor's system first in the download buttons,
+ *   1. puts the visitor's system first in the download buttons and cards,
  *   2. shows the version and the download count (from the public GitHub API),
  *   3. replays the hero demo and switches the app screenshots,
  *   4. dismisses the language picker when the visitor moves away. */
@@ -39,6 +39,12 @@
     });
   });
   if (system === 'mobile') document.querySelectorAll('.dl-mobile').forEach((note) => { note.hidden = false; });
+  document.querySelectorAll('.os-card').forEach((card) => {
+    const yours = card.dataset.os === system;
+    card.classList.toggle('is-yours', yours);
+    card.querySelector('.os-tag').hidden = !yours;
+    if (yours) card.style.order = '-1';
+  });
 
   /* ----- 2. version and download count ----- */
   function show(release, total) {

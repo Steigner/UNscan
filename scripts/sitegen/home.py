@@ -22,6 +22,12 @@ from .markup import icon, inline, plain
 from .texts import Texts
 
 DIRECT = LATEST_URL + "/download/"
+# The systems of the download cards: key, name, logo and the file that the link downloads.
+SYSTEMS = (
+    ("windows", "Windows", "logo--windows", WINDOWS_FILE),
+    ("macos", "macOS", "logo--apple", MACOS_FILE),
+    ("linux", "Linux", "logo--linux", LINUX_FILE),
+)
 # The SmartScreen screenshots (the owner's, with what to click marked): file name, width, height.
 SMARTSCREEN = (("smartscreen-more-info", 664, 607), ("smartscreen-run-anyway", 664, 607))
 
@@ -43,6 +49,26 @@ def download_buttons(texts: Texts, where: str) -> str:
         f'data-primary="{plain(linux)}" data-secondary="{plain(texts("hero.also_linux"))}">'
         f"<span>{texts('hero.also_linux')}</span>{icon('download')}</a></div>"
     )
+
+
+def system_cards(texts: Texts) -> str:
+    """Return a card for each system with a direct link to its installer.
+
+    The cards work without the script, which only marks the visitor's own system.
+    """
+    cards = "".join(
+        f'<li class="os-card" data-os="{key}">'
+        f'<span class="os-tag" hidden>{texts("cta.yours")}</span>'
+        f"{icon(logo, 56, 'os-logo')}"
+        f"<h3>{name}</h3>"
+        f'<p class="os-detail">{texts(f"cta.detail_{key}")}</p>'
+        f'<a class="btn btn-primary" href="{DIRECT}{file}" '
+        f'aria-label="{plain(texts(f"hero.download_{key}"))}">'
+        f"<span>{texts('cta.get')}</span>{icon('download')}</a>"
+        f'<p class="os-file">{file}</p></li>'
+        for key, name, logo, file in SYSTEMS
+    )
+    return f'<ul class="os-cards">{cards}</ul>'
 
 
 def hero(page: Page, texts: Texts) -> str:
@@ -234,25 +260,27 @@ def safe(page: Page, texts: Texts) -> str:
 
 
 def final_call(page: Page, texts: Texts) -> str:
-    """Return the dark closing section with the download buttons."""
+    """Return the closing section: a download card for each system, and what is needed."""
     needs = "".join(
         f"<li>{icon('checkmark', 20)}<span>{inline(item, page)}</span></li>"
         for item in texts.raw("cta.requirements")
     )
     return (
         '<section class="band band-blue" id="download" aria-labelledby="download-title">'
-        '<div class="wrap split">'
-        f'<div><h2 id="download-title">{texts("cta.title")}</h2>'
+        '<div class="wrap">'
+        f'<h2 id="download-title">{texts("cta.title")}</h2>'
         f'<p class="intro">{inline(texts("cta.text"), page)}</p>'
-        f"{download_buttons(texts, 'footer')}"
-        f'<p class="small">{inline(texts("cta.warning"), page)}</p>'
+        f"{system_cards(texts)}"
+        f'<p class="os-note">{texts("cta.direct")}</p>'
+        '<div class="split cta-more">'
+        f'<div><p class="small">{inline(texts("cta.warning"), page)}</p>'
         f'<a class="textlink" href="{LATEST_URL}" rel="noopener">{texts("cta.all_downloads")}'
         f"{icon('launch', 16)}</a></div>"
         f'<div><h3>{texts("cta.requirements_title")}</h3><ul class="checks">{needs}</ul>'
         f'<div class="support"><p>{inline(texts("cta.support"), page)}</p>'
         f'<a class="btn btn-ghost-blue" href="{SUPPORT_URL}" rel="noopener">'
         f"<span>{texts('cta.support_button')}</span>{icon('cafe')}</a></div></div></div>"
-        "</section>"
+        "</div></section>"
     )
 
 

@@ -248,7 +248,13 @@
     "warning": "Pierwsze wersje nie mają jeszcze podpisu cyfrowego. Windows SmartScreen lub macOS mogą poprosić o potwierdzenie instalacji. [Dowiedz się więcej](#safe)",
     "support": "Jeśli UNscan Ci pomaga, możesz wesprzeć rozwój, stawiając kawę.",
     "support_button": "Postaw kawę",
-    "all_downloads": "Wszystkie wersje na GitHubie"
+    "all_downloads": "Wszystkie wersje na GitHubie",
+    "detail_windows": "Windows 10 lub 11, 64-bitowy",
+    "detail_macos": "Mac z chipem Apple (M1 lub nowszy)",
+    "detail_linux": "x86_64, glibc 2.35 lub nowsza",
+    "get": "Pobierz",
+    "yours": "Twój system",
+    "direct": "Linki pobierają instalator bezpośrednio. Konto GitHub nie jest potrzebne."
   },
   "footer": {
     "product": "Produkt",

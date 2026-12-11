@@ -130,6 +130,22 @@
 .support .btn { min-width: 14rem; }
 .band-blue .textlink { margin-top: 1.5rem; }
 
+/* ----- download: a card for each system ----- */
+.os-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 2.5rem; }
+@media (min-width: 48rem) { .os-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.os-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; background: #fff; color: #161616; }
+.os-card.is-yours { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5); }
+.os-logo { margin: -0.4rem 0 1rem -0.4rem; fill: currentColor; }
+.band-blue .os-card h3 { margin: 0; font-size: 1.5rem; font-weight: 400; }
+.os-detail { flex: 1; margin: 0.25rem 0 1.5rem; color: #525252; }
+.band-blue .os-card .btn-primary { align-self: stretch; background: #0f62fe; color: #fff !important; }
+.band-blue .os-card .btn-primary:hover { background: #0353e9; }
+.band-blue .os-card .btn:focus-visible { outline-color: #0f62fe; }
+.os-file { margin-top: 0.75rem; font-size: 0.8125rem; color: #6f6f6f; }
+.os-tag { position: absolute; top: 1.25rem; right: 1.25rem; padding: 0.0625rem 0.625rem; border-radius: 1rem; background: #d0e2ff; color: #0043ce; font-size: 0.75rem; }
+.os-note { margin-top: 1rem; color: #fff; opacity: 0.92; font-size: 0.875rem; }
+.cta-more { margin-top: 3rem; }
+
 /* ----- first start: the warnings of an unsigned app and what to click ----- */
 .safe { display: grid; gap: 3rem; margin-top: 2.5rem; }
 .safe h3 { font-size: 1.25rem; font-weight: 400; }
