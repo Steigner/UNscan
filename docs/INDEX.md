@@ -6,6 +6,7 @@ Start here. Every document covers one topic and stays under 150 lines.
 |---|---|
 | [product.md](product.md) | What we build, for whom and why |
 | [architecture.md](architecture.md) | How the app is put together: modules, data flow, exports |
+| [browser.md](browser.md) | The built-in browser: capturing pages behind a sign-in, sign-ins, safety rules |
 | [ocr-and-models.md](ocr-and-models.md) | The OCR pipelines (Fast and Thorough), model download and offline mode |
 | [rules.md](rules.md) | How we write code and docs (KISS rules) |
 | [build-and-release.md](build-and-release.md) | How the Windows, macOS and Linux installers are built and published |
@@ -27,5 +28,6 @@ Start here. Every document covers one topic and stays under 150 lines.
 - **Turtle**: the slow speed meant for hard inputs. The GLM-OCR vision-language model through
   Docling, also called the heavy caliber.
 - **Model download**: the main moment the app goes online. The user agrees to each one. Other
-  network uses are the opt-in version check, the opt-in latest model list and the Ko-fi pop-up.
+  network uses are the opt-in version check, the opt-in latest model list, the Ko-fi pop-up, links
+  and the built-in browser.
   See [rules.md](rules.md#offline-and-privacy).

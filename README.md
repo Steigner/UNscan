@@ -20,6 +20,7 @@ built on [Docling](https://github.com/docling-project/docling).
 
 - **Inputs:** PNG, JPG/JPEG, GIF, WEBP and PDF (digital or scanned).
 - **Links and multiple inputs:** combine files, screenshots and links to web pages, PDFs or images.
+- **Pages behind a sign-in:** a built-in browser to sign in, preview and add the whole page.
 - **Word output:** no text boxes and no absolute positioning. Headings, lists and tables are
   real Word headings, lists and tables, and pictures stay pictures.
 
@@ -31,10 +32,8 @@ is a slow option for difficult scans. The window adapts to any screen, from a sm
 
 The app and website offer English, Czech, French, German, Spanish, Brazilian Portuguese,
 Simplified Chinese, Japanese, Italian and Polish. Choose the interface language in the
-header. The app remembers your choice.
-
-The built-in Fast OCR model reads Czech, English, French, German, Italian, Japanese, Polish,
-Portuguese, Simplified Chinese and Spanish.
+header. The app remembers your choice. The built-in Fast OCR model reads Czech, English, French,
+German, Italian, Japanese, Polish, Portuguese, Simplified Chinese and Spanish.
 
 ## First run: model download
 
@@ -46,7 +45,7 @@ download, delete, rename or add them (extra models for enthusiasts, from Docling
 catalogue). One switch lets the app check GitHub for a newer version. Another shows "Add a model…"
 in Settings, which loads the list from the project website when opened. Both switches are off by default.
 The "Support me" button in Settings opens a pop-up with the Ko-fi donation form; the app contacts ko-fi.com
-only while that pop-up is open.
+only while that pop-up is open. The built-in browser goes online only while its window is open.
 
 ## Install
 

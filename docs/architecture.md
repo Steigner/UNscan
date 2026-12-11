@@ -12,7 +12,7 @@
 
 Tauri was considered and dropped: it adds Rust next to Python. The web UI has no framework, no bundler
 and no network access of its own: the page, its scripts, styles and fonts are plain files in
-`web/`. The only outside content is the Ko-fi pop-up (see [rules.md](rules.md#offline-and-privacy)).
+`web/`. Outside content comes only from the Ko-fi pop-up and the [built-in browser](browser.md).
 
 ## Data flow
 
@@ -36,7 +36,8 @@ All code lives in `src/unscan/`. The hard limit is 500 lines per file (also for 
 |---|---|
 | `__main__.py` | Start the app; `--download` (child process) and `--convert` (command line) |
 | `ui_main.py` | Open the window: size and position from the screen, logging, start of the event loop |
-| `ui_api.py`, `ui_models.py`, `ui_sources.py` | Bridge methods for the page, model options and the ordered input list |
+| `ui_api.py`, `ui_models.py`, `ui_sources.py`, `ui_browser_api.py` | Bridge methods for the page, model options, the input list and the browser |
+| `ui_browser.py`, `browser_session.py`, `browser_profiles.py` | The [built-in browser](browser.md): its window and process, captured pages, sign-in folders |
 | `workflow.py` | One conversion at a time in a thread: progress, auto-save, previews, "save as" |
 | `batch.py`, `links.py`, `web_pages.py` | Fetch links, clean HTML and combine the converted inputs in order |
 | `link_addresses.py` | Normalize HTTP(S) addresses and classify non-public destinations |
@@ -64,7 +65,8 @@ without a window. The web files live in `web/`:
 web/index.html          the page: a CSP without inline code, the icon sprite, the script list
 web/css/                fonts, tokens (Carbon Gray 10 / Gray 100), base, components, layout
 web/js/                 dom, i18n, store, model-info, view-form, view-result, view-overlays,
-                        view-support, view-fast, actions, actions-output, actions-fast, app
+                        view-sources, view-browser, view-support, view-fast, actions*, app
+web/browser/            formulas.js, capture.js, bar.js: added to the pages of the built-in browser
 web/fonts/, web/img/    IBM Plex (SIL OFL), the hare, turtle and coffee pictures, icon.svg
                         (the favicon, drawn by scripts/icon_art.py)
 ```
@@ -77,17 +79,14 @@ web/fonts/, web/img/    IBM Plex (SIL OFL), the hare, turtle and coffee pictures
    and name fields are hidden. The user may type their own file name (the extension follows the
    format; an existing file is never overwritten, the page says which name it will get). The big
    button at the bottom says what happens, for example "Convert to Word".
-2. The user drops or chooses files, pastes a screenshot or adds links. They can reorder the list.
-   Python reads the dropped paths itself through pywebview DOM events.
+2. The user drops or chooses files, pastes a screenshot, adds links or captures pages in the browser.
+   They can reorder the list. Python reads the dropped paths itself through pywebview DOM events.
 3. "Convert" runs the job in the background. The page polls for stage, source, page and elapsed time.
-   "Cancel" returns to step 1 and 2 at once and stops the work at the next safe point. A new job
-   waits for that stop.
-4. The default name comes from the first source. The output folder defaults to the first local
-   file's folder or Documents. Existing files are kept, for example `name (2).docx`. The user can
-   choose a name, folder or "Preview". The page shows the full path of the saved file, "Show in
-   folder" and a document preview (Docling HTML) that stays folded until it is clicked open (it is
-   open from the start after "Preview", which is then the whole result). "Also save as…" writes
-   other formats.
+   "Cancel" returns to steps 1 and 2 at once; work stops at the next safe point and a new job waits.
+4. The default name comes from the first source, the default folder from the first local file or
+   else Documents. Existing files are kept (`name (2).docx`). The user can choose a name, folder or
+   "Preview"; the page shows the full path, "Show in folder" and a folded document preview (Docling
+   HTML, open at once after "Preview"). "Also save as…" writes other formats.
 5. A missing model opens the download dialog first. When it finishes, the conversion starts.
 6. On error: a short human message, a "Copy details" button, full details in the log file.
 
@@ -109,7 +108,8 @@ most 100 rem wide. The first window is 70 % × 80 % of the screen, between 1000 
 - `convert_sources` downloads links first, then reads each file, screenshot or page in list order.
   A failed input stops the whole job. Docling concatenates the documents and renumbers their pages.
 - Linked PDFs and images use the selected OCR model. HTML is cleaned and read directly with
-  Docling's HTML backend, which can embed pictures from the page.
+  Docling's HTML backend, which can embed pictures from the page. A page captured in the browser
+  is read the same way but kept whole.
 - Pasted images, GIF and WEBP files are saved as a temporary PNG first (the first frame of a GIF).
 - One Docling converter per speed is built on first use (in `pipelines.py`) and reused, because loading
   models is slow. Docling is imported on the first conversion, so the window appears instantly.

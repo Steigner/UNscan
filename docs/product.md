@@ -29,6 +29,9 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
 - **Inputs:** PNG, JPG/JPEG, GIF, WEBP, PDF (digital or scanned), a screenshot pasted with
   Ctrl+V (Cmd+V on macOS), files dropped onto the window or picked with "Choose file".
 - **Links and multiple inputs:** combine up to 50 files, screenshots or web links in one result.
+- **Built-in browser:** for web pages behind a sign-in or drawn by JavaScript. The user signs in,
+  sees a preview of what will be read and adds the whole page; formulas become equations. A
+  pop-up in Settings lists the websites that keep a sign-in ([browser.md](browser.md)).
 - **Outputs:** Word `.docx` (the main output), Excel `.xlsx` (tables), OpenDocument text `.odt`
   and spreadsheet `.ods` (tables; LibreOffice, Google Docs and Sheets), plain text `.txt` and
   Markdown `.md`. A last choice, "Preview", saves nothing and only shows the result.
@@ -80,7 +83,7 @@ It is not for OCR specialists, bulk or automated processing, or developers who n
 
 - Word output that looks right but is painful to edit.
 - Network access is limited to agreed model downloads, opt-in version and model list checks,
-  the open Ko-fi pop-up and fetching the links the user chose to convert.
+  the open Ko-fi pop-up, the open built-in browser and fetching the links the user chose to convert.
 - Silently invented, repeated or dropped text.
 - Code that only its author understands.
 
