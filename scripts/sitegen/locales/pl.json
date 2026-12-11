@@ -5,9 +5,9 @@
     "title": "Darmowa konwersja skanów do Worda i Excela | UNscan",
     "description": "Konwertuj skany, zrzuty ekranu, PDF-y i strony WWW na edytowalne pliki Worda i Excela. Łącz pliki i linki w jeden dokument za pomocą darmowego OCR.",
     "image_alt": "UNscan zamienia zeskanowaną stronę na edytowalny dokument Worda lub arkusz Excela.",
-    "tagline": "Darmowy konwerter skanów do Worda i Excela działający offline na Windows i macOS",
+    "tagline": "Darmowy konwerter skanów do Worda i Excela działający offline na Windows, macOS i Linuksie",
     "card_title": "Ze skanu do Worda i Excela",
-    "card_tag": "Za darmo i offline · Windows i macOS"
+    "card_tag": "Za darmo i offline · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Menu główne",
@@ -27,6 +27,8 @@
     "download_macos": "Pobierz na macOS",
     "also_windows": "Także na Windows",
     "also_macos": "Także na macOS",
+    "download_linux": "Pobierz na Linuksa",
+    "also_linux": "Także na Linuksa",
     "source": "Zobacz kod na GitHubie",
     "facts": [
       "Za darmo, z otwartym kodem na licencji MIT",
@@ -35,7 +37,7 @@
     ],
     "version": "Wersja {v}",
     "downloads": "Liczba pobrań: {n}",
-    "mobile": "Pobierz UNscan na komputer z Windows lub Maca z układem Apple.",
+    "mobile": "Pobierz UNscan na komputer z Windows lub Linuksem albo na Maca z układem Apple.",
     "mobile_link": "Wyślij sobie link e-mailem",
     "mobile_subject": "UNscan, darmowa konwersja skanów do Worda i Excela",
     "whats_new": "Nowość w 0.2.0: strony WWW i wiele źródeł w jednym pliku. [Co nowego](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Zamień kolejny skan na edytowalny plik",
-    "text": "Bezpłatna aplikacja o otwartym kodzie dla Windows i Maców z układem Apple.",
+    "text": "Bezpłatna aplikacja o otwartym kodzie dla Windows, Linuksa i Maców z układem Apple.",
     "requirements_title": "Wymagania",
     "requirements": [
-      "Windows 10 lub 11 (64 bity) albo Mac z układem Apple (M1 lub nowszym)",
+      "Windows 10 lub 11 (64 bity), Mac z układem Apple (M1 lub nowszym) albo Linux x86_64 (glibc 2.35 lub nowsza)",
       "Około 2 GB wolnego miejsca. Model Szybki potrzebuje około 1,4 GB pamięci.",
       "Internet do jednorazowego pobrania modelu"
     ],

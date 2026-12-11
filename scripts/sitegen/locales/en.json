@@ -5,9 +5,9 @@
     "title": "Free Scan to Word and Excel Converter | UNscan",
     "description": "Convert scans, screenshots, PDFs and web pages to editable Word and Excel files. Combine several files and links into one document with free, open-source OCR.",
     "image_alt": "UNscan turns a scanned page into an editable Word document or Excel sheet.",
-    "tagline": "Free, offline scan to Word and Excel converter for Windows and macOS",
+    "tagline": "Free, offline scan to Word and Excel converter for Windows, macOS and Linux",
     "card_title": "Scan to Word and Excel",
-    "card_tag": "Free and offline · Windows and macOS"
+    "card_tag": "Free and offline · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Main",
@@ -27,6 +27,8 @@
     "download_macos": "Download for macOS",
     "also_windows": "Also for Windows",
     "also_macos": "Also for macOS",
+    "download_linux": "Download for Linux",
+    "also_linux": "Also for Linux",
     "source": "View the source on GitHub",
     "facts": [
       "Free and open source (MIT licence)",
@@ -35,7 +37,7 @@
     ],
     "version": "Version {v}",
     "downloads": "Downloaded {n} times",
-    "mobile": "Download UNscan on your Windows computer or Mac with Apple silicon.",
+    "mobile": "Download UNscan on your Windows or Linux computer, or on a Mac with Apple silicon.",
     "mobile_link": "Email yourself the link",
     "mobile_subject": "UNscan: free scan to Word and Excel converter",
     "whats_new": "New in 0.2.0: web pages and several inputs in one file. [What’s new](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Make your next scan editable",
-    "text": "Free and open source for Windows and Macs with Apple silicon.",
+    "text": "Free and open source for Windows, Linux and Macs with Apple silicon.",
     "requirements_title": "What you need",
     "requirements": [
-      "Windows 10 or 11 (64-bit), or a Mac with Apple silicon (M1 or newer)",
+      "Windows 10 or 11 (64-bit), a Mac with Apple silicon (M1 or newer), or x86_64 Linux (glibc 2.35 or newer)",
       "About 2 GB of free disk space. The Fast model needs about 1.4 GB of memory",
       "Internet once, to download the recognition model"
     ],

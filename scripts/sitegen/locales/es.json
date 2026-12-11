@@ -5,9 +5,9 @@
     "title": "Convertir escaneos a Word y Excel gratis | UNscan",
     "description": "Convierte escaneos, capturas, PDF y páginas web en archivos editables de Word y Excel. Combina archivos y enlaces en un documento con OCR gratuito.",
     "image_alt": "UNscan convierte una página escaneada en un documento de Word o una hoja de Excel que puedes editar.",
-    "tagline": "Conversor gratuito de escaneos a Word y Excel sin conexión para Windows y macOS",
+    "tagline": "Conversor gratuito de escaneos a Word y Excel sin conexión para Windows, macOS y Linux",
     "card_title": "Escaneos a Word y Excel",
-    "card_tag": "Gratis y sin conexión · Windows y macOS"
+    "card_tag": "Gratis y sin conexión · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Navegación principal",
@@ -27,6 +27,8 @@
     "download_macos": "Descargar para macOS",
     "also_windows": "También para Windows",
     "also_macos": "También para macOS",
+    "download_linux": "Descargar para Linux",
+    "also_linux": "También para Linux",
     "source": "Ver el código en GitHub",
     "facts": [
       "Gratis y de código abierto (licencia MIT)",
@@ -35,7 +37,7 @@
     ],
     "version": "Versión {v}",
     "downloads": "{n} descargas",
-    "mobile": "Descarga UNscan en un equipo con Windows o en un Mac con chip de Apple.",
+    "mobile": "Descarga UNscan en un equipo con Windows o Linux, o en un Mac con chip de Apple.",
     "mobile_link": "Enviarme el enlace por correo",
     "mobile_subject": "UNscan: conversor gratuito de escaneos a Word y Excel",
     "whats_new": "Nuevo en 0.2.0: páginas web y varias entradas en un archivo. [Novedades](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Convierte tu próximo escaneo en un archivo editable",
-    "text": "Gratis y de código abierto para Windows y Mac con chip de Apple.",
+    "text": "Gratis y de código abierto para Windows, Linux y Mac con chip de Apple.",
     "requirements_title": "Requisitos",
     "requirements": [
-      "Windows 10 u 11 de 64 bits, o Mac con chip de Apple (M1 o posterior)",
+      "Windows 10 u 11 de 64 bits, Mac con chip de Apple (M1 o posterior) o Linux x86_64 (glibc 2.35 o posterior)",
       "Unos 2 GB libres. El modelo Rápido requiere unos 1,4 GB de memoria.",
       "Conexión a Internet para descargar el modelo la primera vez"
     ],

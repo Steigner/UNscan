@@ -5,9 +5,9 @@
     "title": "扫描件免费转 Word 和 Excel，离线 OCR | UNscan",
     "description": "免费将扫描件、截图、PDF 和网页转换为可编辑的 Word 或 Excel 文件。UNscan 是开源 OCR 工具，可将多个文件、截图和网页链接合并到同一个文档，转换在本机完成。",
     "image_alt": "UNscan 将扫描页转换为可编辑的 Word 文档或 Excel 工作表。",
-    "tagline": "适用于 Windows 和 macOS 的免费离线扫描件转换工具，支持 Word 和 Excel。",
+    "tagline": "适用于 Windows、macOS 和 Linux 的免费离线扫描件转换工具，支持 Word 和 Excel。",
     "card_title": "扫描件转 Word 和 Excel",
-    "card_tag": "免费、离线 · Windows 和 macOS"
+    "card_tag": "免费、离线 · Windows、macOS、Linux"
   },
   "nav": {
     "label": "主导航",
@@ -27,6 +27,8 @@
     "download_macos": "下载 macOS 版",
     "also_windows": "Windows 版",
     "also_macos": "macOS 版",
+    "download_linux": "下载 Linux 版",
+    "also_linux": "Linux 版",
     "source": "在 GitHub 查看源代码",
     "facts": [
       "免费开源，采用 MIT 许可证",
@@ -35,7 +37,7 @@
     ],
     "version": "版本 {v}",
     "downloads": "下载 {n} 次",
-    "mobile": "请在 Windows 电脑或搭载 Apple 芯片的 Mac 上下载 UNscan。",
+    "mobile": "请在 Windows 或 Linux 电脑，或搭载 Apple 芯片的 Mac 上下载 UNscan。",
     "mobile_link": "将链接发到邮箱",
     "mobile_subject": "UNscan，免费的扫描件转 Word 和 Excel 工具",
     "whats_new": "0.2.0 新增网页转换，可将多项输入合并为一个文件。[查看更新](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "让下一份扫描件可以编辑",
-    "text": "适用于 Windows 和搭载 Apple 芯片的 Mac，免费开源。",
+    "text": "适用于 Windows、Linux 和搭载 Apple 芯片的 Mac，免费开源。",
     "requirements_title": "系统要求",
     "requirements": [
-      "64 位 Windows 10 或 11，或搭载 Apple 芯片（M1 或更新款）的 Mac",
+      "64 位 Windows 10 或 11、搭载 Apple 芯片（M1 或更新款）的 Mac，或 x86_64 Linux（glibc 2.35 或更新版本）",
       "约 2 GB 可用磁盘空间。快速模型转换时需要约 1.4 GB 内存。",
       "首次下载识别模型时需要联网"
     ],

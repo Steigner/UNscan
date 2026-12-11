@@ -5,9 +5,9 @@
     "title": "Scans kostenlos in Word und Excel umwandeln | UNscan",
     "description": "Scans, Screenshots, PDFs und Webseiten in bearbeitbare Word- und Excel-Dateien umwandeln. Mehrere Dateien und Links mit kostenloser OCR zusammenführen.",
     "image_alt": "UNscan wandelt eine gescannte Seite in ein bearbeitbares Word-Dokument oder eine Excel-Tabelle um.",
-    "tagline": "Kostenlose Offline-Texterkennung für Word und Excel unter Windows und macOS",
+    "tagline": "Kostenlose Offline-Texterkennung für Word und Excel unter Windows, macOS und Linux",
     "card_title": "Scans in Word und Excel umwandeln",
-    "card_tag": "Kostenlos und offline · Windows und macOS"
+    "card_tag": "Kostenlos und offline · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Hauptnavigation",
@@ -27,6 +27,8 @@
     "download_macos": "Für macOS herunterladen",
     "also_windows": "Auch für Windows",
     "also_macos": "Auch für macOS",
+    "download_linux": "Für Linux herunterladen",
+    "also_linux": "Auch für Linux",
     "source": "Quellcode auf GitHub ansehen",
     "facts": [
       "Kostenlos und quelloffen unter der MIT-Lizenz",
@@ -35,7 +37,7 @@
     ],
     "version": "Version {v}",
     "downloads": "{n} Downloads",
-    "mobile": "Laden Sie UNscan auf Ihren Windows-PC oder Ihren Mac mit Apple-Chip herunter.",
+    "mobile": "Laden Sie UNscan auf Ihren Windows- oder Linux-PC oder Ihren Mac mit Apple-Chip herunter.",
     "mobile_link": "Link per E-Mail senden",
     "mobile_subject": "UNscan: Scans kostenlos in Word und Excel umwandeln",
     "whats_new": "Neu in 0.2.0: Webseiten und mehrere Eingaben in einer Datei. [Was ist neu?](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Machen Sie Ihren nächsten Scan bearbeitbar",
-    "text": "Kostenlos und quelloffen für Windows und Macs mit Apple-Chip.",
+    "text": "Kostenlos und quelloffen für Windows, Linux und Macs mit Apple-Chip.",
     "requirements_title": "Systemanforderungen",
     "requirements": [
-      "Windows 10 oder 11 (64 Bit) oder ein Mac mit Apple-Chip (M1 oder neuer)",
+      "Windows 10 oder 11 (64 Bit), ein Mac mit Apple-Chip (M1 oder neuer) oder Linux x86_64 (glibc 2.35 oder neuer)",
       "Etwa 2 GB freier Speicherplatz. Schnell benötigt etwa 1,4 GB Arbeitsspeicher.",
       "Internetverbindung für den einmaligen Download des Erkennungsmodells"
     ],

@@ -5,9 +5,9 @@
     "title": "Převod skenů a PDF do Wordu a Excelu zdarma | UNscan",
     "description": "Převeďte skeny, snímky obrazovky, PDF a webové stránky do Wordu a Excelu. Spojte více souborů a odkazů do jednoho dokumentu s bezplatným OCR.",
     "image_alt": "UNscan převádí naskenovanou stránku na upravitelný dokument Wordu nebo tabulku Excelu.",
-    "tagline": "Bezplatný offline převod skenů do Wordu a Excelu pro Windows a macOS",
+    "tagline": "Bezplatný offline převod skenů do Wordu a Excelu pro Windows, macOS a Linux",
     "card_title": "Ze skenu do Wordu a Excelu",
-    "card_tag": "Zdarma a offline · Windows a macOS"
+    "card_tag": "Zdarma a offline · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Hlavní nabídka",
@@ -27,6 +27,8 @@
     "download_macos": "Stáhnout pro macOS",
     "also_windows": "Také pro Windows",
     "also_macos": "Také pro macOS",
+    "download_linux": "Stáhnout pro Linux",
+    "also_linux": "Také pro Linux",
     "source": "Zdrojový kód na GitHubu",
     "facts": [
       "Zdarma a open source (licence MIT)",
@@ -35,7 +37,7 @@
     ],
     "version": "Verze {v}",
     "downloads": "Staženo {n}×",
-    "mobile": "UNscan stáhnete do počítače s Windows nebo do Macu s čipem Apple.",
+    "mobile": "UNscan stáhnete do počítače s Windows nebo Linuxem, nebo do Macu s čipem Apple.",
     "mobile_link": "Pošlete si odkaz e-mailem",
     "mobile_subject": "UNscan: bezplatný převod skenů do Wordu a Excelu",
     "whats_new": "Nové ve verzi 0.2.0: webové stránky a více vstupů v jednom souboru. [Co je nového](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Ať je váš další sken upravitelný",
-    "text": "Bezplatná aplikace s otevřeným kódem pro Windows a Macy s čipem Apple.",
+    "text": "Bezplatná aplikace s otevřeným kódem pro Windows, Linux a Macy s čipem Apple.",
     "requirements_title": "Co potřebujete",
     "requirements": [
-      "Windows 10 nebo 11 (64bitové), nebo Mac s čipem Apple (M1 a novější)",
+      "Windows 10 nebo 11 (64bitové), Mac s čipem Apple (M1 a novější), nebo Linux x86_64 (glibc 2.35 a novější)",
       "Asi 2 GB volného místa na disku. Model Fast potřebuje při převodu asi 1,4 GB paměti",
       "Internet jednou, ke stažení rozpoznávacího modelu"
     ],

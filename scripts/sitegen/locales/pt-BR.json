@@ -5,9 +5,9 @@
     "title": "Converter digitalizações em Word e Excel grátis | UNscan",
     "description": "Converta digitalizações, capturas, PDFs e páginas web em arquivos editáveis do Word e Excel. Combine arquivos e links em um documento com OCR gratuito.",
     "image_alt": "O UNscan transforma uma página digitalizada em um documento do Word ou uma planilha do Excel editável.",
-    "tagline": "Conversor gratuito e offline de digitalizações para Word e Excel no Windows e macOS",
+    "tagline": "Conversor gratuito e offline de digitalizações para Word e Excel no Windows, macOS e Linux",
     "card_title": "Da digitalização ao Word e Excel",
-    "card_tag": "Grátis e offline · Windows e macOS"
+    "card_tag": "Grátis e offline · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Navegação principal",
@@ -27,6 +27,8 @@
     "download_macos": "Baixar para macOS",
     "also_windows": "Também para Windows",
     "also_macos": "Também para macOS",
+    "download_linux": "Baixar para Linux",
+    "also_linux": "Também para Linux",
     "source": "Ver o código-fonte no GitHub",
     "facts": [
       "Grátis e de código aberto (licença MIT)",
@@ -35,7 +37,7 @@
     ],
     "version": "Versão {v}",
     "downloads": "{n} downloads",
-    "mobile": "Baixe o UNscan no seu PC com Windows ou no seu Mac com chip da Apple.",
+    "mobile": "Baixe o UNscan no seu PC com Windows ou Linux, ou no seu Mac com chip da Apple.",
     "mobile_link": "Enviar o link por e-mail",
     "mobile_subject": "UNscan, conversor gratuito para Word e Excel",
     "whats_new": "Novo na versão 0.2.0: páginas web e várias entradas em um arquivo. [Novidades](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Converta sua próxima digitalização em um arquivo editável",
-    "text": "Grátis e de código aberto para Windows e Mac com chip da Apple.",
+    "text": "Grátis e de código aberto para Windows, Linux e Mac com chip da Apple.",
     "requirements_title": "Requisitos",
     "requirements": [
-      "Windows 10 ou 11 (64 bits) ou um Mac com chip da Apple (M1 ou mais recente)",
+      "Windows 10 ou 11 (64 bits), um Mac com chip da Apple (M1 ou mais recente) ou Linux x86_64 (glibc 2.35 ou mais recente)",
       "Cerca de 2 GB de espaço livre. O modelo Rápido usa cerca de 1,4 GB de memória.",
       "Internet para baixar o modelo pela primeira vez"
     ],

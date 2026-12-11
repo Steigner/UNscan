@@ -5,9 +5,9 @@
     "title": "スキャンを Word・Excel に変換する無料 OCR | UNscan",
     "description": "スキャン、スクリーンショット、PDF、ウェブページを、編集できる Word や Excel ファイルに変換。無料のオープンソース OCR で、複数のファイルやリンクを一つの文書にまとめられます。",
     "image_alt": "UNscan でスキャンしたページを編集可能な Word 文書や Excel シートに変換できます。",
-    "tagline": "Windows と macOS で使える、無料のオフライン Word・Excel 変換ツール",
+    "tagline": "Windows、macOS、Linux で使える、無料のオフライン Word・Excel 変換ツール",
     "card_title": "スキャンを Word・Excel に",
-    "card_tag": "無料、オフライン · Windows と macOS"
+    "card_tag": "無料、オフライン · Windows、macOS、Linux"
   },
   "nav": {
     "label": "メインナビゲーション",
@@ -27,6 +27,8 @@
     "download_macos": "macOS 版をダウンロード",
     "also_windows": "Windows 版",
     "also_macos": "macOS 版",
+    "download_linux": "Linux 版をダウンロード",
+    "also_linux": "Linux 版",
     "source": "GitHub でソースコードを見る",
     "facts": [
       "無料のオープンソース（MIT ライセンス）",
@@ -35,7 +37,7 @@
     ],
     "version": "バージョン {v}",
     "downloads": "ダウンロード {n} 回",
-    "mobile": "Windows PC または Apple シリコン搭載の Mac で UNscan をダウンロードしてください。",
+    "mobile": "Windows または Linux の PC、あるいは Apple シリコン搭載の Mac で UNscan をダウンロードしてください。",
     "mobile_link": "リンクをメールで送る",
     "mobile_subject": "UNscan、スキャンを Word・Excel に変換する無料ツール",
     "whats_new": "0.2.0 では、ウェブページの変換と複数の入力の結合が可能になりました。[新機能を見る](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "次のスキャンを編集できるファイルに",
-    "text": "Windows と Apple シリコン搭載の Mac 向けの無料オープンソースアプリ。",
+    "text": "Windows、Linux、Apple シリコン搭載の Mac 向けの無料オープンソースアプリ。",
     "requirements_title": "動作環境",
     "requirements": [
-      "Windows 10 または 11（64 ビット）、または Apple シリコン（M1 以降）搭載の Mac",
+      "Windows 10 または 11（64 ビット）、Apple シリコン（M1 以降）搭載の Mac、または x86_64 Linux（glibc 2.35 以降）",
       "約 2 GB の空き容量。高速モデルの変換には約 1.4 GB のメモリーが必要です。",
       "認識モデルを最初にダウンロードするためのインターネット接続"
     ],

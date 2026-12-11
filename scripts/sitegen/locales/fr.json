@@ -5,9 +5,9 @@
     "title": "Convertir des scans en Word et Excel gratuitement | UNscan",
     "description": "Convertissez scans, captures, PDF et pages web en fichiers Word et Excel modifiables. Regroupez plusieurs fichiers et liens avec un OCR gratuit et libre.",
     "image_alt": "UNscan convertit une page numérisée en document Word ou en feuille de calcul Excel modifiable.",
-    "tagline": "Convertisseur gratuit et hors connexion de scans en Word et Excel pour Windows et macOS",
+    "tagline": "Convertisseur gratuit et hors connexion de scans en Word et Excel pour Windows, macOS et Linux",
     "card_title": "Des scans à Word et Excel",
-    "card_tag": "Gratuit et hors connexion · Windows et macOS"
+    "card_tag": "Gratuit et hors ligne · Windows, macOS, Linux"
   },
   "nav": {
     "label": "Navigation principale",
@@ -27,6 +27,8 @@
     "download_macos": "Télécharger pour macOS",
     "also_windows": "Aussi pour Windows",
     "also_macos": "Aussi pour macOS",
+    "download_linux": "Télécharger pour Linux",
+    "also_linux": "Aussi pour Linux",
     "source": "Voir le code source sur GitHub",
     "facts": [
       "Gratuit et open source sous licence MIT",
@@ -35,7 +37,7 @@
     ],
     "version": "Version {v}",
     "downloads": "{n} téléchargements",
-    "mobile": "Téléchargez UNscan sur votre PC Windows ou votre Mac à puce Apple.",
+    "mobile": "Téléchargez UNscan sur votre PC Windows ou Linux, ou sur votre Mac à puce Apple.",
     "mobile_link": "Envoyer le lien par e-mail",
     "mobile_subject": "UNscan, convertisseur gratuit de scans en Word et Excel",
     "whats_new": "Nouveau dans la version 0.2.0 : pages web et plusieurs sources dans un seul fichier. [Nouveautés](@changes)"
@@ -235,10 +237,10 @@
   },
   "cta": {
     "title": "Convertissez votre prochain scan en fichier modifiable",
-    "text": "Gratuit et open source pour Windows et les Mac à puce Apple.",
+    "text": "Gratuit et open source pour Windows, Linux et les Mac à puce Apple.",
     "requirements_title": "Configuration requise",
     "requirements": [
-      "Windows 10 ou 11 (64 bits) ou un Mac à puce Apple (M1 ou plus récente)",
+      "Windows 10 ou 11 (64 bits), un Mac à puce Apple (M1 ou plus récente) ou Linux x86_64 (glibc 2.35 ou plus récente)",
       "Environ 2 Go d’espace libre. Le modèle Rapide utilise environ 1,4 Go de mémoire.",
       "Une connexion Internet pour le premier téléchargement du modèle"
     ],
