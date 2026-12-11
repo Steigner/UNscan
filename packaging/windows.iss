@@ -52,8 +52,14 @@ Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+; An update copies over the old files and removes none. The old version's .dist-info folder
+; would stay beside the new one, and the app would go on reading the old version number.
+; Settings and models are in {localappdata}\{#AppName}, not here.
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\_internal"
+
 [Files]
-Source: "..\dist\UNscan\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source:"..\dist\UNscan\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
