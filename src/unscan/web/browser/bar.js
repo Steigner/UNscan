@@ -15,8 +15,12 @@
     .bar { left: 50%; transform: translateX(-50%); width: min(760px, calc(100vw - 24px)); }
     .shrunk { right: 12px; }
     [hidden] { display: none !important; }
-    button { height: 36px; min-width: 36px; padding: 0 12px; border: 0; background: transparent;
-      color: inherit; cursor: pointer; white-space: nowrap; }
+    button { display: inline-flex; align-items: center; justify-content: center; height: 36px;
+      min-width: 36px; padding: 0 12px; border: 0; background: transparent; color: inherit;
+      cursor: pointer; white-space: nowrap; }
+    button.icon { padding: 0; }
+    svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
     button:hover { background: #393939; }
     button:disabled { cursor: progress; opacity: 0.6; }
     button.main { background: #0f62fe; color: #fff; font-weight: 600; }
@@ -49,8 +53,25 @@
     return node;
   };
   const button = (text, onclick, properties) => make('button', { type: 'button', textContent: text, onclick, ...properties });
+  // The arrows are drawn, not typed: a character comes from whichever font has it and sits
+  // a little higher or lower than the others.
+  const ICONS = {
+    back: 'M13 8H3M7 4 3 8l4 4',
+    reload: 'M13.2 8A5.2 5.2 0 1 1 11.7 4.3M12.6 2v3.2H9.4',
+    fold: 'M3.5 6.2 8 10.7l4.5-4.5',
+  };
+  const iconButton = (name, onclick, title) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', ICONS[name]);
+    svg.append(path);
+    return make('button', { type: 'button', className: 'icon', onclick, title, ariaLabel: title }, svg);
+  };
 
-  const outbox = []; // pages the user added that Python has not taken yet
+  const outbox = []; // what the user asked for (a page to add, leaving) that Python has not taken yet
   let captured = null;
 
   const host = make('div', { id: 'unscan-bar' });
@@ -72,10 +93,11 @@
   const status = make('span', { className: 'status', role: 'status' });
   const read = button(T.capture, showPreview, { className: 'main' });
   const bar = make('div', { className: 'bar' },
-    button('←', () => history.back(), { title: T.back, ariaLabel: T.back }),
-    button('⟳', () => location.reload(), { title: T.reload, ariaLabel: T.reload }),
+    iconButton('back', () => history.back(), T.back),
+    iconButton('reload', () => location.reload(), T.reload),
     address, status, read,
-    button('✕', () => shrink(true), { title: T.hide, ariaLabel: T.hide }));
+    button(T.leave, () => outbox.push({ leave: true }), { className: 'second' }),
+    iconButton('fold', () => shrink(true), T.hide));
   const shrunk = make('div', { className: 'shrunk', hidden: true }, button('UNscan', () => shrink(false)));
   const preview = make('div', { className: 'preview', hidden: true });
   root.append(bar, shrunk, preview);

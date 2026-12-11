@@ -128,6 +128,7 @@ class _View:
         self.message = message
         self.url = url
         self.scripts: list[str] = []
+        self.destroyed = False
 
     def run_js(self, script: str) -> str | None:
         self.scripts.append(script)
@@ -135,6 +136,9 @@ class _View:
 
     def get_current_url(self) -> str:
         return self.url
+
+    def destroy(self) -> None:
+        self.destroyed = True
 
 
 def test_step_adds_the_bar_to_a_page_without_it(tmp_path: Path) -> None:
@@ -150,6 +154,13 @@ def test_step_takes_a_page_with_the_address_of_the_window(tmp_path: Path) -> Non
     (meta,) = tmp_path.glob("*.json")
     assert json.loads(meta.read_text("utf-8")) == {"url": view.url, "title": "T"}
     assert view.scripts[-1] == "window.__unscan.added(3)"
+
+
+def test_step_closes_the_window_for_back_to_the_app(tmp_path: Path) -> None:
+    view = _View('{"leave": true}')
+    assert ui_browser._step(view, tmp_path, "BAR", 2) == 2
+    assert view.destroyed
+    assert list(tmp_path.iterdir()) == []
 
 
 @pytest.mark.parametrize(

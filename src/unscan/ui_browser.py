@@ -45,6 +45,7 @@ _TEXT_KEYS = (
     "web.empty",
     "web.failed",
     "web.hide",
+    "web.leave",
 )
 _TAKE = "window.__unscan ? window.__unscan.take() : null"
 
@@ -61,7 +62,7 @@ def page_script(language: Language) -> str:
 
 
 def _step(window: webview.Window, folder: Path, script: str, count: int) -> int:
-    """Add the bar if the page lacks it, or take the page the user asked to add.
+    """Add the bar if the page lacks it, or do what the user asked in it.
 
     Returns:
         The number of pages added so far.
@@ -71,6 +72,9 @@ def _step(window: webview.Window, folder: Path, script: str, count: int) -> int:
         window.run_js(script)
         return count
     page = json.loads(message)
+    if page.get("leave"):  # "Back to UNscan": the pages added so far are already saved
+        window.destroy()
+        return count
     body = page.get("html")
     if not isinstance(body, str) or not 0 < len(body) <= _PAGE_LIMIT:
         return count

@@ -54,6 +54,7 @@ TEXTS: dict[str, str] = {
     "web.empty": "Auf dieser Seite gibt es nichts zu lesen.",
     "web.failed": "Die Seite konnte nicht gelesen werden.",
     "web.hide": "Leiste ausblenden",
+    "web.leave": "Zurück zu UNscan",
     "sources.list": "Eingaben",
     "sources.add_files": "Dateien hinzufügen",
     "sources.remove": "{name} entfernen",

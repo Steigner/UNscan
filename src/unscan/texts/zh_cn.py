@@ -43,6 +43,7 @@ TEXTS: dict[str, str] = {
     "web.empty": "此页面没有可读取的内容。",
     "web.failed": "无法读取此页面。",
     "web.hide": "隐藏此栏",
+    "web.leave": "返回 UNscan",
     "sources.list": "输入项",
     "sources.add_files": "添加文件",
     "sources.remove": "移除 {name}",

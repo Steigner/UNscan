@@ -52,6 +52,7 @@ TEXTS: dict[str, str] = {
     "web.empty": "このページには読み取る内容がありません。",
     "web.failed": "ページを読み取れませんでした。",
     "web.hide": "このバーを隠す",
+    "web.leave": "UNscan に戻る",
     "sources.list": "入力",
     "sources.add_files": "ファイルを追加",
     "sources.remove": "{name} を取り除く",

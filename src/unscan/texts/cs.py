@@ -50,6 +50,7 @@ TEXTS: dict[str, str] = {
     "web.empty": "Na této stránce není co číst.",
     "web.failed": "Stránku se nepodařilo přečíst.",
     "web.hide": "Skrýt lištu",
+    "web.leave": "Zpět do UNscan",
     "sources.list": "Vstupy",
     "sources.add_files": "Přidat soubory",
     "sources.remove": "Odebrat {name}",

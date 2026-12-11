@@ -53,6 +53,7 @@ TEXTS: dict[str, str] = {
     "web.empty": "En esta página no hay nada que leer.",
     "web.failed": "No se pudo leer la página.",
     "web.hide": "Ocultar esta barra",
+    "web.leave": "Volver a UNscan",
     "sources.list": "Entradas",
     "sources.add_files": "Añadir archivos",
     "sources.remove": "Quitar {name}",
