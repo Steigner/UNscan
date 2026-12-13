@@ -1,5 +1,7 @@
 # UNscan
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Steigner/UNscan/badge)](https://scorecard.dev/viewer/?uri=github.com/Steigner/UNscan)
+
 Turn a screenshot, web clipping, scan, photo or PDF into a Word document you can actually edit.
 A small, free, open-source desktop app for Windows, macOS and Linux. Local files work offline.
 
