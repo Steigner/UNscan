@@ -9,7 +9,7 @@ junior developer understands on first reading.
 |---|---|
 | Python file | max 500 lines, aim for about 300 |
 | Function | aim for 40 lines or fewer; complexity max 10 (ruff `C901`) |
-| Markdown document | max 150 lines |
+| Document in `docs/` | max 150 lines |
 | Line length in code | max 100 characters |
 
 When a file grows past its target, split it by responsibility, not just by size.

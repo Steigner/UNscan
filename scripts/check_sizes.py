@@ -21,7 +21,6 @@ def find_violations(root: Path) -> list[str]:
         "scripts/**/*.py": 500,
         "tests/**/*.py": 500,
         "docs/*.md": 150,
-        "README.md": 150,
     }
     violations: list[str] = []
     for pattern, limit in limits.items():

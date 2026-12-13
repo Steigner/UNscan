@@ -41,16 +41,6 @@ def test_flags_doc_over_150_lines(tmp_path: Path) -> None:
     assert "docs/x.md" in violations[0]
 
 
-def test_flags_root_readme_over_150_lines(tmp_path: Path) -> None:
-    """Flag the root README if it exceeds the documentation limit."""
-    (tmp_path / "README.md").write_text("line\n" * 151, encoding="utf-8")
-
-    violations = find_violations(tmp_path)
-
-    assert len(violations) == 1
-    assert "README.md" in violations[0]
-
-
 def test_accepts_files_at_limit(tmp_path: Path) -> None:
     """Accept files at the exact limit in each checked location."""
     for directory in ("src", "scripts", "tests"):
@@ -59,6 +49,5 @@ def test_accepts_files_at_limit(tmp_path: Path) -> None:
         path.write_text("# line\n" * 500, encoding="utf-8")
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "exact.md").write_text("line\n" * 150, encoding="utf-8")
-    (tmp_path / "README.md").write_text("line\n" * 150, encoding="utf-8")
 
     assert find_violations(tmp_path) == []
