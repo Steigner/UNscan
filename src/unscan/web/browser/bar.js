@@ -81,9 +81,10 @@
   root.adoptedStyleSheets = [sheet];
 
   function go() {
-    let url = address.value.trim();
-    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-    location.assign(url);
+    // The scheme is always ours: a typed "javascript:..." can only become a host name.
+    const typed = address.value.trim();
+    const scheme = /^http:\/\//i.test(typed) ? 'http://' : 'https://';
+    location.assign(scheme + typed.replace(/^https?:\/\//i, ''));
   }
 
   const address = make('input', {
