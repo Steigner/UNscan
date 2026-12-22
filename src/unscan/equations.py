@@ -48,14 +48,72 @@ _OPENING = {"(": ")", "[": "]", "{": "}", "|": "|", "‖": "‖", "⟨": "⟩", 
 _SPACES = ((0.9, " "), (0.4, " "), (0.25, " "), (0.2, " "), (0.1, " "))
 
 
+# The start of a text whose LaTeX latex2mathml copies as it is, up to the first "}". A backslash
+# and the sign after it are skipped as a pair, so "\\text" is a line break and a word.
+_TEXT_START = re.compile(r"\\[^a-zA-Z]|(\\(?:text(?:bf|it|md|normal|rm|sf|tt|up)?|mbox))\s*\{")
+_TEXT_TOKEN = re.compile(r"\\([a-zA-Z]+)(\s*)|\\(.)|(.)", re.DOTALL)
+# In text, a backslash makes these signs plain or writes a space; three signs have their own word.
+_TEXT_ESCAPED = {**{sign: sign for sign in "#$%&_{}"}, " ": " ", ",": "\u2009"}
+_TEXT_WORDS = {"textbackslash": "\\", "textasciicircum": "^", "textasciitilde": "~"}
+
+
 def mathml(latex: str, display: bool = True) -> etree._Element | None:
     """Return a formula as a MathML ``<math>`` element, or None when the LaTeX cannot be read."""
+    held, texts = _hold_texts(latex.strip())
     try:
-        text = convert(latex.strip(), display="block" if display else "inline")
-        return etree.fromstring(text.encode("utf-8"), _PARSER)
+        text = convert(held, display="block" if display else "inline")
+        math = etree.fromstring(text.encode("utf-8"), _PARSER)
     except Exception:  # noqa: BLE001 - the reader may write LaTeX latex2mathml does not know
         _log.info("Keeping a formula as text: %r", latex[:200])
         return None
+    for node in math.iter(f"{{{MATHML}}}mtext"):
+        if node.text in texts:
+            node.text = xml_safe(texts[node.text]).replace(" ", "\xa0")  # as latex2mathml does
+    return math
+
+
+def _hold_texts(latex: str) -> tuple[str, dict[str, str]]:
+    r"""Put a placeholder in each text and return the characters the texts stand for.
+
+    latex2mathml would show "50 \%" for "50 %", end a text at an escaped "}" and write "<" and
+    "&" into its XML as they are, which makes the whole formula unreadable.
+    """
+    texts: dict[str, str] = {}
+    parts: list[str] = []
+    done = position = 0
+    while (start := _TEXT_START.search(latex, position)) is not None:
+        position = start.end()
+        if not start[1]:
+            continue
+        read = _read_text(latex, position)
+        if read is None:  # no closing "}": latex2mathml decides
+            break
+        key = f"unscantext{len(texts)}"
+        texts[key], position = read
+        parts += [latex[done : start.start()], start[1], "{", key, "}"]
+        done = position
+    return "".join([*parts, latex[done:]]), texts
+
+
+def _read_text(latex: str, start: int) -> tuple[str, int] | None:
+    """Read a text from just after its "{": the characters it stands for and where it ends."""
+    characters: list[str] = []
+    depth = 0
+    for token in _TEXT_TOKEN.finditer(latex, start):
+        word, blank, escaped, char = token.groups()
+        if word is not None:  # a command this does not know stays as it is written
+            characters.append(_TEXT_WORDS.get(word) or f"\\{word}{blank}")
+        elif escaped is not None:
+            characters.append(_TEXT_ESCAPED.get(escaped, "\\" + escaped))
+        elif char == "{":
+            depth += 1
+        elif char == "}" and depth:
+            depth -= 1
+        elif char == "}":
+            return "".join(characters), token.end()
+        else:
+            characters.append("\xa0" if char == "~" else char)
+    return None
 
 
 def omml(latex: str, display: bool = True) -> etree._Element | None:

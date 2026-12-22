@@ -3,7 +3,7 @@
 import pytest
 from lxml import etree
 
-from unscan.equations import OMML, formula_object, mathml, omml
+from unscan.equations import MATHML, OMML, formula_object, mathml, omml
 
 M = {"m": OMML}
 
@@ -197,6 +197,33 @@ def test_text_and_spaces_keep_their_blanks() -> None:
     word = runs[texts.index("if\xa0")]  # latex2mathml writes the space as a no-break one
     assert _val(word, "m:rPr/m:sty") == "p"
     assert word.find("m:t", M).get("{http://www.w3.org/XML/1998/namespace}space") == "preserve"
+
+
+@pytest.mark.parametrize(
+    ("latex", "expected"),
+    [
+        (r"\text{50\%, \#1 \& a\_b}", "50%,\xa0#1\xa0&\xa0a_b"),
+        (r"\text{a\{b\}c} = 1", "a{b}c=1"),
+        (r"\text{x < 5}", "x\xa0<\xa05"),
+        (r"\text{a\textbackslash{}b\textasciicircum{}c\textasciitilde d~e}", "a\\b^c~d\xa0e"),
+        (r"\text{C:\new{}\,x}", "C:\\new\u2009x"),
+        (r"a \\text{b}", "atextb"),  # a line break, then letters
+    ],
+)
+def test_text_shows_the_characters_its_latex_stands_for(latex: str, expected: str) -> None:
+    """latex2mathml copies a text's LaTeX as it is: escaped signs must come out plain."""
+    assert _texts(_equation(latex)) == expected
+
+
+def test_text_keeps_its_font_and_the_formula_object_its_latex() -> None:
+    """Only the characters change: a bold text stays bold and ODF keeps the LaTeX as written."""
+    math = mathml(r"\textbf{50\%}")
+    assert math is not None
+    word = math.find(f".//{{{MATHML}}}mtext")
+    assert (word.text, word.get("mathvariant")) == ("50%", "bold")
+    found = formula_object(r"\text{50\%}")
+    assert found is not None
+    assert b">50%</mtext>" in found[0] and rb"\text{50\%}</annotation>" in found[0]
 
 
 def test_bold_and_blackboard_letters_keep_their_characters() -> None:
