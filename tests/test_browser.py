@@ -132,6 +132,7 @@ class _View:
         self.url = url
         self.scripts: list[str] = []
         self.destroyed = False
+        self.opened: str | None = None
 
     def run_js(self, script: str) -> str | None:
         self.scripts.append(script)
@@ -142,6 +143,9 @@ class _View:
 
     def destroy(self) -> None:
         self.destroyed = True
+
+    def load_url(self, url: str) -> None:
+        self.opened = url
 
 
 def test_step_adds_the_bar_to_a_page_without_it(tmp_path: Path) -> None:
@@ -173,6 +177,25 @@ def test_step_closes_the_window_for_back_to_the_app(tmp_path: Path) -> None:
     view = _View('{"leave": true}')
     assert ui_browser._step(view, tmp_path, "BAR", 2) == 2
     assert view.destroyed
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    ("typed", "opened"),
+    [
+        (" example.org/a?b=1 ", "https://example.org/a?b=1"),
+        ("HTTP://example.org", "http://example.org"),
+        ("https://example.org/a%20b", "https://example.org/a%20b"),
+        ("javascript:alert(1)", None),
+        ("", None),
+    ],
+)
+def test_step_opens_only_a_web_address_typed_in_the_bar(
+    tmp_path: Path, typed: str, opened: str | None
+) -> None:
+    view = _View(json.dumps({"go": typed}))
+    assert ui_browser._step(view, tmp_path, "BAR", 2) == 2
+    assert view.opened == opened
     assert list(tmp_path.iterdir()) == []
 
 

@@ -75,6 +75,11 @@ def _step(window: webview.Window, folder: Path, script: str, count: int) -> int:
     if page.get("leave"):  # "Back to UNscan": the pages added so far are already saved
         window.destroy()
         return count
+    if isinstance(page.get("go"), str):  # an address typed in the bar
+        url = _typed_url(page["go"])
+        if url:
+            window.load_url(url)
+        return count
     body = page.get("html")
     if not isinstance(body, str) or not 0 < len(body) <= _PAGE_LIMIT:
         return count
@@ -85,6 +90,21 @@ def _step(window: webview.Window, folder: Path, script: str, count: int) -> int:
         count += 1
     window.run_js(f"window.__unscan.added({count})")
     return count
+
+
+def _typed_url(text: str) -> str | None:
+    """Return an address typed in the bar as an http or https URL, or None.
+
+    An address without a scheme gets https. Any other scheme, such as "javascript:", only becomes
+    part of the host name.
+    """
+    text = text.strip()
+    scheme, separator, rest = text.partition("://")
+    if separator and scheme.lower() in {"http", "https"}:
+        url = f"{scheme.lower()}://{rest}"
+    else:
+        url = "https://" + text
+    return url if is_web_url(url) else None
 
 
 def _serve(window: webview.Window, folder: Path, script: str, closed: threading.Event) -> None:

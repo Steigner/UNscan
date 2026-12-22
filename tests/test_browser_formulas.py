@@ -38,6 +38,8 @@ EXPECTED = [
     r"\begin{cases} x & x > 0 \\ - x & x < 0 \end{cases}",
     r"\binom{n}{k} + y''",
     r"\mathrm{H}_{2} + \mathrm{A} \rightleftharpoons \mathrm{B}",
+    r"\text{a\textbackslash{}b \#1 \textasciicircum{}\textasciitilde{} 5\%}",
+    r"A \backslash B",
 ]
 
 

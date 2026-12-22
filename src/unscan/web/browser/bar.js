@@ -71,7 +71,7 @@
     return make('button', { type: 'button', className: 'icon', onclick, title, ariaLabel: title }, svg);
   };
 
-  const outbox = []; // what the user asked for (a page to add, leaving) that Python has not taken yet
+  const outbox = []; // what the user asked for (a page, an address, leaving) that Python has not taken yet
   let captured = null;
 
   const host = make('div', { id: 'unscan-bar' });
@@ -80,10 +80,9 @@
   sheet.replaceSync(CSS);
   root.adoptedStyleSheets = [sheet];
 
+  /** Ask UNscan to open the typed address: it opens only an http or https one. */
   function go() {
-    let url = address.value.trim();
-    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-    location.assign(url);
+    outbox.push({ go: address.value });
   }
 
   const address = make('input', {
