@@ -19,12 +19,15 @@
     '∠': '\\angle', '′': '\\prime', '…': '\\ldots', '⋯': '\\cdots', 'ℏ': '\\hbar', 'µ': '\\mu',
     '‖': '\\|', '⟨': '\\langle', '⟩': '\\rangle', '⌊': '\\lfloor', '⌋': '\\rfloor',
     '⌈': '\\lceil', '⌉': '\\rceil', '#': '\\#', '$': '\\$', '%': '\\%', '&': '\\&', '_': '\\_', '{': '\\{', '}': '\\}',
+    '\\': '\\backslash',
   };
   const GREEK = ('α alpha β beta γ gamma δ delta ϵ epsilon ε varepsilon ζ zeta η eta θ theta '
     + 'ϑ vartheta ι iota κ kappa λ lambda μ mu ν nu ξ xi π pi ρ rho σ sigma τ tau υ upsilon '
     + 'ϕ phi φ varphi χ chi ψ psi ω omega Γ Gamma Δ Delta Θ Theta Λ Lambda Ξ Xi Π Pi Σ Sigma '
     + 'Υ Upsilon Φ Phi Ψ Psi Ω Omega').split(' ');
   for (let i = 0; i < GREEK.length; i += 2) COMMANDS[GREEK[i]] = '\\' + GREEK[i + 1];
+  // In \text{} the backslash, caret and tilde have commands of their own; the other signs take a backslash.
+  const TEXT_SIGNS = { '\\': '\\textbackslash{}', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' };
 
   const FUNCTIONS = ['arccos', 'arcsin', 'arctan', 'cos', 'cot', 'exp', 'lim', 'ln', 'log', 'max',
     'min', 'sin', 'tan'];
@@ -330,7 +333,7 @@
       return;
     }
     const text = clean(element.textContent).replace(/ /g, ' ');
-    const tex = text.replace(/[#$%&_{}]/g, '\\$&');
+    const tex = text.replace(/[\\#$%&_{}^~]/g, (sign) => TEXT_SIGNS[sign] || '\\' + sign);
     out.push(atom(`\\text{${tex}}`, mml('mtext', [text]), 'text'));
   }
 
